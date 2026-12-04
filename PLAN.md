@@ -2,9 +2,9 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.1.0
+plan_version: 0.2.0
 updated: 2026-12-04
-sources: [S1, S2, S3, S4]
+sources: [S1, S2, S3, S4, S5]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
@@ -14,7 +14,7 @@ sources: [S1, S2, S3, S4]
 > proposal until the owner accepts it. More ideas are coming; they enter through
 > [development/IDEAS.md](development/IDEAS.md) (see §12).
 
-**How to read claims.** Each claim names its source (`[S1]`–`[S4]`, see [sources/INDEX.md](sources/INDEX.md)).
+**How to read claims.** Each claim names its source (`[S1]`–`[S5]`, see [sources/INDEX.md](sources/INDEX.md)).
 Provenance: `explicit` = said by the owner or read directly from a file or command output;
 `inferred` = concluded from evidence; `assumed` = taken as true without evidence. Status is separate:
 `accepted` (owner decided), `proposed`, `open`.
@@ -31,9 +31,15 @@ others). It does four things:
 3. Holds one versioned library of skills, agents, global instructions and OKF knowledge (concepts,
    architecture patterns, references, reference code), installable on any machine from GitHub. [S2]
 4. Gives each new project a baseline it can upgrade later without losing local decisions. [S4]
+5. Builds an **Architecture Intelligence Graph** that connects intent, architecture, meaning, code,
+   execution, plans and evidence. Software traverses it; the LLM gets small task-specific views and
+   plans changes against real relationships. [S5]
 
 The universal layer governs **how systems are built and maintained**. It never dictates **what a
 project does**. The knowledge architecture is reusable; the knowledge itself is project-specific. [S4]
+In [S5]'s words, the target is a graph-assisted engineering operating system for LLMs, built on
+persistent semantic understanding, architecture-aware planning, controlled evolution and
+evidence-backed autonomy.
 
 ---
 
@@ -70,6 +76,9 @@ must become hooks and checks that the host runs. [S1] says the same: governance 
 | G5 | **Bootstrap.** "Initialize this project using my foundation" works in Claude Code and in Codex. | [S4] |
 | G6 | **Upgrades.** Baseline improvements reach older repos without overwriting project decisions. | [S4] |
 | G7 | **Learning.** Repeated failures become lessons, and recurring lessons become checks. | [S1][S3] |
+| G8 | **Architecture understanding.** An agent learns what the system should do, how it is built and how parts relate from compact graph views, not hundreds of file reads. | [S5] |
+| G9 | **Intended vs actual.** As-designed, as-implemented and as-observed views stay separate, so existing modules are never mistaken for working behavior. | [S5] |
+| G10 | **Controlled evolution.** The owner keeps having ideas while agents implement a pinned plan; each idea is classified and reconciled at checkpoints without losing progress. | [S5] |
 
 **Non-goals**
 
@@ -130,6 +139,7 @@ are procedures, not repository architecture. Neither alone is the OS.
 ```
             ┌─────────────────────── SEF-OS repo (private, GitHub) ───────────────────────┐
             │  kernel/      hooks + `sef` CLI     (always on, deterministic, no LLM)        │
+            │  graph/       index (SQLite) + context builder + `sef` graph commands         │
             │  library      skills/ agents/ global/ knowledge/   (loaded on demand)         │
             │  baseline/    template every project starts from (versioned)                  │
             │  registry     which repos use SEF-OS, their version, last audit               │
@@ -144,7 +154,10 @@ project's **product intelligence harness** (for example the `language` directing
 files are never loaded into the product's runtime context by default; loading both would recreate
 the slow-generation problem [S1] describes.
 
-### 5.1 Kernel — the always-on continuity harness
+### 5.1 Continuity kernel — the always-on harness
+
+Called the *continuity kernel* to keep it apart from [S5]'s "semantic kernel" (ontology, taxonomy,
+shared meanings; see §5.2 and §7). In [S5]'s subsystem list it is part of the *agent harness*.
 
 Hooks plus one CLI. Standard-library Python, macOS / Linux / Windows. Same scripts serve Claude Code and Codex.
 
@@ -189,7 +202,7 @@ authorizes them; snapshot refs need no branch commit.
 
 | Command | Purpose |
 |---|---|
-| `sef preflight` | Fresh-session recovery summary (what the `SessionStart` hook prints). |
+| `sef preflight` | Fresh-session recovery summary (what the `SessionStart` hook prints). Same command as [S5]'s `sef resume` (§5.5); final name open (OD-1). |
 | `sef init` | Install the baseline into a new or existing repo. Detects existing state systems and maps roles instead of creating competing files. |
 | `sef checkpoint` | Mechanical capture + snapshot on demand. |
 | `sef check` | Closed-world checks: required sections present and non-empty; traceability rows point at real files; `VERIFIED` rows have existing evidence; README tree current. Checks structure and references only, never prose quality. |
@@ -335,6 +348,136 @@ blockers, authority boundaries, exhausted budgets or evidence-backed completion.
 - **Learning loop.** Project `FAILURES.md` → OS `knowledge/lessons/` → a kernel check when the same
   failure recurs. [S1] rates failure-to-improvement 9/10.
 
+### 5.5 Architecture Intelligence Graph (proposed, [S5])
+
+**Idea.** Not only a knowledge graph and not only a code dependency graph: one connected
+representation of intent, meaning, architecture, implementation, runtime behavior and evidence.
+Software traverses and analyzes it; the LLM receives compact, task-specific views, interprets the
+relationships and decides how to change the code. [S5] §1
+
+**What the research says** (claims made in [S5], `not yet checked here`): RepoGraph (ICLR 2025)
+improved several agent systems on SWE-bench; Aider's repo map ranks symbols by graph to fit a
+context budget; SCIP gives language-independent definitions and references; "Talk Like a Graph"
+(ICLR 2024) found graph reasoning depends heavily on how the graph is encoded. [S5]'s conclusion:
+graphs help as structured context, conditionally; a huge graph dump does not make a model smarter.
+P5 starts by reading these sources.
+
+**Eight views, one index.** Typed nodes and adjacency records in one store; the views are logical. [S5] §2
+
+| View | Holds | First source in a SEF-OS repo |
+|---|---|---|
+| Intent | objectives, requirements, constraints, decisions, non-goals | `GOALS.md`, `TRACEABILITY.md` REQ rows, `DECISIONS.md` |
+| Architecture | components, boundaries, ownership, interfaces, responsibilities | `ARCHITECTURE.md`, `contracts/` |
+| Semantic | ontology, taxonomy, schemas, types, invariants, meanings | `knowledge/`, `contracts/schemas/` |
+| Code | files, symbols, imports, calls, definitions, consumers | extractor adapters (Python first) |
+| Execution | runtime flows, state changes, data movement, failures | structured logs, optional traces |
+| Planning | tasks, prerequisites, blockers, milestones | `development/PLANS.md`, ExecPlans |
+| Evidence | requirements ↔ checks ↔ observed behavior ↔ acceptance | `TRACEABILITY.md`, `development/evidence/` |
+| Change impact | how a revision propagates through the other views | computed from the views + `git diff` |
+
+The value is in the links: the code view says which functions use a schema, the semantic view says
+what it means, the intent view says why it matters, the evidence view says whether it works. [S5]
+
+**Three views of truth.** [S5] §3 — the main defense against false completion.
+
+| View | Established by |
+|---|---|
+| As designed | accepted requirements, decisions, interfaces, ownership, intended flows |
+| As implemented | source inspection: modules, imports, functions, schemas, dependencies |
+| As observed | real execution: runtime paths, events, outputs, errors, latency, evidence |
+
+Example from [S5]: the architecture says the directing runtime makes one LLM call; the code has one
+writer adapter; a trace shows extra classification, planning and repair calls. A requirement is
+`VERIFIED` only when the as-observed view agrees (A12). Precedents named in [S5]: C4 and arc42
+(static structure vs runtime), OpenTelemetry (traces and spans).
+
+**Edge reliability.** Closed vocabulary on every important edge, with the supporting source path,
+source version (commit or blob hash) and evidence status. [S5] §7
+
+| Status | Meaning |
+|---|---|
+| declared | set by an architectural contract |
+| extracted | found in code by static analysis |
+| observed | confirmed during execution |
+| inferred | proposed by an LLM |
+| stale | its supporting source has changed |
+| unresolved | existence or meaning not established |
+
+An import does not prove a code path runs; an LLM's guess about ownership is not an accepted
+decision. This matches the authority order in §3. The graph is a **reproducible derivative** of the
+repo: rebuilt from sources, never hand-edited, never a second truth.
+
+**Context builder.** Deterministic and budget-aware; never hands the LLM the whole graph. [S5] §6
+
+1. Identify relevant requirements, symbols, concepts or components.
+2. Collect candidates by lexical search, aliases and exact references.
+3. Traverse typed relationships in both directions.
+4. Resolve the dependencies that are truly required.
+5. Rank optional relationships by task relevance.
+6. Pull the governing contracts and actual source excerpts.
+7. Assemble a bounded package: `TASK · AUTHORITY · SEMANTICS · ARCHITECTURE · CODE · IMPACT · OPEN`.
+
+**Graph commands** (proposed interfaces, [S5] §5):
+
+| Command | Purpose |
+|---|---|
+| `sef overview` | Architecture and current state |
+| `sef explain <id>` | A component's meaning, responsibilities, contracts |
+| `sef relationships <id>` | Typed relationships |
+| `sef consumers <id>` | Downstream consumers |
+| `sef impact <change>` | Components, contracts and evidence a change affects |
+| `sef flow <operation>` | Intended or observed execution |
+| `sef plan <requirement>` | Context package for architectural planning |
+| `sef resume` | Recover active work (= `sef preflight`, §5.1) |
+| `sef gaps` | Unsupported requirements, incomplete integrations |
+| `sef drift` | Supported kinds of disagreement between design and implementation |
+
+**Graph-informed planning.** For significant architectural work, agents do not jump from a
+requirement to code edits. [S5] §4 loop: owner intent → resolve meaning → inspect affected
+architecture → discover real code dependencies → identify ownership and contracts → build the plan →
+implement one slice → compare intended and actual behavior → update evidence and state; a mismatch
+loops back. ExecPlans (§5.3) gain: `requirements`, `contracts`, `affected_components`, `preserve`,
+`expected_behavior`, `completion_evidence` (see `PLAN-014` in [S5]). Small changes may skip this.
+
+**Technology** ([S5] §10, initial choices): Markdown (OKF where useful); contracts in YAML or JSON
+with declared schemas; typed nodes + adjacency records; **SQLite** for storage and search;
+language parsers, Tree-sitter where useful; SCIP or language tooling for precise references;
+generated Mermaid / DOT / SVG views; versioned ADRs; structured logs and optional tracing.
+**Deferred:** graph database, graph neural networks, mandatory GraphRAG. Python first; other
+languages through adapters when needed.
+
+**Reuse before building** (`explicit`, `command -v` on 2026-12-04; owner rules §3 and §7). Installed
+here: `graft` 0.18.0 (code graph, callers, repo map; 0.30.1 available), `codegraph` (wired into
+URCP L1.3), `graphify` (knowledge graph from code and docs), URCP `harness impact` and
+`harness context` (context compiler with authority normalization), `sqlite3`. Not installed:
+Tree-sitter CLI, SCIP, Aider, GitNexus. Graph v0 imports from existing tools where they fit and
+builds only what is missing: intent, architecture and evidence nodes, edge status, the context
+builder. Run `github-oss-radar` / `oss-scout` before building any engine.
+
+### 5.6 Change management — continuous ideation, controlled implementation (proposed, [S5] §8)
+
+The owner keeps developing the vision; agents implement against a **pinned plan revision**
+(`plan_version` + commit). Two workflows, connected by a change inbox.
+
+1. **Inbox.** New ideas, corrections, research and requirements go to `development/IDEAS.md`
+   (long inputs to `sources/`).
+2. **Change analysis.** Per idea: semantic delta, affected requirements, affected components
+   (graph impact), compatibility, urgency.
+3. **Classify and act:**
+
+   | Class | Action |
+   |---|---|
+   | independent addition | continue current work |
+   | critical correction | pause affected work as soon as it is received |
+   | compatible extension | integrate at the next checkpoint |
+   | future possibility | keep in the discovery backlog |
+
+4. **Checkpoints.** Agents check for new authoritative revisions at defined checkpoints (end of each
+   slice; the continuity kernel can surface new `critical` items at `SessionStart` and
+   `UserPromptSubmit`). They do not drop the current task for every new idea.
+5. **Reconciled plan revision.** Progress kept, dependencies updated, acceptance stated explicitly,
+   change-log line added.
+
 ---
 
 ## 6. Project lifecycle on SEF-OS
@@ -376,6 +519,21 @@ Workflow choices [S1] §8: prefer native Codex / Claude Code + repo-local harnes
 with independent review at boundaries. Avoid several agents editing one checkout (3/10), unbounded
 loops (3/10) and one massive implementation prompt (2/10).
 
+### [S5] subsystems → where they live
+
+| [S5] subsystem | Contribution | SEF-OS component |
+|---|---|---|
+| Semantic kernel | ontology, taxonomy, typed references, shared meanings | `knowledge/` (OKF), `contracts/schemas/`, SKOS vocabularies (§5.2, §5.3) |
+| Architecture intelligence | intended structure, ownership, interfaces, rationale | `ARCHITECTURE.md`, `contracts/`, decisions; as-designed view (§5.5) |
+| Code intelligence | extracted implementation relationships | extractor adapters, reusing graft / codegraph (§5.5) |
+| Graph engine | traversal, impact analysis, context views | SQLite index + context builder + graph commands (§5.5) |
+| Planning engine | requirement-aware plans and task dependencies | ExecPlans + graph-informed planning (§5.3, §5.5) |
+| Change management | reconcile evolving ideas with ongoing work | §5.6 |
+| Operational knowledge engineering | new knowledge becomes discoverable and usable | `knowledge-integration` skill, OKF authoring contract (§5.2) |
+| Agent harness | skills, autonomy, compaction recovery, execution rules | continuity kernel + skills + agents (§5.1, §5.2) |
+| Evidence and acceptance | catch incomplete or superficial implementation | traceability, evidence view, as-observed view, `verification` skill (§5.3, §5.5) |
+| Foundation distribution | template, portable skills, versioning, upgrades | §5.4 |
+
 ---
 
 ## 8. Existing assets and what happens to them
@@ -390,6 +548,7 @@ loops (3/10) and one massive implementation prompt (2/10).
 | Global `CLAUDE.md` (+ 11 backups), `~/.codex/AGENTS.md` | home folders | Move to `global/` under git; links back. |
 | Hooks `session_start.py`, `stop_gate.py`, `pre_tool_guard.py`, graft hooks | `~/.claude/hooks`, `~/.codex/hooks` | Keep running; add kernel hooks alongside; merge later. |
 | Agents | `~/.claude/agents` | Move to `agents/`. |
+| graft 0.18.0, codegraph, graphify | `/opt/homebrew/bin`, `~/.local/bin` | Candidate code-view and knowledge-view sources for the graph (§5.5). Evaluate before building an extractor. |
 
 ---
 
@@ -401,10 +560,12 @@ loops (3/10) and one massive implementation prompt (2/10).
 | **P1** Harness under git | Move skills, agents, hooks, scripts and global instructions into this repo; `install.py` links them back. | New Claude Code and Codex sessions start normally; `git log` tracks harness changes; uninstall restores the old layout. |
 | **P2** Kernel v0 | `sef` (preflight, init, checkpoint, check, snapshot) + hooks for both hosts. | On a scratch repo: (a) 3+ edits → `Stop` blocks once; (b) forced compaction → `SessionStart` restores the next action; (c) a fresh session with no chat names the correct next action; (d) the same in Codex. |
 | **P3** Baseline v1.0.0 | `baseline/`, `foundation.toml`, governance templates, universal skills v0. | A new repo initialized from Claude Code and from Codex with "Initialize this project using my foundation"; `sef check` passes; a fresh agent explains the repo correctly. |
-| **P4** Adopt | `language` (role map, no renames) + one more repo. | Another LLM resumes active work in `language` without this conversation ([S1] §9 step 4). |
-| **P5** Knowledge seed | 5–10 OKF concept cards (harness engineering, ExecPlan, traceability, compaction contract, reward hacking, two-harness rule, baseline upgrade). | `validate_okf.py` passes and `retrieval-eval` with real queries and negative cases shows the cards are found. A valid schema alone is not proof. |
-| **P6** Audit + upgrade | Registry, weekly `sef audit --all`, `baseline-upgrade` skill. | Bump baseline to 1.1.0; the upgrade reaches an adopted repo; local overrides survive. |
-| **P7** Learning loop | FAILURES → lessons → checks. | One real recurring failure becomes a check that later catches it. |
+| **P4** Adopt continuity | `language` (role map, no renames) + one more repo. Comes before the graph because compaction loss hurts now. | Another LLM resumes active work in `language` without this conversation ([S1] §9 step 4). |
+| **P5** Graph v0 | Read the [S5] research; survey reuse (graft, codegraph, graphify, URCP context, SCIP, Tree-sitter, Aider repo map). One SQLite index with intent, architecture, code (Python), planning and evidence views; edge status on every edge; context builder; `overview`, `explain`, `relationships`, `consumers`, `impact`, `resume`, `gaps`. | On a real Python repo: `sef impact` on a schema change lists the consumers that `grep` / graft confirm, and lists none for an unrelated change (contrast); the context package stays within its budget; A11 comparison run. |
+| **P6** Complete cycle | [S5] §11: new requirement → semantic contract → architecture → code → graph update → verification → fresh-session recovery. Then a new requirement arrives mid-implementation. | A9 and A10 pass with evidence files. |
+| **P7** Knowledge seed | 5–10 OKF concept cards (harness engineering, ExecPlan, traceability, compaction contract, reward hacking, two-harness rule, baseline upgrade, three views of truth, edge reliability). | `validate_okf.py` passes and `retrieval-eval` with real queries and negative cases shows the cards are found. A valid schema alone is not proof. |
+| **P8** Audit + upgrade | Registry, weekly `sef audit --all`, `baseline-upgrade` skill. | Bump baseline to 1.1.0; the upgrade reaches an adopted repo; local overrides survive. |
+| **P9** Observed view + learning | Execution view from structured logs or traces; `sef flow`, `sef drift`; FAILURES → lessons → checks. | A12 passes; one real recurring failure becomes a check that later catches it. |
 
 ---
 
@@ -420,9 +581,15 @@ loops (3/10) and one massive implementation prompt (2/10).
 | A6 | Drift detection with contrast | Audit flags a deliberately stale repo and does not flag a fresh one. |
 | A7 | No noticeable startup cost | Hooks add under ~1 s in a typical repo (`assumed` budget; owner to confirm). |
 | A8 | Better than today before it becomes the default | Before SEF-OS replaces the current setup, run the same tasks both ways and compare recovery after compaction, correctness, time and tokens. Promote only if nothing gets worse. Adapted from [S1] §9 step 7 ("Compare against the original working workflow before promoting") and URCP release gate 9. |
+| A9 | Complete cycle ([S5] §11) | New requirement → contract → architecture → code → graph update → verification, then a fresh session recovers the state correctly. |
+| A10 | Change during implementation | A new requirement mid-slice is classified (§5.6), affected work is identified, unrelated progress is kept, and a reconciled plan revision is recorded. |
+| A11 | The graph earns its place | On the same tasks, graph-assisted planning is at least as correct as plain file exploration with fewer files read or tokens; if not, the graph stays optional. |
+| A12 | Three views of truth hold | A requirement whose modules exist but whose observed behavior disagrees is not marked `VERIFIED`. |
 
 Evidence goes in `development/evidence/`. Mechanical checks passing does not prove a repo is
 understood or well built; A1, A3 and A4 need real agent runs. [S1]
+Progress is measured by working cycles, not by how many schemas, skills or graph views exist: one
+proven complete cycle "would prove more than creating fifty schemas and twenty skills". [S5] §11
 
 ---
 
@@ -430,7 +597,7 @@ understood or well built; A1, A3 and A4 need real agent runs. [S1]
 
 | ID | Question | Pick | Alternatives |
 |---|---|---|---|
-| OD-1 | Slug, short name, CLI | `semantic-engineering-foundation-os`, SEF-OS, `sef` | `sefos` |
+| OD-1 | Slug, short name, CLI | slug `semantic-engineering-foundation-os`; short name **SEF** (as [S5] uses it); CLI `sef`; full name stays per D-001; one recovery command named `sef resume` | short name SEF-OS; keep `sef preflight` |
 | OD-2 | GitHub visibility | private; created only on owner's word | — |
 | OD-3 | One repo or two | one repo (kernel + library + `baseline/`); separate template repo only if the GitHub button is wanted | OS repo + template repo |
 | OD-4 | Project manifest format | `foundation.toml` (Python stdlib `tomllib`, no dependency) | YAML as in [S4] (needs PyYAML) |
@@ -441,18 +608,25 @@ understood or well built; A1, A3 and A4 need real agent runs. [S1]
 | OD-9 | OKF version | keep owner's OKF v0.3; record differences from the public OKF spec cited in [S4] before changing | adopt the public spec |
 | OD-10 | Local path of this repo | `~/Documents/semantic-engineering-foundation-os` (`assumed`) | — |
 | OD-11 | Skills for Codex | `.agents/skills/` holds files; `.claude/skills` links to it | two copies |
+| OD-12 | Graph storage | SQLite with typed nodes and adjacency records ([S5]) | graph database (deferred) |
+| OD-13 | Code extraction | reuse graft / codegraph output first; add Tree-sitter or SCIP adapters only for gaps | build an own extractor |
+| OD-14 | Contract format | YAML or JSON with a declared JSON Schema ([S5]); the continuity kernel itself reads only the TOML manifest | one format everywhere |
+| OD-15 | Order of graph work | after continuity is adopted (P4 before P5) | graph first, as [S5] §11 suggests |
 
 ---
 
 ## 12. How new ideas enter this plan
 
-The owner has more ideas ([S4] owner note, `explicit`).
+The owner has more ideas ([S4] owner note, `explicit`). This follows the change protocol in §5.6.
 
-1. Capture first: add the idea to [development/IDEAS.md](development/IDEAS.md) as `I-###` with date,
-   source and the owner's words (verbatim when possible). Long inputs go to `sources/` as a new `S#`.
-2. Triage: `captured` → `planned` (link the plan section), `parked`, or `rejected` (with reason).
-3. Change the plan only with an idea or decision ID, and add a line to the change log.
-4. Owner decisions go to `development/DECISIONS.md` as `accepted`.
+1. **Capture** the idea in [development/IDEAS.md](development/IDEAS.md) as `I-###` with date, source
+   and the owner's words (verbatim when possible). Long inputs go to `sources/` as a new `S#`,
+   copied byte-exact.
+2. **Classify** it: independent addition · critical correction · compatible extension · future
+   possibility. Note the affected plan sections and phases.
+3. **Triage** status: `captured` → `planned` (link the plan section), `parked`, or `rejected` (with reason).
+4. **Revise** the plan only with an idea or decision ID; bump `plan_version` and add a change-log line.
+5. Owner decisions go to `development/DECISIONS.md` as `accepted`.
 
 ---
 
@@ -461,3 +635,4 @@ The owner has more ideas ([S4] owner note, `explicit`).
 | Version | Date | Change | Refs |
 |---|---|---|---|
 | 0.1.0 | 2026-12-04 | First plan from S1–S4. Name accepted. Coverage pass against S1 and S4 added rationale and assumptions to session state, and acceptance A8. | D-001, D-002, I-001…I-019 |
+| 0.2.0 | 2026-12-04 | Added [S5]: Architecture Intelligence Graph (§5.5), change management (§5.6), goals G8–G10, [S5] subsystem map, roadmap P4–P9 reordered, acceptance A9–A12, OD-12–OD-15, OD-1 short name SEF. §5.1 renamed continuity kernel. Coverage pass against S5 added the "working cycles, not artifact count" note to §10. | I-020…I-031 |

@@ -10,3 +10,4 @@ reversible, and open to owner override. Open questions live in `PLAN.md` §11 un
 | D-003 | 2026-12-04 | assistant | Inputs are stored verbatim in `sources/` with SHA-256 hashes and are never edited. | — | Source-authority principle (`PLAN.md` §3). Copied by script from the session transcript, not retyped. |
 | D-004 | 2026-12-04 | assistant | Repo created locally at `~/Documents/semantic-engineering-foundation-os` with `git init`. No commit, no GitHub remote. | — | Commits and remote repos need the owner's word (OD-2, OD-10). |
 | D-005 | 2026-12-04 | accepted | Make the first local commit of this repo (plan v0.1.0). | Owner: "Yes, commit it" | One commit only; no remote, no push. Author identity reused from the owner's existing repos via `git -c`, no git config changed. |
+| D-006 | 2026-12-04 | accepted | Commit plan v0.2.0 locally (adds S5, ideas I-020…I-031). | Owner: "Yes, commit v0.2.0" | Local only; no remote, no push. Same author identity via `git -c`. |

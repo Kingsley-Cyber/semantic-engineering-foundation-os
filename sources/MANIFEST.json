@@ -26,5 +26,12 @@
     "kind": "external-proposal",
     "chars": 13018,
     "body_sha256": "5a944c4dee082b96186fbe527d4d82d7546d7fc9f295a2658d81c57fb56a60e5"
+  },
+  {
+    "id": "S5",
+    "file": "2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+    "kind": "external-proposal",
+    "chars": 25281,
+    "body_sha256": "ff28dae64b1f5cedc7aa8399096b4d7c64c921d95389b4887f1fc83925b6ec92"
   }
 ]
