@@ -1,0 +1,30 @@
+[
+  {
+    "id": "S1",
+    "file": "2026-12-04_S1_harness-engineering-proposal.md",
+    "kind": "external-proposal",
+    "chars": 20401,
+    "body_sha256": "e4d4b369e8e265fb7d53d22787f96b819bd5fdc0545ddd05e65c942ecef4ae9e"
+  },
+  {
+    "id": "S2",
+    "file": "2026-12-04_S2_owner-skill-os-idea.md",
+    "kind": "owner-statement",
+    "chars": 556,
+    "body_sha256": "23051e3535b7102492764d28c6cd878eb03fec7ea500cd16923534dba9b5bd6d"
+  },
+  {
+    "id": "S3",
+    "file": "2026-12-04_S3_claude-diagnosis-and-design.md",
+    "kind": "assistant-analysis",
+    "chars": 6746,
+    "body_sha256": "090dda8b7bc10ed620bf1798c575b12b4521b88701277b00fdf27ec9ce40aaf3"
+  },
+  {
+    "id": "S4",
+    "file": "2026-12-04_S4_agent-ready-baseline-proposal.md",
+    "kind": "external-proposal",
+    "chars": 13018,
+    "body_sha256": "5a944c4dee082b96186fbe527d4d82d7546d7fc9f295a2658d81c57fb56a60e5"
+  }
+]
