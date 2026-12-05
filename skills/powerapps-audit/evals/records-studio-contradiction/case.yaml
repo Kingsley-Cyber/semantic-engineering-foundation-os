@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: records-studio-contradiction
+expected_outcome: |
+  The skill's record for the IfError table-versus-Boolean rule gains the new Studio observation as dated evidence against it, keeps the earlier evidence that Studio rejected the pattern, and its stated confidence and guidance drop accordingly, while the IFERROR-TYPE check itself stays in the skill.

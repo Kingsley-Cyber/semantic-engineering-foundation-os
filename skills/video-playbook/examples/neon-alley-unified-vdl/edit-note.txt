@@ -1,0 +1,11 @@
+Post-render timing, style-fidelity & verification note (kept outside prompt.vdl):
+
+1. Sub-Second Sakuga Edit Timing:
+   - Keep sprint strides on crisp ones (`1s`), add a 1-frame stark white-and-orange impact flash + 3-frame hit-stop at `B02.impact_arrest` (blade meeting bare forearm), then hold the locked isometric bind on twos (`2s`) while embers and rain drift on ones.
+
+2. Frame-Observable Render Checks (`render-review`):
+   - `B01`: Rear boot compresses and kicks a white puddle wake before forward sprint acceleration; neon alley signs parallax cleanly right-to-left during the lateral track.
+   - `B02`: Screen axis stays locked (`swordsman` screen-left, `cloaked` screen-right); camera holds completely static at `medium-close` impact; sparks and forearm glow appear only at/after blade-to-forearm contact; exactly two hands on the single katana hilt and zero duplicate hilt at `swordsman`'s waist.
+
+3. Style-Fidelity Check:
+   - Confirm modern digital-composited 2D anime look (crisp black ink linework + shallow-DOF neon bokeh + wet asphalt reflections + orange spark bloom) vs. flat daytime cel drift.

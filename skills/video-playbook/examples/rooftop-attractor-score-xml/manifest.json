@@ -1,0 +1,14 @@
+{
+  "provider": "fal",
+  "model": "wan",
+  "task_mode": "text_to_video",
+  "duration_s": 10,
+  "obligations": [
+    {
+      "id": "req_gate_attractor_denial",
+      "essential": true,
+      "representation_status": "preserved",
+      "delivery_channel": "prompt"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Intent Gap Analysis"
+  short_description: "Compare intent and plans with executable code"
+  default_prompt: "Use $codebase-intent-gap-analysis to compare my intent and implementation plan against this repository."

@@ -1,0 +1,218 @@
+{
+  "_about": "Capability card for the aibox chat models, read by scripts/offload.py. Live state (installed, loaded) comes from llama-swap; this file adds what the API cannot say: role, measured speed, VRAM, which reasoning_effort values a model's template accepts. Speeds: generation tok/s, measured on aibox (docs/DECISIONS.md, 2026-11/12). offload.py replaces them with the median of your own recent calls once it has 3 or more. Edit this file when a model is added or re-measured.",
+  "updated": "2026-12-04",
+  "budget_gb": 94,
+  "kinds": {
+    "fast": {
+      "use": "short answers, reformatting, exact copy, small extractions, commit-message and docstring drafts",
+      "effort": "off",
+      "models": [
+        "qwen4-35b-a3b",
+        "ornith-1.5-35b-a3b",
+        "gemma-4-26b-a4b",
+        "nemotron-3.5-lightning",
+        "qwen3.8-27b"
+      ]
+    },
+    "extract": {
+      "use": "per-item judgment: classify, label, tag, pull fields into JSON, triage, audit passes",
+      "effort": "low",
+      "models": [
+        "qwen4-35b-a3b",
+        "qwen3.8-27b",
+        "ornith-1.5-35b-a3b",
+        "gemma-4-26b-a4b"
+      ]
+    },
+    "code": {
+      "use": "small self-contained code: a function, regex, jq/SQL query, test fixtures, unit-test drafts, review leads on a diff",
+      "effort": "low",
+      "models": [
+        "qwen4-35b-a3b",
+        "ornith-1.5-35b-a3b",
+        "qwen3.8-27b"
+      ]
+    },
+    "reason": {
+      "use": "harder logic or math with a checkable answer",
+      "effort": "high",
+      "models": [
+        "qwen4-35b-a3b",
+        "qwen3.8-27b",
+        "qwen3.8-flash-next-basalt"
+      ]
+    },
+    "long": {
+      "use": "read one big input (long log, spec, transcript, many files at once) up to about 240k tokens",
+      "effort": "off",
+      "models": [
+        "qwen4-35b-a3b"
+      ]
+    },
+    "vision": {
+      "use": "describe screenshots, UI, diagrams, frames; OCR",
+      "effort": "low",
+      "models": [
+        "qwen4-35b-a3b",
+        "gemma-4-26b-a4b",
+        "qwen3.8-27b",
+        "nemotron-3.5-super-vl"
+      ]
+    },
+    "second": {
+      "use": "an independent second opinion from a different model family than the first answer",
+      "effort": "low",
+      "models": [
+        "qwen3.8-27b",
+        "gemma-4-31b",
+        "ornith-1.5-35b-a3b"
+      ]
+    },
+    "write": {
+      "use": "longer prose drafts (descriptions, notes, story text) that you then edit",
+      "effort": "off",
+      "models": [
+        "qwen3.8-27b",
+        "qwen4-35b-a3b",
+        "nemotron-3.5-super-vl"
+      ]
+    }
+  },
+  "models": {
+    "qwen4-35b-a3b": {
+      "role": "default workhorse: fast, smart, vision, longest context",
+      "gen_tps": 230,
+      "vram_gb": 48,
+      "ctx": 262144,
+      "vision": true,
+      "slots": 4,
+      "effort": {
+        "off": "off",
+        "low": "low",
+        "high": "high",
+        "xhigh": "xhigh"
+      },
+      "measured": "2026-12-04: 225-237 tok/s; math correct at off/low/high in 1.8/2.0/4.4 s; merge_intervals correct 1.6 s; needle found at 167k tokens in 23 s (prefill 7.5k tok/s)"
+    },
+    "qwen3.8-27b": {
+      "role": "dense all-rounder, second opinion; uncensored (abliterated)",
+      "gen_tps": 120,
+      "vram_gb": 40,
+      "ctx": 131072,
+      "vision": true,
+      "slots": 4,
+      "effort": {
+        "off": "low",
+        "low": "low",
+        "high": "xhigh",
+        "xhigh": "xhigh"
+      },
+      "measured": "2026-12-04: 105-146 tok/s; template accepts only low/medium/xhigh"
+    },
+    "ornith-1.5-35b-a3b": {
+      "role": "fast chat and coding MoE; uncensored",
+      "gen_tps": 242,
+      "vram_gb": 43,
+      "ctx": 131072,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "2026-11: 245.9 tok/s at 350 W, 222.6 at 220 W; prefill about 5-6k tok/s"
+    },
+    "gemma-4-26b-a4b": {
+      "role": "fast MoE with image and video input; uncensored",
+      "gen_tps": 120,
+      "vram_gb": 34,
+      "ctx": 131072,
+      "vision": true,
+      "slots": 4,
+      "effort": null,
+      "measured": "2026-11: about 2 s per short answer with reasoning off (CLAUDE.md pool)"
+    },
+    "gemma-4-31b": {
+      "role": "dense Gemma thinking model; different family for second opinions; uncensored",
+      "gen_tps": 90,
+      "vram_gb": 51,
+      "ctx": 131072,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "2026-11-23: 80-104 tok/s with MTP"
+    },
+    "nemotron-3.5-lightning": {
+      "role": "small fast model for trivial jobs; weakest quality",
+      "gen_tps": 150,
+      "vram_gb": 36,
+      "ctx": 131072,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "not re-measured; AA index 5.5"
+    },
+    "nemotron-3.5-bolt": {
+      "role": "mid-size MoE; uncensored; not benchmarked",
+      "gen_tps": 80,
+      "vram_gb": 27,
+      "ctx": 131072,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "speed is a guess"
+    },
+    "inkling-2-mini": {
+      "role": "reasoning model (looped MoE); uncensored",
+      "gen_tps": 87,
+      "vram_gb": 49,
+      "ctx": 131072,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "about 87 tok/s; AA index 20.1"
+    },
+    "qwen3.8-flash-next-basalt": {
+      "role": "smartest local model (AA 28.5) but 94 GB: evicts every other model",
+      "gen_tps": 290,
+      "vram_gb": 94,
+      "ctx": 131072,
+      "vision": true,
+      "slots": 4,
+      "effort": null,
+      "measured": "2026-11: 292-305 tok/s; load 32 s"
+    },
+    "nemotron-3.5-super-vl": {
+      "role": "120B vision model; won the 2026-12-03 blind writing bake-off; 90 GB: evicts everything",
+      "gen_tps": 40,
+      "vram_gb": 90,
+      "ctx": 65536,
+      "vision": true,
+      "slots": 1,
+      "effort": null,
+      "measured": "speed is a guess; use only when nothing else runs"
+    },
+    "hemmingway-1.5": {
+      "role": "27B writing model added 2026-12-04 by another session for a blind writing test; not for routing",
+      "gen_tps": null,
+      "vram_gb": 36,
+      "ctx": 32768,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "not measured here"
+    },
+    "muse-glimmer-30b": {
+      "role": "30B writing model added 2026-12-04 by another session for a blind writing test; not for routing",
+      "gen_tps": null,
+      "vram_gb": 26,
+      "ctx": 32768,
+      "vision": false,
+      "slots": 4,
+      "effort": null,
+      "measured": "not measured here"
+    }
+  },
+  "other_vram_gb": {
+    "comfyui_auto": 48,
+    "nemotron-labs-image": 32,
+    "_unknown": 40
+  }
+}

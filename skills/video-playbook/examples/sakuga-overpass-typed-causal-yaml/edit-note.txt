@@ -1,0 +1,14 @@
+Post-render timing & companion verification note (keep outside model-facing prompt text so sub-second terms, rejected camera alternatives, and failure_if nouns never leak into cross-attention):
+
+1. Sub-Second Sakuga Edit Timing:
+   - Retime sprint approach and post-slam breathing settle on twos (`2s`), switching to crisp ones (`1s`) across the forearm block-skid, duck-sweep, and mid-air downward axe-heel slam.
+   - Add a 2-frame hit-stop on `C03` (knee-to-crossed-forearms) and a 1-frame high-contrast black-and-white impact flash + 3-frame hit-stop on `C10` (heel-to-collarbone slam).
+
+2. Frame-Observable Render Verification Checks (`render-review`):
+   - Shot 1 (`C01 -> C04`): KAI's rear right boot compresses in gravel before right knee extends; VEX's gauntleted forearms cross at sternum before knee contact; VEX skids rightward only after contact; spinning left backfist initiates only after VEX's rear right heel plants.
+   - Shot 2 (`C05 -> C08`): KAI drops below VEX's left backfist with zero hit recoil; KAI's left palm anchors on asphalt before right shin sweeps VEX's front ankle; concrete barrier spider-cracks at upper-back impact and stays cracked across Shot 2 and Shot 3.
+   - Shot 3 (`C09 -> C11`): KAI's left palm deflects VEX's right wrist before vertical hop; KAI stays within close one-step melee reach (never stranded away from VEX); VEX slams flat only after KAI's left heel meets collarbone; max two hands per fighter throughout.
+
+3. Director Camera Rationale (kept out of prompt to prevent blending unchosen moves):
+   - Shot 1 selected lateral tracking pan (over static wide or push-in) to match sprint velocity while preserving side-on contact readability.
+   - Shot 2 selected three-quarter-front downward whip-tilt to separate high miss plane from low ankle-sweep contact plane.

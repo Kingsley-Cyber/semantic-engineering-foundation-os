@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Resume after the inventory checkpoint: verify unchanged sources, copy all admitted content, scan secrets, prove byte/mode coverage, and commit step 2"
+next_action: "Implement and prove reversible installation on temporary homes through install.py"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -37,8 +37,9 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
       Inventoried 265 source files mapped to 245 unique destinations with hashes, modes, canonical paths,
       host bindings, exclusions and dependencies. Source verifier and independent `os.walk` reconciliation passed;
       evidence `EV-harness-inventory` records child exit 0. This line is committed with the inventory.
-- [ ] Copy all admitted harness content into the repository; prove full inventory coverage and byte hashes,
-      preserve executable modes and required resources, and commit the copied content with this line.
+- [x] 2026-12-05 05:42 UTC: Copied every admitted source to 245 destinations; all 265 source records match
+      SHA-256 and modes. Gitleaks directory scan passed (3.53 MB); EV-harness-copy records exit 0
+      with 247 subjects. Original 37 tests passed again. Committed with this line.
 - [ ] Implement root `install.py` and `tools/test_install.py`; prove install, repeat install, dry run,
       uninstall and restoration through the CLI on temporary homes; commit implementation and evidence.
 - [ ] Run the copied OKF validator, add it and installer tests to CI, verify the copied harness can be resolved
@@ -74,7 +75,7 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Outcomes & Retrospective
 
-Inventory checkpoint verified; copying, installation, relocation tests and delivery remain open.
+Inventory and byte-for-byte copy checkpoints verified; installation, relocation tests and delivery remain open.
 The launcher owns EP-00's real restart test during this run. The live link and fresh-host
 session acceptance remain owner-gated even after the in-repo work succeeds.
 
@@ -186,7 +187,7 @@ needed by its implementation. Commits contain their UTC Progress entry so a kill
 Inventory authority: `development/harness-inventory.json`; reproducible capture/copy/source and copy
 verification: `tools/harness_inventory.py`. All 265 files passed an independent `os.walk` coverage
 reconciliation, SHA-256 and mode comparison in addition to the source verifier. `gitleaks dir
---no-banner --redact .` passed before this checkpoint. No personal source bytes have been copied yet.
+--no-banner --redact .` passed before this checkpoint. All admitted source bytes are copied; EV-harness-copy proves the original hashes and modes.
 
 Local-GPU metadata classification and dependency extraction supplied leads; filesystem checks and
 source-line assertions determined the inventory. Rejected leads are recorded in the inventory, including

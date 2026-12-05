@@ -1,0 +1,55 @@
+<!-- CPCS PROFILE DTD = the 2006 annex DTD plus: a declaration for the annex's undeclared <others>; cpcs:* extension elements/attributes. NOT the native DTD. Base text:
+     LabanXML DTD, transcribed from Nakamura & Hachimura, "An XML Representation of Labanotation, LabanXML...", Pregled NCD 9 (2006), Annex pp. 52-53. Transcription note: the printed text shows "%bodyp" without the trailing ';' in <relationship> and 'bodyp' as a parameter entity; written here with the ';' required by XML. The printed ENTITY bodyp body is "hand?, arm?, body?, leg?" (annex) although the prose on p.51 says "hand*, arm*, body*, leg*". The annex form is used. The annex references an element 'others' inside <relationship> but never declares it; this transcription leaves it UNDECLARED, as printed. -->
+<!ENTITY % bodyp "hand?, arm?, body?, leg?" >
+<!ENTITY % symbols "bodypart?, direction, level, contraction?, rpin?, hc?, hook?, vl?" >
+<!ELEMENT laban (attribute, notation, cpcs:effort*, cpcs:keypose*, cpcs:prop*, cpcs:cam*, cpcs:anime?, cpcs:rules?, cpcs:track*)>
+<!ATTLIST laban xmlns:cpcs CDATA #FIXED "urn:cpcs:layered-motion-spec:1">
+<!ELEMENT attribute (beat, beat-type)>
+<!ELEMENT notation (repeat*, measure+)>
+<!ELEMENT repeat (repeatpart)>
+<!ELEMENT measure (relationship*, path*, left?, support?, right?)>
+<!ATTLIST measure num CDATA #IMPLIED>
+<!ELEMENT relationship (others, %bodyp;)>
+<!ELEMENT others (#PCDATA)>
+<!ATTLIST relationship cpcs:kind CDATA #IMPLIED cpcs:accent CDATA #IMPLIED cpcs:contact CDATA #IMPLIED>
+<!ELEMENT path (direction)>
+<!ELEMENT left (%bodyp;)>
+<!ELEMENT support ((%symbols;), turn*)*>
+<!ATTLIST support side CDATA #IMPLIED ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT turn (#PCDATA)>
+<!ATTLIST turn type CDATA #IMPLIED>
+<!ELEMENT right (%bodyp;, head)>
+<!ELEMENT hand (%symbols;)*>
+<!ATTLIST hand ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT arm (%symbols;)*>
+<!ATTLIST arm ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT body (%symbols;)*>
+<!ATTLIST body ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT leg (%symbols;)*>
+<!ATTLIST leg ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT head (%symbols;)*>
+<!ATTLIST head ticknum CDATA #IMPLIED duration CDATA #IMPLIED>
+<!ELEMENT repeatpart (#PCDATA)>
+<!ELEMENT beat (#PCDATA)>
+<!ELEMENT beat-type (#PCDATA)>
+<!ELEMENT bodypart (#PCDATA)>
+<!ELEMENT direction (#PCDATA)>
+<!ELEMENT level (#PCDATA)>
+<!ELEMENT contraction (#PCDATA)>
+<!ELEMENT rpin (#PCDATA)>
+<!ELEMENT hc (#PCDATA)>
+<!ELEMENT hook (#PCDATA)>
+<!ELEMENT vl (#PCDATA)>
+
+<!-- ===== CPCS profile additions (namespace urn:cpcs:layered-motion-spec:1) ===== -->
+<!ELEMENT cpcs:effort EMPTY><!ATTLIST cpcs:effort who CDATA #IMPLIED chain CDATA #IMPLIED weight CDATA #IMPLIED time CDATA #IMPLIED space CDATA #IMPLIED flow CDATA #IMPLIED>
+<!ELEMENT cpcs:keypose EMPTY><!ATTLIST cpcs:keypose t CDATA #REQUIRED beat CDATA #IMPLIED root_pos CDATA #IMPLIED root_q CDATA #IMPLIED joints CDATA #IMPLIED contacts CDATA #IMPLIED>
+<!ELEMENT cpcs:prop EMPTY><!ATTLIST cpcs:prop name CDATA #REQUIRED t CDATA #REQUIRED state CDATA #REQUIRED>
+<!ELEMENT cpcs:cam EMPTY><!ATTLIST cpcs:cam t CDATA #REQUIRED shot CDATA #REQUIRED>
+<!ELEMENT cpcs:anime EMPTY><!ATTLIST cpcs:anime impact CDATA #IMPLIED holds CDATA #IMPLIED smear CDATA #IMPLIED speedlines CDATA #IMPLIED fx CDATA #IMPLIED ink CDATA #IMPLIED>
+<!ELEMENT cpcs:rules (#PCDATA)>
+<!ELEMENT cpcs:track (#PCDATA)><!ATTLIST cpcs:track t CDATA #REQUIRED>
+<!ATTLIST arm cpcs:exact CDATA #IMPLIED>
+<!ATTLIST leg cpcs:exact CDATA #IMPLIED>
+<!ATTLIST body cpcs:exact CDATA #IMPLIED>
+<!ATTLIST support cpcs:root_pos CDATA #IMPLIED cpcs:root_q CDATA #IMPLIED cpcs:contacts CDATA #IMPLIED>

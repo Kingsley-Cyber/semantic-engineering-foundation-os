@@ -1,0 +1,36 @@
+clip:
+  duration: "10 seconds"
+  aspect: "16:9"
+  style: "2D hand-drawn high-velocity cel anime, razor-sharp variable ink linework, bold flat cel shading, dramatic sunset rim-light and concrete dust"
+axis_and_reach_invariants:
+  - "Camera stays strictly on the foreground side of the overpass axis: KAI on screen-left, VEX on screen-right."
+  - "Unbroken close-quarters melee reach after initial collision—zero neutral pose resets; every recovery directly chambers the next strike."
+world: "Cracked concrete highway overpass rooftop at dusk: low concrete jersey barrier right behind the fight zone at screen-right, storm-lit skyline streaking past in the background, loose gravel underfoot."
+cast:
+  KAI: "lean agile brawler with spiky silver-white hair, open crimson cropped windbreaker over a black tank top, dark cargo pants, white-taped fists and shins (both hands bare/taped)"
+  VEX: "tall rangy fighter with a long dark high ponytail, charcoal sleeveless martial coat with flaring tails, matte-black fingerless gauntlets (both hands empty)"
+causal_chain_shots:
+  - shot: 1
+    span: "0s-4s"
+    camera: {size: "wide-to-medium", angle: "side-on", height: "low", move: "explosive lateral tracking pan left-to-right"}
+    carried_state: "KAI sprints in full tilt from screen-left across loose gravel toward VEX braced in a low stance near screen-right; background skyline streaks past with tracking speed."
+    exchange:
+      - launch: "Pushing hard off his rear boot, KAI vaults forward driving a flying right knee straight at VEX's chest, open crimson windbreaker snapping back."
+      - block_and_skid: "VEX crosses both black-gauntleted forearms tightly across his sternum to catch KAI's incoming right knee—a sharp dust ring bursts outward from VEX's boots as the impact skids VEX three feet backward toward screen-right in twin gravel streaks."
+      - feeds_into: "Instead of resetting out of the backward skid, VEX plants his rear heel at the end of the slide and whips that rotational momentum directly into a blistering spinning left backfist aimed at KAI's jaw."
+  - shot: 2
+    span: "4s-7s"
+    camera: {size: "medium", angle: "three-quarter-front on KAI", height: "low", move: "tight whip-tilt following the drop-sweep"}
+    carried_state: "Close arm's reach near the concrete barrier at screen-right; KAI lands off his blocked knee right as VEX's spinning left backfist whips horizontally at head height."
+    exchange:
+      - slip_and_sweep: "While VEX's backfist is mid-swing, KAI drops into a deep crouch cleanly underneath the arm—gauntlet cutting empty air inches above KAI's silver hair with no hit reaction—plants his taped left palm flat on the asphalt as a pivot anchor, and whips his right shin low through VEX's supporting front ankle."
+      - wall_crash: "Only after KAI's shin sweeps the ankle out do VEX's boots kick upward, slamming VEX's back and shoulders hard into the low concrete jersey barrier right behind him at screen-right, spider-cracking the concrete in a puff of grey dust."
+      - feeds_into: "Bouncing forward off the cracked barrier before he can slump, VEX lunges off-balance throwing a desperate straight right cross."
+  - shot: 3
+    span: "7s-10s"
+    camera: {size: "medium-wide", angle: "side-on", height: "low", move: "fast upward arc then hard locked hold on impact"}
+    carried_state: "Right beside the cracked concrete barrier at screen-right within one step of each other: VEX lunges forward behind his right cross as KAI rises coiled from his low sweep."
+    exchange:
+      - parry_and_chamber: "KAI slaps VEX's incoming right wrist aside with his taped left palm, immediately springing off his right foot in a tight vertical hop as his left knee chambers high above VEX's head at the peak of the leap."
+      - decisive_blow: "Snapping his hips downward in mid-air, KAI drives his taped left heel straight down onto VEX's collarbone—slamming VEX flat onto the asphalt in a radial shockwave of gravel and dust, and holding that crisp heel-on-collarbone contact pose for a beat."
+      - final_hold: "KAI steps off onto planted boots beside the downed VEX, chest rising in rapid breaths as his crimson windbreaker settles and dust drifts across the cracked concrete."

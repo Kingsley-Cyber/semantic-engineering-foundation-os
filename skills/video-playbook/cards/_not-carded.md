@@ -1,0 +1,1 @@
+- representation-semantic-fidelity: covered by the format cards (semantic equivalence and cross-block consistency across representations), not by the core card.

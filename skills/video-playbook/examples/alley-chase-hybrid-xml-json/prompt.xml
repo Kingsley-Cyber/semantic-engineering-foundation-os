@@ -1,0 +1,22 @@
+<prompt>
+  <scene>{
+    "clip": {"duration": "9 seconds", "aspect": "16:9", "style": "gritty night thriller cinematography, wet sodium-vapor streetlight reflections"},
+    "world": "Narrow brick service alley: corrugated metal dumpster at screen-left, chain-link fence at screen-right, glowing street mouth in the far background.",
+    "cast": {
+      "COURIER": "lean runner in a reflective yellow cycling windbreaker and dark cargo pants, carrying a strapped black messenger pouch across his torso, both hands free",
+      "GUARD": "heavy-set pursuer in a dark navy rain jacket, flashlight gripped in his right hand, left hand free"
+    }
+  }</scene>
+  <shots>
+    <shot n="1" span="0s-5s">
+      <camera size="wide" angle="three-quarter-back" subject="COURIER" height="chest-level" move="handheld tracking forward"/>
+      <staging>COURIER sprints away from the foreground toward the chain-link fence at screen-right; GUARD trails two steps behind at screen-left, sweeping his right-hand flashlight beam across the wet brick.</staging>
+      <vault actor="COURIER" over="chain-link fence">COURIER plants both palms on the top rail of the chain-link fence, kicks his hips and boots up in a clean side-vault—legs swinging horizontally clear over the top rail—and drops onto the outer sidewalk on the far side, absorbing the landing in a deep knee bend before sprinting on.</vault>
+    </shot>
+    <shot n="2" span="5s-9s">
+      <camera size="medium" angle="three-quarter-front" subject="GUARD" height="eye-level" move="locked"/>
+      <staging>On the alley side of the chain-link fence, GUARD charges up to the wire mesh as COURIER recedes toward the bright street mouth beyond.</staging>
+      <stop actor="GUARD" surface="chain-link fence">GUARD catches the chain-link mesh with his free left hand to halt his momentum, wire rattling under his weight while his right-hand flashlight beam angles through the links onto the empty wet pavement ahead, chest heaving in visible misted breaths.</stop>
+    </shot>
+  </shots>
+</prompt>

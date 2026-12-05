@@ -1,0 +1,14 @@
+<video duration="10s" style="2D hand-drawn high-contrast anime, rain-slicked clay tile rooftop at night, cool blue moonlight, warm city window glow, sharp black ink linework, crisp orange blade sparks">
+  <k>
+    Attractor_and_Geography: Ornate stone shrine gate with two wet stone steps sits at screen-left; roof tile ridge runs rightward across frame. WHITE guards the stone gate steps and refuses to yield; CRIMSON drives relentlessly from screen-right trying to break past WHITE to the gate.
+    Cast: WHITE (tall swordswoman in white hakama and white kimono sleeves, long black high ponytail, gripping one drawn steel katana in both hands, no hip scabbard) vs CRIMSON (agile swordswoman in fitted deep-crimson coat, loose waist-length black hair, gripping one drawn steel katana in both hands, no hip scabbard).
+    Repeatable_Motif: DIAGONAL_CLEAVE = CRIMSON drives a committed high-right-to-low-left two-handed diagonal slash aimed past WHITE's left shoulder toward the gate.
+  </k>
+  <r>
+    Fixed beat order; contact precedes sparks and recoil; screen axis locked throughout (WHITE stays screen-left in front of the stone gate steps, CRIMSON stays screen-right facing left); both katanas stay drawn in hand with zero mid-fight re-sheathing.
+  </r>
+  <b t="0-2.5" effort="sudden-direct-bound">Wide low rooftop profile: vertical rain streaks fall steadily; WHITE stands braced on the two stone gate steps at screen-left while CRIMSON crouches low on wet roof tiles at screen-right and sprints leftward, water spraying off her boots.</b>
+  <b t="2.5-5" effort="strong-sudden-direct">Medium shot holding axis (WHITE left, CRIMSON right): CRIMSON unleashes DIAGONAL_CLEAVE with her drawn katana; WHITE steps down one stone step and meets the blade edge-on-edge—a 45-degree cone of orange sparks bursts upward and skids CRIMSON half a step back on wet tiles.</b>
+  <b t="5-7.5" effort="strong-quick-rebound">Drawn katana staying locked in both hands (never sheathed), CRIMSON coils her hips clockwise out of the skid and whips a low rising riposte that grazes the wet stone step in a trail of sparks as WHITE pivots her rear boot and parries downward.</b>
+  <b t="7.5-10" effort="sustained-heavy-bound">Medium-close static hold in front of the stone gate (WHITE screen-left, CRIMSON screen-right): CRIMSON lunges in one final DIAGONAL_CLEAVE and WHITE catches her blade dead in a crisp two-handed X-lock between their faces, orange embers and rain droplets drifting past their locked steel as WHITE holds the gate unmoved.</b>
+</video>

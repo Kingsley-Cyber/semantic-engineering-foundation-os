@@ -1,0 +1,6 @@
+interface:
+  display_name: "ADHD Action Format"
+  short_description: "BLUF-first, action-ready responses"
+  default_prompt: "Use $i-have-adhd to answer with a one-line BLUF, visible state, bounded steps, and one concrete next action."
+policy:
+  allow_implicit_invocation: true

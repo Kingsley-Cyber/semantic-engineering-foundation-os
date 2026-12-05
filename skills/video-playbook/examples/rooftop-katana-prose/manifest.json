@@ -1,0 +1,35 @@
+{
+  "provider": "fal",
+  "endpoint": "fal-ai/bytedance/seedance/v2.5/text-to-video",
+  "model": "seedance-2.5",
+  "task_mode": "text",
+  "duration_s": 10,
+  "aspect_ratio": "16:9",
+  "assets": [],
+  "exclusions": ["subtitles", "watermarks", "extra hands"],
+  "obligations": [
+    {
+      "id": "req_slide",
+      "origin": "user_explicit",
+      "essential": true,
+      "representation_status": "preserved",
+      "delivery_channel": "prompt"
+    },
+    {
+      "id": "req_catch_and_break",
+      "origin": "user_explicit",
+      "essential": true,
+      "representation_status": "preserved",
+      "delivery_channel": "prompt",
+      "approximation": "wood fracture threshold authored visually rather than physically simulated"
+    },
+    {
+      "id": "req_full_rotation_land",
+      "origin": "user_explicit",
+      "essential": true,
+      "representation_status": "preserved",
+      "delivery_channel": "prompt",
+      "approximation": "360 backward rotation anchored via explicit mid-air phase knots (boots over head -> spotting -> deep knee absorption)"
+    }
+  ]
+}

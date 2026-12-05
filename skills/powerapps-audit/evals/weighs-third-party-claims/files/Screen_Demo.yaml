@@ -1,0 +1,37 @@
+Screens:
+  Screen_Demo:
+    Properties:
+      OnVisible: |-
+        =Set(varReady, false);
+        IfError(ClearCollect(colLog, Filter(AuditLog, Status.Value = "Open")), Clear(colLog));
+        ClearCollect(colVehicles, Filter(Vehicle_Master_CLEANED, Not(IsBlank(Title))));
+        Set(varReady, true)
+    Children:
+      - cmbStatus:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            DefaultSelectedItems: =Filter(Choices([@AuditLog].Status), false)
+            DisplayFields: =["Value"]
+            Items: =Choices([@AuditLog].Status)
+            SearchFields: =["Value"]
+            SelectMultiple: =false
+      - btnSave:
+          Control: Classic/Button@2.2.0
+          Properties:
+            OnSelect: |-
+              =Patch(AuditLog, Defaults(AuditLog), {Title: "Check " & Text(Now()), Status: {Value: cmbStatus.Selected.Value}});;Notify("Saved", NotificationType.Success)
+            Text: ="Save"
+      - lblOpen:
+          Control: Label@2.5.1
+          Properties:
+            Text: =If(CountRows(Filter(colLog, Status.Value = "Open")) > 0, "Open items", "None")
+      - lblTracked:
+          Control: Label@2.5.1
+          Properties:
+            Text: =First(Filter(colVehicles, Category = "Tracked")).Title
+      - btnOld:
+          Control: Classic/Button@2.2.0
+          Properties:
+            OnSelect: =Set(varOld, true)
+            Text: ="Old"
+            Visible: =false

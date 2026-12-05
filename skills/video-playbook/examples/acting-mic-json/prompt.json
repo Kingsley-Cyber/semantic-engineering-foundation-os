@@ -1,0 +1,54 @@
+{
+  "clip": {
+    "duration": "8 seconds",
+    "aspect": "9:16",
+    "style": "natural creator studio video, soft key light from a window at screen-right, warm bookshelf in soft background focus"
+  },
+  "camera": {
+    "device": "mirrorless camera on a fixed desk tripod at chest-to-eye height",
+    "size": "medium close-up",
+    "angle": "front three-quarter on HOST",
+    "move": "locked"
+  },
+  "cast": {
+    "HOST": "young woman in a heather-grey crewneck sweater, hair tucked behind her left ear, silver band on her left ring finger, bare right hand"
+  },
+  "props": {
+    "LAV_MIC": {
+      "look": "compact matte-black square wireless lavalier microphone with a spring steel back clip",
+      "initial_location": "resting face-up on the wooden desk edge at screen-left within easy reach",
+      "initial_state": "unclipped"
+    }
+  },
+  "phases": [
+    {
+      "span": "0s-3s",
+      "phase": "grasp_and_lift",
+      "hands": {
+        "left": "steadies the ribbed collar of HOST's heather-grey sweater near her sternum",
+        "right": "reaches to the desk edge at screen-left, pinches LAV_MIC by its sides, and lifts it up to collar height"
+      },
+      "gaze": "HOST glances down toward her collar as she aligns the clip"
+    },
+    {
+      "span": "3s-5s",
+      "phase": "attach_and_release",
+      "hands": {
+        "left": "holds the sweater collar edge taut so the fabric does not bunch",
+        "right": "squeezes the spring clip open with thumb and forefinger, slides LAV_MIC onto the center of the collar neckline, lets the clip close firmly onto the knit fabric, and opens both fingers to release it"
+      },
+      "post_state": "LAV_MIC stays clipped securely to HOST's collar on its own weight as both hands lower calmly out of frame"
+    },
+    {
+      "span": "5s-8s",
+      "phase": "settle_and_speak",
+      "behavior_before_line": "HOST lifts her eyes directly into the lens, takes a small quiet breath, and lets the corners of her mouth lift slightly",
+      "dialogue": {
+        "speaker": "HOST",
+        "exact_words": "Alright, the clip holds clean—let's hear how it sounds.",
+        "delivery": "warm, unhurried conversational voice with light natural stress on 'clean', mouth movement matching every word"
+      },
+      "behavior_after_line": "After the final word, HOST's shoulders settle slightly and she holds steady eye contact with the camera."
+    }
+  ]
+}

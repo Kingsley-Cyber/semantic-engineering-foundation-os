@@ -1,0 +1,120 @@
+# Track record of each finding code: what its leads turned out to be (see references/bayes.md).
+# fixed = real and changed; kept = real but left on purpose; wrong = the tool was wrong.
+# (Not `false`: YAML reads that key as a boolean.)
+# Record outcomes with scripts/calibrate.py record; it appends here. Never delete an outcome to change a score.
+# HARD = exact checks that block a paste (schema, parser, missing names): they always rank first in triage.
+# rule = the claim in beliefs.yaml the code depends on; triage prints that claim's band.
+
+kinds:
+  HARD: {a: 19, b: 1, weight: 5}
+  BUG: {a: 4, b: 1, weight: 3}
+  PERF: {a: 3, b: 2, weight: 2}
+  STYLE: {a: 2, b: 2, weight: 1}
+  INFO: {a: 1, b: 1, weight: 0.5}
+codes:
+  YAML-ERROR: {kind: HARD}
+  DUPLICATE-KEY: {kind: HARD}
+  SCHEMA: {kind: HARD}
+  SYNTAX:
+    kind: HARD
+    rule: double-semicolon-error
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 1, note: '`;;` in act_submit_2'}
+  BIND-DIFF:
+    kind: INFO
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-29', wrong: 1, note: '''Cannot sort on the expression type'': the compiler had no collection schema'}
+  MISSING-CONTROL: {kind: HARD}
+  CROSS-SCREEN-CALL: {kind: HARD}
+  READ-NEVER-SET:
+    kind: BUG
+    outcomes:
+    - {project: muleskinner-refactored, date: '2026-11-04', kept: 1, note: 'varPendingNativeHistory never set: retry-history feature dead; reported to owner, not fixed'}
+  NEVER-FILLED: {kind: BUG}
+  NAVIGATE-UNKNOWN: {kind: INFO}
+  S2: {kind: BUG}
+  S3: {kind: PERF}
+  S4: {kind: BUG}
+  S5: {kind: BUG, rule: chain-continues-after-error}
+  E1:
+    kind: PERF
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 4, note: First(Filter()) -> LookUp on colJtfVehicleLines}
+    - {project: unnamed, date: '2026-11-04', fixed: 1, note: 'muleskinner-refactored_fixed: First(Filter()).Lane I introduced in varApprovalActorNode; swapped to LookUp'}
+  E2:
+    kind: STYLE
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-29', kept: 36, note: CountRows(Filter())>0 on small local tables; not worth changing}
+  E2b: {kind: PERF}
+  E3: {kind: STYLE}
+  E4: {kind: PERF}
+  E5: {kind: PERF}
+  E6:
+    kind: PERF
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 4, note: four model pickers moved from the master lists to the cached catalogs}
+  E7:
+    kind: PERF
+    outcomes:
+    - {project: muleskinner-refactored, date: '2026-11-04', kept: 3, wrong: 7, note: 'real: Approval refresh LookUp x2, SendComment LookUp x2, Admin Templates LookUp x2; Choices() repeats are cheap metadata'}
+  E7b: {kind: STYLE}
+  E8: {kind: PERF}
+  E9: {kind: STYLE}
+  E10: {kind: PERF}
+  E12: {kind: INFO}
+  E13:
+    kind: STYLE
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 1, kept: 3, note: 'Approval reload block moved to one button; Request loaders, the family block and the JTF lines rebuild stay inline for sequencing'}
+    - {project: spo-1ad, date: '2026-10-29', kept: 1, note: App.OnStart copies the screens' option-list builds on purpose}
+    - {project: muleskinner-refactored, date: '2026-11-04', kept: 1, note: 'role Lane formula copy-pasted x4 (OnStart, Entry, Approval refresh, retry); real, carries two logic bugs; reported'}
+  E14: {kind: STYLE}
+  E15: {kind: BUG}
+  E16:
+    kind: STYLE
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 2, note: DisplayMode rules centralized on two editor controls}
+  E19: {kind: INFO}
+  E20:
+    kind: STYLE
+    rule: filter-false-literal-warning
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-29', fixed: 26, note: 'retro run of E20 on King''s 10-29 export: 26 literal predicates (request 15, Trans_Move 8, Approval_Action 3), all rewritten to Blank()/FirstN
+        in the refactored screens (0 left). App checker listed 25 on 10-28 on the same three screens; the 10-26 exports have 24.'}
+    - {project: muleskinner-refactored, date: '2026-11-04', kept: 8, note: 'Filter(x,false) DefaultSelectedItems on tracker combos; checker warning only, left'}
+  IFERROR-TYPE:
+    kind: BUG
+    rule: iferror-table-boolean-rejected
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-28', fixed: 2, note: 'frmAdminTpl.OnSuccess: King saw the Studio error and wrapped both'}
+    - {project: spo-1ad, date: '2026-10-29', wrong: 1, note: btnAdminRosterSync kept the pattern and Admin works}
+  TYPE-CONFLICT: {kind: BUG, note: '2026-10-27: several false positives (Blank vs typed values, nested operators) were fixed in the checker; counts not recorded. A real ''Incompatible type'' on Admin was
+      not caught.'}
+  RESET-TARGET: {kind: BUG}
+  SELECT-TARGET: {kind: BUG}
+  SELECT-COUNT: {kind: INFO}
+  DISPLAYMODE-BOOL: {kind: BUG}
+  COLOR-TEXT: {kind: BUG}
+  SELF-REFERENCE: {kind: BUG}
+  CIRCULAR: {kind: BUG}
+  DEAD-CONTROL:
+    kind: STYLE
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 10, note: nine hidden Request helpers and labels plus tr_age_2 deleted}
+    - {project: muleskinner-refactored, date: '2026-11-04', kept: 1, note: 'lblApprovalRecordedComment Visible=false, superseded by HtmlText card; reported'}
+  REPEAT:
+    kind: STYLE
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-27', fixed: 2, note: 'duplicate Resets and a second Set(varReqStep, 1) removed'}
+    - {project: spo-1ad, date: '2026-10-29', kept: 4, note: corrective Sets after Resets}
+  DEAD-STORE: {kind: STYLE}
+  TOLERANT-READ-REMOVED:
+    kind: BUG
+    rule: tolerant-json-read-compiles
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-29', fixed: 1, note: 'COP loader: Studio rejected the direct reads of JTF_Cargo_Description and Origin_MGRS'}
+    - {project: spo-1ad, date: '2026-10-29', kept: 4, note: 'Request catalog reads made direct on purpose, per the owner''s schema file'}
+  NEW-FIELD:
+    kind: INFO
+    outcomes:
+    - {project: spo-1ad, date: '2026-10-29', kept: 2, note: 'Taskable_Units and Last_Action: real new dependencies, left for the owner to confirm'}
