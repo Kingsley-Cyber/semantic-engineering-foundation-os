@@ -15,13 +15,13 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Use OS-12 for the remaining frozen recovery evaluation from a permitted runtime; retain failed review and keep EP-07 draft"
+next_action: "Supervisor runs OS-13 against the regenerated cycle; archive and review round 2 against unchanged criteria; keep EP-07 draft"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-The fresh answer fails the frozen recovery contract. A9 remains unproven; this runtime cannot start another fresh session.
+Recovery discoverability is corrected and the regenerated cycle passes mechanical checks. A9 awaits supervisor evaluation round 2.
 
 ## Purpose / Big Picture
 
@@ -32,6 +32,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-05T23:47:49.692967+00:00: Public resume exposes snapshot refs and current/prior plan records. EV-ep06-recovery-surface passes 24 checks.
+- [x] 2026-12-05T23:47:49.692967+00:00: EV-ep06-round2-inputs audits the regenerated cycle. OS-13 hands round 2 to the supervisor.
 - [x] 2026-12-05T23:37:49.421787+00:00: ca43688 passes all implementation jobs on push 47583260259 and PR 47583265319. Inherited owner-acceptance failure remains separate.
 
 - [x] 2026-12-05T23:35:15.278110+00:00: EV-ep06-recovery-archive proves archive integrity only. Original tests and frozen inputs retain their bytes; all local gates pass.
@@ -46,6 +48,15 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
+
+The checkpoint capture already records ref and commit. Reading Git refs avoids another metadata store and survives deleted local caches.
+Resume displays mapped plan records verbatim, including prior OpenSpec plans. Interpretation stays with the agent.
+The unchanged cycle evaluator fixes its input location relative to its file. The new audit copies its exact bytes into scratch.
+That scratch location points to the new cycle artifacts. No evaluator assertion or expected value changes.
+Fifteen existing test files and all prior EP-06 evidence, except the living intent-gap report, retain their bytes.
+The regenerated cycle changes six final source files. Two contain the generic recovery instructions; four contain regenerated metadata or receipts.
+round2-provenance.json records every old and new hash. No round-1 feedback appears in the scratch project.
+
 
 The permitted answer inferred missing provenance from an unborn HEAD. SEF had already stored a valid snapshot ref.
 The default uv cache is outside the sandbox. The same test commands pass with UV_CACHE_DIR=/tmp/sef-ep06/uv.
@@ -64,8 +75,31 @@ The failed registration ran no child test; gate-invocation-error.log preserves t
 
 ## Decision Log
 
+- Decision (assistant, D-028 cases 3 and 4): do not run round 2 on unchanged inputs. A second run of the same prompt
+  that happens to pass would be favorable-result selection, not proof. The owner's rule is to diagnose the design flaw
+  after a failed round. Diagnosis from the round-1 events (`recovery-permitted/events.jsonl`): the fresh session read
+  `.agents/skills/session-recovery/SKILL.md`, `foundation.toml`, `development/SESSION_STATE.md` and `PLANS.md`, ran
+  `git rev-parse HEAD` on the unborn branch, and never ran `sef resume` or `git show-ref`. `kernel/sef.py:snapshot`
+  writes recovery commits under `refs/sef/snapshots/` without moving HEAD, and no recovery file names that ref. So the
+  kernel hides its own recovery anchor from a new agent. That is a product defect (criterion 4 FAIL), and the
+  reconciliation checkpoint and prior plan revision are also not prominent enough on the recovery path (criteria 4
+  and 2).
+  Next: fix the general recovery surface, not this one answer. For example: `sef checkpoint` records the latest
+  snapshot ref and commit in the state file or a mapped record; `sef resume` prints the latest snapshot ref, the
+  reconciliation checkpoint and the current and prior plan revisions; the session-recovery skill tells the agent to
+  run `sef resume` first and to check `refs/sef/snapshots/` before it claims there is no commit. Add tests for the new
+  behavior. Keep the frozen prompt and `recovery-criteria.md` unchanged, and do not mention the round-1 findings in
+  any file the fresh session reads. Regenerate the scratch cycle with the fixed kernel, record every changed source and
+  its new hash (never reuse frozen hashes for changed inputs), and keep round 1 and its failure in the evidence.
+  Then write an OS row marked "supervisor runs" with the exact round-2 commands, set EP-06 `blocked`, and end the run.
+  The supervisor runs round 2 outside the sandbox and reopens EP-06 for review. Round 3 is the last (repo maximum).
+  Date/Author: 2026-12-05, assistant.
+
 D-038 records the failed semantic review and current runtime gap. Preserve the answer; do not substitute an exit-zero receipt.
-No implementation change is admitted: the existing snapshot works and the model did not inspect its ref.
+That earlier no-change conclusion is superseded by the active remediation decision above and D-039.
+The existing snapshot works; its discoverability and mapped plan visibility require correction.
+Checkpoint already persists ref and commit in its capture record. Resume will read Git refs directly, including without local caches.
+Plan text remains verbatim and authoritative. No semantic parser, grading rule or additional state store is admitted.
 
 
 - Decision: the OS-10 runtime blocker is cleared. The supervising assistant ran the frozen procedure from a normal
@@ -85,6 +119,18 @@ D-036 records the setup correction and directory-alias integration. No assertion
 D-037 preserves the runtime blocker. Missing recovery is not an owner-review substitute.
 
 ## Outcomes & Retrospective
+
+D-039 implements the supplied recovery remediation. Public resume now exposes existing Git anchors and mapped current/prior plans.
+The baseline entry and shared recovery skill direct agents to that path before inspecting evidence.
+EV-ep06-recovery-surface passes the unchanged kernel suite plus two public recovery checks. CI includes those new checks.
+The unchanged prototype suite passes 48 tests and graph/proposal passes seven. Both OKF bundles pass.
+EV-ep06-round2-inputs proves all 52 regenerated source files and one alias match the new checkpoint.
+The unchanged evaluator audits the new data through a byte-identical scratch copy. Historical inputs and outputs remain unchanged.
+The snapshot is `555c3203c6b69e5a7792c3f1fcc1cd969eaab396` in `/private/tmp/sef-ep06/cycle-9ebuo8dk`.
+OS-13 assigns fresh evaluation to the supervisor. This run deliberately stops before that assigned external step.
+No new semantic evaluation ran. A9 stays unproven; EP-06 stays blocked and EP-07 stays draft.
+
+### Earlier outcome
 
 The authored cycle proves mechanical A10 reconciliation and preservation. A9 now has an actual answer, but it fails review.
 The answer recovers behavior and authority limits. It omits the reconciliation checkpoint and falsely denies a commit anchor.

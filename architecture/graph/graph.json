@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "6edbfd19321d7223106e15776b2ecb3998f7298b119a89a63da25b69878a6d14",
+   "development/DECISIONS.md": "3a8c8e5b540dbe0ceb55c2bd9e4eca4bcb32d8f8cd3eedd32c3c91584e466bb7",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2122,
-   "edges": 10159
+   "nodes": 2141,
+   "edges": 10191
   }
  },
  "nodes": [
@@ -2402,7 +2402,9 @@
    "stale_subjects": [
     "kernel/README.md",
     "kernel/sef.py",
-    "baseline/render.py"
+    "baseline/render.py",
+    "baseline/template/AGENTS.md.jinja",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -2889,10 +2891,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/README.md",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "compatibility"
   },
@@ -2955,6 +2959,7 @@
     "kernel/README.md",
     "kernel/sef.py",
     "baseline/render.py",
+    "baseline/template/AGENTS.md.jinja",
     "tools/test_kernel_capture.py"
    ],
    "evidence_kind": "compatibility"
@@ -3332,7 +3337,8 @@
    "ran_at": "2026-12-05T09:27:10+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "baseline/template/AGENTS.md.jinja"
    ],
    "evidence_kind": "compatibility"
   },
@@ -3830,9 +3836,11 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -4914,10 +4922,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -5345,10 +5355,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "compatibility"
   },
@@ -5733,10 +5745,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -6121,10 +6135,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -6509,10 +6525,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -6914,10 +6932,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -7302,10 +7322,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -7703,10 +7725,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -8125,10 +8149,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "compatibility"
   },
@@ -8526,10 +8552,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -8914,10 +8942,12 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
     "development/DECISIONS.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -8942,8 +8972,10 @@
     "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
    },
    "ran_at": "2026-12-05T23:18:14+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "run"
   },
   {
@@ -8964,8 +8996,10 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
    "ran_at": "2026-12-05T23:18:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9419,7 +9453,11 @@
    "ran_at": "2026-12-05T23:23:27+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "baseline/template/AGENTS.md.jinja",
+    "development/DECISIONS.md",
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "compatibility"
   },
@@ -9444,8 +9482,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-05T23:19:55+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9465,6 +9505,7 @@
    "ran_at": "2026-12-05T23:09:33+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/sef.py",
     "kernel/graph.py"
    ],
    "evidence_kind": "test"
@@ -9543,6 +9584,51 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "run"
+  },
+  {
+   "id": "EV-ep06-recovery-surface",
+   "kind": "Evidence",
+   "title": "Public recovery exposes existing snapshot anchors and mapped plan history",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
+    "skills/session-recovery/SKILL.md": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    ".github/workflows/check.yml": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050"
+   },
+   "ran_at": "2026-12-05T23:46:15+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-round2-inputs",
+   "kind": "Evidence",
+   "title": "Regenerated recovery inputs pass the unchanged cycle evaluator",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep06/audit_round2.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep06/audit_round2.py": "906fe114ee6ccd59216742d35de66e1e11eb273d1032d5c1b6792577cf4a112b",
+    "development/evidence/ep06/audit_cycle.py": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c",
+    "development/evidence/ep06/round2-provenance.json": "f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4",
+    "development/evidence/ep06/cycle-round2/before.json": "cc74c30b753ad3167869d3b9d77dd1edfcdafccdef24537a23f943378734404b",
+    "development/evidence/ep06/cycle-round2/final.json": "e74a7aa07678530a2dbcf1c69dcc1565cb23b6d546545403558115af7a2ee635",
+    "development/evidence/ep06/cycle-round2/commands.json": "c58aff3a31b5153b70b72e1c2aafe53c9cc8d7c3a2cd560f21747e91198b4b0c",
+    "development/evidence/ep06/cycle-round2/proof.json": "9250484f5de4d45761b031746b9b1a7a025bf78d4beea684541fe55a2d9c0855",
+    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
+    "skills/session-recovery/SKILL.md": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34"
+   },
+   "ran_at": "2026-12-05T23:46:44+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
   },
   {
    "id": "EV-graph-check",
@@ -10544,7 +10630,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "e1a81c34d19165c490360cd13be61480432a6c1c2893b7316dbc336a1934e934"
+   "sha256": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050"
   },
   {
    "id": "F:AGENTS.md",
@@ -10760,7 +10846,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "8122ef0d8645f6ba492450f6ef7355f0dec995173c2f73ed61405454ac80bf2a"
+   "sha256": "e990214bba642c179e347f87c214fb3f9625569bb1af576ca3358d2ea9104aed"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -10994,7 +11080,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "6edbfd19321d7223106e15776b2ecb3998f7298b119a89a63da25b69878a6d14"
+   "sha256": "3a8c8e5b540dbe0ceb55c2bd9e4eca4bcb32d8f8cd3eedd32c3c91584e466bb7"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -11012,7 +11098,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "c2e91401e8314cdfc8bdb7aaeae595fd2bd287fcc37baca33ba7f69cb8915d72"
+   "sha256": "87475e62f319df355d444c121a6b1b8293e98c35afd265aed527767ccbd9dbd8"
   },
   {
    "id": "F:development/PLANS.md",
@@ -11030,7 +11116,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "66b774fd93048660818dc8248296989bfaab4316d8165b4a9a24d00af924b512"
+   "sha256": "573315a065998875b95c0d8de4473fecc2d3625c53d1ca41ad47a09e960c996b"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -11636,6 +11722,15 @@
    "sha256": "0c725469213d75946fa4db29c398d13e12823fcef19205a770ce116132d12adc"
   },
   {
+   "id": "F:development/evidence/ep06/audit_round2.py",
+   "kind": "Code",
+   "title": "development/evidence/ep06/audit_round2.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_round2.py",
+   "sha256": "906fe114ee6ccd59216742d35de66e1e11eb273d1032d5c1b6792577cf4a112b"
+  },
+  {
    "id": "F:development/evidence/ep06/ci-pr.json",
    "kind": "Data",
    "title": "development/evidence/ep06/ci-pr.json",
@@ -11726,6 +11821,42 @@
    "sha256": "f2341e37876da9b85623c6173ad134cd0519b1c2c41f0097ed5340e5580662a5"
   },
   {
+   "id": "F:development/evidence/ep06/cycle-round2/before.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-round2/before.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-round2/before.json",
+   "sha256": "cc74c30b753ad3167869d3b9d77dd1edfcdafccdef24537a23f943378734404b"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-round2/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-round2/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-round2/commands.json",
+   "sha256": "c58aff3a31b5153b70b72e1c2aafe53c9cc8d7c3a2cd560f21747e91198b4b0c"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-round2/final.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-round2/final.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-round2/final.json",
+   "sha256": "e74a7aa07678530a2dbcf1c69dcc1565cb23b6d546545403558115af7a2ee635"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-round2/proof.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-round2/proof.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-round2/proof.json",
+   "sha256": "9250484f5de4d45761b031746b9b1a7a025bf78d4beea684541fe55a2d9c0855"
+  },
+  {
    "id": "F:development/evidence/ep06/cycle/commands.json",
    "kind": "Data",
    "title": "development/evidence/ep06/cycle/commands.json",
@@ -11741,7 +11872,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "e3ad3c8146391f9de5d226d05a09a5c65734c6492676dda2d7992a5c6300b5b7"
+   "sha256": "943471c6b3a73ef090a5dd6a2b261783d34180cb3fd7d140a4504ef6ca63b0ea"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -11879,6 +12010,33 @@
    "sha256": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978"
   },
   {
+   "id": "F:development/evidence/ep06/round2-audit.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round2-audit.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round2-audit.json",
+   "sha256": "6ebb584dceda38935214832d491cff1f6eee67a936005a2982bd972018fecfc8"
+  },
+  {
+   "id": "F:development/evidence/ep06/round2-gates.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round2-gates.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round2-gates.json",
+   "sha256": "719c4467ef2b87fde8d7a09b86799a44b7350860529a055b4b9176001eaa357c"
+  },
+  {
+   "id": "F:development/evidence/ep06/round2-provenance.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round2-provenance.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round2-provenance.json",
+   "sha256": "f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4"
+  },
+  {
    "id": "F:development/evidence/ep06/run_cycle.py",
    "kind": "Code",
    "title": "development/evidence/ep06/run_cycle.py",
@@ -11948,7 +12106,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "109f84cbe63fe0dd1b58080d9a862a17d68fac7c3ff4e13e78f68c2e825e3ac7"
+   "sha256": "d96d30a8c2c195c72dbc54b1aeb5b6012215fed2beb4cdc2b527d67a51158bdd"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -12074,7 +12232,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37"
+   "sha256": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -13667,7 +13825,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/session-recovery/SKILL.md",
-   "sha256": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460"
+   "sha256": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0"
   },
   {
    "id": "F:skills/verification/SKILL.md",
@@ -14208,6 +14366,15 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "sha256": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14"
+  },
+  {
+   "id": "F:tools/test_recovery_surface.py",
+   "kind": "Code",
+   "title": "tools/test_recovery_surface.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "sha256": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1"
   },
   {
    "id": "F:tools/test_sef_graph.py",
@@ -18555,6 +18722,24 @@
    "line": 10
   },
   {
+   "id": "PY:development/evidence/ep06/audit_round2.py::audit",
+   "kind": "Function",
+   "title": "audit (development/evidence/ep06/audit_round2.py:28)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_round2.py",
+   "line": 28
+  },
+  {
+   "id": "PY:development/evidence/ep06/audit_round2.py::source_changes",
+   "kind": "Function",
+   "title": "source_changes (development/evidence/ep06/audit_round2.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_round2.py",
+   "line": 14
+  },
+  {
    "id": "PY:development/evidence/ep06/recover.py::recover",
    "kind": "Function",
    "title": "recover (development/evidence/ep06/recover.py:12)",
@@ -19178,11 +19363,11 @@
   {
    "id": "PY:kernel/sef.py::cell_paths",
    "kind": "Function",
-   "title": "cell_paths (kernel/sef.py:310)",
+   "title": "cell_paths (kernel/sef.py:329)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 310
+   "line": 329
   },
   {
    "id": "PY:kernel/sef.py::changed_paths",
@@ -19196,20 +19381,20 @@
   {
    "id": "PY:kernel/sef.py::check",
    "kind": "Function",
-   "title": "check (kernel/sef.py:318)",
+   "title": "check (kernel/sef.py:337)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 318
+   "line": 337
   },
   {
    "id": "PY:kernel/sef.py::checkpoint",
    "kind": "Function",
-   "title": "checkpoint (kernel/sef.py:289)",
+   "title": "checkpoint (kernel/sef.py:308)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 289
+   "line": 308
   },
   {
    "id": "PY:kernel/sef.py::existing_systems",
@@ -19223,11 +19408,11 @@
   {
    "id": "PY:kernel/sef.py::file_identities",
    "kind": "Function",
-   "title": "file_identities (kernel/sef.py:382)",
+   "title": "file_identities (kernel/sef.py:401)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 382
+   "line": 401
   },
   {
    "id": "PY:kernel/sef.py::git",
@@ -19241,20 +19426,20 @@
   {
    "id": "PY:kernel/sef.py::hook",
    "kind": "Function",
-   "title": "hook (kernel/sef.py:421)",
+   "title": "hook (kernel/sef.py:440)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 421
+   "line": 440
   },
   {
    "id": "PY:kernel/sef.py::hook_configuration",
    "kind": "Function",
-   "title": "hook_configuration (kernel/sef.py:480)",
+   "title": "hook_configuration (kernel/sef.py:499)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 480
+   "line": 499
   },
   {
    "id": "PY:kernel/sef.py::init",
@@ -19277,29 +19462,29 @@
   {
    "id": "PY:kernel/sef.py::local_dir",
    "kind": "Function",
-   "title": "local_dir (kernel/sef.py:185)",
+   "title": "local_dir (kernel/sef.py:204)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 185
+   "line": 204
   },
   {
    "id": "PY:kernel/sef.py::main",
    "kind": "Function",
-   "title": "main (kernel/sef.py:493)",
+   "title": "main (kernel/sef.py:512)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 493
+   "line": 512
   },
   {
    "id": "PY:kernel/sef.py::observe_changes",
    "kind": "Function",
-   "title": "observe_changes (kernel/sef.py:402)",
+   "title": "observe_changes (kernel/sef.py:421)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 402
+   "line": 421
   },
   {
    "id": "PY:kernel/sef.py::project_path",
@@ -19340,11 +19525,11 @@
   {
    "id": "PY:kernel/sef.py::snapshot",
    "kind": "Function",
-   "title": "snapshot (kernel/sef.py:210)",
+   "title": "snapshot (kernel/sef.py:229)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 210
+   "line": 229
   },
   {
    "id": "PY:kernel/sef.py::state_text",
@@ -19358,20 +19543,20 @@
   {
    "id": "PY:kernel/sef.py::transcript_prompts",
    "kind": "Function",
-   "title": "transcript_prompts (kernel/sef.py:266)",
+   "title": "transcript_prompts (kernel/sef.py:285)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 266
+   "line": 285
   },
   {
    "id": "PY:kernel/sef.py::write_json",
    "kind": "Function",
-   "title": "write_json (kernel/sef.py:193)",
+   "title": "write_json (kernel/sef.py:212)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 193
+   "line": 212
   },
   {
    "id": "PY:scripts/_okf.py::Issue",
@@ -23746,6 +23931,60 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "line": 55
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests (tools/test_recovery_surface.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.cli",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests.cli (tools/test_recovery_surface.py:24)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 24
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.git",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests.git (tools/test_recovery_surface.py:21)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 21
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.setUp",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests.setUp (tools/test_recovery_surface.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 14
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_custom_mappings_expose_current_and_prior_records_without_rewriting",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests.test_custom_mappings_expose_current_and_prior_records_without_rewriting (tools/test_recovery_surface.py:53)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 53
+  },
+  {
+   "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_latest_snapshot_survives_missing_local_capture_and_unborn_head",
+   "kind": "Function",
+   "title": "RecoverySurfaceTests.test_latest_snapshot_survives_missing_local_capture_and_unborn_head (tools/test_recovery_surface.py:30)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_recovery_surface.py",
+   "line": 30
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests",
@@ -74942,6 +75181,118 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep06-recovery-surface",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface",
+   "t": "F:skills/session-recovery/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/audit_cycle.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/audit_round2.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/cycle-round2/before.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/cycle-round2/commands.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/cycle-round2/final.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/cycle-round2/proof.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:development/evidence/ep06/round2-provenance.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "F:skills/session-recovery/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-round2-inputs",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -86338,6 +86689,27 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:development/evidence/ep06/audit_round2.py::audit",
+   "t": "PY:development/evidence/ep06/audit_round2.py::source_changes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/audit_round2.py::audit",
+   "t": "F:development/evidence/ep06/audit_round2.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/audit_round2.py::source_changes",
+   "t": "F:development/evidence/ep06/audit_round2.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:development/evidence/ep06/recover.py::recover",
    "t": "F:development/evidence/ep06/recover.py",
    "type": "part_of",
@@ -87851,7 +88223,21 @@
   },
   {
    "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
    "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::project_path",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -95356,6 +95742,83 @@
   {
    "s": "PY:tools/test_kernel_hooks.py::HookTests.test_trivial_explanation_and_stale_nudge",
    "t": "F:tools/test_kernel_hooks.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.cli",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.git",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.setUp",
+   "t": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.setUp",
+   "t": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.setUp",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_custom_mappings_expose_current_and_prior_records_without_rewriting",
+   "t": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_custom_mappings_expose_current_and_prior_records_without_rewriting",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_latest_snapshot_survives_missing_local_capture_and_unborn_head",
+   "t": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_latest_snapshot_survives_missing_local_capture_and_unborn_head",
+   "t": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests.test_latest_snapshot_survives_missing_local_capture_and_unborn_head",
+   "t": "F:tools/test_recovery_surface.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

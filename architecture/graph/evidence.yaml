@@ -10125,3 +10125,51 @@ evidence:
   output_tail: "        }\n      ]\n    },\n    \"recovery-review-resume\": {\n      \"process_exit\": 1,\n      \"answer_present\"\
     : false,\n      \"artifacts\": 5,\n      \"usage\": []\n    }\n  },\n  \"semantic_verdict\": \"Not determined by this\
     \ audit; see recovery-review.md\"\n}"
+- id: EV-ep06-recovery-surface
+  title: Public recovery exposes existing snapshot anchors and mapped plan history
+  validates:
+  - C-kernel
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T23:46:15+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212
+    skills/session-recovery/SKILL.md: b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0
+    baseline/template/AGENTS.md.jinja: 8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    .github/workflows/check.yml: 59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050
+  output_tail: '........................
+
+    ----------------------------------------------------------------------
+
+    Ran 24 tests in 42.231s
+
+
+    OK'
+- id: EV-ep06-round2-inputs
+  title: Regenerated recovery inputs pass the unchanged cycle evaluator
+  validates:
+  - C-kernel
+  - C-evidence
+  cmd: python3 development/evidence/ep06/audit_round2.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T23:46:44+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep06/audit_round2.py: 906fe114ee6ccd59216742d35de66e1e11eb273d1032d5c1b6792577cf4a112b
+    development/evidence/ep06/audit_cycle.py: eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c
+    development/evidence/ep06/round2-provenance.json: f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4
+    development/evidence/ep06/cycle-round2/before.json: cc74c30b753ad3167869d3b9d77dd1edfcdafccdef24537a23f943378734404b
+    development/evidence/ep06/cycle-round2/final.json: e74a7aa07678530a2dbcf1c69dcc1565cb23b6d546545403558115af7a2ee635
+    development/evidence/ep06/cycle-round2/commands.json: c58aff3a31b5153b70b72e1c2aafe53c9cc8d7c3a2cd560f21747e91198b4b0c
+    development/evidence/ep06/cycle-round2/proof.json: 9250484f5de4d45761b031746b9b1a7a025bf78d4beea684541fe55a2d9c0855
+    kernel/sef.py: a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212
+    skills/session-recovery/SKILL.md: b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0
+    baseline/template/AGENTS.md.jinja: 8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34
+  output_tail: "        },\n        \"openspec/changes/optional-fee/impact.json\": {\n          \"old\": \"d5b2c20a452247ffb479b8f5bbb05b986bedeb91805e85dfcf8c56020cb8b9ae\"\
+    ,\n          \"new\": \"ed59567bf45efeb3fed318b3802fd8e4d8c66bcb88c997616dcf5b8edad1d084\"\n        }\n      },\n    \
+    \  \"links\": {}\n    }\n  },\n  \"fresh_recovery\": \"NOT_RUN\",\n  \"owner_review\": \"PENDING\"\n}"

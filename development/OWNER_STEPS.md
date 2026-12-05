@@ -130,7 +130,7 @@ EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
 |---|---|---|---|---|---|---|
 | OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | done by the supervising assistant from a normal shell, not by the owner: audit exit 0; recovery exit 0, answer in `/tmp/sef-ep06-recovery-permitted`; review is EP-06's |
 | OS-11 | P6 | Review the authored A9/A10 evidence after recovery succeeds. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Confirm the requirement-to-recovery chain and unchanged unrelated work. Record owner judgment separately from builder proof. | No mutation required; reject or request a scoped correction. | open |
-| OS-12 | P6 | Execute the remaining frozen recovery evaluation from a permitted runtime. The supplied answer fails review; local startup still returns Operation not permitted. | Run the remaining-evaluation commands below from a normal terminal. | Retain every result and review every unchanged criterion. No criterion, answer briefing or favorable-result selection is allowed. | Preserve the output before removing that new output directory; leave frozen project sources unchanged. | open; execution prerequisite, not owner judgment |
+| OS-12 | P6 | Execute the remaining frozen recovery evaluation from a permitted runtime. The supplied answer fails review; local startup still returns Operation not permitted. | Run the remaining-evaluation commands below from a normal terminal. | Retain every result and review every unchanged criterion. No criterion, answer briefing or favorable-result selection is allowed. | Preserve the output before removing that new output directory; leave frozen project sources unchanged. | superseded: round 2 waits for the recovery-surface fix in EP-06 (Decision Log, 2026-12-05) |
 
 From this checkout in a normal terminal:
 
@@ -148,7 +148,7 @@ Its file hashes are frozen in that artifact. Recreate the Git checkpoint and ver
 The two failed Codex attempts and failed local alternative remain under development/evidence/ep06/recovery*.
 Only after actual recovery passes may EP-06 become done and EP-07 become active.
 
-For OS-12, from this checkout in a permitted terminal:
+Historical OS-12 command, superseded by OS-13 below. Do not run it for round 2:
 
 ```sh
 python3 development/evidence/ep06/audit_cycle.py
@@ -160,3 +160,27 @@ One semantic evaluation has completed and failed. The repository's maximum three
 Keep the prompt, criteria and source snapshots unchanged. Do not give the review or expected corrections to the fresh session.
 Archive the new output and judge every criterion, retaining the first failure alongside any later result.
 If sources change, record the change and affected evidence before evaluating; never reuse frozen hashes for changed inputs.
+
+## P6 regenerated recovery evaluation
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-13 | P6 | Supervisor runs fresh recovery round 2 after the recovery-surface fix. The existing nested runtime fails before app-server initialization. | Run the commands below from a permitted terminal. | Archive every output and review every unchanged criterion; keep round 1 and its failed verdict. | Preserve the output before removing only its new output directory. Leave both source snapshots intact. | supervisor runs; execution prerequisite, not owner judgment |
+
+From this checkout in a permitted terminal:
+
+```sh
+python3 development/evidence/ep06/audit_round2.py &&
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-9ebuo8dk /tmp/sef-ep06-recovery-round2
+```
+
+The audit checks frozen originals, current implementation hashes, changed source identities and all new working/snapshot bytes.
+It runs the unchanged cycle evaluator from a byte-identical scratch copy against the new artifact directory.
+Stop on audit failure. Do not regenerate inputs or update hashes during evaluation.
+The recovery driver and prompt template are unchanged. Only the project-root argument names the new scratch cycle.
+Do not pass criteria, prior answers, builder judgments or this handoff to the fresh session.
+Keep recovery read-only within that project. Archive the actual answer, events, stderr, prompt and receipt byte-for-byte.
+Review against `development/evidence/ep06/recovery-criteria.md`; cite actual answer passages and inspected sources for every criterion.
+One semantic round completed and failed. This is round 2; round 3 is the repository's final allowed round.
+A provider exit is not semantic acceptance. Preserve any failure, diagnose it, and never select only favorable results.
+Reopen EP-06 for review after execution. Leave EP-07 draft until A9 passes; OS-11 remains separate owner review.

@@ -177,9 +177,28 @@ def resume(root: Path) -> str:
     age = max(0, time.time() - path.stat().st_mtime)
     changed = changed_paths(root, path)
     pointers = [f"{role}: {', '.join(role_paths(doc, role))}" for role in doc["roles"]]
+    refs = git(root, "for-each-ref", "--sort=-refname", "--format=%(refname) %(objectname)",
+               "refs/sef/snapshots/").stdout.decode().splitlines()
+    anchor = ("Latest recovery snapshot (independent of HEAD; compare with current sources): " + refs[0]
+              if refs else "Recovery snapshot: none recorded under refs/sef/snapshots/.")
+    plans = []
+    for name in role_paths(doc, "plan"):
+        mapped = project_path(root, name)
+        plans.extend(sorted(mapped.rglob("*.md")) if mapped.is_dir() else [mapped])
+    records = []
+    for plan in dict.fromkeys(plans):
+        name = plan.relative_to(root).as_posix()
+        plan = project_path(root, name)
+        records.extend([f"Mapped plan record ({name}):", plan.read_text() if plan.is_file() else "Missing mapped plan."])
+    for name in role_paths(doc, "changes"):
+        mapped = project_path(root, name)
+        for prior in sorted(mapped.rglob("previous-plan.md")) if mapped.is_dir() else []:
+            name = prior.relative_to(root).as_posix()
+            prior = project_path(root, name)
+            records.extend([f"Preserved prior plan ({name}; historical, not current authority):", prior.read_text()])
     return "\n".join([f"Next action ({doc['roles']['state']}):", action,
                       f"State age: {age:.0f} seconds", "Changed since state write: " + (", ".join(changed) or "none"),
-                      "Role pointers:", *pointers, *existing_systems(root), "Recorded state:", text])
+                      "Role pointers:", *pointers, *existing_systems(root), anchor, *records, "Recorded state:", text])
 
 
 def local_dir(root: Path) -> Path:

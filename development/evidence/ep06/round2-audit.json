@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "cycle": {
+    "status": "PASS",
+    "source_files": 52,
+    "directory_links": 1,
+    "snapshot_commit": "555c3203c6b69e5a7792c3f1fcc1cd969eaab396",
+    "preserved": {
+      "health.py": "867dba41eab7fde7d7de729e33a055540b22e319bbaab8c82a6fe4e564623296",
+      "tests/test_quote.py": "bcf75cab7490effffd1def67615c17d9b27564cfed6695a04bab31506cb20446"
+    },
+    "a10": "Mechanical reconciliation and preservation proven on the authored scenario",
+    "a9": "Mechanical chain proven; actual fresh recovery remains unproven",
+    "owner_review": "PENDING"
+  },
+  "frozen_files": 68,
+  "source_changes": {
+    "before": {
+      "sha256": {
+        ".agents/skills/session-recovery/SKILL.md": {
+          "old": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+          "new": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0"
+        },
+        ".copier-answers.yml": {
+          "old": "8ec426ae9d75a175a897f14089ff70741c6f8e69e1b3d4d81f42fdab4d5fce6e",
+          "new": "dc8eb4118827a1a13dedd66295c5aeb8b58dc0f5a0e333fc383585800e040515"
+        },
+        "AGENTS.md": {
+          "old": "67d9f61f561fb5d706b211bab0e621c93ae66a347744cbc7c1edd7136cbcdb0f",
+          "new": "a84a8c01fc91bd02f1d72d646c00372caa30003c4b7cf2e173da38d7643a6eb5"
+        },
+        "README.md": {
+          "old": "f6d889676de8fc80480f088b0b5283c5d0cba92961710f6be72831e022d3012f",
+          "new": "c147dd3ee7023281e7056f5c71ee81c6bfee6b5ded9fd556b1755a18ddf925d2"
+        }
+      },
+      "links": {}
+    },
+    "final": {
+      "sha256": {
+        ".agents/skills/session-recovery/SKILL.md": {
+          "old": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+          "new": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0"
+        },
+        ".copier-answers.yml": {
+          "old": "8ec426ae9d75a175a897f14089ff70741c6f8e69e1b3d4d81f42fdab4d5fce6e",
+          "new": "dc8eb4118827a1a13dedd66295c5aeb8b58dc0f5a0e333fc383585800e040515"
+        },
+        "AGENTS.md": {
+          "old": "67d9f61f561fb5d706b211bab0e621c93ae66a347744cbc7c1edd7136cbcdb0f",
+          "new": "a84a8c01fc91bd02f1d72d646c00372caa30003c4b7cf2e173da38d7643a6eb5"
+        },
+        "README.md": {
+          "old": "f6d889676de8fc80480f088b0b5283c5d0cba92961710f6be72831e022d3012f",
+          "new": "c147dd3ee7023281e7056f5c71ee81c6bfee6b5ded9fd556b1755a18ddf925d2"
+        },
+        "development/evidence/native-v2.json": {
+          "old": "0f13de5f56b8139f4ff78ba7f2daa8c7c271c95605d6ec165c12c056e09d4a4e",
+          "new": "45c0bac1c28c35b5b0f5d09384507cd1809a9c6b0ea2dd5aeb2ca75c64f3a894"
+        },
+        "openspec/changes/optional-fee/impact.json": {
+          "old": "d5b2c20a452247ffb479b8f5bbb05b986bedeb91805e85dfcf8c56020cb8b9ae",
+          "new": "ed59567bf45efeb3fed318b3802fd8e4d8c66bcb88c997616dcf5b8edad1d084"
+        }
+      },
+      "links": {}
+    }
+  },
+  "fresh_recovery": "NOT_RUN",
+  "owner_review": "PENDING"
+}

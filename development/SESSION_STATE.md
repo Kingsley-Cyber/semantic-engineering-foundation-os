@@ -1,5 +1,25 @@
 # Session state
 
+EP-06 is blocked only on supervisor execution of recovery round 2. The recovery-surface fix is implemented and verified.
+Branch: `codex/EP-06`. Existing draft PR #7 remains the delivery target. EP-07 stays draft.
+
+The supplied active ExecPlan superseded the earlier no-change conclusion; D-039 records the necessary correction.
+Resume now reports the latest Git snapshot ref independently of HEAD and displays mapped current/prior plans verbatim.
+The baseline entry and shared recovery skill direct fresh sessions to that public command.
+Checkpoint already records ref and commit; no second state store was added.
+EV-ep06-recovery-surface passes 24 kernel/recovery checks, including all 22 unchanged prior checks.
+The unchanged prototype suite passes 48 tests; graph/proposal passes seven. Both OKF bundles pass.
+EV-ep06-round2-inputs audits 52 regenerated source files and one alias against working and checkpoint bytes.
+The new scratch root is `/private/tmp/sef-ep06/cycle-9ebuo8dk`; its snapshot is `555c3203c6b69e5a7792c3f1fcc1cd969eaab396`.
+`round2-provenance.json` records all changed source hashes and preserves 68 original files, including 15 existing test files.
+The driver, prompt template, criteria, original evaluator and round-1 failure remain unchanged.
+
+Next: the supervisor runs OS-13 from a permitted runtime, archives every output, and reopens EP-06 for review.
+One semantic evaluation has failed. Round 2 has not run; startup failures do not count as semantic evaluations.
+A9 remains unproven. No live adoption, owner acceptance, protected launcher, Git configuration or hook changed.
+
+## Earlier session record
+
 EP-06 remains blocked: the permitted fresh answer fails the frozen recovery contract.
 PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 . Branch: `codex/EP-06`.
 EP-07 stays draft. Do not activate it or start another launcher during this run.
