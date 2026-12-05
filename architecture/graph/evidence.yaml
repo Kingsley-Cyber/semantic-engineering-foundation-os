@@ -236,3 +236,37 @@ evidence:
     .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
     tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
   output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 1 stale evidence records.'
+- id: EV-ep00-ci
+  title: EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022
+  validates:
+  - C-compiler
+  - C-records
+  cmd: 'python3 -c ''import json, subprocess
+
+    run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os",
+    "--json", "status,conclusion,jobs"], text=True))
+
+    print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"],
+    "conclusion": j["conclusion"]} for j in run["jobs"]]}))
+
+    assert run["status"] == "completed"
+
+    checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")}
+
+    assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
+
+    '''
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T05:28:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+  output_tail: '{"run": 47483826035, "status": "completed", "conclusion": "failure", "jobs": [{"name": "owner-acceptance",
+    "conclusion": "failure"}, {"name": "check (3.11)", "conclusion": "success"}, {"name": "check (3.9)", "conclusion": "success"}]}'

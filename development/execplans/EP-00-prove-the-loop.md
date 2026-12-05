@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Observe CI, including the expected D-022 owner-acceptance flag"
+next_action: "Write the EP-01 handoff; preserve the launcher-owned restart acceptance gap"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -35,7 +35,7 @@ does not change.
 - [x] (2026-12-05 05:23 UTC) Add `.github/workflows/check.yml`; YAML parses and the configured triggers, Python matrix and PR-only guard match the contract. Remote execution remains pending.
 - [x] (2026-12-05 05:24 UTC) Run every command in `verification_required`; `EV-ep00-unit-tests`, `EV-ep00-graph-check` and `EV-ep00-secrets` all record exit 0.
 - [x] (2026-12-05 05:24 UTC) Push `codex/EP-00` and open PR #1, "EP-00: prove the Codex build loop", against `main`.
-- [ ] Watch CI until it passes, at most 15 minutes, and note the result under Artifacts and Notes.
+- [x] (2026-12-05 05:28 UTC) Observe passing Python 3.9 and 3.11 PR jobs in run `47483826035`; record `EV-ep00-ci`. The non-required owner-acceptance job fails on inherited D-022, as prescribed; the overall PR run is not green.
 - [ ] Write Outcomes & Retrospective, then write `development/execplans/EP-01-harness-under-git.md` (P1, in-repo
       part only) with `state: active`, and set this plan to `state: done`.
 
@@ -212,3 +212,11 @@ The first push run is https://github.com/Kingsley-Cyber/semantic-engineering-fou
 CI remediation (2026-12-05 05:26 UTC): the matrix runner is pinned to Ubuntu 24.04. No Python version, test,
 assertion, or guard was removed or bypassed. Both original-revision PR and push runs exercise the same
 failed first configuration; the repaired configuration will be evaluated once before the stop rule applies.
+
+Remote proof on `19779fb`: PR run `47483826035` has `check (3.9)=success` and
+`check (3.11)=success`. Push run `47483820293` also passes both Python jobs. The PR run has overall
+`failure` because `owner-acceptance` exits 1 and prints exactly D-022; job `145560719285` confirms it.
+The guard is deliberately non-required per this plan's existing Decision Log. D-022 already records
+the owner's approval and explicitly permits stacked builds without waiting for merges. This is an
+owner-review flag, not permission for the agent to merge or suppress a check. `EV-ep00-ci` preserves
+the overall failure and every job conclusion while asserting success for both required Python jobs.

@@ -18,6 +18,7 @@ verified: false
 
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
+| EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | fresh | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
 | EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:26:06+00:00 |
 | EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T05:26:04+00:00 |
 | EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T05:23:38+00:00 |
@@ -35,13 +36,13 @@ verified: false
 | C-adapters | Extraction adapters | implemented | yes | yes | no | yes | no | no |
 | C-baseline | Baseline and distribution | authored | yes | no | no | no | no | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
+| C-compiler | Graph compiler and validator | compatible | yes | yes | yes | yes | yes | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |
 | C-kernel | Continuity kernel | authored | yes | no | no | no | no | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | yes | no | no |
 | C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
-| C-records | Record store | implemented | yes | yes | no | yes | no | no |
+| C-records | Record store | implemented | yes | yes | no | yes | yes | no |
 | C-skills | Skills library | authored | yes | no | no | no | no | no |
 | C-vocab | Semantic vocabulary | authored | yes | no | no | no | no | no |
