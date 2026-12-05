@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Push codex/EP-00 and open the private PR"
+next_action: "Observe CI, including the expected D-022 owner-acceptance flag"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -34,7 +34,7 @@ does not change.
 - [x] (2026-12-05 05:22 UTC) Add `tools/check_accepted_rows.py` and its tests; all 6 pass, recorded as `EV-owner-acceptance`.
 - [x] (2026-12-05 05:23 UTC) Add `.github/workflows/check.yml`; YAML parses and the configured triggers, Python matrix and PR-only guard match the contract. Remote execution remains pending.
 - [x] (2026-12-05 05:24 UTC) Run every command in `verification_required`; `EV-ep00-unit-tests`, `EV-ep00-graph-check` and `EV-ep00-secrets` all record exit 0.
-- [ ] Push `codex/EP-00` and open the PR "EP-00: prove the Codex build loop" against `main`.
+- [x] (2026-12-05 05:24 UTC) Push `codex/EP-00` and open PR #1, "EP-00: prove the Codex build loop", against `main`.
 - [ ] Watch CI until it passes, at most 15 minutes, and note the result under Artifacts and Notes.
 - [ ] Write Outcomes & Retrospective, then write `development/execplans/EP-01-harness-under-git.md` (P1, in-repo
       part only) with `state: active`, and set this plan to `state: done`.
@@ -191,3 +191,9 @@ the launcher before this run. The base branch is passed through an environment v
 Local verification: all 37 tests pass (24 graph, 6 guard, 7 launcher). All original test files,
 `development/DECISIONS.md` and `development/codex_build.py` are byte-unchanged from starting HEAD.
 `git diff --check` is clean. `gitleaks git --no-banner --redact .` reports no leaks.
+
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/1
+
+The connector could not create the PR because it requires approval and this session uses approval policy
+`never`; the explicitly prescribed `gh pr create --body-file` succeeded. Push used no upstream-config write.
+The first push run is https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/actions/runs/47483648902.

@@ -3,7 +3,7 @@
 EP-00 checkpoint, 2026-12-05 05:20 UTC: branch `codex/EP-00` created from current `HEAD` (`db3c452`).
 D-022 resolved the previous Git permission blocker. Baseline graph check: 0 errors and 0 stale evidence;
 all 31 existing tests pass. Run-output ignores and the guard are verified. All 6 new guard tests pass (`EV-owner-acceptance`).
-CI is authored for Python 3.9 and 3.11 and the PR-only guard. All 37 local tests pass and required evidence records have exit 0. Next: push the private PR and observe CI.
+CI is authored for Python 3.9 and 3.11 and the PR-only guard. All 37 local tests pass and required evidence records have exit 0. Private PR #1 is open from `codex/EP-00`; CI is running. Next: observe the remote results.
 Remote `main` lacks owner-approved D-022, so the acceptance guard is expected to flag that inherited row.
 The real restart proof remains assigned to the launcher at EP-01.
 
