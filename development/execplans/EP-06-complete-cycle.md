@@ -2,7 +2,7 @@
 id: EP-06
 phase: P6
 objective: "Prove the full requirement-to-recovery cycle and preserve unrelated work during a mid-slice change"
-state: draft
+state: active
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-evidence-verified-completion, REQ-bounded-graph-context]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
@@ -15,13 +15,13 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "After EP-05 acceptance and activation, create codex/EP-06 from current HEAD and inspect the existing change boundary"
+next_action: "Create codex/EP-06 from current HEAD and inspect the existing change boundary and A9/A10 contract"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-This plan remains draft while EP-05's planning comparison is blocked. Do not execute it during EP-05.
+This plan is active after EP-05's verified delivery. Execute it only in the next bounded run.
 
 ## Purpose / Big Picture
 
@@ -39,7 +39,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Surprises & Discoveries
 
-EP-05 supplies optional graph queries and bounded context. A11 cannot be inferred from their mechanical tests.
+EP-05 supplies optional graph queries and bounded context. Both A11 graph-enabled planners used plain exploration.
+D-034 retains optional status because graph-assisted benefit remains unproven. Do not infer value from mechanical tests.
 Earlier host authentication and sandbox failures remain recorded. Verify runtime availability before fresh-session acceptance.
 No live project adoption or language recovery evaluation is authorized by this scratch-cycle plan.
 
@@ -51,7 +52,7 @@ Record implementation judgments as assistant decisions. Never create an accepted
 
 ## Outcomes & Retrospective
 
-Not executed. This draft preserves the next phase's full contract without activating it.
+Not executed. The plan is active for the next bounded run; A9 and A10 still require actual evidence.
 
 ## Context and Orientation
 

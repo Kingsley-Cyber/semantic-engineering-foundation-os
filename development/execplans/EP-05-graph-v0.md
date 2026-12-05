@@ -2,7 +2,7 @@
 id: EP-05
 phase: P5
 objective: "Build and measure Graph v0 on a real Python repository, using one selected code-graph provider"
-state: active
+state: done
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-bounded-graph-context, REQ-evidence-verified-completion, REQ-minimal-justified-tooling]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Verify and deliver the A11 review, then mark EP-05 done and activate EP-06 for its next run"
+next_action: "Execute active EP-06 in the next bounded run; preserve optional graph status and owner review"
 x-documents: [C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context]
 ---
 
@@ -35,7 +35,7 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 - [x] 2026-12-05T22:16:15+00:00: Compare graft and CRG on captured URCP; select CRG 2.4.0 under D-031.
 - [x] 2026-12-05T22:29:13+00:00: Public SQLite index, pinned CRG adapter, provenance, freshness and bounded context pass five public tests.
 - [x] 2026-12-05T22:53:27.583681+00:00: Preserve all four A11 runs and review every criterion and read/token receipt. Graph stays optional under D-034.
-- [ ] Deliver the reviewed comparison, inspect current CI, and activate EP-06 for its next bounded run.
+- [x] 2026-12-05T22:59:51.882957+00:00: 2906ef7 passes implementation CI on push 47579714759 and PR 47579718518. Activate EP-06 for its next run.
 - [x] 2026-12-05T22:34:55+00:00: All local gates pass: 48 prototype, 22 kernel, five graph tests, both OKF bundles and secret scan.
 - [x] 2026-12-05T22:36:59+00:00: Pushed implementation 8492b00 and opened draft PR #6.
 - [x] 2026-12-05T22:40:13+00:00: cb7de2a passes all implementation CI jobs on push 47577914662 and PR 47577920131.
@@ -95,7 +95,10 @@ Schema reads are 36 plain versus 31 graph-enabled; contrast reads are 26 versus 
 Schema token totals increase from 142,178 to 160,891; contrast totals decrease from 166,448 to 128,101.
 The frozen runner, criteria, prompts and original tests remain unchanged.
 Draft PR #6 already delivers the implementation. This resume delivers the raw retry receipts and builder review.
-Delivered-revision verification and the P6 handoff remain the final steps.
+EV-ep05-reviewed-ci confirms all 397 implementation/proof subjects match tested 2906ef7.
+All 48 prototype and 27 kernel/baseline/graph checks pass. Both OKF bundles and secret scans pass.
+EP-05 is done. EP-06 is active for its next bounded run; this run does not execute P6.
+The final checkpoint changes planning and delivery evidence only; its own CI remains visible in PR #6.
 The separate owner-acceptance job and earlier owner outcomes remain explicit.
 
 ## Context and Orientation
@@ -195,7 +198,7 @@ A11 startup failure: a11-attempt.json, its exact prompt, source snapshot and EV-
 run_a11.py preserves fresh process outputs and stops on failure; successful outputs still require frozen-criteria review.
 OS-9 records the completed permitted-host retry. a11-retry/ preserves its unchanged receipts.
 audit_a11.py checks hashes and read/token counts; a11-review.md applies every frozen criterion as builder review.
-EP-06 remains draft until this comparison is delivered and checked.
+EP-06 is active after comparison delivery and passing implementation CI. Its execution belongs to the next run.
 
 Create only artifacts that prove this phase: source identities, research notes, bake-off receipts, integration and A11 evidence.
 Keep secrets and unrelated private source data outside Git history. Do not edit generated graph files by hand.

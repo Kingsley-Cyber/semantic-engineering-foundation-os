@@ -1,15 +1,38 @@
 # Session state
 
-EP-05's frozen A11 comparison is reviewed. Its delivery and current CI verification are next.
-Branch: `codex/EP-05`; draft PR #6 remains the delivery boundary.
-All four answers meet the content criteria under builder review. Neither graph-enabled run used graph commands.
-Graph benefit remains unproven; graph use stays optional under D-034 and PLAN A11.
-All 13 retry artifacts match their scratch originals; all 161 scratch source hashes match the frozen snapshot.
-Read counts and provider tokens are reproducible with development/evidence/ep05/audit_a11.py.
-No original test, runner, criterion, prompt, live repository or protected host configuration changed.
-EV-ep05-review-final-gates passes all 48 prototype and 27 kernel/baseline/graph checks.
-Next: push and inspect CI, then mark EP-05 done and activate EP-06 for its next run.
-EP-06 remains draft until delivery. Earlier owner outcomes remain open.
+EP-05 is done. EP-06 is the sole active plan for the next bounded run.
+Remain on `codex/EP-05` for this handoff; the next run creates `codex/EP-06` from current HEAD.
+Do not execute P6 or start another launcher during this EP-05 run.
+
+## Proven outcome
+
+Graph v0 provides one CRG-backed SQLite index, public queries, source freshness and bounded context.
+The frozen A11 comparison has four fresh answers, complete receipts and builder review of every criterion.
+Both graph-enabled planners used plain exploration only. Graph-assisted benefit remains unproven; graph use stays optional under D-034.
+All content criteria pass under builder review. This is not independent review or owner acceptance.
+Actual read counts are 36 versus 31 for schema, and 26 versus 13 for contrast.
+Schema total tokens increase from 142,178 to 160,891; contrast tokens decrease from 166,448 to 128,101.
+The review makes no causal savings claim and preserves the unchanged runner, prompts, criteria and raw outputs.
+All 13 copied artifacts and 161 scratch source hashes match; audit_a11.py reproduces the measurements.
+
+## Delivery evidence
+
+PR #6: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
+2906ef7 passes every implementation job on push 47579714759 and PR 47579718518.
+EV-ep05-reviewed-ci confirms 397 implementation/proof subjects match that tested commit.
+Local gates pass: 48 prototype checks, 22 kernel/baseline checks, five graph checks, both OKF bundles and secret scans.
+Earlier startup failures and corrected gate-invocation errors remain visible in the evidence records.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This final checkpoint changes planning/delivery evidence only; inspect its own CI in PR #6.
+No original test, protected launcher, live repository, Git hook or host configuration changed.
+
+## Next action and owner outcomes
+
+Execute development/execplans/EP-06-complete-cycle.md in the next bounded run.
+Create its branch from current HEAD; inspect public change commands and the complete A9/A10 contract before implementation.
+OS-9 runtime recovery is complete through the supervising assistant's preserved runs, not owner acceptance.
+Earlier owner outcomes remain open. Live adoption, host-specific observations and fresh-language recovery remain unproven.
+No further language recovery evaluation is authorized by this handoff.
 
 ## Earlier session record
 

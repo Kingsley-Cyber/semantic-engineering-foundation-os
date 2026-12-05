@@ -1,9 +1,9 @@
 # Codebase Intent Gap Analysis
 
-**Verdict:** CONCERNS
+**Verdict:** PASS
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-05-graph-v0.md
-**Revision:** c2cf382 plus A11 review and delivery checkpoint
+**Revision:** 2906ef7 plus final planning/evidence checkpoint
 **Audited at:** 2026-12-05T22:54:10.661326+00:00
 
 ## Intent Contract
@@ -40,7 +40,7 @@ D-034 closes the comparison with A11's optional fallback. Graph-assisted benefit
 | REQ-EP05-context | Bounded truthful context | Budget, required sources, omissions, stale rejection | entrypoint: sef context; wiring: Index.context; outcome: 47,327 bytes within measured 48,560-byte allowance; verification:PASS public-proof.json, deterministic output and stale rejection | WORKING | Mechanical context contract holds | Index | No remaining implementation change; retain the cited proof | python development/evidence/ep05/verify_public.py --output /tmp/sef-ep05-public-proof.json |
 | REQ-EP05-impact | Real consumer contrast | Source-reviewed consumers and unrelated exclusion | entrypoint: sef impact; wiring: Index.impact typed traversal; outcome: four matching schema importers and disjoint unrelated consumers; verification:PASS public-proof.json | WORKING | Static impact established | Index | No remaining implementation change; retain the cited proof | python development/evidence/ep05/verify_public.py --output /tmp/sef-ep05-public-proof.json |
 | REQ-EP05-A11 | Frozen same-task comparison and optional fallback | Fresh outputs, content review, actual read/token receipts | entrypoint: run_a11.py on permitted host; wiring: four fresh Codex processes; outcome: a11-retry/, all criteria pass under builder review, zero graph use, D-034 retains optional status; verification:PASS audit_a11.py and a11-review.md | WORKING | Comparison complete; graph benefit unproven | Preserved source and frozen criteria | No further experiment required for the optional outcome | python3 development/evidence/ep05/audit_a11.py; review all criteria in a11-review.md |
-| REQ-EP05-delivery | Verified delivery | Local gates, branch PR, implementation CI | entrypoint: private draft PR #6; wiring: check.yml on push and PR; outcome: all implementation jobs pass on cb7de2a, 380 matching subjects; verification:PASS EV-ep05-implementation-ci | PARTIAL | Prior implementation delivered; new comparison delivery pending | Reviewed evidence | Deliver this checkpoint and inspect its CI | Recorded CI subjects |
+| REQ-EP05-delivery | Verified delivery | Local gates, branch PR, implementation CI | entrypoint: private draft PR #6; wiring: check.yml on push and PR; outcome: all implementation jobs pass on 2906ef7, 397 matching subjects; verification:PASS EV-ep05-reviewed-ci | WORKING | Comparison and implementation delivered | Reviewed evidence | No further implementation change required | Recorded CI subjects |
 
 ## Directory Contract
 
@@ -74,7 +74,7 @@ A11 records graph access unused. It cannot attribute read/token differences to g
 Its optional fallback satisfies the comparison obligation; mandatory adoption remains unproven and is not claimed.
 Context usefulness and symbol-level recall beyond the measured file imports remain unproven.
 Implementation CI passes; the separate owner-acceptance job retains inherited accepted-row failures.
-P6 is prepared as a draft, awaiting this checkpoint delivery. Its execution belongs to the next bounded run.
+P6 is active for the next bounded run. This handoff executes no P6 work.
 Earlier owner outcomes OS-1 through OS-8 retain their recorded state.
 
 Current public proof: verify_public.py exits 0; four real schema consumers agree and stale support is rejected.
@@ -90,3 +90,7 @@ All 161 scratch snapshot hashes and 13 copied receipt files match. Both OKF bund
 EV-ep05-reviewed-gates preserves an invocation exit 2; shell operators were passed as unittest arguments.
 The final invocation uses an explicit shell and the pinned dependencies. No test or assertion changed.
 EV-ep05-review-final-gates passes all 48 prototype and 27 kernel/baseline/graph checks with their original assertions.
+
+2906ef7 passes all implementation jobs on push 47579714759 and PR 47579718518.
+The separate owner-acceptance job fails on inherited accepted decisions; OS-1 retains review and merging.
+The final checkpoint changes planning and delivery evidence only. Its own CI remains visible in PR #6.
