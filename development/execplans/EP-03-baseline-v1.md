@@ -30,7 +30,7 @@ The product's domain intelligence stays separate from its development harness.
 
 ## Progress
 
-- [ ] Create the branch from current HEAD; inspect contracts, existing universal skills and actual tool interfaces.
+- [x] 2026-12-05T09:15:00Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
 - [ ] Build baseline v1.0.0 and its Copier entry path; initialize a real scratch project and run `sef check`.
 - [ ] Add necessary governance templates and universal Agent Skills; verify mappings, optional modules and preservation on repeat initialization.
 - [ ] Exercise both hosts with the requested initialization prompt and fresh-session explanation; preserve actual evidence and genuine access boundaries.
@@ -98,6 +98,17 @@ If authentication or nested sandboxing prevents a scenario, retain the exact fai
 Continue all independent in-repo work. Do not substitute mocked host calls for acceptance evidence.
 
 ## Concrete Steps
+
+Observed interfaces: Copier 9.19.1 `run_copy` rendered a local template through Python 3.11.
+OpenSpec 2.3.0 initialized scratch files with `init --tools none --scope project --profile core --no-animation`.
+Use `UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1` for isolated Copier execution.
+Use `npm --cache /tmp/sef-ep03-npm exec --yes --package @fission-ai/openspec@2.3.0 -- openspec` for OpenSpec.
+Keep OpenSpec HOME and XDG_CONFIG_HOME in scratch storage; disable telemetry with `OPENSPEC_TELEMETRY=0`.
+OpenSpec requires Node >=22.20.0; this host runs v26.13.1.
+Official interfaces: https://copier.readthedocs.io/en/stable/reference/main/ and https://github.com/Fission-AI/OpenSpec .
+Baseline validation passed: 48 original checks, 16 kernel checks, both OKF bundles, graph check and gitleaks.
+The gap report is `development/evidence/ep03/intent-gap.md`.
+The language contracts are at `/Users/king/Documents/ChatGPT/language`; inspect them read-only.
 
 Start from the current checkout and preserve inherited work:
 

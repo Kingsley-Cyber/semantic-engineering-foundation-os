@@ -2597,3 +2597,15 @@ evidence:
   output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
 
     OK: 0 errors, 0 warnings, 0 stale generated files, 14 stale evidence records.'
+- id: EV-ep03-contract
+  title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
+  validates:
+  - C-baseline
+  cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T09:11:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/intent-gap.md: 7f6847f9831dfc95d5c3ae466595f307228ddf6ca8bda527e9b33b44070b9e21
+  output_tail: 'OK: development/evidence/ep03/intent-gap.md'

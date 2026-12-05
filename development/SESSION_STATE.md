@@ -1,7 +1,11 @@
 # Session state
 
-EP-02 is done under D-026. EP-03 is the sole active plan, 2026-12-05.
-The next bounded run creates `codex/EP-03` from the current HEAD and executes the baseline plan.
+EP-03 is active on `codex/EP-03`, created from 811d4a5, 2026-12-05.
+Contract inspection passed. Next: implement the Copier baseline through the existing `sef init` entrypoint.
+Baseline checks passed: 48 original tests, 16 kernel tests, both OKF bundles, graph check and gitleaks.
+Copier 9.19.1 and OpenSpec 2.3.0 ran in isolated scratch environments.
+The current gap report is `development/evidence/ep03/intent-gap.md`.
+OS-1, OS-2 and OS-3 remain open. No live homes or existing tests changed.
 
 ## Current delivery
 
