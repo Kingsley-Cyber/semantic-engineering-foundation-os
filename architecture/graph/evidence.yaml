@@ -175,3 +175,64 @@ evidence:
 
 
     OK'
+- id: EV-ep00-unit-tests
+  title: EP-00 graph and acceptance guard tests
+  validates:
+  - C-compiler
+  - C-query
+  - C-evidence
+  - C-records
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T05:23:38+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: 'EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    ..............................
+
+    ----------------------------------------------------------------------
+
+    Ran 30 tests in 3.097s
+
+
+    OK'
+- id: EV-ep00-graph-check
+  title: EP-00 graph validation
+  validates:
+  - C-compiler
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:23:41+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    .github/workflows/check.yml: 5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+  output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 0 stale evidence records.'
+- id: EV-ep00-secrets
+  title: EP-00 pre-push history secret scan
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: gitleaks git --no-banner --redact .
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:23:42+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    .github/workflows/check.yml: 5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: '10:23PM INF 10 commits scanned.
+
+    10:23PM INF scanned ~1836123 bytes (1.84 MB) in 745ms
+
+    10:23PM INF no leaks found'

@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 52 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 54 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -133,6 +133,8 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 52 nodes are a
     [3] F:architecture/09-planning-ideation-knowledge-context.md — architecture/09-planning-ideation-knowledge-context.md [Doc, implemented]   via F:architecture/09-planning-ideation-knowledge-context.md --documents--> C-intake
   evidence must be re-run:
     [1] EV-unit-tests — Compiler, query, evidence and inventory unit tests (stdlib unittest) [Evidence, recorded]   via EV-unit-tests --validates--> K-vocabulary
+    [2] EV-ep00-graph-check — EP-00 graph validation [Evidence, recorded]   via EV-ep00-graph-check --validates--> C-compiler
+    [2] EV-ep00-unit-tests — EP-00 graph and acceptance guard tests [Evidence, recorded]   via EV-ep00-unit-tests --validates--> C-compiler
     [2] EV-graph-check — Graph and generated views match the authored records [Evidence, recorded]   via EV-graph-check --validates--> C-compiler
   implementation affected:
     [2] F:tools/sef_graph.py — tools/sef_graph.py [Code, implemented]   via F:tools/sef_graph.py --implements--> C-compiler
@@ -148,9 +150,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 52 nodes are a
     [2] PY:tools/sef_graph.py::cmd_ladder — cmd_ladder (tools/sef_graph.py:1208) [Function, implemented]   via PY:tools/sef_graph.py::cmd_ladder --implements--> C-query
     [2] PY:tools/sef_graph.py::cmd_show — cmd_show (tools/sef_graph.py:1158) [Function, implemented]   via PY:tools/sef_graph.py::cmd_show --implements--> C-query
     [2] PY:tools/sef_graph.py::cmd_why — cmd_why (tools/sef_graph.py:1167) [Function, implemented]   via PY:tools/sef_graph.py::cmd_why --implements--> C-query
-    [3] PY:tools/sef_graph.py::Graph._check_integrations — Graph._check_integrations (tools/sef_graph.py:481) [Function, implemented]   via PY:tools/sef_graph.py::Graph._check_integrations --implements--> C-opreg
-  observation stale:
-… 17 more lines (run the command for all)
+… 19 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -226,6 +226,8 @@ C-compiler ladder level: verified
   authored=Y implemented=Y integrated=Y verified=Y compatible=n accepted=n
   EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
   EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+  EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.

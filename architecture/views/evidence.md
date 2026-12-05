@@ -18,6 +18,9 @@ verified: false
 
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
+| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:23:41+00:00 |
+| EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T05:23:42+00:00 |
+| EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T05:23:38+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:18:14+00:00 |
 | EV-launcher-tests | python3 -m unittest development.test_codex_build | 0 | fresh | D-022, RK-git-write-escalation | 2026-12-05T05:18:12+00:00 |
 | EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:18:12+00:00 |

@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1169,
-   "edges": 2152
+   "nodes": 1172,
+   "edges": 2168
   }
  },
  "nodes": [
@@ -912,6 +912,61 @@
    "statement": "Codex runs make this repo's .git writable (--add-dir <repo>/.git), so Codex commits and pushes itself; this turns off Codex's read-only protection of .git for this repo (amends D-018). Nobody drives: development/codex_build.py starts the runs one after another. After each run it stops if .git/hooks, security-relevant git config or the launcher changed, or if check fails. It pushes a codex/ branch and opens its PR only if the run could not, and never touches main. Each ExecPlan's branch starts from the previous one, so building never waits for a merge."
   },
   {
+   "id": "EV-ep00-graph-check",
+   "kind": "Evidence",
+   "title": "EP-00 graph validation",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 tools/sef_graph.py check",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378",
+    ".github/workflows/check.yml": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
+   },
+   "ran_at": "2026-12-05T05:23:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep00-secrets",
+   "kind": "Evidence",
+   "title": "EP-00 pre-push history secret scan",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "gitleaks git --no-banner --redact .",
+   "exit": 0,
+   "subjects": {
+    ".github/workflows/check.yml": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
+   },
+   "ran_at": "2026-12-05T05:23:42+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep00-unit-tests",
+   "kind": "Evidence",
+   "title": "EP-00 graph and acceptance guard tests",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
+   },
+   "ran_at": "2026-12-05T05:23:38+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-graph-check",
    "kind": "Evidence",
    "title": "Graph and generated views match the authored records",
@@ -1217,7 +1272,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "1f3c6783ea1d987367378c02ecdf54ace6f91bed0c8b36ba922336e78094acf4"
+   "sha256": "5848c2928a2d4278bf4a2d36201536c126e3a5313e0a20f94f136c85d4de92af"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1325,7 +1380,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "7fa7bc29b0ae7c3b5bc5eb17e169563b7961d6cbba45fcab10b67d31a2605474"
+   "sha256": "d3713eaa4b35b162eb62a11faea00668ae0a4b3fede9a39f48029c114f6594a6"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1343,7 +1398,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "620ea58c557c7a756c1241ec749c050363d0608e24012cfe45c1c7330acca61a"
+   "sha256": "d58f612ac140b7fa1c7f147f2d55ab5ed61d91afec2fe75b1b5f2ed60b2b1cc0"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -14604,6 +14659,118 @@
    "type": "supersedes",
    "status": "proposed",
    "origin": "extracted"
+  },
+  {
+   "s": "EV-ep00-graph-check",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-graph-check",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-graph-check",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-graph-check",
+   "t": "C-compiler",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-secrets",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-secrets",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-secrets",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-secrets",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "C-compiler",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "C-query",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep00-unit-tests",
+   "t": "C-records",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
   },
   {
    "s": "EV-graph-check",
