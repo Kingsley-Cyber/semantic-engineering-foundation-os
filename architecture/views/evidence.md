@@ -30,7 +30,9 @@ verified: false
 | EV-ep02-evidence-replay | python3 -m unittest tools.test_evidence_replay | 0 | fresh | C-evidence | 2026-12-05T08:53:14+00:00 |
 | EV-ep02-hooks | env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel_hooks tools.test_kernel tools.test_kernel_capture tools.test_evidence_replay | 0 | STALE: tools/sef_graph.py | C-kernel, C-evidence | 2026-12-05T08:52:38+00:00 |
 | EV-ep02-host-observations | python3 tools/check_kernel_host_evidence.py | 0 | fresh | C-kernel | 2026-12-05T08:56:03+00:00 |
+| EV-ep02-kernel | env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay | 0 | fresh | C-kernel, C-evidence | 2026-12-05T08:58:10+00:00 |
 | EV-ep02-recovery | env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 python -m unittest tools.test_kernel | 0 | STALE: kernel/sef.py | C-kernel | 2026-12-05T08:42:15+00:00 |
+| EV-ep02-regression | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability | 0 | fresh | C-kernel, C-compiler, C-evidence | 2026-12-05T08:58:43+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | STALE: tools/sef_graph.py | K-graph, C-compiler, C-docs, A14 | 2026-12-05T08:26:32+00:00 |
 | EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
 | EV-harness-install | python3 -m unittest tools.test_install tools.test_install_recovery | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:45+00:00 |
@@ -49,7 +51,7 @@ verified: false
 | C-adapters | Extraction adapters | implemented | yes | yes | no | no | no | no |
 | C-baseline | Baseline and distribution | authored | yes | no | no | no | no | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | integrated | yes | yes | yes | no | no | no |
+| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | no | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |

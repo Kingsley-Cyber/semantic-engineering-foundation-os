@@ -24,6 +24,16 @@ jobs:
       - run: python scripts/validate_okf.py prompts
       - run: python scripts/validate_okf.py architecture
 
+  kernel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
+
   owner-acceptance:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

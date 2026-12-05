@@ -9,7 +9,7 @@ blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
   - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
-  - uv run --python 3.11 python -m unittest tools.test_kernel
+  - uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
@@ -76,8 +76,11 @@ A missing implementation or unexecuted test is not an owner step.
 ## Outcomes & Retrospective
 
 
-No P2 runtime behavior is implemented or verified by this plan's creation.
-Record observed outcomes here as each slice passes. Preserve platform limits and any owner-only acceptance gaps.
+The continuity CLI and host adapters are implemented. The original 47 tests and 17 kernel checks pass.
+Codex live Stop, compaction and fresh-session recovery pass. Claude live model acceptance remains open under OS-3.
+Both OKF bundles pass. The private branch awaits delivery CI; EP-03 remains draft until the handoff.
+Earlier slice evidence remains historical when later implementation changes invalidate its subjects.
+The final kernel and regression records cover the delivered implementation. Windows remains untested.
 
 ## Context and Orientation
 
@@ -314,3 +317,7 @@ Exact Codex launch: `CODEX_HOME=/tmp/sef-ep02/live/codex/config codex exec -C /t
 Interactive compaction used the same isolation with `codex --no-alt-screen`, followed by `/compact`.
 The automation trust flag applies only to these inspected hooks. The workspace sandbox remained enabled.
 Claude launches and recovery commands are recorded under OS-3 in OWNER_STEPS.md.
+
+Final local validation: `EV-ep02-regression` records 47 passing original tests and 287 hashed subjects.
+`EV-ep02-kernel` records seventeen passing kernel/replay tests. Both OKF bundles and gitleaks pass.
+The local model supplied review leads; targeted inspection found no new contract gap. It is not independent execution proof.

@@ -8,8 +8,8 @@ D-026 queues genuine owner-only actions without waiving the in-repo work or proo
 Original tests are immutable. No live home, Git configuration, hook, or launcher may change.
 
 Baseline: original tests pass; graph check reports zero errors, warnings and stale generated files.
-One historical evidence record remains stale. The owner-acceptance CI flag is inherited.
-Host interfaces: Codex 0.157.1 and Claude Code 2.1.310; documented hook parity remains unproven at runtime.
+Historical evidence remains stale when superseded subjects changed. The owner-acceptance CI flag is inherited.
+Host interfaces: Codex 0.157.1 recovery scenarios pass; Claude Code 2.1.310 needs isolated login for model acceptance.
 Python 3.11.15 works with `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache`.
 D-019 replay now runs explicitly registered unittest evidence and fails on changed exits.
 
@@ -128,7 +128,7 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 - Local-model coverage check of S7 against the package: 80 leads; confirmed ones fixed; false ones
   (files not in its input) dropped. Adversarial pass (S7 §25) in `architecture/13-open-items-and-adversarial.md`.
 
-## Not done / unverified
+## Historical planning gaps (superseded by current phase evidence)
 
 - Every design in `PLAN.md` §5 and `architecture/` is a proposal. Only the graph prototype is built and tested,
   on macOS only. Hooks, intake, baseline and CLI are not built.
@@ -148,8 +148,8 @@ in `sources/`.
 
 ## Next action
 
-The next bounded run executes `development/execplans/EP-02-kernel-v0.md`.
-Create `codex/EP-02` from current HEAD and follow its first unchecked Progress item.
+The active run delivers `development/execplans/EP-02-kernel-v0.md` on the existing `codex/EP-02` branch.
+After CI, activate the drafted EP-03 and leave execution to the next bounded launcher run.
 The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
 OS-2 remains open for live P1 acceptance; it does not block the build.
 
