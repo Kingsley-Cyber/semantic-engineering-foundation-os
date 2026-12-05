@@ -1,5 +1,15 @@
 # Session state
 
+EP-06 is active on `codex/EP-06`, created from f69bf1e.
+The baseline passes: 48 prototype tests, 22 kernel checks, five graph checks, both OKF bundles and secret scanning.
+The missing path is `sef change propose`; existing graph impact and OpenSpec layout remain authoritative.
+D-035 and development/evidence/ep06/intent-gap.md record the admitted contract.
+GPU startup failed twice plus an alternate model; no extraction output exists.
+Next action: implement the public proposal adapter, then execute A9/A10 on an authored scratch project.
+All earlier owner outcomes remain open. Do not run a new language evaluation or start another launcher.
+
+## Earlier session record
+
 EP-05 is done. EP-06 is the sole active plan for the next bounded run.
 Remain on `codex/EP-05` for this handoff; the next run creates `codex/EP-06` from current HEAD.
 Do not execute P6 or start another launcher during this EP-05 run.

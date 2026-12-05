@@ -9,12 +9,12 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "65ff4c6b469037b8b8629bf4dea297fa7a749e7864460323cfb2a063ea93320f",
+   "development/DECISIONS.md": "030db1d939ab1b9d653817b0c712d558b8de90af3e1d2f6a71609ff0bcc01a2c",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2069,
+   "nodes": 2070,
    "edges": 9722
   }
  },
@@ -4935,8 +4935,12 @@
     "development/evidence/ep05/intent-gap.md": "3b2c44d09439cc6f19534243cc3b5ebdc915804499e7306533761f0eb0188812"
    },
    "ran_at": "2026-12-05T23:00:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/SESSION_STATE.md",
+    "development/execplans/EP-06-complete-cycle.md",
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -7667,8 +7671,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T22:56:18+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -8083,8 +8089,10 @@
     "development/evidence/ep05/ci-a11-owner-failure.log": "8726e967d9b535a928e5a9b55df66ca13064a010022c463443ef199f6b27015c"
    },
    "ran_at": "2026-12-05T23:00:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -8478,8 +8486,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T22:54:12+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10316,7 +10326,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "65ff4c6b469037b8b8629bf4dea297fa7a749e7864460323cfb2a063ea93320f"
+   "sha256": "030db1d939ab1b9d653817b0c712d558b8de90af3e1d2f6a71609ff0bcc01a2c"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -10352,7 +10362,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "8226a830e3aae6e961c46e8bdffc0cac5b9f83781653cb1d47a6d2b80b92ddfd"
+   "sha256": "f48e5099d2adcfa190823dd0ab5856aedd00a759088c7958c7b3d99b43f9904e"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -10940,6 +10950,15 @@
    "sha256": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6"
   },
   {
+   "id": "F:development/evidence/ep06/intent-gap.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/intent-gap.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/intent-gap.md",
+   "sha256": "b29e20cc70b9718829564019e34ceabc9545049900f70c26ab2308085dbca25b"
+  },
+  {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
    "kind": "Doc",
    "title": "development/execplans/EP-00-prove-the-loop.md",
@@ -11000,7 +11019,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "c48001ba5bbb1faae658681a4fdba94b7b59b6a3207371269fa7bb9f113e9a7e"
+   "sha256": "169808643db0dafc124d45b5692686137cbd67b623a50f9062db0b1cd275524a"
   },
   {
    "id": "F:development/harness-inventory.json",

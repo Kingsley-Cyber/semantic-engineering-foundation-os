@@ -1,0 +1,10 @@
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.0MiB)
+ Downloaded pydantic-core
+ Downloaded pygments
+Installed 21 packages in 31ms
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 40.303s
+
+OK

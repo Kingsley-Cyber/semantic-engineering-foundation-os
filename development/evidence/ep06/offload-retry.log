@@ -1,0 +1,1 @@
+[offload] ERROR: HTTP 500 from /v1/chat/completions: {"src":"llama-swap","error":{"message":"unspecific error: upstream command exited prematurely","type":"server_error","param":null,"code":"internal_error"}}

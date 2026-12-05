@@ -15,7 +15,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-06 from current HEAD and inspect the existing change boundary and A9/A10 contract"
+next_action: "Implement and verify the missing public OpenSpec proposal adapter"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
@@ -32,7 +32,7 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
-- [ ] Read current state, inspect the existing change path, and record the acceptance contract and baseline.
+- [x] 2026-12-05T23:04:54Z: Read the contract, traced public commands and recorded the passing baseline in evidence/ep06/intent-gap.md.
 - [ ] Implement only missing OpenSpec plus public SEF impact/proposal integration.
 - [ ] Execute the complete cycle and mid-slice change; preserve actual source and recovery receipts.
 - [ ] Run gates, record evidence, deliver one PR and prepare the P7 ExecPlan.
@@ -49,6 +49,7 @@ No live project adoption or language recovery evaluation is authorized by this s
 D-019 selects OpenSpec changes plus SEF impact analysis. Preserve that boundary rather than creating another task authority.
 D-026 queues owner review without converting missing execution into a successful observation.
 Record implementation judgments as assistant decisions. Never create an accepted row.
+D-035 admits one proposal adapter. Interpretation fields remain explicitly proposed; reconciliation stays in the mapped plan.
 
 ## Outcomes & Retrospective
 
