@@ -22,11 +22,11 @@ file yourself. Mark a row `done` only when the owner's result is on disk or in t
 ## P5 A11 runtime recovery
 
 OS-9 records an environment repair, not owner acceptance of missing A11 results.
-EP-05 remains blocked until comparable fresh planning executions complete.
+The supervising assistant completed all four executions; EP-05 reviewed the preserved receipts under D-034.
 
 | # | Phase | Step | Commands | Verify | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-9 | P5 | Run the frozen A11 comparison from a permitted host. Local model startup fails with HTTP 500; nested Codex initialization fails with Operation not permitted. | Follow the P5 procedure below from a normal terminal. | All task/mode runs produce answers and usage/tool receipts; apply a11-criteria.json without supplying it to planners. | Remove only the new scratch evaluation output after preserving receipts. Leave live repositories and host configuration unchanged. | open; EP-05 execution blocker |
+| OS-9 | P5 | Run the frozen A11 comparison from a permitted host. Local model startup fails with HTTP 500; nested Codex initialization fails with Operation not permitted. | Follow the P5 procedure below from a normal terminal. | All task/mode runs produce answers and usage/tool receipts; apply a11-criteria.json without supplying it to planners. | Remove only the new scratch evaluation output after preserving receipts. Leave live repositories and host configuration unchanged. | done by the supervising assistant from a normal shell, not by the owner: 4 of 4 runs answered; receipts preserved in `development/evidence/ep05/a11-retry/`; builder review in `a11-review.md` keeps graph optional |
 
 The captured URCP project is `/tmp/sef-ep05/public-urcp`. Its source hashes are in `development/evidence/ep05/a11-snapshot.json`.
 The attempted task and exact initialization failure are preserved beside that manifest.
@@ -43,7 +43,8 @@ If the captured project is gone, recapture and check every source hash before re
 After execution, inspect actual tool events and count unique source files read, including context excerpts.
 Compare provider token usage and apply every frozen criterion to both tasks. Keep builder review labelled as builder review.
 Mark the graph's A11 value unproven if the runtime fails or the receipts cannot establish comparable reads and correctness.
-The runner completing does not itself prove A11. Reopen EP-05 only after the runtime can execute the frozen tasks.
+The runner completing does not itself prove A11. The recorded builder review establishes no graph-assisted benefit.
+The retry directory above already exists. Preserve it; this procedure records the completed recovery, not a required rerun.
 
 ## P2 isolated Claude acceptance procedure
 

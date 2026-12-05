@@ -1,5 +1,18 @@
 # Session state
 
+EP-05's frozen A11 comparison is reviewed. Its delivery and current CI verification are next.
+Branch: `codex/EP-05`; draft PR #6 remains the delivery boundary.
+All four answers meet the content criteria under builder review. Neither graph-enabled run used graph commands.
+Graph benefit remains unproven; graph use stays optional under D-034 and PLAN A11.
+All 13 retry artifacts match their scratch originals; all 161 scratch source hashes match the frozen snapshot.
+Read counts and provider tokens are reproducible with development/evidence/ep05/audit_a11.py.
+No original test, runner, criterion, prompt, live repository or protected host configuration changed.
+EV-ep05-review-final-gates passes all 48 prototype and 27 kernel/baseline/graph checks.
+Next: push and inspect CI, then mark EP-05 done and activate EP-06 for its next run.
+EP-06 remains draft until delivery. Earlier owner outcomes remain open.
+
+## Earlier session record
+
 EP-05 is blocked on A11 runtime startup. Its implementation and evidence are delivered in draft PR #6.
 PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
 Branch: `codex/EP-05`. Do not start P6 or another launcher while this acceptance remains unproven.

@@ -2,7 +2,7 @@
 id: EP-05
 phase: P5
 objective: "Build and measure Graph v0 on a real Python repository, using one selected code-graph provider"
-state: blocked
+state: active
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-bounded-graph-context, REQ-evidence-verified-completion, REQ-minimal-justified-tooling]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Restore a permitted fresh planner and run the frozen A11 comparison; keep P6 draft"
+next_action: "Verify and deliver the A11 review, then mark EP-05 done and activate EP-06 for its next run"
 x-documents: [C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context]
 ---
 
@@ -34,7 +34,8 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 - [x] 2026-12-05T22:16:15+00:00: Read primary S5 research, survey reuse options and map current production paths.
 - [x] 2026-12-05T22:16:15+00:00: Compare graft and CRG on captured URCP; select CRG 2.4.0 under D-031.
 - [x] 2026-12-05T22:29:13+00:00: Public SQLite index, pinned CRG adapter, provenance, freshness and bounded context pass five public tests.
-- [ ] Finish A11 after runtime recovery. Real URCP impact, contrast, bounded context, freshness and reproducibility pass.
+- [x] 2026-12-05T22:53:27.583681+00:00: Preserve all four A11 runs and review every criterion and read/token receipt. Graph stays optional under D-034.
+- [ ] Deliver the reviewed comparison, inspect current CI, and activate EP-06 for its next bounded run.
 - [x] 2026-12-05T22:34:55+00:00: All local gates pass: 48 prototype, 22 kernel, five graph tests, both OKF bundles and secret scan.
 - [x] 2026-12-05T22:36:59+00:00: Pushed implementation 8492b00 and opened draft PR #6.
 - [x] 2026-12-05T22:40:13+00:00: cb7de2a passes all implementation CI jobs on push 47577914662 and PR 47577920131.
@@ -48,7 +49,14 @@ The public proof finds four schema importers; its unrelated query excludes every
 The measured context uses 47,327 of 48,560 bytes, including JSON metadata and the terminating newline.
 Local model startup still returns HTTP 500. An alternate ornith model returns the same failure.
 Fresh Codex cannot initialize its in-process app-server client: Operation not permitted.
-The A11 task produced no answer or usage receipt. The other task/mode executions remain unrun.
+The first A11 attempt produced no answer or usage receipt. The supervising assistant later completed all four frozen runs.
+Both graph-enabled planners used plain exploration only. No graph-assisted planning benefit was measured.
+The review and per-command read counts are in a11-review.md and a11-audit.json.
+
+This resume initially combined kernel and graph tests without the graph dependency; five graph tests failed before indexing.
+The failure log is gate-invocation-error.log. The corrected invocation supplies the existing pinned CRG dependency; no tests change.
+EV-ep05-reviewed-gates records a second invocation error: evidence run does not interpret shell operators.
+The final invocation uses an explicit shell for the unchanged suites; both failed attempts remain visible.
 
 EP-04's live adoption and fresh-language recovery remain owner actions, not completed observations.
 URCP's native suite has environment failures recorded under OS-6 and compared without changing assertions.
@@ -57,7 +65,18 @@ Do not spend that evaluation authorization on this graph phase or assume that it
 
 ## Decision Log
 
-D-033 preserves the failed A11 runtime attempts and leaves that acceptance gap open.
+- Decision: the OS-9 runtime blocker is cleared. The supervising assistant ran the frozen A11 runner from a normal
+  shell outside the Codex sandbox on 2026-12-05, after refreshing the index (746 nodes, 4629 edges, `fresh: true`):
+  `uv run --python 3.11 python development/evidence/ep05/run_a11.py --repo /tmp/sef-ep05/public-urcp --budget-bytes
+  48560 --output /tmp/sef-ep05-a11-retry`. All 4 runs exited 0 with an answer: schema plain 57 s, schema graph 56 s,
+  contrast plain 45 s, contrast graph 42 s. Status `AWAITING_CRITERIA_AND_READ_RECEIPT_REVIEW`. The runner, criteria
+  and prompts were not changed. Next: copy the output directory into `development/evidence/ep05/a11-retry/` (it is in
+  `/tmp` and can vanish), count unique source files read from the tool events, compare token usage, apply every
+  frozen criterion, and record the A11 result as builder review. If the graph does not earn its place, it stays
+  optional (PLAN.md A11); that is a valid result, not a failure. Date/Author: 2026-12-05, assistant.
+
+D-034 closes the comparison with the optional fallback; graph benefit remains unproven.
+D-033 preserves the historical failed A11 runtime attempts; successful retry receipts supersede that execution blocker.
 D-031 selects CRG from the same-source comparison. D-032 records the failed GPU startup and direct-reading fallback.
 The admitted index slice and frozen A11 criteria are in development/evidence/ep05/.
 
@@ -70,12 +89,14 @@ Apply D-028 to environment failures and record each judgment. Preserve assertion
 ## Outcomes & Retrospective
 
 CRG powers the public SQLite path. Real URCP schema impact agrees with direct source inspection and graft.
-A11 remains blocked before planning starts. No correctness, token-saving or adoption-value claim is justified.
-Draft PR #6 delivers the implementation and evidence. All local gates and implementation CI pass.
-EV-ep05-implementation-ci compares 380 implementation/proof subjects with tested cb7de2a.
-The owner-acceptance job fails on inherited accepted rows. OS-1 retains review and merging.
-EP-05 stays blocked, with only its A11 execution/comparison gap open. EP-06 remains draft.
-The final checkpoint changes planning/evidence only. Inspect its own CI through PR #6.
+Four fresh A11 answers meet every frozen content criterion according to builder review.
+Both graph-enabled planners chose plain exploration. Graph use stays optional; no graph-assisted savings are established.
+Schema reads are 36 plain versus 31 graph-enabled; contrast reads are 26 versus 13.
+Schema token totals increase from 142,178 to 160,891; contrast totals decrease from 166,448 to 128,101.
+The frozen runner, criteria, prompts and original tests remain unchanged.
+Draft PR #6 already delivers the implementation. This resume delivers the raw retry receipts and builder review.
+Delivered-revision verification and the P6 handoff remain the final steps.
+The separate owner-acceptance job and earlier owner outcomes remain explicit.
 
 ## Context and Orientation
 
@@ -172,7 +193,9 @@ Queue genuine owner-only actions with exact commands and undo under D-026; conti
 Public integration: public-proof.json and verify_public.py. Unified authored/code index: EV-ep05-unified.
 A11 startup failure: a11-attempt.json, its exact prompt, source snapshot and EV-ep05-a11-blocked.
 run_a11.py preserves fresh process outputs and stops on failure; successful outputs still require frozen-criteria review.
-OS-9 identifies the permitted-host retry. EP-06 remains draft until this plan can finish its comparison.
+OS-9 records the completed permitted-host retry. a11-retry/ preserves its unchanged receipts.
+audit_a11.py checks hashes and read/token counts; a11-review.md applies every frozen criterion as builder review.
+EP-06 remains draft until this comparison is delivered and checked.
 
 Create only artifacts that prove this phase: source identities, research notes, bake-off receipts, integration and A11 evidence.
 Keep secrets and unrelated private source data outside Git history. Do not edit generated graph files by hand.

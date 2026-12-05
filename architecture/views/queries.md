@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 92 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 95 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -145,12 +145,12 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 92 nodes are a
     [2] EV-ep04-implementation-ci — python3 -c 'import json,pathlib,subprocess
 base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-implementation-ci --validates--> C-adapters
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
+    [2] EV-ep05-a11-review — Frozen A11 receipts audited; builder review retains optional graph status [Evidence, recorded]   via EV-ep05-a11-review --validates--> C-query
     [2] EV-ep05-bakeoff — python3 development/evidence/ep05/verify_bakeoff.py [Evidence, recorded]   via EV-ep05-bakeoff --validates--> C-adapters
     [2] EV-ep05-graph-cli — /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli [Evidence, recorded]   via EV-ep05-graph-cli --validates--> C-query
     [2] EV-ep05-implementation-ci — Recorded CI implementation jobs and current source equality [Evidence, recorded]   via EV-ep05-implementation-ci --validates--> C-compiler
     [2] EV-ep05-prototype — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep05-prototype --validates--> C-compiler
-    [2] EV-ep05-public — /tmp/sef-ep05/crg-env/bin/python development/evidence/ep05/verify_public.py --ou [Evidence, recorded]   via EV-ep05-public --validates--> C-query
-… 63 more lines (run the command for all)
+… 66 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -227,8 +227,8 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 `python3 tools/sef_graph.py ladder C-compiler`
 
 ```text
-C-compiler ladder level: compatible
-  authored=Y implemented=Y integrated=Y verified=Y compatible=Y accepted=n
+C-compiler ladder level: integrated
+  authored=Y implemented=Y integrated=Y verified=n compatible=n accepted=n
   EV-ep00-ci: exit=0 STALE  cmd: python3 -c 'import json, subprocess
 run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True))
 print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]}))
@@ -242,8 +242,8 @@ assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
   EV-ep02-regression: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
   EV-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
   EV-ep04-prototype-final: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep05-prototype: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep05-unified: exit=0 fresh  cmd: /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys
+  EV-ep05-prototype: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep05-unified: exit=0 STALE  cmd: /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys
 base=[sys.executable,"sef"]
 def run(*args):
  p=subprocess.run(base+list(args),capture_output=True,text=True);p.check_returncode();return json.loads(p.stdout)
@@ -257,7 +257,7 @@ assert any(e["type"]=="implements" and e["t"]=="C-query" for e in links["relatio
 assert all(e["source"] and e["source_hash"] for e in links["relationships"])
 print(json.dumps({"index":built,"views":view["views"],"query_component":node["node"]["id"],"public_adapter_implements_query":True}))
 '
-  EV-ep05-implementation-ci: exit=0 fresh  cmd: python3 -c 'import json,subprocess
+  EV-ep05-implementation-ci: exit=0 STALE  cmd: python3 -c 'import json,subprocess
 from pathlib import Path
 here=Path("development/evidence/ep05")
 expected={"check (3.9)","check (3.11)","kernel","graph"}
@@ -309,10 +309,10 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 15  e.g. EV-ep01-owner-acceptance
+failing evidence: 16  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 43  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 51  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

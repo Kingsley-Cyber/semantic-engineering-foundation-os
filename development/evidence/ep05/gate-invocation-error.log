@@ -1,0 +1,60 @@
+......................FFFFF
+======================================================================
+FAIL: test_ambiguity_new_files_and_unresolved_references (tools.test_graph_cli.GraphCLI.test_ambiguity_new_files_and_unresolved_references)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 27, in setUp
+    self.cli("index")
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 39, in cli
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : sef: Indexing requires code-review-graph==2.4.0 and PyYAML; see kernel/README.md
+
+
+======================================================================
+FAIL: test_consumers_contrast_provenance_and_aliases (tools.test_graph_cli.GraphCLI.test_consumers_contrast_provenance_and_aliases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 27, in setUp
+    self.cli("index")
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 39, in cli
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : sef: Indexing requires code-review-graph==2.4.0 and PyYAML; see kernel/README.md
+
+
+======================================================================
+FAIL: test_context_exact_budget_required_sources_and_omissions (tools.test_graph_cli.GraphCLI.test_context_exact_budget_required_sources_and_omissions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 27, in setUp
+    self.cli("index")
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 39, in cli
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : sef: Indexing requires code-review-graph==2.4.0 and PyYAML; see kernel/README.md
+
+
+======================================================================
+FAIL: test_rebuild_reproduces_rows_and_missing_authority_fails (tools.test_graph_cli.GraphCLI.test_rebuild_reproduces_rows_and_missing_authority_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 27, in setUp
+    self.cli("index")
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 39, in cli
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : sef: Indexing requires code-review-graph==2.4.0 and PyYAML; see kernel/README.md
+
+
+======================================================================
+FAIL: test_stale_support_and_atomic_failed_rebuild (tools.test_graph_cli.GraphCLI.test_stale_support_and_atomic_failed_rebuild)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 27, in setUp
+    self.cli("index")
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_graph_cli.py", line 39, in cli
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : sef: Indexing requires code-review-graph==2.4.0 and PyYAML; see kernel/README.md
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 39.300s
+
+FAILED (failures=5)

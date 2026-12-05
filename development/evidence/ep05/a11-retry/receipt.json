@@ -1,0 +1,155 @@
+{
+  "status": "AWAITING_CRITERIA_AND_READ_RECEIPT_REVIEW",
+  "at": "2026-12-05T22:45:12.135537+00:00",
+  "criteria_sha256": "27bd2b779082258ae321aafff9ab0d9562352064783c8fedb923555efb2525aa",
+  "source_receipt_sha256": "d812e39ec09e291739eeaaced23a6260da2ff4e85c07ce7c7e8354fa309bbb02",
+  "model": "gpt-6-astra",
+  "budget_bytes": 48560,
+  "runs": [
+    {
+      "task": "schema",
+      "mode": "plain",
+      "argv": [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--ignore-user-config",
+        "-C",
+        "/private/tmp/sef-ep05-a11-retry/schema-plain",
+        "--skip-git-repo-check",
+        "-s",
+        "read-only",
+        "-m",
+        "gpt-6-astra",
+        "--json",
+        "-"
+      ],
+      "exit": 0,
+      "seconds": 56.7282358329976,
+      "usage": [
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 140107,
+            "cached_input_tokens": 112512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2071,
+            "reasoning_output_tokens": 70
+          }
+        }
+      ],
+      "answer_present": true,
+      "events_sha256": "4b570a1cd723daed8da76650bb2d17637ee110985c43620da4444063fc9218b0",
+      "stderr": ""
+    },
+    {
+      "task": "schema",
+      "mode": "graph",
+      "argv": [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--ignore-user-config",
+        "-C",
+        "/private/tmp/sef-ep05-a11-retry/schema-graph",
+        "--skip-git-repo-check",
+        "-s",
+        "read-only",
+        "-m",
+        "gpt-6-astra",
+        "--json",
+        "-"
+      ],
+      "exit": 0,
+      "seconds": 55.669347416987875,
+      "usage": [
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 158755,
+            "cached_input_tokens": 123136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2136,
+            "reasoning_output_tokens": 93
+          }
+        }
+      ],
+      "answer_present": true,
+      "events_sha256": "003f1a46f5a14aa30300066095cdcacfa313a9b6eecf722312947950ed69ea8b",
+      "stderr": ""
+    },
+    {
+      "task": "contrast",
+      "mode": "plain",
+      "argv": [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--ignore-user-config",
+        "-C",
+        "/private/tmp/sef-ep05-a11-retry/contrast-plain",
+        "--skip-git-repo-check",
+        "-s",
+        "read-only",
+        "-m",
+        "gpt-6-astra",
+        "--json",
+        "-"
+      ],
+      "exit": 0,
+      "seconds": 44.5212232079939,
+      "usage": [
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 164968,
+            "cached_input_tokens": 145152,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1480,
+            "reasoning_output_tokens": 64
+          }
+        }
+      ],
+      "answer_present": true,
+      "events_sha256": "d9fd9f396891ec0946c0bb25cdba6a9b7e95f62ddf13d3366527d4fbc6eab1a2",
+      "stderr": ""
+    },
+    {
+      "task": "contrast",
+      "mode": "graph",
+      "argv": [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--ignore-user-config",
+        "-C",
+        "/private/tmp/sef-ep05-a11-retry/contrast-graph",
+        "--skip-git-repo-check",
+        "-s",
+        "read-only",
+        "-m",
+        "gpt-6-astra",
+        "--json",
+        "-"
+      ],
+      "exit": 0,
+      "seconds": 41.52405787500902,
+      "usage": [
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 126900,
+            "cached_input_tokens": 112640,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1201,
+            "reasoning_output_tokens": 103
+          }
+        }
+      ],
+      "answer_present": true,
+      "events_sha256": "0b0816fbbe9da8dd3a0b6f6f0edfb86b34441ceaa49bdf8a8a2b4a34ee2958b1",
+      "stderr": ""
+    }
+  ],
+  "review": "Pending. Audit command receipts for actual source reads and apply the frozen criteria to final answers."
+}
