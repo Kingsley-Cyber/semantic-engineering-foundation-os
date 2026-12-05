@@ -32,6 +32,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-05T23:37:49.421787+00:00: ca43688 passes all implementation jobs on push 47583260259 and PR 47583265319. Inherited owner-acceptance failure remains separate.
+
 - [x] 2026-12-05T23:35:15.278110+00:00: EV-ep06-recovery-archive proves archive integrity only. Original tests and frozen inputs retain their bytes; all local gates pass.
 
 - [x] 2026-12-05T23:04:54Z: Read the contract, traced public commands and recorded the passing baseline in evidence/ep06/intent-gap.md.

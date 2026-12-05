@@ -15,7 +15,9 @@ All local suites pass: 48 prototype, 22 kernel and seven graph/proposal checks. 
 Dependency tests use the authorized /tmp/sef-ep06/uv cache after the default cache was denied.
 
 EV-ep06-recovery-archive records archive integrity only; recovery-integrity.json records unchanged original tests and frozen inputs.
-The review checkpoint updates draft PR #7. Its CI results remain available in that PR; no A9 success is claimed.
+Review commit ca43688 passes every implementation job on push 47583260259 and PR 47583265319.
+The separate owner-acceptance job fails on inherited accepted decisions; no new accepted row was written.
+This handoff changes planning state only; its own CI remains visible in draft PR #7. No A9 success is claimed.
 
 ## Open contract gap and next action
 
