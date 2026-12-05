@@ -1,0 +1,14 @@
+schema: spec-driven
+rules:
+  proposal:
+    - Preserve the complete owner objective and cite its authority.
+    - Before implementation, record affected requirements, consumers, contracts, evidence and compatibility in the design.
+  design:
+    - Classify consequences as necessary, optional, speculative or unnecessary; justify admitted work against the objective.
+  tasks:
+    - Link each task to its requirement, actual verifier and evidence destination.
+    - Never alter existing tests or evaluation code without explicit owner instructions.
+operations:
+  apply:
+    guidance:
+      - Preserve authorized work unaffected by this change; reconcile affected work before continuing.

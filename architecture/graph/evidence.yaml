@@ -2609,3 +2609,133 @@ evidence:
   subjects:
     development/evidence/ep03/intent-gap.md: 7f6847f9831dfc95d5c3ae466595f307228ddf6ca8bda527e9b33b44070b9e21
   output_tail: 'OK: development/evidence/ep03/intent-gap.md'
+- id: EV-ep03-kernel-regression
+  title: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --w
+  validates:
+  - C-baseline
+  - C-kernel
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks
+  exit: 1
+  kind: compatibility
+  ran_at: '2026-12-05T09:19:33+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/README.md: ef34ccd8e2131383ade3524cb68c790ea1e574cc283da51218c224d4649a2548
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    kernel/hooks/graft/graft-hooks.cjs: b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538
+    kernel/hooks/graft-statusline.cjs: 16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a
+    kernel/hooks/laban-notation-trigger.sh: 3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c
+    kernel/hooks/pre_tool_guard.py: aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851
+    kernel/hooks/session_start.py: 7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a
+    kernel/hooks/stop_gate.py: 1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    baseline/BASELINE_VERSION: 59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03
+    baseline/README.md: 5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528
+    baseline/copier.yml: ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115
+    baseline/render.py: 3686232ca2526dfe0830d05139bfa4c8be5bd992cd13e14b04ef1ecc8609edd8
+    baseline/template/AGENTS.md.jinja: 9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db
+    baseline/template/ARCHITECTURE.md: 1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603
+    baseline/template/CLAUDE.md: 336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49
+    baseline/template/GOALS.md: f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d
+    baseline/template/README.md.jinja: e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5
+    baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}: b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3
+    baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}: 4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a
+    baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}: 5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124
+    baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}: 52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba
+    baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md: e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45
+    baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md: cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52
+    baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}: 8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20
+    baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md: 556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27
+    baseline/template/foundation.toml.jinja: c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md: 3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml: 73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md: 2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md: 9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md: 10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md: e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md: 73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md: 8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854
+    baseline/template/{{ _copier_conf.answers_file }}.jinja: 4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7
+    baseline/template/{{ state_path }}.jinja: 46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+  output_tail: "======================================================================\nFAIL: test_trivial_explanation_and_stale_nudge\
+    \ (tools.test_kernel_hooks.HookTests.test_trivial_explanation_and_stale_nudge)\n----------------------------------------------------------------------\n\
+    Traceback (most recent call last):\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/tools/test_kernel_hooks.py\"\
+    , line 60, in test_trivial_explanation_and_stale_nudge\n    self.assertIn(\"state is behind 3\", self.event(\"UserPromptSubmit\"\
+    )[\"hookSpecificOutput\"][\"additionalContext\"])\nAssertionError: 'state is behind 3' not found in 'SEF: state is behind\
+    \ 18 changed files; update development/SESSION_STATE.md.'\n\n----------------------------------------------------------------------\n\
+    Ran 16 tests in 29.305s\n\nFAILED (failures=2)"
+- id: EV-ep03-baseline-contract
+  title: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --w
+  validates:
+  - C-baseline
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_baseline
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T09:19:57+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    tools/test_baseline.py: 6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b
+    kernel/README.md: ef34ccd8e2131383ade3524cb68c790ea1e574cc283da51218c224d4649a2548
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    kernel/hooks/graft/graft-hooks.cjs: b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538
+    kernel/hooks/graft-statusline.cjs: 16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a
+    kernel/hooks/laban-notation-trigger.sh: 3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c
+    kernel/hooks/pre_tool_guard.py: aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851
+    kernel/hooks/session_start.py: 7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a
+    kernel/hooks/stop_gate.py: 1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    baseline/BASELINE_VERSION: 59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03
+    baseline/README.md: 5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528
+    baseline/copier.yml: ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115
+    baseline/render.py: 3686232ca2526dfe0830d05139bfa4c8be5bd992cd13e14b04ef1ecc8609edd8
+    baseline/template/AGENTS.md.jinja: 9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db
+    baseline/template/ARCHITECTURE.md: 1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603
+    baseline/template/CLAUDE.md: 336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49
+    baseline/template/GOALS.md: f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d
+    baseline/template/README.md.jinja: e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5
+    baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}: b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3
+    baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}: 4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a
+    baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}: 5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124
+    baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}: 52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba
+    baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md: e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45
+    baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md: cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52
+    baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}: 8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20
+    baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md: 556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27
+    baseline/template/foundation.toml.jinja: c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md: 3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml: 73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md: 2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md: 9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md: 10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md: e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md: 73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md: 8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854
+    baseline/template/{{ _copier_conf.answers_file }}.jinja: 4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7
+    baseline/template/{{ state_path }}.jinja: 46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709
+    skills/repository-bootstrap/SKILL.md: 8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76
+    skills/session-recovery/SKILL.md: 67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460
+    skills/architecture-planning/SKILL.md: 11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8
+    skills/implementation/SKILL.md: 57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c
+    skills/verification/SKILL.md: 69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9
+    skills/architecture-review/SKILL.md: 67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8
+    skills/compatibility-review/SKILL.md: e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f
+    skills/baseline-upgrade/SKILL.md: e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05
+    skills/knowledge-integration/SKILL.md: 9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1
+  output_tail: '.....
+
+    ----------------------------------------------------------------------
+
+    Ran 5 tests in 8.029s
+
+
+    OK'

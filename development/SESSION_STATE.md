@@ -1,11 +1,21 @@
 # Session state
 
-EP-03 is active on `codex/EP-03`, created from 811d4a5, 2026-12-05.
-Contract inspection passed. Next: implement the Copier baseline through the existing `sef init` entrypoint.
-Baseline checks passed: 48 original tests, 16 kernel tests, both OKF bundles, graph check and gitleaks.
-Copier 9.19.1 and OpenSpec 2.3.0 ran in isolated scratch environments.
+EP-03 is blocked on `codex/EP-03`, created from 811d4a5, 2026-12-05.
+Do not start EP-04 or another launcher. Resolve the test contract before resuming implementation.
+The user's current immutable-test rule requires stopping when original tests conflict with the requested behavior.
+Full default initialization maps traceability; an original capture test appends the same key and creates invalid TOML.
+No existing test changed. Reordering manifest tables to hide this conflict is explicitly rejected.
+The hook stale-nudge test also finds a real defect: new state is written before later generated files.
+Fix that ordering after the contract conflict is resolved; preserve existing owner state bytes.
+
+The draft baseline runs Copier 9.19.1 and passes five new public contract tests.
+A real scratch project passed `sef check` and `sef resume`; this does not establish complete P3 acceptance.
+The initial 48 original checks and 16 kernel checks passed before implementation.
+After implementation, the kernel suite fails the two cases above; see EV-ep03-kernel-regression.
+OpenSpec 2.3.0 initialization ran in scratch storage; its complete change workflow remains unproven.
+P3 real-host initialization and fresh explanations have not run.
 The current gap report is `development/evidence/ep03/intent-gap.md`.
-OS-1, OS-2 and OS-3 remain open. No live homes or existing tests changed.
+OS-1, OS-2 and OS-3 remain open. No live homes, protected launcher or existing tests changed.
 
 ## Current delivery
 

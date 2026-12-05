@@ -2,7 +2,7 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: active
+state: blocked
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-03 from current HEAD, inspect baseline contracts and pin validated Copier/OpenSpec interfaces"
+next_action: "Resolve the original-test conflict with default baseline initialization; preserve tests and failing implementation evidence"
 x-documents: [C-baseline, K-foundation, K-session-state]
 ---
 
@@ -30,13 +30,26 @@ The product's domain intelligence stays separate from its development harness.
 
 ## Progress
 
-- [x] 2026-12-05T09:15:00Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
+- [x] 2026-12-05T09:11:18Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
 - [ ] Build baseline v1.0.0 and its Copier entry path; initialize a real scratch project and run `sef check`.
 - [ ] Add necessary governance templates and universal Agent Skills; verify mappings, optional modules and preservation on repeat initialization.
 - [ ] Exercise both hosts with the requested initialization prompt and fresh-session explanation; preserve actual evidence and genuine access boundaries.
 - [ ] Refresh evidence, retain existing CI checks, deliver one PR, queue owner steps and activate EP-04.
 
 ## Surprises & Discoveries
+
+2026-12-05: Five new public baseline tests pass. The original kernel suite fails two tests after default initialization changed.
+`test_missing_sections_and_false_verified_rows_fail` appends a traceability key to the manifest's roles table.
+The complete default baseline already maps traceability. The append creates invalid duplicate-key TOML before traceability assertions run.
+The old test assumes EP-02's minimal initializer. No test or assertion was changed.
+Changing TOML table order merely to redirect that appended key would conceal the conflict; that shortcut is rejected.
+`test_trivial_explanation_and_stale_nudge` also fails: generated files written after state make initialization appear stale.
+That second failure is an implementation defect. Write new state after installing generated content when work resumes.
+The user's current test-integrity instruction requires stopping at the first specification/test conflict.
+It overrides D-024's narrower permission for tests authored during an ExecPlan.
+
+The local GPU extracted the plan and drafted skill procedures. Final wrappers discard unsupported paths and domain-specific assumptions.
+Its first language-contract extraction exceeded its output limit; a shorter extraction completed and decisive source passages were checked.
 
 EP-02 supplies root `sef`, deterministic mechanics in `kernel/sef.py`, and isolated host registration through `sef hooks`.
 Its minimal `init` preserves existing state and does not implement Copier.
@@ -56,8 +69,12 @@ No unrequested limit, tool version or acceptance threshold is presumed here. Rec
 
 ## Outcomes & Retrospective
 
-No P3 runtime implementation is claimed by this plan's creation.
-Record working paths, real initialized outputs, fresh-host explanations and remaining owner observations here.
+EP-03 is blocked and incomplete. The branch preserves a draft implementation and actual failing compatibility evidence.
+Copier generated `/tmp/sef-ep03-project`; `sef check` and `sef resume` succeeded through the public CLI.
+Five new tests pass for full generation, optional modules, preservation, explicit mappings and destination conflicts.
+The original kernel suite fails the duplicate-key conflict and initial state freshness check described above.
+Both-host P3 acceptance, completed OpenSpec change exercise and delivered-revision success remain unproven.
+EP-04 is not activated because the in-repo compatibility contract remains unmet.
 
 ## Context and Orientation
 

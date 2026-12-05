@@ -1,0 +1,9 @@
+# Execution plans
+
+Each plan is self-contained and points to its requirement and authority records.
+Record phase, objective, requirements, authority, state, decisions, next_action,
+verification.required and stop_conditions. Keep one active next action explicit.
+Store active plans in active/ and completed plans in completed/ when they are used.
+Read authority, inspect actual state, recover work, check evidence freshness, implement one authorized slice,
+verify its outcome, update durable state and continue until the complete contract is satisfied or blocked.
+OpenSpec owns change proposals and tasks. Link those records rather than duplicating task authority here.
