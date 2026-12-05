@@ -41,7 +41,23 @@ Status: the plan is complete enough to build. Codex builds it through ExecPlans 
   the current ExecPlan may be corrected when its assertion stays at least as strict; record the before, after and
   reason under Surprises & Discoveries. This includes a fixture or expected value that does not match the
   documented behavior. Such a correction needs no new approval: record it and continue. A test or check from an
-  earlier ExecPlan or from `main` changes only with the owner's word (D-024). Stop after two failed attempts at a step.
+  earlier ExecPlan or from `main` changes only as D-028 allows.
+- **Judgment (D-028).** Act like a professional engineer: understand the intent, decide, execute. In this repo the
+  owner has explicitly instructed the following; it replaces the stop-and-ask reply in `~/.codex/AGENTS.md` for these
+  four cases only. Record each call as an `assistant` row in `development/DECISIONS.md` and in the Decision Log,
+  then continue:
+  1. A test from an earlier plan or `main` may get setup, fixture, path or environment-handling changes when every
+     assertion stays unchanged. Record before, after and reason.
+  2. A failure that exists before your change, or comes from this machine (installed tools, missing local data,
+     sandbox limits), is judged by a before-and-after gate on the unchanged suite: same passes, same failures, same
+     reasons. Put its cause into `development/OWNER_STEPS.md`.
+  3. An unclear spec gets the reading that best serves `PLAN.md` and the phase's acceptance. Write the reason down.
+  4. A step that fails twice gets another approach. If that fails too, mark the step blocked, finish the rest, and
+     stop the plan only when its acceptance cannot be met.
+  Hard stops stay: changing, deleting or weakening an assertion or expected value to pass; skipping, xfailing or
+  mocking away a failing test; hiding or faking a tool or environment; hardcoding for test inputs; writing an
+  `accepted` row; writing outside this repo and its scratch folders; pushing to `main`, force-pushing or making
+  anything public; leaking secrets.
 - Use the `gh` CLI for GitHub. Do not use a GitHub connector tool: it needs approval, and build runs answer "never".
 - Write every report, PR description and ExecPlan narrative in the owner's format (D-025): bottom line first;
   ASD-STE100 (sentences of 20 words or fewer, one idea each, active voice); one purpose (to understand or to act);

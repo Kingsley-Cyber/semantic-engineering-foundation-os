@@ -3,7 +3,7 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-04-adopt-continuity.md
-**Revision:** e18a151c698e8a19ddf69982c87aadad9fded6a7; EP-04 artifacts uncommitted
+**Revision:** 379d658c2fdb5c530a41659408d9011d5aeb571c; owner D-028 changes and comparison runner uncommitted
 **Audited at:** 2026-12-05T21:34:44.852606+00:00
 
 ## Intent Contract
@@ -25,7 +25,7 @@ Root `sef` calls `kernel/sef.py:main`.
 Those generated workflows exceed this adoption contract. Reviewed manifests avoid importing competing workflows.
 
 Language has no HEAD. All captured files are untracked; a HEAD-only clone would lose its entire implementation.
-Its state omits the newer D069 owner removal recorded in CHECKLIST and semantic_carrier_deltas.json.
+Its current state already records D069. CHECKLIST and semantic_carrier_deltas.json confirm the owner removal.
 Its recovery contract forbids a fourth fresh-maintainer evaluation without explicit authorization.
 URCP has HEAD b645ea51df71890a073395e09b036bb9094b4454 and local ignore-file changes.
 Its control map owns task routing. The local Beads database is absent; checkpoint has no active task or next action.
@@ -66,11 +66,13 @@ URCP native suite: exit 1; 194 passed and three failed in 90.95 seconds.
 `test_remaining_work_is_in_beads` requires the absent source task database.
 `test_mise_tasks_documented_and_executable` cannot store scratch trust in the sandbox-protected home.
 `test_status_json_reports_provider_states` requires graft UNAVAILABLE, while installed provider discovery reports AVAILABLE.
-The last assertion triggers the owner's test-integrity stop condition before either patch is applied.
+The prior run stopped at that assertion. D-028 now authorizes before/after comparison without changing any assertion.
 `EV-ep04-urcp-baseline` preserves exit 1; adjacent JSON contains the complete result and source identities.
 The native suite changed the scratch checkpoint; the live source still matches every captured identity.
 Both `adoption.py source-check` live-source commands exit 0, recorded through the evidence runner.
-Apply, reverse, drift rejection, adopted checkpoint, Beads lifecycle and independent recovery remain unexecuted.
+Language public apply, reverse, drift, resume and checkpoint pass in language-proof.json.
+Its unchanged native suite passes 24 executions before and after. URCP proof is running.
+Beads open, claim and close commands succeeded with auto-push disabled. Independent recovery remains owner-blocked.
 
 
 `python3 tools/sef_graph.py check`: exit 0; no errors, warnings or stale generated files.
@@ -83,7 +85,7 @@ Native adopter results appear in adjacent command receipts. Draft tool paths hav
 
 ## Residual Unknowns
 
-The owner must resolve the original URCP environment-assumption conflict before this run can resume implementation.
+D-028 resolves the URCP environment gate. D-029 uses unchanged test IDs, exits and failure reasons before and after adoption.
 No assertion, test, installed-tool visibility or acceptance criterion was changed to obtain a pass.
 The intent report initially used CONCERNS; its validator rejected that verdict because required outcomes are blocked.
 The corrected BLOCKED verdict passes the unchanged report validator.

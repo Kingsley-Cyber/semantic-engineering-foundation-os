@@ -1,0 +1,10 @@
+{
+  "adopter": "language",
+  "scratch": "/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep04-proof-u7k_86to/language",
+  "commands": [],
+  "source_manifest_sha256": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251",
+  "patch_bundle_sha256": "304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c",
+  "checks": [],
+  "status": "incomplete",
+  "error": "Preparation is restricted to /tmp scratch storage"
+}

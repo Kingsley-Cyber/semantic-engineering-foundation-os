@@ -86,4 +86,6 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 
 | I-077 | 2026-12-05 | owner (chat) | "it shouldnt stop you planned it out. you need to make sure codex finished" Asked who designed the build to stop at P1's link step: owner steps must not stop an autonomous build, and the assistant must see Codex through to the end. | critical correction | accepted (D-026) | §9.1, `development/CODEX_BUILD.md` |
 
-<!-- Add new ideas above this line: next ID is I-078. -->
+| I-078 | 2026-12-05 | owner (chat) | "dude why is codex not acting liek a profesional adult coder that understands the intent and executes and make decision??" Then: "Yes, grant it". Codex should act like a professional engineer: understand the intent, decide and execute, and stop only at real safety lines. | critical correction | accepted (D-028) | `AGENTS.md`, `development/PLANS.md`, `development/CODEX_BUILD.md` |
+
+<!-- Add new ideas above this line: next ID is I-079. -->

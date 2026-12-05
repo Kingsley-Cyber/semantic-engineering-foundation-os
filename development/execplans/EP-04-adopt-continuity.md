@@ -2,9 +2,9 @@
 id: EP-04
 phase: P4
 objective: "Prepare continuity adoption for language and another existing repository, preserving their authority and active work"
-state: blocked
+state: active
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
-authority: [D-009, D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-024, D-026, D-027]
+authority: [D-009, D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-024, D-026, D-027, D-028]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Resolve the original URCP baseline test conflict; preserve all tests and recorded failures before resuming scratch adoption"
+next_action: "Under D-028 case 2: continue scratch adoption; prove each scratch copy gives the same test results before and after its adoption patch; URCP baseline failures are OS-6"
 x-documents: [C-kernel, C-adapters, K-foundation, K-session-state, W-adopt]
 ---
 
@@ -35,13 +35,20 @@ Only the owner applies those patches to live repositories and judges live recove
 - [x] 2026-12-05T21:25:46Z: EP-03 delivered passing implementation CI; authored and activated this P4 handoff under D-026.
 - [x] 2026-12-05T21:38:23Z: Created codex/EP-04 from e18a151; all listed SEF baseline checks pass.
 - [x] 2026-12-05T21:38:23Z: Captured language and URCP working bytes, role mappings, source hashes and native baseline results.
-- [ ] Prepare minimal adoption patches; apply them to faithful scratch copies and verify preservation and recovery.
+- [x] 2026-12-05T21:54:26Z: Language patch passes drift, application, check, resume, snapshot, reversal and unchanged native comparison.
+- [ ] Complete the same adoption proof for URCP, preserving its existing native failures.
 - [ ] Evaluate the optional Beads boundary in scratch under D-009; record the result and auto-push configuration.
 - [ ] Attempt independent fresh-session recovery; preserve real outputs and queue genuine owner-only acceptance.
 - [ ] Record evidence, commit, push, observe CI, and queue live apply, verification and undo commands.
 - [ ] Mark EP-04 done under D-026; write EP-05 for P5 and mark only EP-05 active.
 
 ## Surprises & Discoveries
+
+The first proof selected macOS temporary storage outside the apply tool's /tmp boundary; it failed before any patch.
+A shell-style environment prefix then failed because the evidence recorder executes argv without a shell.
+Using `env TMPDIR=/tmp` resolves both invocation errors without changing the verifier or its assertions.
+The failed proof receipt and evidence remain recorded. Language now passes all 24 native executions before and after.
+The source already records D069; earlier omission claims were mistaken. The adoption paragraph repeats that authority.
 
 EP-04 stopped before applying either adoption patch. URCP's original suite returned 194 passes and three failures.
 `test_status_json_reports_provider_states` requires graft UNAVAILABLE; the installed provider reports AVAILABLE.
@@ -70,6 +77,20 @@ OS-1, OS-2 and OS-3 also remain open. They do not replace this phase's evidence 
 
 ## Decision Log
 
+D-029 applies D-028 case 2 using unchanged native test IDs, exits and failure reasons.
+Source checks and all frontmatter baseline gates passed again before implementation.
+The current language state already records D069; earlier claims that it omitted D069 were incorrect.
+No fourth recovery evaluation is authorized. Queue its explicit extension and live procedure under D-026.
+
+- Decision (owner, D-028 case 2): URCP's 3 failures exist in the unchanged checkout before any adoption change
+  (`development/adoption/ep04/urcp-before-tests.json`) and come from this machine: graft is installed, there is no
+  `.beads` database, and scratch cannot store mise trust in the protected home. They do not block EP-04. Do not edit
+  URCP's or language's tests and do not hide graft. For each repository, run the unchanged suite on the scratch copy
+  before and after the adoption patch, in the same environment. Acceptance: the same test IDs pass, the same test
+  IDs fail, with the same reasons. Record both outputs as evidence. The causes are OS-6 in
+  `development/OWNER_STEPS.md`. Decide later conflicts yourself under D-028 and record them.
+  Date/Author: 2026-12-05, assistant recording the owner's D-028.
+
 Assumed choice, confirmed by source inspection: URCP is the second adopter.
 Its .control map, Python CLI, checkpoint and original checks are accessible.
 CPCS V2 is empty; the other inspected compiler and polymath locations have broader or different active contracts.
@@ -94,6 +115,9 @@ Record the choice and its evidence here before generating its patch.
 Do not substitute a new empty fixture for the required additional existing repository.
 
 ## Outcomes & Retrospective
+
+Current run: language adoption is verified in scratch; URCP comparison is running under D-028.
+The following paragraph records the earlier stop and does not override D-028.
 
 Blocked at native baseline validation. SEF checks pass; the URCP baseline has an original environment-assumption conflict.
 Captured source manifests, native outputs, draft patches and guarded apply tooling remain reviewable.

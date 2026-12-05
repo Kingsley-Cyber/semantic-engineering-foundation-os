@@ -1,5 +1,23 @@
 # Session state
 
+EP-04 resumed under D-028 on 2026-12-05. Current branch: `codex/EP-04`.
+The owner-authorized before/after gate supersedes the historical baseline stop below.
+
+## Current run
+
+Contract: verify reversible language and URCP adoption, preserve their authority, trial Beads, and deliver EP-04.
+Both live source inventories still match. Baseline checks pass: 48 prototype tests, 22 kernel tests, both OKF bundles and gitleaks.
+D-029 records the unchanged-native-suite comparison. No original test or assertion changes.
+Language proof passes public apply, check, resume, checkpoint, drift rejection and exact reversal.
+Its unchanged suite passed 24 executions before and after. URCP comparison is running.
+Next: finish URCP proof, record Beads evidence, prepare owner procedures and deliver the verified branch.
+Fresh language recovery still needs an explicit evaluation extension; live writes remain owner-only under D-026.
+The existing patches and source hashes remain the implementation boundary. No kernel or baseline repair is admitted.
+Local GPU extraction again returned HTTP 500. Targeted source reads replaced that unavailable path.
+
+## Historical blocked checkpoint
+
+
 EP-04 is blocked at an original URCP baseline test conflict, 2026-12-05T21:38:23Z.
 Current branch: `codex/EP-04`, created from e18a151. No adoption patch has been applied.
 Do not start another launcher, activate EP-05, or change tests to bypass this stop.

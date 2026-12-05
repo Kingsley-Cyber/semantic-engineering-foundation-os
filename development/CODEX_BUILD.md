@@ -96,10 +96,15 @@ A step that only the owner can do does not stop the build:
 A phase needs the previous phase's in-repo deliverables, not its owner steps. Writes outside this repo and its
 scratch folders are still never made by Codex: they become owner steps.
 
+### Judgment, not stop-and-ask (D-028)
+
+Runs have no human to answer. So Codex decides the four cases in `AGENTS.md` ("Judgment") itself, records each
+call as an `assistant` row and in the Decision Log, and continues. Only the hard stops below end a run.
+
 ### Stop conditions
 
 The run stops and reports in the PR and in `SESSION_STATE.md` when:
-- a gate fails twice on the same step;
+- a plan's acceptance cannot be met after the D-028 steps (another approach; blocked step; the rest finished);
 - an open decision blocks the step and `OD-33` gives it to the owner;
 - passing would mean weakening, skipping or mocking away a test, threshold or check, or changing one from an earlier
   plan (a test written in the same plan may be corrected: `PLANS.md` rule 5, D-024);

@@ -274,10 +274,10 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 9  e.g. EV-ep01-owner-acceptance
+failing evidence: 11  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 26  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 29  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

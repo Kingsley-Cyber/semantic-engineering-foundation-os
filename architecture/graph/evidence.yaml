@@ -3923,3 +3923,74 @@ evidence:
   output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
 
     OK: 0 errors, 0 warnings, 0 stale generated files, 26 stale evidence records.'
+- id: EV-ep04-language-adoption
+  title: python3 development/adoption/ep04/prove_adoption.py language
+  validates:
+  - W-adopt
+  - C-kernel
+  cmd: python3 development/adoption/ep04/prove_adoption.py language
+  exit: 1
+  kind: compatibility
+  ran_at: '2026-12-05T21:51:10+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/prove_adoption.py: de79833baa6432034799266a838aa194118c2498afbda4144ef8cdd25cc38783
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+    development/adoption/ep04/language-patch.json: 304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c
+    development/adoption/ep04/language.patch: b691a82eb34f9bf8671c535ebcc74e93ce013488936b048cf93d7282d33a1a85
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+  output_tail: "Traceback (most recent call last):\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/prove_adoption.py\"\
+    , line 165, in <module>\n    main()\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/prove_adoption.py\"\
+    , line 88, in main\n    adoption.prepare(root, manifest)\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/adoption.py\"\
+    , line 55, in prepare\n    raise ValueError(\"Preparation is restricted to /tmp scratch storage\")\nValueError: Preparation\
+    \ is restricted to /tmp scratch storage"
+- id: EV-ep04-language-adoption-env
+  title: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language
+  validates:
+  - W-adopt
+  - C-kernel
+  cmd: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T21:53:22+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/prove_adoption.py: de79833baa6432034799266a838aa194118c2498afbda4144ef8cdd25cc38783
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+    development/adoption/ep04/language-patch.json: 304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c
+    development/adoption/ep04/language.patch: b691a82eb34f9bf8671c535ebcc74e93ce013488936b048cf93d7282d33a1a85
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+  output_tail: "    \"native failure reasons unchanged\",\n    \"native input changes only reviewed adoption paths\",\n  \
+    \  \"live source bytes and HEAD remain unchanged\"\n  ],\n  \"native\": {\n    \"before_exit\": 0,\n    \"after_exit\"\
+    : 0,\n    \"outcomes\": {\n      \"ok\": 20\n    }\n  }\n}"
+- id: EV-ep04-urcp-adoption
+  title: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp
+  validates:
+  - W-adopt
+  - C-kernel
+  cmd: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp
+  exit: 1
+  kind: compatibility
+  ran_at: '2026-12-05T21:53:58+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/prove_adoption.py: de79833baa6432034799266a838aa194118c2498afbda4144ef8cdd25cc38783
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/urcp-source.json: b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11
+    development/adoption/ep04/urcp-patch.json: 730ac9086bbc6be04bfd8f1dfb6ac233a2e4665b4bc7c363f191128474eab644
+    development/adoption/ep04/urcp.patch: bd78458d866b6734a1d52939ee96387a646f0abe6b7beeb8f33ab2f802add83d
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+  output_tail: "Cloning into '/tmp/sef-ep04-proof-nfd_0i1o/urcp'...\ndone.\nTraceback (most recent call last):\n  File \"\
+    /Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/prove_adoption.py\", line 165, in <module>\n\
+    \    main()\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/prove_adoption.py\"\
+    , line 109, in main\n    run(prefix + [\"check\", \"--repo\", str(root)])\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/prove_adoption.py\"\
+    , line 51, in run\n    raise AssertionError(record)\nAssertionError: {'command': ['uv', 'run', '--python', '3.11', 'python',\
+    \ '/Users/king/Documents/semantic-engineering-foundation-os/sef', 'check', '--repo', '/tmp/sef-ep04-proof-nfd_0i1o/urcp'],\
+    \ 'cwd': '/tmp/sef-ep04-proof-nfd_0i1o/urcp', 'exit': 2, 'stdout': '', 'stderr': \"Using CPython 3.11.15\\nerror: The\
+    \ requested interpreter resolved to Python 3.11.15, which is incompatible with the project's Python requirement: `>=3.12`\
+    \ (from `project.requires-python`)\\n\"}"
