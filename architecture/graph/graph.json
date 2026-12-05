@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "75cffbf2c4fbe883257aae0eb1504911600c0a000c481914c1c6930d2e6ad162",
+   "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-   "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
+   "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026",
-   "development/IDEAS.md": "c4d8da3024003bea1fc7b930141609ada0ded2698a59b0b3625aac5bea9e5df8",
+   "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
+   "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1781,
-   "edges": 3942
+   "nodes": 1785,
+   "edges": 3965
   }
  },
  "nodes": [
@@ -559,7 +559,7 @@
    "kind": "Consequence",
    "class": "necessary",
    "status": "proposed",
-   "title": "Steps that need the owner (writes outside the repo, owner-held decisions, owner-judged proofs) end the run with written instructions",
+   "title": "Steps that need the owner (writes outside the repo, owner-held decisions, owner-judged proofs) go into development/OWNER_STEPS.md with exact commands; they never stop the build (D-026)",
    "origin": "declared"
   },
   {
@@ -939,6 +939,15 @@
    "statement": "Writing format for every reply, report, PR description and plan: bottom line first; ASD-STE100; one purpose (to understand or to act); atomic parts built layer by layer; cause and effect told like a story; honest; concise; technical, not simplified. Written into ~/.claude/CLAUDE.md §1 and AGENTS.md."
   },
   {
+   "id": "D-026",
+   "kind": "Decision",
+   "title": "Owner steps never stop the build (amends D-015).",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Owner steps never stop the build (amends D-015). Codex finishes everything a phase can do alone. A step only the owner can do (P1's live link step, P4's apply and resume test, P8's apply, owner reviews, owner-judged proofs, real use over time) goes into development/OWNER_STEPS.md with exact commands and the undo; the ExecPlan is then marked done and the next ExecPlan starts. A phase needs the previous phase's in-repo deliverables, not its owner steps. Unchanged: Codex writes only inside this repo and its scratch folders, never writes accepted rows, and stops on a failed gate, a weakened test, a gitleaks finding or anything public. The assistant supervises the launcher and clears blocks until every phase is done."
+  },
+  {
    "id": "EV-ep00-ci",
    "kind": "Evidence",
    "title": "EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022",
@@ -1316,9 +1325,44 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T06:49:35+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "PLAN.md",
+    "architecture/graph/planning.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
+   ],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep01-handoff",
+   "kind": "Evidence",
+   "title": "D-026 handoff: EP-01 done, EP-02 active, OS-2 open, original tests and owner decisions preserved",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'from pathlib import Path\nimport hashlib, subprocess, yaml\nfrom development.codex_build import active_plan, plan_state\nroot=Path.cwd()\nep1=root/'\"'\"'development/execplans/EP-01-harness-under-git.md'\"'\"'\nep2=root/'\"'\"'development/execplans/EP-02-kernel-v0.md'\"'\"'\nassert plan_state(ep1)=='\"'\"'done'\"'\"'\nassert active_plan(root)==ep2\nmeta=yaml.safe_load(ep2.read_text().split('\"'\"'---'\"'\"',2)[1])\nassert meta['\"'\"'phase'\"'\"']=='\"'\"'P2'\"'\"' and meta['\"'\"'blocked_by'\"'\"']==[]\nassert {'\"'\"'D-019'\"'\"','\"'\"'D-026'\"'\"'} <= set(meta['\"'\"'authority'\"'\"'])\nsections=['\"'\"'Purpose / Big Picture'\"'\"','\"'\"'Progress'\"'\"','\"'\"'Surprises & Discoveries'\"'\"','\"'\"'Decision Log'\"'\"','\"'\"'Outcomes & Retrospective'\"'\"','\"'\"'Context and Orientation'\"'\"','\"'\"'Plan of Work'\"'\"','\"'\"'Concrete Steps'\"'\"','\"'\"'Validation and Acceptance'\"'\"','\"'\"'Idempotence and Recovery'\"'\"','\"'\"'Artifacts and Notes'\"'\"','\"'\"'Interfaces and Dependencies'\"'\"']\nfor section in sections:\n    assert '\"'\"'\\n## '\"'\"'+section+'\"'\"'\\n'\"'\"' in ep2.read_text(),section\nowner=(root/'\"'\"'development/OWNER_STEPS.md'\"'\"').read_text()\nrow=next(line for line in owner.splitlines() if line.startswith('\"'\"'| OS-2 |'\"'\"'))\nassert row.endswith('\"'\"'| open |'\"'\"')\nfor command in ['\"'\"'python3 install.py --home /Users/king --dry-run'\"'\"','\"'\"'python3 install.py --home /Users/king'\"'\"','\"'\"'python3 install.py --home /Users/king --uninstall'\"'\"']:\n    assert command in row,command\nfor term in ['\"'\"'Claude Code'\"'\"','\"'\"'Codex'\"'\"','\"'\"'restoration'\"'\"']:\n    assert term in row,term\nsubprocess.run(['\"'\"'git'\"'\"','\"'\"'diff'\"'\"','\"'\"'--exit-code'\"'\"','\"'\"'394086fa743523a173c487bd01c6ba4ae2dad5fc'\"'\"','\"'\"'--'\"'\"','\"'\"'tools/test_*.py'\"'\"','\"'\"'tools/check_accepted_rows.py'\"'\"','\"'\"'development/test_codex_build.py'\"'\"','\"'\"'development/codex_build.py'\"'\"'],check=True)\nassert hashlib.sha256((root/'\"'\"'development/DECISIONS.md'\"'\"').read_bytes()).hexdigest()=='\"'\"'628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca'\"'\"'\nprint('\"'\"'PASS: EP-01 done; EP-02 sole active plan with all required sections; OS-2 open; inherited decisions and original tests preserved.'\"'\"')\n'",
+   "exit": 0,
+   "subjects": {
+    "AGENTS.md": "08274663aa08d16d331fb70c6463567913abe939cfa87cff2eeb41ad0f3cbba3",
+    "development/OWNER_STEPS.md": "eaf4c10a614260af4d4bd4c63c10e1604bb611ce10cdb55f302686f478a167a9",
+    "development/PLANS.md": "a23c047a20df1d5c16b02eadaf2d9fa951ef17f6c6a4044a1e7f1e71e83b32a7",
+    "development/CODEX_BUILD.md": "b744376f5415266c6973e720754be2b0185b511c391dc623740750cf23d2469e",
+    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
+    "development/execplans/EP-01-harness-under-git.md": "58070b48886fd17c23d5a6087768d0d135ebcd69210dd6796c6a38fce90bf109",
+    "development/execplans/EP-02-kernel-v0.md": "5c71fa107ca0ae6265d3a447cf5843af628d31f349dfe9711a465567801fe0c1",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
+   },
+   "ran_at": "2026-12-05T08:29:21+00:00",
    "fresh": true,
    "stale_subjects": [],
-   "evidence_kind": "compatibility"
+   "evidence_kind": "check"
   },
   {
    "id": "EV-ep01-owner-acceptance",
@@ -1334,8 +1378,10 @@
     ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364"
    },
    "ran_at": "2026-12-05T06:49:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1352,13 +1398,13 @@
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-    "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
+    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "75cffbf2c4fbe883257aae0eb1504911600c0a000c481914c1c6930d2e6ad162",
-    "development/DECISIONS.md": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026",
-    "development/IDEAS.md": "c4d8da3024003bea1fc7b930141609ada0ded2698a59b0b3625aac5bea9e5df8"
+    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
+    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
+    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1"
    },
-   "ran_at": "2026-12-05T06:46:35+00:00",
+   "ran_at": "2026-12-05T08:26:32+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -1899,7 +1945,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364",
-    "PLAN.md": "75cffbf2c4fbe883257aae0eb1504911600c0a000c481914c1c6930d2e6ad162",
+    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -1921,13 +1967,13 @@
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-    "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
+    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026",
-    "development/IDEAS.md": "c4d8da3024003bea1fc7b930141609ada0ded2698a59b0b3625aac5bea9e5df8",
+    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
+    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -2186,7 +2232,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T06:46:28+00:00",
+   "ran_at": "2026-12-05T08:24:18+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -2335,7 +2381,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "bae443d67ed77c6264bb63a19fb4cdf76c9275c09d3a167f3838e839aefb808e"
+   "sha256": "08274663aa08d16d331fb70c6463567913abe939cfa87cff2eeb41ad0f3cbba3"
   },
   {
    "id": "F:CLAUDE.md",
@@ -2353,7 +2399,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "75cffbf2c4fbe883257aae0eb1504911600c0a000c481914c1c6930d2e6ad162"
+   "sha256": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa"
   },
   {
    "id": "F:README.md",
@@ -2542,7 +2588,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "52f91c74d2f490faa2488cade9ee5d5def195890e26f715f2d0ba052a3eea5a0"
+   "sha256": "3c42271a3d1a5574e8adb663e553def4d6de8fc192717b93436baeabec7e0cff"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -2569,7 +2615,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/planning.yaml",
-   "sha256": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5"
+   "sha256": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4"
   },
   {
    "id": "F:architecture/graph/vocabulary.yaml",
@@ -2614,7 +2660,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/CODEX_BUILD.md",
-   "sha256": "faa1956c52ea2f3b6f42cbe38f6be195882aed33619bebcec698966b3b4eb4bb"
+   "sha256": "b744376f5415266c6973e720754be2b0185b511c391dc623740750cf23d2469e"
   },
   {
    "id": "F:development/DECISIONS.md",
@@ -2623,7 +2669,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026"
+   "sha256": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -2632,7 +2678,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "c4d8da3024003bea1fc7b930141609ada0ded2698a59b0b3625aac5bea9e5df8"
+   "sha256": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1"
+  },
+  {
+   "id": "F:development/OWNER_STEPS.md",
+   "kind": "Doc",
+   "title": "development/OWNER_STEPS.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/OWNER_STEPS.md",
+   "sha256": "eaf4c10a614260af4d4bd4c63c10e1604bb611ce10cdb55f302686f478a167a9"
   },
   {
    "id": "F:development/PLANS.md",
@@ -2641,7 +2696,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/PLANS.md",
-   "sha256": "4872377bf08a65613413ba5fa538c201eb3448bdd297a493e61bc704e7d9c162"
+   "sha256": "a23c047a20df1d5c16b02eadaf2d9fa951ef17f6c6a4044a1e7f1e71e83b32a7"
   },
   {
    "id": "F:development/SESSION_STATE.md",
@@ -2650,7 +2705,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "283c15214e836919f21ab92318b91cf7c142bf2270de7489ab7b4dee674d2f4d"
+   "sha256": "0d7089fd759754c711e019513d26f8f33110242bdaaad20c2d927f76b6b3db6e"
   },
   {
    "id": "F:development/codex_build.py",
@@ -2677,7 +2732,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-01-harness-under-git.md",
-   "sha256": "6d01995d24f569ed21f23a3e148454186fe0a0c1f990e137fd74567dbeb1da8f"
+   "sha256": "58070b48886fd17c23d5a6087768d0d135ebcd69210dd6796c6a38fce90bf109"
+  },
+  {
+   "id": "F:development/execplans/EP-02-kernel-v0.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-02-kernel-v0.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-02-kernel-v0.md",
+   "sha256": "5c71fa107ca0ae6265d3a447cf5843af628d31f349dfe9711a465567801fe0c1"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -23195,6 +23259,118 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep01-handoff",
+   "t": "F:AGENTS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/CODEX_BUILD.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/DECISIONS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/PLANS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/execplans/EP-01-harness-under-git.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/execplans/EP-02-kernel-v0.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep01-handoff",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep01-owner-acceptance",
    "t": "F:.github/workflows/check.yml",
    "type": "observes",
@@ -30477,6 +30653,55 @@
   {
    "s": "F:development/execplans/EP-01-harness-under-git.md",
    "t": "REQ-evidence-verified-completion",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "C-kernel",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "CQ-kernel-no-precompact",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "K-foundation",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "K-session-state",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "REQ-durable-state-on-disk",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "REQ-evidence-verified-completion",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-02-kernel-v0.md",
+   "t": "REQ-host-independent-authority",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"

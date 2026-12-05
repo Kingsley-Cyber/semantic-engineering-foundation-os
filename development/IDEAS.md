@@ -84,4 +84,6 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 | I-075 | 2026-12-04 | owner (chat) | "auto by codex i dont want to drive nothing" The build runs on its own: Codex commits and pushes, and no person starts runs, pushes or restarts them. | compatible extension | planned | D-022, `development/codex_build.py` |
 | I-076 | 2026-12-05 | owner (chat) | "asd ste bluf. i keep saying asd ste 100 but i dont see any chnages?" and "approve fix and rule, and yes add the format rule, im not dumb but also honesty, and centered around a purpose, concsie. purpose, for me to understand or actions, structure complex concepts or layered concepts atomicaly honest, and cuasative, like a story. Every output follows one format: bottom line first, ASD-STE100, one purpose, atomic layers, causal story, honest, concise. | critical correction | planned | D-025, `~/.claude/CLAUDE.md` §1, `AGENTS.md` |
 
-<!-- Add new ideas above this line: next ID is I-077. -->
+| I-077 | 2026-12-05 | owner (chat) | "it shouldnt stop you planned it out. you need to make sure codex finished" Asked who designed the build to stop at P1's link step: owner steps must not stop an autonomous build, and the assistant must see Codex through to the end. | critical correction | accepted (D-026) | §9.1, `development/CODEX_BUILD.md` |
+
+<!-- Add new ideas above this line: next ID is I-078. -->

@@ -2,8 +2,8 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.11.0
-updated: 2026-12-04
+plan_version: 0.12.0
+updated: 2026-12-05
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
 
@@ -877,14 +877,16 @@ github for me". This plan is the spec and Codex is the builder. The contract is 
 [development/PLANS.md](development/PLANS.md). In short:
 - Codex runs one ExecPlan per `codex exec` run, inside this repo, under `workspace-write`.
 - It commits each verified step on a `codex/` branch, scans for secrets, pushes, and opens a PR per ExecPlan.
-- It stops at any failed gate, any write outside the repo, or any decision the owner holds.
+- It stops at any failed gate. A step only the owner can do goes into `development/OWNER_STEPS.md` and never
+  stops the build (D-026).
 
 Nine blockers stand between today's plan and an unattended run. The largest: every phase stops for the owner
 by rule; 9 of the open decisions block phases; no ExecPlans exist; P1, P4 and P8 write outside this repo;
 and the global Codex config gives full access with no approvals. This builds SEF and ships nothing into it:
 D-012 and NG-3 still hold for SEF itself. Decisions: OD-31…OD-34, accepted as D-015…D-018. The phase-blocking decisions are settled by
 D-019 and D-020, so P2, P3 and P5 can run without waiting for the owner. The owner wants the build finished
-today (I-074); P1's link step, P4, P8 and P9 still need the owner or real time.
+today (I-074); P1's link step, P4, P8 and P9 still need the owner or real time. Those steps are queued in
+`development/OWNER_STEPS.md` and never stop the build (D-026, I-077).
 
 ---
 
@@ -1094,3 +1096,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.9.0 | 2026-12-04 | Owner accepted the Codex build contract (D-015…D-018) and the picks for every phase-blocking decision plus OD-26 (D-019, D-020); all four source tensions are settled. Commit, private repo and first push authorized (D-021). AGENTS.md and SESSION_STATE rewritten to the contract; EP-00 (prove the loop) written; I-074: finish the build today. | D-015…D-021, I-074 |
 | 0.10.0 | 2026-12-05 | EP-00's first Codex run was blocked: `workspace-write` keeps `.git` read-only (Codex protects hooks on purpose). Owner chose "auto by codex" (D-022, I-075): `--add-dir <repo>/.git` (write access verified), and the launcher `development/codex_build.py` runs ExecPlans one after another with integrity, check, progress and push safeguards, plus the restart test (7 tests against a fake Codex). Branches stack, so the build never waits for a merge. | D-022, I-075 |
 | 0.11.0 | 2026-12-05 | EP-00 done (PR #1, CI passing; restart test passed in EP-01). EP-01 stopped on its own test bug; owner approved the fix and the rule (D-024). Owner writing format made a hard rule (D-025, I-076). | D-024, D-025, I-076 |
+| 0.12.0 | 2026-12-05 | EP-01 delivered its in-repo work (PR #2), then the build stopped at P1's owner-only link step because P2 required all of P1. Owner: owner steps must not stop the build (D-026): they go into `development/OWNER_STEPS.md`, and each phase needs only the previous phase's in-repo deliverables. | D-026, I-077 |

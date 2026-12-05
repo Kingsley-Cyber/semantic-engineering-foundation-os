@@ -1,10 +1,10 @@
 ---
 id: EP-01
 phase: P1
-objective: "Version the personal harness and prove reversible installation in a scratch home; stop before changing live host configuration"
-state: blocked
+objective: "Version the personal harness, prove reversible scratch installation, and queue live owner validation"
+state: done
 requirements: [G4, REQ-evidence-verified-completion]
-authority: [D-015, D-016, D-017, D-018, D-022]
+authority: [D-015, D-016, D-017, D-018, D-022, D-026]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -13,8 +13,8 @@ verification_required:
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
-stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Owner: python3 install.py --home /Users/king; verify fresh Claude Code/Codex sessions and uninstall restoration"
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "EP-02 is active for the next bounded run; OS-2 retains P1 live acceptance"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -28,10 +28,14 @@ Keep Progress, discoveries, decisions and outcomes current in the same commit as
 Put the owner's personal skills, agents, hooks, scripts and global instructions under Git in this
 repository, with a reversible installer. Prove the copy is complete and the installer works using a
 temporary home. P1's full outcome also requires real Claude Code and Codex sessions to start normally
-after installation. D-015 reserves that live link step for the owner, so this run stops at that boundary
-with P1 acceptance still open. Copying files or passing a scratch test does not prove live adoption.
+after installation. D-015 reserves that live link step for the owner. D-026 queues it as OS-2 without blocking EP-02.
+P1 live acceptance stays open. Copying files or passing a scratch test does not prove live adoption.
 
 ## Progress
+
+- [x] 2026-12-05 08:28 UTC: Applied inherited D-026; OS-2 records live startup and restoration.
+      Refreshed the full suite: 47 tests passed. Graph evidence passed. Authored and activated EP-02.
+      This handoff queues owner work; it does not claim live P1 acceptance. Remote delivery remains to be recorded below.
 
 - [x] 2026-12-05 05:40 UTC: Created `codex/EP-01` from `5bc54de`; graph baseline passed and all 37 original tests passed.
       Inventoried 265 source files mapped to 245 unique destinations with hashes, modes, canonical paths,
@@ -121,6 +125,13 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Decision Log
 
+- Decision: EP-01 is done when its in-repo work is verified; the live link step is owner step OS-2 in
+  `development/OWNER_STEPS.md` and does not block P2. Rationale: the owner said "it shouldnt stop you planned it
+  out. you need to make sure codex finished" (D-026). P2 builds on scratch repos and needs P1's in-repo
+  deliverables, not the live link. Next: check that OS-2 is complete and correct, set `state: done`, write EP-02
+  under `development/PLANS.md`, mark it `active`, commit, push and open its PR.
+  Date/Author: 2026-12-05, assistant under the owner's D-026.
+
 - Decision: correct the fixture at `tools/test_harness_portability.py:62` to a document with frontmatter
   `status: invalid`; keep every assertion. Rationale: the test checks that invalid input is rejected, but plain
   Markdown is valid for `validate_okf.py` (checked: plain file PASS, `status: invalid` FAIL). The test was written in
@@ -146,7 +157,14 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Outcomes & Retrospective
 
-The authorized in-repo slice is verified. P1 remains blocked at the owner-only live installation boundary.
+D-026 handoff: EP-01 is done for in-repo work; EP-02 is active for the next bounded run.
+OS-2 remains open. The full suite passes all 47 tests against the inherited policy changes.
+No implementation, existing test, accepted decision row or protected launcher file changed during this handoff.
+The inherited D-026 row is preserved byte-for-byte. Current remote CI is pending delivery of this checkpoint.
+
+
+The following records the 06:50 UTC checkpoint. D-026 supersedes its owner-boundary stop.
+The authorized in-repo slice was verified; P1 live acceptance remained open.
 All 47 tests pass locally on macOS with Python 3.9.6.
 Both Linux Python 3.9/3.11 jobs pass in push run `47490743584` and PR run `47490748121`.
 Those runs exercised integration commit `a5f9087`; all 287 recorded test subjects match that commit.
@@ -182,7 +200,8 @@ python3 install.py --home /Users/king --uninstall
 
 Confirm restoration and record both host observations before P1 acceptance.
 No live home, launcher, Git configuration or `.git/hooks` file changed during this run.
-D-015 reserves these live actions for the owner. No other ExecPlan was activated.
+D-015 reserves these live actions for the owner. That checkpoint activated no other ExecPlan.
+D-026 now requires EP-02 activation while OS-2 remains open.
 
 ## Context and Orientation
 
@@ -276,8 +295,8 @@ pass before any push. Record command results, tested platforms and limitations w
 host success from scratch fixtures.
 
 P1 remains incomplete until the owner performs the real link and observes fresh Claude Code and Codex
-sessions starting normally, followed by successful restoration when uninstalling. Stop at that boundary;
-write the exact blocked action and what owner observation would unblock it.
+sessions starting normally, followed by successful restoration when uninstalling. Record those actions in OS-2.
+Under D-026, this owner validation does not block EP-01 completion or EP-02 activation.
 
 ## Idempotence and Recovery
 
@@ -311,6 +330,9 @@ introduce new hook behavior; the continuity kernel belongs to P2. The OKF valida
 dependencies must be identified and declared in CI. Source services remain external dependencies unless
 the contract explicitly admits them.
 
-When all authorized work is committed and delivered, set `state: blocked`, set `next_action` to the exact
-owner link command, explain the D-015 boundary in SESSION_STATE and the PR, and stop. Keep `blocked_by`
-for actual graph decision IDs; do not invent a graph node for the owner action.
+When all in-repo work is verified and delivered, set `state: done` and activate EP-02 under D-026.
+Keep OS-2 open until the owner records both host startups and restoration.
+Update SESSION_STATE and PR #2. The launcher executes EP-02 in its next bounded run.
+Keep `blocked_by` for actual graph decision IDs; do not invent a graph node for the owner action.
+
+Revision 2026-12-05: apply inherited D-026 throughout the live instructions. Preserve earlier results as historical evidence.

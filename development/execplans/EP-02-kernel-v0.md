@@ -1,0 +1,255 @@
+---
+id: EP-02
+phase: P2
+objective: "Recover repository work across compaction and fresh sessions through a deterministic continuity kernel on both hosts"
+state: active
+requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
+authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
+blocked_by: []
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+  - uv run --python 3.11 python -m unittest tools.test_kernel
+  - python3 scripts/validate_okf.py prompts
+  - python3 scripts/validate_okf.py architecture
+  - gitleaks git --no-banner --redact .
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "Create codex/EP-02 from current HEAD; inspect host hook contracts and role detection before implementing the CLI slice"
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
+---
+
+# EP-02: Kernel v0
+
+
+This living plan follows `development/PLANS.md` and `development/CODEX_BUILD.md`.
+Keep its progress, decisions, discoveries and outcomes synchronized with each verified commit.
+
+## Purpose / Big Picture
+
+
+A fresh agent must recover the authorized next action from repository files without previous chat.
+Compaction must preserve that recovery path. Claude Code and Codex must use the same deterministic mechanics.
+
+Build `sef resume` with a `preflight` alias, `init`, `checkpoint`, `check` and `snapshot`.
+Prove the behavior on scratch repositories through the CLI, actual hooks and fresh host sessions.
+The kernel does not call a model or run an autonomous agent loop.
+Host sessions used for acceptance are consumers of the kernel, not part of its implementation.
+
+## Progress
+
+
+- [ ] Create `codex/EP-02` from the current HEAD and record the baseline and observed host interfaces.
+- [ ] Implement manifest roles, safe initialization and CLI recovery; prove the first complete scratch recovery path.
+- [ ] Implement structural checking, durable capture and snapshot restoration; verify preservation and failure behavior.
+- [ ] Connect both hosts through thin adapters; prove stale-state gating, compaction recovery and fresh-session recovery.
+- [ ] Record evidence, retain and extend CI, deliver the PR, queue owner-only observations and activate EP-03.
+
+## Surprises & Discoveries
+
+
+At authoring, `kernel/hooks/` contains copied OKF hooks, not the proposed continuity kernel.
+`install.py` exposes the inventoried harness through 56 bindings. EP-01 proves scratch installation and reversal.
+OS-2 retains live installation and restoration as owner work; D-026 makes it unnecessary for this scratch implementation.
+
+PLAN §5.1 marks Codex parity as inferred from binary strings.
+That observation does not prove hook invocation, compaction or fresh-session recovery.
+D-011 requires Python 3.11+ for new tools. Existing prototype and installer checks remain on Python 3.9 and 3.11.
+
+## Decision Log
+
+
+Proposed implementation: place the executable CLI at root `sef`, with mechanics in `kernel/sef.py`.
+Use one shared dispatch path for CLI and hooks. Add per-host configuration only after verifying the installed host interface.
+Keep copied OKF hook entrypoints and their behavior intact.
+Rationale: P2 adds continuity without breaking EP-01's verified installation contract.
+Date/Author: 2026-12-05, assistant; implementation choices remain proposed.
+
+D-019 supplies the exact policy settings: block once after three changed files and retain twenty snapshot refs.
+Use `foundation.toml` for role mappings. `sef resume` is canonical; `preflight` remains the requested alias.
+Do not invent size limits, prompt counts, timeouts or evidence sampling counts.
+If a necessary limit lacks authority, derive it from measured constraints and record its basis before implementation.
+
+D-026 separates in-repo delivery from owner-only observations; it does not waive acceptance evidence.
+Attempt all authorized scratch-host checks before recording a genuine external access boundary.
+A missing implementation or unexecuted test is not an owner step.
+
+## Outcomes & Retrospective
+
+
+No P2 runtime behavior is implemented or verified by this plan's creation.
+Record observed outcomes here as each slice passes. Preserve platform limits and any owner-only acceptance gaps.
+
+## Context and Orientation
+
+
+`PLAN.md` §5.1 defines the hooks, CLI and role mappings. §5.3 defines state and traceability fields.
+`PLAN.md` §9 requires P2 acceptance scenarios (a) through (d).
+`architecture/10-continuity-distribution-governance.md` requires recovery without relying on PreCompact.
+`development/DECISIONS.md` contains the accepted decisions listed in frontmatter.
+
+A role names a responsibility such as state, authority, plan, decisions, traceability, evidence, checklist or failures.
+The project manifest maps roles to existing paths, so adoption does not create competing state files.
+Default state is `development/SESSION_STATE.md`; the `language` example maps it to `context/SESSION_STATE.md`.
+
+State records the owner task, authority, constraints, decisions, rationale, assumptions, completed work with evidence,
+remaining gaps, current phase, next action and stop conditions. Recovery reports these records without judging prose quality.
+Local captures belong in ignored `.sef/local/`; authoritative state stays in versioned role files.
+
+The graph tool at `tools/sef_graph.py` compiles architecture and records verification evidence.
+It does not currently implement the project continuity CLI. Reuse its public evidence workflow for this build.
+Do not create another architecture graph or evidence authority inside the kernel.
+
+## Plan of Work
+
+
+First inspect current host versions, official hook documentation, local registrations and available isolated launch options.
+Read only configuration needed to identify those interfaces. Do not print credentials or change live configuration.
+Record exact event payloads, output schemas and supported registration paths from observed sources.
+Resolve Python 3.11 through the existing `uv` tool without changing the prototype's supported Python versions.
+Keep caches, generated host state and test projects inside permitted scratch storage.
+
+The first slice creates a usable recovery path. Add `kernel/sef.py`, root `sef` and CLI tests in `tools/test_kernel.py`.
+Read `foundation.toml` with `tomllib`, resolve mapped roles and print the recorded next action with source pointers.
+Implement `init` so new scratch projects get the minimum manifest and state needed by this path.
+Preserve existing content and map detected state instead of silently overwriting it.
+If mappings conflict, report the paths and require an explicit mapping rather than selecting competing authority.
+For URCP `.control/`, point to `harness handoff` and `harness checkpoint`.
+Preserve claude-kr-kit logs, CPCS work logs/control.py and polymath CONTINUITY-REPORT as existing systems.
+Do not implement P3's full Copier baseline in this slice.
+
+The second slice adds `check`, `checkpoint` and `snapshot` to that same CLI.
+`check` reports missing or empty required sections, nonexistent traceability targets, missing evidence for VERIFIED rows,
+and a stale README tree when the adopted structure defines one. It evaluates structure, not semantic prose quality.
+Use the registered role paths. Never accept a completion claim merely because it contains the word VERIFIED.
+Retain the evidence-integrity behavior accepted in D-019; do not create a second evidence recorder or silently waive it.
+
+Capture HEAD, changed paths, available user prompts and transcript location without synthesizing absent host data.
+Persist capture metadata safely under `.sef/local/`, including the snapshot ref when creation succeeds.
+Partial capture or snapshot failure must be reported; it cannot become a success record.
+
+A snapshot uses a temporary Git index and a commit object under `refs/sef/snapshots/<stamp>`.
+It includes tracked and untracked nonignored files, honors the authoritative large-file exclusion policy, and records exclusions.
+Establish that policy from existing sources or measured technical constraints; do not invent a byte threshold.
+Preserve the real index, HEAD, branches and worktree, including staged versus unstaged distinctions.
+Retain the last twenty refs under D-019. Never push snapshot refs.
+Prove restoration into a separate scratch worktree or directory, not by overwriting the source project.
+
+The host slice adds continuity adapters and scratch registration to the existing hook layout.
+SessionStart handles startup, resume, compact and clear with next action, state age, changed files and role pointers.
+After compaction, it explicitly requests re-anchoring to those files.
+Without a manifest, print one `sef init` suggestion and leave the repository unchanged.
+Stop blocks once when at least three files changed since the last state write.
+It asks for a state update or a one-line trivial-change explanation.
+Honor `stop_hook_active`; persist enough change identity to avoid repeated blocking for the same changes.
+A later distinct change set remains eligible for the same policy.
+UserPromptSubmit emits a one-line nudge when state is behind.
+PreCompact and SessionEnd capture through the same mechanics as `checkpoint`.
+Recovery must also work when PreCompact never runs.
+
+Exercise the installed host binaries using isolated configuration and scratch projects.
+Retain real event logs and host outputs for the acceptance scenarios below.
+Use direct JSON hook tests for deterministic edge cases, but distinguish them from host-generated events.
+If isolation or credentials prevent a live scenario, record the failed command and exact boundary.
+Queue only genuinely owner-only actions, with commands and undo, under D-026. Continue all independent checks.
+
+Finally extend `.github/workflows/check.yml` without deleting or weakening its existing jobs or checks.
+Run new Python 3.11 kernel checks alongside the retained Python 3.9/3.11 prototype checks.
+Record actual platform evidence. Do not label untested Windows behavior compatible.
+Update graph implementation links only for reachable code; compile generated outputs through the graph tool.
+
+## Concrete Steps
+
+
+Start from this repository root. If restarting, inspect the existing branch before creating it.
+
+    git status --short --branch
+    git switch -c codex/EP-02
+    python3 tools/sef_graph.py check
+    python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+
+After the CLI slice exists, run these interfaces from a newly created scratch Git repository.
+`<checkout>` means this repository's absolute path; `<scratch-project>` must be inside permitted scratch storage.
+
+    <checkout>/sef init --repo <scratch-project>
+    <checkout>/sef resume --repo <scratch-project>
+    <checkout>/sef preflight --repo <scratch-project>
+    <checkout>/sef check --repo <scratch-project>
+    <checkout>/sef checkpoint --repo <scratch-project>
+    <checkout>/sef snapshot --repo <scratch-project>
+
+Expected observations: resume and preflight name the same recorded next action; check reports structural failures explicitly.
+Checkpoint reports persisted capture and snapshot paths. Snapshot reports its ref and exclusions without changing the real index.
+Document actual host launch and compaction commands here after verifying the installed host contracts.
+Do not guess undocumented flags.
+
+Run the new CLI tests with the accepted runtime:
+
+    uv run --python 3.11 python -m unittest tools.test_kernel
+
+Record each verified slice through `python3 tools/sef_graph.py evidence run` with all behavior-defining subjects.
+Inspect the recorded child exit code; the recorder's successful exit does not prove the command passed.
+Update this plan and SESSION_STATE, compile, check, and commit each verified slice.
+Before pushing, run `gitleaks git --no-banner --redact .`; push only `codex/EP-02`, without `-u`.
+Use `gh` to create one PR targeting `main` and observe its checks.
+
+## Validation and Acceptance
+
+
+Use the public CLI and actual filesystem state for initialization, alternate role mappings and repeat initialization.
+Verify pre-existing files remain byte-identical unless the command explicitly owns their change.
+Check missing required state, dangling traceability paths and unsupported VERIFIED claims through the CLI.
+Verify snapshot contents and restoration, ignored-file exclusion, retention and unchanged HEAD, index, branches and source files.
+
+Scenario (a): change at least three files after writing state, then reach Stop through a real host session.
+Observe one block with a state-update request. Prove repeated Stop for the same changes does not loop.
+Prove a state update or the documented trivial-change response clears that request.
+
+Scenario (b): write a concrete next action, capture, force compaction and observe SessionStart re-anchor to that action.
+Also start after a checkpoint without PreCompact; recovery must still work.
+Scenario (c): start a separate session with no prior chat and ask for the next action.
+The host must identify the on-disk action, with its source, without receiving the answer in the test prompt.
+Scenario (d): repeat the same acceptance scenarios in Codex and preserve its actual hook and session output.
+
+Passing unit tests alone cannot prove scenarios (a) through (d).
+All original tests, new contract tests, both OKF bundles, graph checks and secret scans must pass.
+Observe remote CI against the delivered source revision and preserve any separate owner-review flag.
+If an owner-only acceptance check remains, keep it visibly open in OWNER_STEPS and the PR under D-026.
+
+## Idempotence and Recovery
+
+
+Create the branch from current HEAD; never reset or discard inherited changes.
+After interruption, resume the first unchecked item and reuse passing evidence whose subjects remain unchanged.
+Use scratch configuration for both hosts; never edit live `~/.claude`, `~/.codex`, `.git/hooks` or Git configuration.
+Snapshot failure must leave the real index untouched and disclose any incomplete local metadata.
+Initialization must detect previous output and preserve unrelated files on repetition.
+Keep temporary test artifacts within the selected scratch root so rollback cannot remove live state.
+
+Existing tests and evaluation files remain immutable without explicit user approval to change them.
+On a specification conflict, report it; do not adjust assertions or implementation to conceal it.
+Stop after two failed attempts at the same step, as the build contract requires.
+
+## Artifacts and Notes
+
+
+Keep commands, results, host versions, event traces, subject hashes and platform limits with their evidence records.
+Store only the evidence needed to prove recovery; exclude credentials and unrelated conversation content.
+Use local-GPU extraction for bulk documentation; verify its leads with exact source or runtime checks.
+Do not label local-model suggestions independent acceptance proof.
+
+After delivery, mark EP-02 done only under the evidence and owner-step rules above.
+Write EP-03 for P3 Baseline v1.0.0, mark it active, and leave execution to the next bounded launcher run.
+
+## Interfaces and Dependencies
+
+
+The root `sef` entrypoint exposes the commands above. `kernel/sef.py` owns their shared deterministic implementation.
+`main(argv=None)` returns a process exit code; host adapters call the same mechanics and translate only event schemas.
+`foundation.toml` is the project role authority. `.sef/local/` holds local captures and gate state, not competing authority.
+Git owns snapshot objects and refs. Keep filesystem and subprocess calls portable; invoke subprocesses with argument lists.
+
+Use Python 3.11+ through `uv` under D-011 and stdlib `tomllib` for manifest parsing.
+Host binaries are acceptance dependencies; they are not kernel runtime dependencies for ordinary CLI commands.
+Preserve EP-01's inventory and copied validator behavior. Record any necessary new installation exposure without touching live homes.
+
+Revision 2026-12-05: authored for the D-026 handoff from EP-01. Runtime work and real-host proofs remain unexecuted.

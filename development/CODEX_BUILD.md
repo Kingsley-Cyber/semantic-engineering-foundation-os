@@ -86,11 +86,20 @@ Verified on 2026-12-05:
 7. At the end: run `gitleaks git`, push the branch, open or update the PR with `gh pr create` (if that fails, go on:
    the launcher opens the PR after the run), write Outcomes & Retrospective, and mark the next ExecPlan `active`.
 
+### Owner steps never stop the build (D-026)
+
+A step that only the owner can do does not stop the build:
+1. Write it into `development/OWNER_STEPS.md`: phase, step, exact commands, how to verify, how to undo.
+2. Finish and verify everything else the ExecPlan can do alone.
+3. Mark the ExecPlan `done`, write the next ExecPlan and mark it `active`.
+
+A phase needs the previous phase's in-repo deliverables, not its owner steps. Writes outside this repo and its
+scratch folders are still never made by Codex: they become owner steps.
+
 ### Stop conditions
 
 The run stops and reports in the PR and in `SESSION_STATE.md` when:
 - a gate fails twice on the same step;
-- a step needs a write outside this repo or its scratch folders;
 - an open decision blocks the step and `OD-33` gives it to the owner;
 - passing would mean weakening, skipping or mocking away a test, threshold or check, or changing one from an earlier
   plan (a test written in the same plan may be corrected: `PLANS.md` rule 5, D-024);
@@ -113,13 +122,15 @@ after its first new commit, runs it again, and checks that no step commit is dup
 
 ## Phase autonomy
 
-| Phase | Codex alone | Owner step |
+Owner steps go into `development/OWNER_STEPS.md` and never block the next phase (D-026).
+
+| Phase | Codex alone | Owner step (queued) |
 |---|---|---|
 | P1 Harness under git | copy files in, write `install.py`, test it against a scratch home folder | run the real link step (it rewires the config Codex runs on) |
-| P2 Kernel v0 | build and prove (a)–(d) on scratch repos | decide `OD-7`, `OD-8` before the run |
-| P3 Baseline v1.0.0 | build the template; initialize scratch repos from it | decide `OD-3`, `OD-4`, `OD-18` before the run |
+| P2 Kernel v0 | build and prove (a)–(d) on scratch repos | none: `OD-7`, `OD-8` decided (D-019) |
+| P3 Baseline v1.0.0 | build the template; initialize scratch repos from it | none: `OD-3`, `OD-4`, `OD-18` decided (D-019) |
 | P4 Adopt continuity | prepare the change for `language` as a patch | apply it; judge the resume test |
-| P5 Graph v0 | run the bake-off on a clone; write the report | decide `OD-17` from the report |
+| P5 Graph v0 | run the bake-off on a clone; write the report | confirm the bake-off winner; Codex uses the report's pick as an `assistant` row meanwhile (D-017, D-020) |
 | P6 Complete cycle | the full cycle on a scratch project | review A9, A10 |
 | P7 Knowledge seed | cards, `validate_okf.py`, retrieval evaluation | review |
 | P8 Audit + upgrade | build the tools; prepare the upgrade | apply it to adopted repos |

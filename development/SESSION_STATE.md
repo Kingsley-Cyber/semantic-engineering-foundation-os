@@ -1,55 +1,32 @@
 # Session state
 
-EP-01 reached the owner-only installation boundary, 2026-12-05 06:50 UTC, branch `codex/EP-01`.
-Integration commit `a5f9087` is pushed. The active scope remains EP-01, now `state: blocked` under D-015.
-No other ExecPlan is active. P1 live acceptance remains open.
+EP-01 is done under D-026; EP-02 is the sole active plan, 2026-12-05.
+The handoff remains on `codex/EP-01` until delivered.
+The inherited owner decision supersedes the previous stop at P1 live installation.
+No runtime implementation changes are needed for this handoff.
 
-## Verified in-repo outcome
+## Contract and current evidence
 
-All 47 tests pass locally on macOS with Python 3.9.6.
-Relocated installed hooks validate both bundles, produce context and graph snapshots, reject invalid status, and uninstall successfully.
-All 265 source records and 245 unique destinations pass SHA-256 and mode verification.
-The inventory records exclusions, necessary hook adaptations, source refreshes and remaining external dependencies.
+Finish EP-01's verified in-repo work, preserve OS-2 for the owner, and activate a self-contained EP-02.
+P1 live acceptance still requires fresh Claude Code and Codex startup plus uninstall restoration.
+D-026 separates those owner observations from the next phase's in-repo dependencies.
 
-The supplied AGENTS.md explicitly permits same-plan fixture corrections under D-024 without new approval.
-Plain Markdown became a document with `status: invalid`; every assertion remains unchanged.
-This supersedes the earlier fixture-approval blocker. Earlier tests and the copied validator retain their committed bytes.
+The full suite passed: 47 tests, macOS Python 3.9.6, recorded in `EV-harness-integration`.
+Existing coverage records account for 265 sources, 245 destinations and 56 installation bindings.
+The refresh preserves every existing test and assertion.
 
-Current local evidence and `EV-ep01-ci` are fresh.
-Graph check: zero errors, warnings and stale generated files; one stale historical record, `EV-ep00-ci`.
-That old CI run cannot prove the expanded workflow; its stale status is preserved.
-The directory secret scan passed. The post-commit history scan passed before the integration push.
-The actual launcher log records `restart_test: pass` without duplicate commits at `2026-12-05T05:52:59Z`.
+The graph baseline passed with no errors, warnings or stale generated files.
+Inherited D-026 policy changes invalidated earlier integration, graph and CI evidence.
+Integration and graph evidence are refreshed. Remote CI remains part of this handoff.
+Historical `EV-ep00-ci` stays stale against the expanded workflow.
+The owner-acceptance guard remains enabled; inherited accepted rows still require owner review.
 
-## Delivery and CI
+## Delivery and owner actions
 
 PR #2: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
-Push run `47490743584` and PR run `47490748121` tested integration commit `a5f9087`.
-Both Python 3.9/3.11 jobs passed in each run; all 287 recorded test subjects match the tested commit.
-The PR run concludes failure because owner-acceptance flags inherited D-022, D-024 and D-025.
-`EV-ep01-owner-acceptance` records exit 1. The guard remains unchanged; the owner reviews these rows before merging.
-This run authored no accepted rows. Only `codex/EP-01` was pushed; the repository remains private.
-Delivery used `gh`, as AGENTS.md requires. The old connector limitation does not affect that authorized route.
-
-## Owner action required by D-015
-
-From this checkout, review the planned links and install:
-
-```sh
-python3 install.py --home /Users/king --dry-run
-python3 install.py --home /Users/king
-```
-
-Open fresh Claude Code and Codex sessions. Confirm both start normally with the linked harness.
-Restore the original layout:
-
-```sh
-python3 install.py --home /Users/king --uninstall
-```
-
-Record successful startup for both hosts and successful restoration before P1 acceptance.
-No live home, launcher, Git configuration or `.git/hooks` file changed during this run.
-Do not activate another plan or claim P1 complete without those owner observations.
+The previous delivered head is `394086f`. The current handoff is not yet committed or pushed.
+`development/OWNER_STEPS.md` records OS-1 for merges and OS-2 for live installation, startup and restoration.
+No live home, protected launcher, Git configuration or Git hook changes are authorized by this handoff.
 
 ## Historical planning context
 
@@ -71,7 +48,7 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 - Authorized: `.git` writable in build runs, and the launcher `development/codex_build.py` runs the build with no
   one driving (D-022).
 - Not authorized: pushing to `main` after D-021, writing `accepted` rows, or changing anything in `~/.claude`,
-  `~/.codex` or other repos (P1's link step, P4 and P8 stop for the owner).
+  `~/.codex` or other repos. D-026 queues those owner actions without blocking later in-repo phases.
 
 ## Done (with evidence)
 
@@ -149,14 +126,16 @@ in `sources/`.
 
 ## Next action
 
-The owner performs the live installation, fresh-host checks and reversal listed above.
-The fixture conflict and in-repo integration are resolved. EP-01 is blocked under D-015; do not activate another plan.
+The next bounded run executes `development/execplans/EP-02-kernel-v0.md`.
+Create `codex/EP-02` from current HEAD and follow its first unchecked Progress item.
+The current run must finish EP-01 delivery before returning to the launcher.
+OS-2 remains open for live P1 acceptance; it does not block the build.
 
-Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
-run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.
+Before editing graph inputs or planning ledgers, run `python3 tools/sef_graph.py check`.
+Afterward, compile and refresh affected evidence.
 
 ## Stop conditions
 
-Codex build runs stop as listed in `development/CODEX_BUILD.md`. Any session stops and asks before: pushing to
-`main`, writing an `accepted` row, changing `~/.claude` or `~/.codex`, writing into another repository, or making
-anything public.
+Follow `development/CODEX_BUILD.md`. Stop after two failed attempts at the same step.
+Do not weaken checks, change protected launcher configuration, push main, or make anything public.
+Owner-only actions go into `development/OWNER_STEPS.md` under D-026.
