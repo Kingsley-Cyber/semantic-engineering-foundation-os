@@ -1,10 +1,10 @@
 # Codebase Intent Gap Analysis
 
-**Verdict:** FAIL
+**Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-06-complete-cycle.md
-**Revision:** f69bf1e55166f836779db435ba47e70c9789bf4f; clean baseline
-**Audited at:** 2026-12-05T23:04:54Z
+**Revision:** f304b1f plus EP-06 cycle, alias integration and evidence changes
+**Audited at:** 2026-12-05T23:20:22.350667+00:00
 
 ## Intent Contract
 
@@ -20,19 +20,21 @@ Retain failures and recovery output. Deliver a branch PR and prepare P7 only aft
 `kernel.graph.register` exposes index and impact; `Index.impact` traverses the existing vocabulary.
 `index` joins declared document references with CRG 2.4.0 imports in `.sef/local/graph.sqlite`.
 `resume` loads mapped state; `checkpoint` persists snapshots. OpenSpec baseline directories already exist.
-Search: `rg -n 'change|openspec|add_parser' kernel/sef.py kernel/graph.py` finds no change dispatcher.
+The initial search found no dispatcher. `kernel.sef.main` now calls `kernel.change.propose`.
+OpenSpec creates schema metadata; the adapter preserves source, plan and graph impact in that change directory.
+Internal directory aliases retain link-byte identities. Canonical sources remain the sole content authority.
 
 ## Gap Matrix
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | Public proposal plus impact | OpenSpec creation with source, plan and fresh impact receipts | entrypoint: sef change propose; wiring: kernel.sef.main to kernel.change.propose; outcome: OpenSpec source, prior plan and impact files; verification:PASS EV-ep06-proposal | WORKING | A10 adapter available | Existing graph and OpenSpec | Add one adapter and public dispatch | Public CLI with real pinned OpenSpec |
-| REQ-002 | A9 complete cycle | Application outputs, graph links, native verification and fresh recovery | EP-06 not executed | MISSING | Cycle unproven | REQ-001 | Execute authored scratch scenario and preserve receipts | Public scenario verifier and actual fresh answer |
-| REQ-003 | A10 reconciliation | Mid-slice source, classification, affected work, unchanged unrelated hashes, revised plan | EP-06 not executed | MISSING | Preservation unproven | REQ-001 | Reconcile a compatible extension at its checkpoint | Source hashes and public command receipts |
+| REQ-001 | Public proposal plus impact | OpenSpec creation with source, plan and fresh impact receipts | entrypoint: sef change propose; wiring: kernel.sef.main to kernel.change.propose; outcome: OpenSpec source, prior plan and impact files; verification:PASS EV-ep06-graph-proposal-final | WORKING | A10 adapter available | Existing graph and OpenSpec | Add one adapter and public dispatch | Public CLI with real pinned OpenSpec |
+| REQ-002 | A9 complete cycle | Application outputs, graph links, native verification and fresh recovery | cycle-audit.json confirms 52 files and one alias match working and checkpoint bytes. Public outputs pass. Two Codex startups and local GPU alternative fail without an answer. | BLOCKED | Fresh recovery unproven | Permitted model runtime | Run recover.py from a permitted host; review the actual answer against frozen criteria | recovery-criteria.md and preserved host events |
+| REQ-003 | A10 reconciliation | Mid-slice source, classification, affected work, unchanged unrelated hashes, revised plan | entrypoint: sef change propose; wiring: kernel.change.propose and existing graph impact; outcome: OpenSpec change, plan revisions 1 and 2, unchanged health and original tests; verification:PASS audit_cycle.py and cycle-integrated/commands.json | WORKING | Authored scenario proves mechanical preservation | REQ-001 | None; owner review remains separate | python3 development/evidence/ep06/audit_cycle.py |
 
 ## Directory Contract
 
-`kernel/sef.py` owns dispatch; `kernel/change.py` will adapt OpenSpec and existing graph impact.
+`kernel/sef.py` owns dispatch; `kernel/change.py` adapts OpenSpec and existing graph impact.
 OpenSpec owns `openspec/changes`; mapped repository files retain plan and requirement authority.
 `kernel/graph.py` retains the sole derived index. No task database or classifier service is admitted.
 `tools/test_change_cli.py` owns adapter checks; `development/evidence/ep06` owns the authored cycle and receipts.
@@ -40,9 +42,9 @@ Scratch projects and dependency caches stay under `/tmp/sef-ep06`.
 
 ## Remediation Order
 
-1. Add proposal capture with fresh impact, required interpretation fields and duplicate rejection. Verify through the public CLI.
-2. Execute the baseline-to-recovery scenario. Preserve source snapshots and compare unrelated bytes.
-3. Record evidence, run unchanged gates, push the isolated branch and inspect implementation CI.
+1. Completed: public proposal capture and authored mechanical cycle with source and checkpoint receipts.
+2. Deliver verified mechanics and preserve failed recovery attempts. Prepare P7 as draft only.
+3. From a permitted runtime, obtain an actual fresh answer and review each frozen criterion before closing A9.
 
 Rollback: revert the adapter commit or discard its isolated scratch project. Live projects and host configuration remain untouched.
 
@@ -56,5 +58,12 @@ GPU extraction failed twice with HTTP 500; the alternate model also failed. No g
 
 ## Residual Unknowns
 
-Fresh runtime availability requires an actual recovery attempt after scenario execution.
+Codex exits 1 before app-server initialization: Operation not permitted. The local GPU returns HTTP 500 and exit 2.
+No fresh answer or model usage exists. A permitted runtime must execute recover.py before A9 can pass.
 Owner review remains separate from execution. Neither authored scenarios nor builder review prove live adoption.
+
+Current checks: all 48 original prototype tests, 22 kernel checks and five graph checks pass.
+The new proposal and directory-alias checks pass with real providers. No original assertion changed.
+The authored native suite passes before and after reconciliation; OpenSpec validate passes.
+Public default and extended totals are 375 and 400; invalid fee exits 2.
+Audit: 52 source files and one directory link match both working bytes and the checkpoint commit.

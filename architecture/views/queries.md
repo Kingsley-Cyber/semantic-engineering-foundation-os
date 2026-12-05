@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 99 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 103 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -150,7 +150,7 @@ base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-impleme
     [2] EV-ep05-graph-cli — /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli [Evidence, recorded]   via EV-ep05-graph-cli --validates--> C-query
     [2] EV-ep05-implementation-ci — Recorded CI implementation jobs and current source equality [Evidence, recorded]   via EV-ep05-implementation-ci --validates--> C-compiler
     [2] EV-ep05-prototype — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep05-prototype --validates--> C-compiler
-… 70 more lines (run the command for all)
+… 74 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -229,8 +229,8 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 `python3 tools/sef_graph.py ladder C-compiler`
 
 ```text
-C-compiler ladder level: integrated
-  authored=Y implemented=Y integrated=Y verified=n compatible=n accepted=n
+C-compiler ladder level: verified
+  authored=Y implemented=Y integrated=Y verified=Y compatible=n accepted=n
   EV-ep00-ci: exit=0 STALE  cmd: python3 -c 'import json, subprocess
 run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True))
 print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]}))
@@ -292,6 +292,7 @@ subjects=json.loads((here/"ci-a11-subjects.json").read_text())
 for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name
 print(f"PASS: all four implementation jobs on push and PR; {len(subjects)} subjects match {sha}")
 '
+  EV-ep06-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
@@ -328,10 +329,10 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 16  e.g. EV-ep01-owner-acceptance
+failing evidence: 17  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 55  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 56  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

@@ -49,6 +49,7 @@ jobs:
         with:
           node-version: "22.20.0"
       - run: python -m unittest tools.test_change_cli
+      - run: python -m unittest tools.test_graph_alias
       - run: python sef index
       - run: python sef overview
 

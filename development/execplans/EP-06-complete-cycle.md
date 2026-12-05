@@ -2,7 +2,7 @@
 id: EP-06
 phase: P6
 objective: "Prove the full requirement-to-recovery cycle and preserve unrelated work during a mid-slice change"
-state: active
+state: blocked
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-evidence-verified-completion, REQ-bounded-graph-context]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
@@ -15,13 +15,13 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Execute the complete authored cycle and fresh recovery"
+next_action: "Deliver mechanical proof, then recover from a permitted runtime before closing A9"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-This plan is active after EP-05's verified delivery. Execute it only in the next bounded run.
+This plan is blocked on fresh recovery after mechanical execution. Delivery continues with the missing observation explicit.
 
 ## Purpose / Big Picture
 
@@ -34,8 +34,10 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 - [x] 2026-12-05T23:04:54Z: Read the contract, traced public commands and recorded the passing baseline in evidence/ep06/intent-gap.md.
 - [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
-- [ ] Execute the complete cycle and mid-slice change; preserve actual source and recovery receipts.
-- [ ] Run gates, record evidence, deliver one PR and prepare the P7 ExecPlan.
+- [x] 2026-12-05T23:13:36Z: Authored mechanical cycle passes; source snapshots, proposal impact, native checks and checkpoint preserved.
+- [ ] Fresh recovery remains blocked: two Codex startup failures and a local GPU alternative produced no answer.
+- [ ] Finish delivery gates and inspect implementation CI on the EP-06 PR.
+- [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
 
@@ -43,6 +45,11 @@ EP-05 supplies optional graph queries and bounded context. Both A11 graph-enable
 D-034 retains optional status because graph-assisted benefit remains unproven. Do not infer value from mechanical tests.
 Earlier host authentication and sandbox failures remain recorded. Verify runtime availability before fresh-session acceptance.
 No live project adoption or language recovery evaluation is authorized by this scratch-cycle plan.
+The first cycle failed during optional-role CLI setup; the correction declares those roles after initialization.
+The second exposed baseline directory aliases rejected by the graph. Link identities now retain their own hashes.
+Every assertion remains unchanged; failed receipts remain under cycle/ and cycle-rerun/.
+One evidence registration named a missing kernel/hooks.py subject. Its corrected path is kernel/hooks/continuity.py.
+The failed registration ran no child test; gate-invocation-error.log preserves the correction.
 
 ## Decision Log
 
@@ -50,10 +57,15 @@ D-019 selects OpenSpec changes plus SEF impact analysis. Preserve that boundary 
 D-026 queues owner review without converting missing execution into a successful observation.
 Record implementation judgments as assistant decisions. Never create an accepted row.
 D-035 admits one proposal adapter. Interpretation fields remain explicitly proposed; reconciliation stays in the mapped plan.
+D-036 records the setup correction and directory-alias integration. No assertion changed.
+D-037 preserves the runtime blocker. Missing recovery is not an owner-review substitute.
 
 ## Outcomes & Retrospective
 
-Not executed. The plan is active for the next bounded run; A9 and A10 still require actual evidence.
+The authored cycle proves mechanical A10 reconciliation and preservation. A9 lacks an actual fresh answer.
+All native and public checks pass; 52 files and one alias match working and checkpoint bytes.
+Codex failed before app-server startup twice. The local GPU alternative failed before generation.
+Delivery proceeds with this gap explicit. P7 remains draft until A9 has actual recovery evidence.
 
 ## Context and Orientation
 

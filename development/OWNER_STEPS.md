@@ -119,3 +119,29 @@ Do not supply expected answers in the prompt. Do not treat an exit-zero model re
 If scratch storage is gone, recreate separate empty Git projects and configuration directories under `/tmp/sef-ep03-live`.
 Give each host this checkout path and `baseline/README.md` plus `skills/repository-bootstrap/SKILL.md` as bootstrap instructions.
 Undo after evidence is saved: exit hosts and remove `/tmp/sef-ep03-live`; leave live homes unchanged.
+
+## P6 fresh recovery and review
+
+OS-10 is a runtime access gap, not acceptance of missing evidence.
+EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
+
+| # | Phase | Step | Commands | Verify | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | open |
+| OS-11 | P6 | Review the authored A9/A10 evidence after recovery succeeds. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Confirm the requirement-to-recovery chain and unchanged unrelated work. Record owner judgment separately from builder proof. | No mutation required; reject or request a scoped correction. | open |
+
+From this checkout in a normal terminal:
+
+```sh
+python3 development/evidence/ep06/audit_cycle.py
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx /tmp/sef-ep06-recovery-permitted
+```
+
+The first command verifies all frozen working and snapshot bytes. Stop if it fails; do not use changed source silently.
+The second command uses the frozen, answer-free prompt and writes actual provider events and output.
+Review the answer against development/evidence/ep06/recovery-criteria.md. Preserve every criterion's result with source citations.
+Do not count a successful process exit as semantic recovery. Do not replace failed model output with an authored answer.
+If the scratch project is missing, restore the exact files and directory link from cycle-integrated/final.json before evaluation.
+Its file hashes are frozen in that artifact. Recreate the Git checkpoint and verify those hashes before running recovery.
+The two failed Codex attempts and failed local alternative remain under development/evidence/ep06/recovery*.
+Only after actual recovery passes may EP-06 become done and EP-07 become active.

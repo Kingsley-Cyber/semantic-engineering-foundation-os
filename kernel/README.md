@@ -61,6 +61,8 @@ Git's policy: [core.bigFileThreshold](https://git-scm.com/docs/git-config#Docume
 ## Optional graph
 
 Build from Git-visible working files. Indexing needs the pinned provider; queries use Python 3.11's standard library.
+Internal directory aliases retain their link-text hash; canonical files enter separately without alias traversal.
+This supports the baseline's `.claude/skills` alias. File links and paths escaping the project remain rejected.
 
 ```sh
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python sef index --repo /path/to/project

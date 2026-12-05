@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-C",
+    "/private/tmp/sef-ep06/cycle-669cnhlx",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6-astra",
+    "--json",
+    "-"
+  ],
+  "exit": 1,
+  "seconds": 0.27868558299999996,
+  "criteria_sha256": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d",
+  "answer_present": false,
+  "usage": [],
+  "status": "BLOCKED"
+}

@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "030db1d939ab1b9d653817b0c712d558b8de90af3e1d2f6a71609ff0bcc01a2c",
+   "development/DECISIONS.md": "3cfc9b292877de2905711e4ef331b27de8cadbae79ce360b1547258dbc6edc38",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2077,
-   "edges": 9737
+   "nodes": 2108,
+   "edges": 9795
   }
  },
  "nodes": [
@@ -4916,6 +4916,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -4942,6 +4943,7 @@
    "stale_subjects": [
     "development/SESSION_STATE.md",
     "development/execplans/EP-06-complete-cycle.md",
+    "development/OWNER_STEPS.md",
     "development/DECISIONS.md"
    ],
    "evidence_kind": "check"
@@ -5345,6 +5347,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
@@ -5732,6 +5735,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -6119,6 +6123,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -6506,6 +6511,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -6910,6 +6916,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -7297,6 +7304,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -7697,6 +7705,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -8118,6 +8127,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
@@ -8518,6 +8528,7 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -8905,8 +8916,81 @@
     ".github/workflows/check.yml",
     "development/DECISIONS.md",
     "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-cycle-mechanics",
+   "kind": "Evidence",
+   "title": "Authored cycle mechanics: reconciliation, public behavior and exact preservation",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep06/audit_cycle.py",
+   "exit": 0,
+   "subjects": {
+    "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
+    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "development/evidence/ep06/run_cycle.py": "84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b",
+    "development/evidence/ep06/audit_cycle.py": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c",
+    "development/evidence/ep06/cycle-integrated/before.json": "b3b1978812e6be8a114d2ecfc5a53187362e06c8f69b9f12a6d9f3d7b113ff41",
+    "development/evidence/ep06/cycle-integrated/final.json": "8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7",
+    "development/evidence/ep06/cycle-integrated/commands.json": "e8455f9436aafa440157f698506c6a1a82ac01d003b17d821405f2955c753e52",
+    "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
+   },
+   "ran_at": "2026-12-05T23:18:14+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "run"
+  },
+  {
+   "id": "EV-ep06-graph-proposal-final",
+   "kind": "Evidence",
+   "title": "Unchanged graph suite plus real alias and proposal checks",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv npm_config_cache=/tmp/sef-ep06/npm uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
+    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
+   },
+   "ran_at": "2026-12-05T23:18:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-kernel-final",
+   "kind": "Evidence",
+   "title": "Unchanged kernel and baseline gates after EP-06 integration",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
+    "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
+   },
+   "ran_at": "2026-12-05T23:19:55+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -8924,9 +9008,54 @@
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
    },
    "ran_at": "2026-12-05T23:09:33+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/graph.py"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-prototype-final",
+   "kind": "Evidence",
+   "title": "Unchanged prototype and build-contract gates after EP-06",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
+   },
+   "ran_at": "2026-12-05T23:20:43+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-recovery-retry",
+   "kind": "Evidence",
+   "title": "Fresh recovery retry: preserve the actual provider exit",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx development/evidence/ep06/recovery-retry",
+   "exit": 1,
+   "subjects": {
+    "development/evidence/ep06/recover.py": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616",
+    "development/evidence/ep06/recovery-criteria.md": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d",
+    "development/evidence/ep06/cycle-integrated/final.json": "8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7"
+   },
+   "ran_at": "2026-12-05T23:15:06+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "run"
   },
   {
    "id": "EV-graph-check",
@@ -9928,7 +10057,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "e69c1134c5ea454ae96ab989fa5e92099520a6b8a3b05e9fe6d3b80286e2b3fd"
+   "sha256": "e1a81c34d19165c490360cd13be61480432a6c1c2893b7316dbc336a1934e934"
   },
   {
    "id": "F:AGENTS.md",
@@ -10144,7 +10273,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "6867feecf5b7a22faf3a9d6ed2282ebf19b07f8e4dae70eecf60be9b554244f9"
+   "sha256": "925fa6cd59589cd49a9c6a1359f3ef26d3548a601b69ab3cf7cdf711fb19a2af"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -10378,7 +10507,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "030db1d939ab1b9d653817b0c712d558b8de90af3e1d2f6a71609ff0bcc01a2c"
+   "sha256": "3cfc9b292877de2905711e4ef331b27de8cadbae79ce360b1547258dbc6edc38"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -10396,7 +10525,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "ecef826384aa03e0683899554741442a9d66afd17802b8e2891d543f0a72320d"
+   "sha256": "b058456db125f7750ee803c2a3dd5749bfe493b3e240838495bfd8c831ad388b"
   },
   {
    "id": "F:development/PLANS.md",
@@ -10414,7 +10543,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "52a647e49029faa3963e384dcc3df8f4ce45c31e5360562e93444367510f2913"
+   "sha256": "746c645102ffd4a5f7f9e18360d3cd9e83c31e00b8469ae5e79557db21f4e7c0"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -11002,13 +11131,175 @@
    "sha256": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6"
   },
   {
+   "id": "F:development/evidence/ep06/audit_cycle.py",
+   "kind": "Code",
+   "title": "development/evidence/ep06/audit_cycle.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_cycle.py",
+   "sha256": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-audit.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-audit.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-audit.json",
+   "sha256": "6dc9a369b772af8f54c8e74f60c60646fc3f4969decd234ce66e979d774e7e28"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-integrated/before.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-integrated/before.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-integrated/before.json",
+   "sha256": "b3b1978812e6be8a114d2ecfc5a53187362e06c8f69b9f12a6d9f3d7b113ff41"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-integrated/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-integrated/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-integrated/commands.json",
+   "sha256": "e8455f9436aafa440157f698506c6a1a82ac01d003b17d821405f2955c753e52"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-integrated/final.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-integrated/final.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-integrated/final.json",
+   "sha256": "8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-integrated/proof.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-integrated/proof.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-integrated/proof.json",
+   "sha256": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-rerun/before.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-rerun/before.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-rerun/before.json",
+   "sha256": "efad13acf4e1b387e8dce71df170aa19286ca08112ae1c1d83429832cb8c6f4b"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle-rerun/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle-rerun/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle-rerun/commands.json",
+   "sha256": "f2341e37876da9b85623c6173ad134cd0519b1c2c41f0097ed5340e5580662a5"
+  },
+  {
+   "id": "F:development/evidence/ep06/cycle/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/cycle/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/cycle/commands.json",
+   "sha256": "156a7aa7feaeb17ffe2d8e1e7e2be49e47c9f27380461c407e9ab150b3f54d49"
+  },
+  {
    "id": "F:development/evidence/ep06/intent-gap.md",
    "kind": "Doc",
    "title": "development/evidence/ep06/intent-gap.md",
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "a8518a3d2ab14d638dc72a6a1263743c6d2727ba26eb356a43d5c1c2ee0dd12a"
+   "sha256": "c6a4a414bad124ed35f94aa0b35a9fd0e086b3397df2f49ad786681ace16470d"
+  },
+  {
+   "id": "F:development/evidence/ep06/original-test-integrity.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/original-test-integrity.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/original-test-integrity.json",
+   "sha256": "1346e6b8026a15b8637d8a111fe0e4526a5efc9dce5ae07629869851b7a40f46"
+  },
+  {
+   "id": "F:development/evidence/ep06/recover.py",
+   "kind": "Code",
+   "title": "development/evidence/ep06/recover.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recover.py",
+   "sha256": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-criteria.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery-criteria.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-criteria.md",
+   "sha256": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-local/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-local/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-local/receipt.json",
+   "sha256": "23eb07c566b53487499e3d39091a8877f73cd6adb00d812e68b27b4a97087678"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-retry/answer.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery-retry/answer.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-retry/answer.md",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-retry/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-retry/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-retry/receipt.json",
+   "sha256": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery/answer.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery/answer.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery/answer.md",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery/receipt.json",
+   "sha256": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978"
+  },
+  {
+   "id": "F:development/evidence/ep06/run_cycle.py",
+   "kind": "Code",
+   "title": "development/evidence/ep06/run_cycle.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/run_cycle.py",
+   "sha256": "84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -11071,7 +11362,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "3286d93b2988f99e6bf368c724132929460a3526b9ad647b6882edbd9bf2cbd3"
+   "sha256": "96e4973dfe7981afc6f2771b1a3ff2dc343ea420ce6f09c8e45f82904c5b6f66"
+  },
+  {
+   "id": "F:development/execplans/EP-07-knowledge-seed.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-07-knowledge-seed.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-07-knowledge-seed.md",
+   "sha256": "d33dca2e7197b266977db42131a2c3172428199a465eb5139a857900e741ddea"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -11125,7 +11425,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "d4dcfa306b97d0a1a73d98fd0bc2f6c8989b4a3788d8c10e36b42a4d5d8e343d"
+   "sha256": "2278cbcb65524657202d8b217eabaf56e95a679fb37d947e5e54a28b791c6802"
   },
   {
    "id": "F:kernel/change.py",
@@ -11143,7 +11443,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "sha256": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb"
+   "sha256": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8"
   },
   {
    "id": "F:kernel/hooks/continuity.py",
@@ -13250,6 +13550,15 @@
    "origin": "extracted",
    "path": "tools/test_evidence_replay.py",
    "sha256": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
+  },
+  {
+   "id": "F:tools/test_graph_alias.py",
+   "kind": "Code",
+   "title": "tools/test_graph_alias.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_graph_alias.py",
+   "sha256": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe"
   },
   {
    "id": "F:tools/test_graph_cli.py",
@@ -17642,6 +17951,42 @@
    "line": 20
   },
   {
+   "id": "PY:development/evidence/ep06/audit_cycle.py::audit",
+   "kind": "Function",
+   "title": "audit (development/evidence/ep06/audit_cycle.py:10)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_cycle.py",
+   "line": 10
+  },
+  {
+   "id": "PY:development/evidence/ep06/recover.py::recover",
+   "kind": "Function",
+   "title": "recover (development/evidence/ep06/recover.py:12)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recover.py",
+   "line": 12
+  },
+  {
+   "id": "PY:development/evidence/ep06/run_cycle.py::digest",
+   "kind": "Function",
+   "title": "digest (development/evidence/ep06/run_cycle.py:15)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/run_cycle.py",
+   "line": 15
+  },
+  {
+   "id": "PY:development/evidence/ep06/run_cycle.py::execute",
+   "kind": "Function",
+   "title": "execute (development/evidence/ep06/run_cycle.py:19)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/run_cycle.py",
+   "line": 19
+  },
+  {
    "id": "PY:development/test_codex_build.py::LauncherTests",
    "kind": "Function",
    "title": "LauncherTests (development/test_codex_build.py:62)",
@@ -17860,74 +18205,74 @@
   {
    "id": "PY:kernel/graph.py::Index",
    "kind": "Function",
-   "title": "Index (kernel/graph.py:229)",
+   "title": "Index (kernel/graph.py:233)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 229
+   "line": 233
   },
   {
    "id": "PY:kernel/graph.py::Index.__init__",
    "kind": "Function",
-   "title": "Index.__init__ (kernel/graph.py:230)",
+   "title": "Index.__init__ (kernel/graph.py:234)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 230
+   "line": 234
   },
   {
    "id": "PY:kernel/graph.py::Index.context",
    "kind": "Function",
-   "title": "Index.context (kernel/graph.py:313)",
+   "title": "Index.context (kernel/graph.py:317)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 313
+   "line": 317
   },
   {
    "id": "PY:kernel/graph.py::Index.impact",
    "kind": "Function",
-   "title": "Index.impact (kernel/graph.py:289)",
+   "title": "Index.impact (kernel/graph.py:293)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 289
+   "line": 293
   },
   {
    "id": "PY:kernel/graph.py::Index.missing_roles",
    "kind": "Function",
-   "title": "Index.missing_roles (kernel/graph.py:261)",
+   "title": "Index.missing_roles (kernel/graph.py:265)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 261
+   "line": 265
   },
   {
    "id": "PY:kernel/graph.py::Index.related",
    "kind": "Function",
-   "title": "Index.related (kernel/graph.py:286)",
+   "title": "Index.related (kernel/graph.py:290)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 286
+   "line": 290
   },
   {
    "id": "PY:kernel/graph.py::Index.resolve",
    "kind": "Function",
-   "title": "Index.resolve (kernel/graph.py:270)",
+   "title": "Index.resolve (kernel/graph.py:274)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 270
+   "line": 274
   },
   {
    "id": "PY:kernel/graph.py::Index.status",
    "kind": "Function",
-   "title": "Index.status (kernel/graph.py:257)",
+   "title": "Index.status (kernel/graph.py:261)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 257
+   "line": 261
   },
   {
    "id": "PY:kernel/graph.py::digest",
@@ -17941,11 +18286,11 @@
   {
    "id": "PY:kernel/graph.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/graph.py:395)",
+   "title": "dispatch (kernel/graph.py:399)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 395
+   "line": 399
   },
   {
    "id": "PY:kernel/graph.py::encode",
@@ -17959,47 +18304,47 @@
   {
    "id": "PY:kernel/graph.py::extract_python",
    "kind": "Function",
-   "title": "extract_python (kernel/graph.py:61)",
+   "title": "extract_python (kernel/graph.py:65)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 61
+   "line": 65
   },
   {
    "id": "PY:kernel/graph.py::index",
    "kind": "Function",
-   "title": "index (kernel/graph.py:97)",
+   "title": "index (kernel/graph.py:101)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 97
+   "line": 101
   },
   {
    "id": "PY:kernel/graph.py::mapped_files",
    "kind": "Function",
-   "title": "mapped_files (kernel/graph.py:55)",
+   "title": "mapped_files (kernel/graph.py:59)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 55
+   "line": 59
   },
   {
    "id": "PY:kernel/graph.py::register",
    "kind": "Function",
-   "title": "register (kernel/graph.py:425)",
+   "title": "register (kernel/graph.py:429)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 425
+   "line": 429
   },
   {
    "id": "PY:kernel/graph.py::roles",
    "kind": "Function",
-   "title": "roles (kernel/graph.py:49)",
+   "title": "roles (kernel/graph.py:53)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 49
+   "line": 53
   },
   {
    "id": "PY:kernel/graph.py::sources",
@@ -22292,6 +22637,24 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_evidence_replay.py",
+   "line": 14
+  },
+  {
+   "id": "PY:tools/test_graph_alias.py::DirectoryAlias",
+   "kind": "Function",
+   "title": "DirectoryAlias (tools/test_graph_alias.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_graph_alias.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_graph_alias.py::DirectoryAlias.test_link_identity_canonical_sources_and_escape_rejection",
+   "kind": "Function",
+   "title": "DirectoryAlias.test_link_identity_canonical_sources_and_escape_rejection (tools/test_graph_alias.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_graph_alias.py",
    "line": 14
   },
   {
@@ -71044,6 +71407,251 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:baseline/render.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/audit_cycle.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/cycle-integrated/before.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/cycle-integrated/commands.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/cycle-integrated/final.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/cycle-integrated/proof.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:development/evidence/ep06/run_cycle.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:kernel/change.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "A10",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "C-intake",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-cycle-mechanics",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:architecture/graph/vocabulary.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:kernel/change.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "C-intake",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "C-query",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-graph-proposal-final",
+   "t": "OP-change-propose",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:baseline/render.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:kernel/change.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:kernel/hooks/continuity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "C-baseline",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-kernel-final",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep06-proposal",
    "t": "F:kernel/change.py",
    "type": "observes",
@@ -71081,6 +71689,118 @@
   {
    "s": "EV-ep06-proposal",
    "t": "OP-change-propose",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "C-compiler",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-prototype-final",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-retry",
+   "t": "F:development/evidence/ep06/cycle-integrated/final.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-retry",
+   "t": "F:development/evidence/ep06/recover.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-retry",
+   "t": "F:development/evidence/ep06/recovery-criteria.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-retry",
+   "t": "A9",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"
@@ -82468,6 +83188,41 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:development/evidence/ep06/audit_cycle.py::audit",
+   "t": "F:development/evidence/ep06/audit_cycle.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/recover.py::recover",
+   "t": "F:development/evidence/ep06/recover.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/run_cycle.py::digest",
+   "t": "F:development/evidence/ep06/run_cycle.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/run_cycle.py::execute",
+   "t": "PY:development/evidence/ep06/run_cycle.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/run_cycle.py::execute",
+   "t": "F:development/evidence/ep06/run_cycle.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:development/test_codex_build.py::LauncherTests",
    "t": "F:development/test_codex_build.py",
    "type": "part_of",
@@ -90667,6 +91422,20 @@
   {
    "s": "PY:tools/test_evidence_replay.py::ReplayTests.test_recorded_exit_is_replayed_and_mismatch_fails",
    "t": "F:tools/test_evidence_replay.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_graph_alias.py::DirectoryAlias",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_graph_alias.py::DirectoryAlias.test_link_identity_canonical_sources_and_escape_rejection",
+   "t": "F:tools/test_graph_alias.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

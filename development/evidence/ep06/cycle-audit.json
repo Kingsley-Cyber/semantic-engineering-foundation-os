@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_files": 52,
+  "directory_links": 1,
+  "snapshot_commit": "062a3272ea7104f50fc8cf6f0e7d34a6197d812e",
+  "preserved": {
+    "health.py": "867dba41eab7fde7d7de729e33a055540b22e319bbaab8c82a6fe4e564623296",
+    "tests/test_quote.py": "bcf75cab7490effffd1def67615c17d9b27564cfed6695a04bab31506cb20446"
+  },
+  "a10": "Mechanical reconciliation and preservation proven on the authored scenario",
+  "a9": "Mechanical chain proven; actual fresh recovery remains unproven",
+  "owner_review": "PENDING"
+}

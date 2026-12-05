@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "git",
+      "init",
+      "-q"
+    ],
+    "cwd": "/private/tmp/sef-ep06/cycle-qeirvgoi",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "at": "2026-12-05T23:12:05.770158+00:00"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep06/uv/builds-v0/.tmpyy0XOq/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "init",
+      "--role",
+      "contracts=contracts",
+      "--role",
+      "architecture=ARCHITECTURE.md",
+      "--repo",
+      "/private/tmp/sef-ep06/cycle-qeirvgoi"
+    ],
+    "cwd": "/private/tmp/sef-ep06/cycle-qeirvgoi",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "sef: Baseline generation failed: Use --state for state, or --role ROLE=PATH for an adopted role.\n",
+    "at": "2026-12-05T23:12:07.282757+00:00"
+  }
+]

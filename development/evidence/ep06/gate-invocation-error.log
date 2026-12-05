@@ -1,0 +1,3 @@
+EV-ep06-kernel-final registration exited 2 before running the child command.
+subject not found: kernel/hooks.py
+Corrected subject: kernel/hooks/continuity.py. No test or check changed.

@@ -40,6 +40,10 @@ def sources(root):
             continue
         path = project_path(root, name)
         if path.is_symlink():
+            if path.is_dir():
+                # Git records the link itself. Canonical files enter separately, without alias traversal.
+                result[name] = os.readlink(path).encode()
+                continue
             raise KernelError(f"Graph source is a symlink; use an in-repository file: {name}")
         if path.is_file():
             result[name] = path.read_bytes()
@@ -74,7 +78,7 @@ def extract_python(root, content, scratch):
     try:
         parser = CodeParser(root)
         for name, data in content.items():
-            if not name.endswith(".py"):
+            if not name.endswith(".py") or (root / name).is_symlink():
                 continue
             # The parser is tolerant. Reject malformed Python rather than silently publishing partial syntax.
             try:
@@ -141,7 +145,7 @@ def index(root):
     role_views = {"authority": "intent", "decisions": "intent", "plan": "planning", "state": "planning",
                   "evidence": "evidence", "architecture": "architecture", "contracts": "semantic"}
     for name, data in content.items():
-        kind = "Code" if name.endswith(".py") else "Doc" if name.endswith(".md") else "Data"
+        kind = "Data" if (root / name).is_symlink() else "Code" if name.endswith(".py") else "Doc" if name.endswith(".md") else "Data"
         node = dict(id="F:" + name, kind=kind, title=name, path=name, origin="extracted", status="implemented")
         if node["id"] in nodes:
             node.update(nodes[node["id"]])

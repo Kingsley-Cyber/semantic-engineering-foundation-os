@@ -9483,3 +9483,154 @@ evidence:
 
 
     OK'
+- id: EV-ep06-recovery-retry
+  title: 'Fresh recovery retry: preserve the actual provider exit'
+  validates:
+  - A9
+  cmd: python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx development/evidence/ep06/recovery-retry
+  exit: 1
+  kind: run
+  ran_at: '2026-12-05T23:15:06+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep06/recover.py: 5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616
+    development/evidence/ep06/recovery-criteria.md: bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d
+    development/evidence/ep06/cycle-integrated/final.json: 8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7
+  output_tail: "    \"-m\",\n    \"gpt-6-astra\",\n    \"--json\",\n    \"-\"\n  ],\n  \"exit\": 1,\n  \"seconds\": 0.27868558299999996,\n\
+    \  \"criteria_sha256\": \"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\n  \"answer_present\": false,\n\
+    \  \"usage\": [],\n  \"status\": \"BLOCKED\"\n}"
+- id: EV-ep06-cycle-mechanics
+  title: 'Authored cycle mechanics: reconciliation, public behavior and exact preservation'
+  validates:
+  - A10
+  - C-kernel
+  - C-intake
+  cmd: python3 development/evidence/ep06/audit_cycle.py
+  exit: 0
+  kind: run
+  ran_at: '2026-12-05T23:18:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/change.py: 1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912
+    kernel/graph.py: ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8
+    kernel/sef.py: 42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37
+    baseline/render.py: baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6
+    development/evidence/ep06/run_cycle.py: 84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b
+    development/evidence/ep06/audit_cycle.py: eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c
+    development/evidence/ep06/cycle-integrated/before.json: b3b1978812e6be8a114d2ecfc5a53187362e06c8f69b9f12a6d9f3d7b113ff41
+    development/evidence/ep06/cycle-integrated/final.json: 8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7
+    development/evidence/ep06/cycle-integrated/commands.json: e8455f9436aafa440157f698506c6a1a82ac01d003b17d821405f2955c753e52
+    development/evidence/ep06/cycle-integrated/proof.json: 79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942
+  output_tail: "  \"status\": \"PASS\",\n  \"source_files\": 52,\n  \"directory_links\": 1,\n  \"snapshot_commit\": \"062a3272ea7104f50fc8cf6f0e7d34a6197d812e\"\
+    ,\n  \"preserved\": {\n    \"health.py\": \"867dba41eab7fde7d7de729e33a055540b22e319bbaab8c82a6fe4e564623296\",\n    \"\
+    tests/test_quote.py\": \"bcf75cab7490effffd1def67615c17d9b27564cfed6695a04bab31506cb20446\"\n  },\n  \"a10\": \"Mechanical\
+    \ reconciliation and preservation proven on the authored scenario\",\n  \"a9\": \"Mechanical chain proven; actual fresh\
+    \ recovery remains unproven\",\n  \"owner_review\": \"PENDING\"\n}"
+- id: EV-ep06-graph-proposal-final
+  title: Unchanged graph suite plus real alias and proposal checks
+  validates:
+  - C-query
+  - C-intake
+  - OP-change-propose
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep06/uv npm_config_cache=/tmp/sef-ep06/npm uv run --python 3.11 --with code-review-graph==2.4.0
+    --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T23:18:45+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/graph.py: ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8
+    kernel/change.py: 1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912
+    kernel/sef.py: 42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
+  output_tail: '.......
+
+    ----------------------------------------------------------------------
+
+    Ran 7 tests in 6.979s
+
+
+    OK'
+- id: EV-ep06-kernel-final
+  title: Unchanged kernel and baseline gates after EP-06 integration
+  validates:
+  - C-kernel
+  - C-baseline
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T23:19:55+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37
+    kernel/graph.py: ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8
+    kernel/change.py: 1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    baseline/render.py: baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_baseline.py: 6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+  output_tail: '......................
+
+    ----------------------------------------------------------------------
+
+    Ran 22 tests in 38.922s
+
+
+    OK'
+- id: EV-ep06-prototype-final
+  title: Unchanged prototype and build-contract gates after EP-06
+  validates:
+  - C-compiler
+  - C-evidence
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install
+    tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T23:20:43+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+  output_tail: '14Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+
+    {"at": "2026-12-05T23:20:19Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "cb824ee74", "head_after":
+    "76002aef0", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T23:20:25Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "858f012fd", "head_after":
+    "63cf44005", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T23:20:30Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "045b45d83", "head_after":
+    "7f462a7f1", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T23:20:40Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "7f462a7f1", "head_after":
+    "abed9501e", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T23:20:40Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    "done", "EP-01-x.md": "done"}}
+
+    ................................................
+
+    ----------------------------------------------------------------------
+
+    Ran 48 tests in 44.490s
+
+
+    OK'

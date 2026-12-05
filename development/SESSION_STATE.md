@@ -1,11 +1,14 @@
 # Session state
 
-EP-06 is active on `codex/EP-06`.
-The public proposal adapter passes real OpenSpec/CRG integration in EV-ep06-proposal.
-It preserves verbatim input, the mapped plan and unrelated bytes; duplicates and stale indexes fail.
-Classification remains proposed. No active plan or owner decision changes automatically.
-Next action: execute A9/A10 on an authored scratch project, then obtain actual fresh recovery.
-All earlier owner outcomes remain open. Do not run a language evaluation or start another launcher.
+EP-06 remains active for delivery on `codex/EP-06`; its fresh recovery is blocked.
+The public proposal adapter and authored mechanical A9/A10 chain pass.
+The cycle preserves 52 source files and one directory link in matching working and checkpoint bytes.
+Plan revision 2 preserves revision 1, original native tests and unrelated diagnostic work.
+Two fresh Codex attempts fail before app-server startup; the local GPU alternative returns HTTP 500.
+No fresh answer exists. D-037 retains A9 as unproven; OS-10 records the exact permitted-host procedure.
+P7 is prepared as draft only. Do not activate it, run a language evaluation or start another launcher.
+Next action: finish gates, record evidence, push the EP-06 draft PR and inspect implementation CI.
+All earlier owner outcomes remain open. OS-11 retains separate A9/A10 owner review.
 
 ## Earlier session record
 
