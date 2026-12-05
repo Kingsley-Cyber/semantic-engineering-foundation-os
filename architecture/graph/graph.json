@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2141,
-   "edges": 10191
+   "nodes": 2144,
+   "edges": 10200
   }
  },
  "nodes": [
@@ -9606,6 +9606,30 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-ep06-recovery-surface-ci",
+   "kind": "Evidence",
+   "title": "Recovery correction passes implementation CI; inherited owner-acceptance failure remains visible",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'import json,subprocess\nfrom pathlib import Path\nhere=Path(\"development/evidence/ep06\")\nshas=set()\nfor name in (\"round2-ci-push.json\",\"round2-ci-pr.json\"):\n r=json.loads((here/name).read_text());shas.add(r[\"headSha\"])\n assert r[\"status\"]==\"completed\"\n jobs={j[\"name\"]:j[\"conclusion\"] for j in r[\"jobs\"]}\n for job in (\"check (3.9)\",\"check (3.11)\",\"kernel\",\"graph\"): assert jobs[job]==\"success\",(name,job)\n print(name,\"overall:\",r[\"conclusion\"],\"owner-acceptance:\",jobs[\"owner-acceptance\"])\nassert len(shas)==1\nsha=shas.pop()\nmanifest=json.loads((here/\"round2-provenance.json\").read_text())\nfor name in manifest[\"implementation_files\"]:\n assert subprocess.check_output([\"git\",\"show\",sha+\":\"+name])==Path(name).read_bytes(),name\nprint(\"PASS: every implementation job passed on push and PR; changed implementation files match\",sha)\n'",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
+    "skills/session-recovery/SKILL.md": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    ".github/workflows/check.yml": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050",
+    "development/evidence/ep06/round2-ci-push.json": "b0c75c9bddb7a0390e1ac9967594c9a2d7579bf8f0ce765ae1e015251f42d098",
+    "development/evidence/ep06/round2-ci-pr.json": "3e88110d40704613a4b36e9a604889c199b043220c737c25606335826073bbee",
+    "development/evidence/ep06/round2-owner-failure.log": "f8140352260ed657539e354a411af0ea69f4c97a3c589576fd60ae5459df4f9a",
+    "development/evidence/ep06/round2-provenance.json": "f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4"
+   },
+   "ran_at": "2026-12-05T23:51:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "compatibility"
+  },
+  {
    "id": "EV-ep06-round2-inputs",
    "kind": "Evidence",
    "title": "Regenerated recovery inputs pass the unchanged cycle evaluator",
@@ -10846,7 +10870,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "e990214bba642c179e347f87c214fb3f9625569bb1af576ca3358d2ea9104aed"
+   "sha256": "cbff76aa82daa8d19ece020ddb86b9bb7708f310bce22d1a651e1b5fdf862739"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11116,7 +11140,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "573315a065998875b95c0d8de4473fecc2d3625c53d1ca41ad47a09e960c996b"
+   "sha256": "2cb56acbe3f129e20b583cd78c983e8e87cc4ddff4e235795edac62842e82cfa"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -11872,7 +11896,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "943471c6b3a73ef090a5dd6a2b261783d34180cb3fd7d140a4504ef6ca63b0ea"
+   "sha256": "de3599807fb97c02d20214b961d9528cd81e377c76108ca0c2ad63c000f9ae19"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -12019,6 +12043,24 @@
    "sha256": "6ebb584dceda38935214832d491cff1f6eee67a936005a2982bd972018fecfc8"
   },
   {
+   "id": "F:development/evidence/ep06/round2-ci-pr.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round2-ci-pr.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round2-ci-pr.json",
+   "sha256": "3e88110d40704613a4b36e9a604889c199b043220c737c25606335826073bbee"
+  },
+  {
+   "id": "F:development/evidence/ep06/round2-ci-push.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round2-ci-push.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round2-ci-push.json",
+   "sha256": "b0c75c9bddb7a0390e1ac9967594c9a2d7579bf8f0ce765ae1e015251f42d098"
+  },
+  {
    "id": "F:development/evidence/ep06/round2-gates.json",
    "kind": "Data",
    "title": "development/evidence/ep06/round2-gates.json",
@@ -12106,7 +12148,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "d96d30a8c2c195c72dbc54b1aeb5b6012215fed2beb4cdc2b527d67a51158bdd"
+   "sha256": "7368afc2d31b29dd6d5a36216361f70e0f9afd9c96c95e261128364d08f1b675"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -75210,6 +75252,69 @@
   },
   {
    "s": "EV-ep06-recovery-surface",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:development/evidence/ep06/round2-ci-pr.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:development/evidence/ep06/round2-ci-push.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:development/evidence/ep06/round2-provenance.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:skills/session-recovery/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-surface-ci",
    "t": "C-kernel",
    "type": "validates",
    "status": "recorded",

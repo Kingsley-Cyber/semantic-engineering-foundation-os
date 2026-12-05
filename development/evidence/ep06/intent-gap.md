@@ -95,3 +95,8 @@ The original evaluator runs byte-for-byte against new inputs through a scratch c
 All 68 frozen originals, including 15 existing test files, match the starting revision. New evaluation has not run.
 Rejected: a new checkpoint metadata authority, a prose-grading heuristic, changed criteria, and retries on unchanged inputs.
 No remaining in-repository remediation precedes OS-13. Supervisor execution is the required next action.
+
+Recovery delivery: commit `95d97b4` passes all implementation jobs on push 47584426039 and PR 47584429569.
+EV-ep06-recovery-surface-ci confirms the changed implementation files match that tested revision.
+The owner-acceptance job fails on inherited D-022 and D-024 through D-028; round2-owner-failure.log preserves its output.
+This final checkpoint changes reporting only. Fresh semantic recovery still requires OS-13; no additional round ran here.

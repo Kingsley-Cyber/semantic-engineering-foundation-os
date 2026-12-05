@@ -97,6 +97,7 @@ verified: false
 | EV-ep06-recovery-archive | python3 development/evidence/ep06/audit_recovery.py | 0 | fresh | C-evidence | 2026-12-05T23:34:17+00:00 |
 | EV-ep06-recovery-retry | python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx development/evidence/ep06/recovery-retry | 1 | fresh | A9 | 2026-12-05T23:15:06+00:00 |
 | EV-ep06-recovery-surface | env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface | 0 | fresh | C-kernel | 2026-12-05T23:46:15+00:00 |
+| EV-ep06-recovery-surface-ci | python3 -c 'import json,subprocess from pathlib import Path here=Path("development/evidence/ep06") shas=set() for name in ("round2-ci-push.json","round2-ci-pr.json"):  r=json.loads((here/name).read_text());shas.add(r["headSha"])  assert r["status"]=="completed"  jobs={j["name"]:j["conclusion"] for j in r["jobs"]}  for job in ("check (3.9)","check (3.11)","kernel","graph"): assert jobs[job]=="success",(name,job)  print(name,"overall:",r["conclusion"],"owner-acceptance:",jobs["owner-acceptance"]) assert len(shas)==1 sha=shas.pop() manifest=json.loads((here/"round2-provenance.json").read_text()) for name in manifest["implementation_files"]:  assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name print("PASS: every implementation job passed on push and PR; changed implementation files match",sha) ' | 0 | fresh | C-kernel, C-evidence | 2026-12-05T23:51:41+00:00 |
 | EV-ep06-round2-inputs | python3 development/evidence/ep06/audit_round2.py | 0 | fresh | C-kernel, C-evidence | 2026-12-05T23:46:44+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | STALE: development/DECISIONS.md, development/IDEAS.md | C-compiler | 2026-12-05T09:04:31+00:00 |
 | EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
@@ -118,9 +119,9 @@ verified: false
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
 | C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
-| C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
+| C-evidence | Evidence and completion ledger | compatible | yes | yes | yes | yes | yes | no |
 | C-intake | Change intake and reconciliation | implemented | yes | yes | no | no | no | no |
-| C-kernel | Continuity kernel | implemented | yes | yes | no | yes | no | no |
+| C-kernel | Continuity kernel | implemented | yes | yes | no | yes | yes | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | no | no | no |
 | C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
 | C-records | Record store | implemented | yes | yes | no | yes | no | no |

@@ -32,6 +32,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-05T23:51:42.522368+00:00: Delivered `95d97b4`; all implementation CI jobs pass on push 47584426039 and PR 47584429569. Owner-acceptance remains inherited.
+
 - [x] 2026-12-05T23:47:49.692967+00:00: Public resume exposes snapshot refs and current/prior plan records. EV-ep06-recovery-surface passes 24 checks.
 - [x] 2026-12-05T23:47:49.692967+00:00: EV-ep06-round2-inputs audits the regenerated cycle. OS-13 hands round 2 to the supervisor.
 - [x] 2026-12-05T23:37:49.421787+00:00: ca43688 passes all implementation jobs on push 47583260259 and PR 47583265319. Inherited owner-acceptance failure remains separate.

@@ -1,7 +1,11 @@
 # Session state
 
 EP-06 is blocked only on supervisor execution of recovery round 2. The recovery-surface fix is implemented and verified.
-Branch: `codex/EP-06`. Existing draft PR #7 remains the delivery target. EP-07 stays draft.
+Branch: `codex/EP-06`. Delivered in draft PR #7. EP-07 stays draft.
+Commit `95d97b4` passes all implementation jobs on push 47584426039 and PR 47584429569.
+EV-ep06-recovery-surface-ci matches the changed implementation files to that tested commit.
+The separate owner-acceptance job fails on inherited D-022 and D-024 through D-028. No accepted row was added.
+Gitleaks scanned the delivered history without findings. This final checkpoint changes delivery evidence and planning state only.
 
 The supplied active ExecPlan superseded the earlier no-change conclusion; D-039 records the necessary correction.
 Resume now reports the latest Git snapshot ref independently of HEAD and displays mapped current/prior plans verbatim.

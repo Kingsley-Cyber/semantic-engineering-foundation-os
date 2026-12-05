@@ -10173,3 +10173,35 @@ evidence:
   output_tail: "        },\n        \"openspec/changes/optional-fee/impact.json\": {\n          \"old\": \"d5b2c20a452247ffb479b8f5bbb05b986bedeb91805e85dfcf8c56020cb8b9ae\"\
     ,\n          \"new\": \"ed59567bf45efeb3fed318b3802fd8e4d8c66bcb88c997616dcf5b8edad1d084\"\n        }\n      },\n    \
     \  \"links\": {}\n    }\n  },\n  \"fresh_recovery\": \"NOT_RUN\",\n  \"owner_review\": \"PENDING\"\n}"
+- id: EV-ep06-recovery-surface-ci
+  title: Recovery correction passes implementation CI; inherited owner-acceptance failure remains visible
+  validates:
+  - C-kernel
+  - C-evidence
+  cmd: "python3 -c 'import json,subprocess\nfrom pathlib import Path\nhere=Path(\"development/evidence/ep06\")\nshas=set()\n\
+    for name in (\"round2-ci-push.json\",\"round2-ci-pr.json\"):\n r=json.loads((here/name).read_text());shas.add(r[\"headSha\"\
+    ])\n assert r[\"status\"]==\"completed\"\n jobs={j[\"name\"]:j[\"conclusion\"] for j in r[\"jobs\"]}\n for job in (\"\
+    check (3.9)\",\"check (3.11)\",\"kernel\",\"graph\"): assert jobs[job]==\"success\",(name,job)\n print(name,\"overall:\"\
+    ,r[\"conclusion\"],\"owner-acceptance:\",jobs[\"owner-acceptance\"])\nassert len(shas)==1\nsha=shas.pop()\nmanifest=json.loads((here/\"\
+    round2-provenance.json\").read_text())\nfor name in manifest[\"implementation_files\"]:\n assert subprocess.check_output([\"\
+    git\",\"show\",sha+\":\"+name])==Path(name).read_bytes(),name\nprint(\"PASS: every implementation job passed on push and\
+    \ PR; changed implementation files match\",sha)\n'"
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T23:51:41+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212
+    baseline/template/AGENTS.md.jinja: 8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34
+    skills/session-recovery/SKILL.md: b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    .github/workflows/check.yml: 59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050
+    development/evidence/ep06/round2-ci-push.json: b0c75c9bddb7a0390e1ac9967594c9a2d7579bf8f0ce765ae1e015251f42d098
+    development/evidence/ep06/round2-ci-pr.json: 3e88110d40704613a4b36e9a604889c199b043220c737c25606335826073bbee
+    development/evidence/ep06/round2-owner-failure.log: f8140352260ed657539e354a411af0ea69f4c97a3c589576fd60ae5459df4f9a
+    development/evidence/ep06/round2-provenance.json: f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4
+  output_tail: 'round2-ci-push.json overall: success owner-acceptance: skipped
+
+    round2-ci-pr.json overall: failure owner-acceptance: failure
+
+    PASS: every implementation job passed on push and PR; changed implementation files match 95d97b48a50e540e459638793c2d5149b7a75fd2'
