@@ -2,7 +2,7 @@
 id: EP-05
 phase: P5
 objective: "Build and measure Graph v0 on a real Python repository, using one selected code-graph provider"
-state: active
+state: blocked
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-bounded-graph-context, REQ-evidence-verified-completion, REQ-minimal-justified-tooling]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Finish delivery gates; preserve the A11 runtime blocker and do not activate P6 without its comparison"
+next_action: "Restore a permitted fresh planner and run the frozen A11 comparison; keep P6 draft"
 x-documents: [C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context]
 ---
 
@@ -36,9 +36,12 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 - [x] 2026-12-05T22:29:13+00:00: Public SQLite index, pinned CRG adapter, provenance, freshness and bounded context pass five public tests.
 - [ ] Finish A11 after runtime recovery. Real URCP impact, contrast, bounded context, freshness and reproducibility pass.
 - [x] 2026-12-05T22:34:55+00:00: All local gates pass: 48 prototype, 22 kernel, five graph tests, both OKF bundles and secret scan.
-- [ ] Deliver the private PR and inspect its exact revision CI. P6 exists as a draft.
+- [x] 2026-12-05T22:36:59+00:00: Pushed implementation 8492b00 and opened draft PR #6.
+- [ ] Inspect delivered-revision CI after publishing the omitted generated component registry. P6 remains draft.
 
 ## Surprises & Discoveries
+
+The first implementation commit omitted the regenerated components registry. Publish that compiler output before final CI acceptance.
 
 The public proof finds four schema importers; its unrelated query excludes every schema importer.
 The measured context uses 47,327 of 48,560 bytes, including JSON metadata and the terminating newline.

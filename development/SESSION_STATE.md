@@ -1,6 +1,9 @@
 # Session state
 
-EP-05 is active on `codex/EP-05`. Public Graph v0 and all local gates pass; private PR delivery is next.
+EP-05 is blocked on A11 runtime startup. Public Graph v0 and all local gates pass.
+Implementation 8492b00 is pushed on `codex/EP-05`; draft PR #6 is open.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
+The first commit omitted the generated components registry; publish it and inspect the new revision CI.
 One CRG 2.4.0 adapter publishes `.sef/local/graph.sqlite`; existing continuity behavior stays authoritative.
 Five public CLI tests pass. Real URCP proof matches four schema importers and excludes them from the unrelated change.
 Context is deterministic at 47,327 bytes within its measured 48,560-byte budget.
@@ -10,7 +13,9 @@ The actual frozen schema/plain task returned exit 1, no answer and no token usag
 Do not claim A11 success, mark EP-05 done, or activate P6 from this implementation checkpoint.
 All gates pass: 48 prototype tests, 22 kernel checks, five graph tests, both OKF bundles and secret scanning.
 EV-ep05-unified proves public indexing joins authored views with the CRG code adapter.
-Next action: commit, push the private EP-05 branch, and inspect delivered-revision CI.
+Current action: publish the generated registry and inspect delivered-revision CI.
+Blocked acceptance action: run the frozen A11 comparison from a permitted host using OS-9.
+P6 stays draft. A11 failure is an execution gap, not deferred owner acceptance.
 All earlier owner outcomes remain open. No live repository, host configuration or existing test changed.
 
 ## Earlier session record
