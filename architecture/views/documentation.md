@@ -3,8 +3,8 @@ type: View
 title: Documentation view (generated)
 description: Which document explains which node.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

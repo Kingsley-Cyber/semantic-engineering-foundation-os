@@ -43,7 +43,7 @@ def _scripts_dir(root: Path) -> Path:
     local = root / ".claude" / "scripts"
     if local.is_dir():
         return local
-    return Path(__file__).resolve().parent.parent / "scripts"
+    return Path(__file__).resolve().parents[2] / "scripts"
 
 
 def _frontmatter_value(text: str, key: str) -> str:

@@ -83,8 +83,8 @@ Verified on 2026-12-05:
    for EP-00): one commit per verified step, with its Progress line in the same commit. PRs target `main`, and
    merging the last one merges the whole stack.
 6. Repeat until the ExecPlan's acceptance passes or a stop condition fires.
-7. At the end: run `gitleaks git`, push the branch, open or update the PR, write Outcomes & Retrospective,
-   and mark the next ExecPlan `active`.
+7. At the end: run `gitleaks git`, push the branch, open or update the PR with `gh pr create` (if that fails, go on:
+   the launcher opens the PR after the run), write Outcomes & Retrospective, and mark the next ExecPlan `active`.
 
 ### Stop conditions
 
@@ -92,7 +92,8 @@ The run stops and reports in the PR and in `SESSION_STATE.md` when:
 - a gate fails twice on the same step;
 - a step needs a write outside this repo or its scratch folders;
 - an open decision blocks the step and `OD-33` gives it to the owner;
-- passing would mean weakening, skipping or rewriting a test, threshold or check;
+- passing would mean weakening, skipping or mocking away a test, threshold or check, or changing one from an earlier
+  plan (a test written in the same plan may be corrected: `PLANS.md` rule 5, D-024);
 - `gitleaks` reports anything;
 - anything would become public.
 

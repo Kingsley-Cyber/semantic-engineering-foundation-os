@@ -3,8 +3,8 @@ type: Registry
 title: Operation registry (generated)
 description: SEF and integrated operations in the five sets of S7 section 9.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

@@ -127,11 +127,12 @@ def apply_uninstall(home, state_dir, record):
         parent = safe_path(home, relative)
         if parent.is_dir() and not any(parent.iterdir()):
             parent.rmdir()
-    (state_dir / "backups").rmdir()
-    (state_dir / "state.json").unlink()
+    if (state_dir / "backups").exists():
+        (state_dir / "backups").rmdir()
     temporary = state_dir / "state.json.tmp"
     if temporary.exists():
         temporary.unlink()
+    (state_dir / "state.json").unlink()
     state_dir.rmdir()
     if record["created_home"] and not any(home.iterdir()):
         home.rmdir()
@@ -152,6 +153,25 @@ def main(argv=None):
             raise ValueError("Home must be a directory")
         if state_dir.is_symlink():
             raise ValueError("Installation state must not be a symlink")
+        if state_dir.is_dir() and not (state_dir / "state.json").exists():
+            # A stop before the first journal rename or after final journal removal
+            # leaves no moved originals. Never infer this if any backup survives.
+            backups = state_dir / "backups"
+            allowed = {"backups", "state.json.tmp"}
+            if (any(p.name not in allowed for p in state_dir.iterdir()) or
+                    backups.is_symlink() or (backups.exists() and
+                    (not backups.is_dir() or any(backups.iterdir()))) or
+                    (state_dir / "state.json.tmp").is_dir()):
+                raise ValueError("Missing journal with retained data; preserve state for manual recovery")
+            if args.dry_run:
+                print("Dry run; empty interrupted state can be recovered; no files changed")
+                return 0
+            temporary = state_dir / "state.json.tmp"
+            if present(temporary):
+                temporary.unlink()
+            if backups.exists():
+                backups.rmdir()
+            state_dir.rmdir()
         if state_dir.exists():
             record = json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
             verify_state(home, state_dir, record, args.uninstall)

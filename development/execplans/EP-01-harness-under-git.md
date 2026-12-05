@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Prove relocated execution, adapt copied hook paths, wire OKF and installer checks into CI"
+next_action: "Commit verified integration, observe expanded CI, and deliver the owner-only installation handoff"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -44,12 +44,64 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
       56 links / 265 source records, repeat install, exact restoration, replacement conflicts,
       source edits, unrelated entries and partial install/removal recovery are exercised on temporary homes.
       EV-harness-install records exit 0 against 248 subjects; committed with this line.
-- [ ] Run the copied OKF validator, add it and installer tests to CI, verify the copied harness can be resolved
-      from a relocated checkout and scratch home, and commit the verified integration with evidence.
+- [x] 2026-12-05 06:47 UTC: Verified relocated installed hooks, invalid-status rejection and uninstall restoration.
+      All 47 tests and both OKF bundles pass. Expanded CI retains every existing check.
+      `EV-harness-integration` records exit 0 across 287 subjects. Commit this verified integration with its evidence.
 - [ ] Record final coverage, checks and PR results; write exact owner install/reversal instructions, mark
       this plan `blocked` at the real link step, and commit/push the handoff. Do not activate another plan.
 
 ## Surprises & Discoveries
+
+2026-12-05 06:42 UTC: Resumed under the supplied AGENTS.md exception for tests written in this ExecPlan (D-024).
+That rule explicitly permits fixture corrections without new approval when assertions remain at least as strict.
+The active plan also names this exact correction as its next action.
+Before: `broken.md` contained plain Markdown, which the unchanged validator permits.
+After: it contains `---\ntype: Note\nstatus: invalid\n---\ninvalid status\n`, which violates the existing status contract.
+Only that fixture string changed. Every exit-code, hook rejection, filename and restoration assertion remains unchanged.
+The earlier approval blocker is superseded by the supplied exception; no accepted decision row changed.
+
+2026-12-05 06:38 UTC: The resumed integration stopped after two failed attempts, as required by the build contract.
+The second run executed 47 tests: 46 passed; relocation failed at `tools/test_harness_portability.py:63`.
+Its fixture writes plain Markdown without frontmatter. The unchanged validator explicitly permits non-reserved files without frontmatter (`scripts/_okf.py:456-460`).
+The test therefore expects rejection of input the validator permits.
+Proposed correction: change only the fixture to `---\ntype: Note\nstatus: invalid\n---\ninvalid status\n`.
+Keep every existing exit-code, hook rejection, filename and restoration assertion unchanged.
+The user's test-integrity rule requires explicit approval for this correction. Approval was requested; no answer is recorded.
+Do not change this fixture, change the validator, bypass the assertion, or run another integration attempt before approval.
+
+D-024's approved correction was applied exactly: `base = Path(temporary)` became `base = Path(temporary).resolve()`.
+The exact-equality assertion remains unchanged. D-025's source update was copied into `global/CLAUDE.md`.
+The inventory preserves the previous and refreshed hashes. Source and copy verifiers both pass for all 265 records.
+
+The first resumed attempt exposed generated YAML incompatibility with the copied validator's stdlib fallback parser.
+PyYAML emits unindented block lists; the fallback parser stops before the following `status` field.
+`tools/sef_graph.py:frontmatter` now indents sequences using a safe YAML dumper; generated files came only from `compile`.
+The second run passed relocated path resolution, both bundle validations, SessionStart context, graph snapshot and valid-input Stop behavior.
+Invalid-input rejection and final relocation uninstall remain unproven because execution stopped at the invalid fixture.
+The validator, `_okf.py`, and `_paths.py` retain their inventoried SHA-256 hashes.
+
+The real launcher log now contains EP-01's kill/restart result: `restart_test: pass`, with no duplicate commits.
+It also records PR creation. GitHub confirms open PR #2, targeting `main`, at committed head `cd9e804`.
+The repository remains private. These observations supersede the earlier missing-PR and restart-proof notes.
+
+
+2026-12-05 05:51 UTC: Integration is blocked by a test authoring error, not by a proven installer defect.
+`tools/test_harness_portability.py:44` compares `Path.resolve()` against a noncanonical temporary
+checkout path: macOS `/var/folders` aliases `/private/var/folders`. Two invocations failed on this
+same assertion (the second was already queued when the first result was returned). No test was changed,
+removed or skipped. The proposed correction is only `base = Path(temporary).resolve()` in that new
+test. The owner's test-integrity rule requires explicit approval; requested in the active conversation.
+Do not run a third integration attempt or bypass the assertion before that approval.
+
+The last invocation ran ten tests: nine passed, relocation failed before executing the hooks or OKF
+checks. The original six installer tests remain unchanged. The additional three recovery tests pass
+and cover journal creation/removal boundaries. A local-model lead identified incomplete empty-journal
+cleanup; the working installer now handles that state and refuses recovery if unjournaled backups
+contain data. Empty homes left by interruption after journal deletion are retained conservatively.
+These working-tree changes, hook adaptations, inventory dependency notes, and expanded CI are not a
+verified integration checkpoint and remain uncommitted. Existing evidence becomes stale on their edits;
+do not label it fresh or claim relocated behavior, Linux CI or P1 acceptance.
+
 
 Inventory observed 56 host bindings, one different-content name collision (`i-have-adhd`, preserved as
 `skills/i-have-adhd` and `skills/i-have-adhd-codex`), and one dangling vendor link
@@ -68,6 +120,18 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Decision Log
 
+- Decision: correct the fixture at `tools/test_harness_portability.py:62` to a document with frontmatter
+  `status: invalid`; keep every assertion. Rationale: the test checks that invalid input is rejected, but plain
+  Markdown is valid for `validate_okf.py` (checked: plain file PASS, `status: invalid` FAIL). The test was written in
+  this plan, so D-024 covers the fix; no new approval is needed. Do not change the validator.
+  Date/Author: 2026-12-05, Claude (assistant), applying the owner's D-024.
+- Decision: the owner approved the relocation-test fix `base = Path(temporary).resolve()` and the rule behind it (D-024).
+  Rationale: the test compared a resolved path with an unresolved macOS temporary path; the fix makes both sides
+  canonical and keeps the exact-equality assertion. Record the before and after under Surprises & Discoveries.
+  Date/Author: 2026-12-05, owner (recorded by Claude).
+- Decision: the owner changed `~/.claude/CLAUDE.md` §1 after this plan copied it (D-025, new writing-format rule).
+  Refresh `global/CLAUDE.md` and its inventory hash from the source before the link step, or the link would restore
+  the old text. Date/Author: 2026-12-05, owner (recorded by Claude).
 - Proposed implementation layout: root `skills/`, `agents/`, `scripts/`, `global/`, `kernel/hooks/`, and
   root `install.py`, following PLAN.md sections 5.2 and 5.4. Create directories only when actual content
   or the admitted installer uses them. Author: Codex, 2026-12-05.
@@ -81,9 +145,17 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Outcomes & Retrospective
 
-Inventory, byte-for-byte copy and reversible scratch installation verified; relocation and delivery remain open.
-The launcher owns EP-00's real restart test during this run. The live link and fresh-host
-session acceptance remain owner-gated even after the in-repo work succeeds.
+Local integration passes all 47 tests on macOS with Python 3.9.6.
+Relocated installed hooks validate both bundles, produce context and a graph snapshot, reject invalid status, and uninstall successfully.
+All 265 source records and 245 destinations pass hash and mode verification.
+The supplied same-plan exception permits the exact D-024 fixture correction; all assertions remain unchanged.
+The copied validator and every earlier test retain their committed bytes.
+
+All current local evidence is fresh. The graph check reports zero errors, warnings and stale generated files.
+Historical `EV-ep00-ci` remains stale; its old run cannot prove this changed workflow.
+PR #2 exists; integration delivery and current Python 3.9/3.11 CI results remain pending.
+The actual launcher log records a successful restart without duplicate commits.
+P1's live installation, fresh host sessions and restoration remain owner-only under D-015.
 
 ## Context and Orientation
 

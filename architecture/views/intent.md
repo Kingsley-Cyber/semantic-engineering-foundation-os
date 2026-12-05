@@ -3,8 +3,8 @@ type: View
 title: Intent view (generated)
 description: Goals and the requirements that refine them.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

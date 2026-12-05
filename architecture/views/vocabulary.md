@@ -3,13 +3,13 @@ type: View
 title: Graph vocabulary (generated)
 description: Node kinds and relationship types of the SEF graph.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false
 x-documents:
-- F:architecture/graph/vocabulary.yaml
+  - F:architecture/graph/vocabulary.yaml
 ---
 
 # Graph vocabulary

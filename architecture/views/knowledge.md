@@ -3,8 +3,8 @@ type: View
 title: Knowledge view (generated)
 description: Register claims by source and kind; concepts.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

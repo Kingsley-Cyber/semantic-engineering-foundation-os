@@ -3,8 +3,8 @@ type: View
 title: Architecture view (generated)
 description: Components, contracts and how they connect.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

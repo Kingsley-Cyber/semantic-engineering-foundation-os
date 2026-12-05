@@ -3,8 +3,8 @@ type: View
 title: Evidence view (generated)
 description: Evidence records and each component's completion ladder.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false
@@ -18,19 +18,20 @@ verified: false
 
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
-| EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | fresh | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
-| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:31:14+00:00 |
-| EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T05:26:04+00:00 |
-| EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T05:23:38+00:00 |
-| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:47:28+00:00 |
-| EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T05:42:18+00:00 |
-| EV-harness-install | python3 -m unittest tools.test_install | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T05:45:52+00:00 |
-| EV-harness-inventory | python3 tools/harness_inventory.py verify-sources | 0 | fresh | G4 | 2026-12-05T05:39:29+00:00 |
+| EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | STALE: .github/workflows/check.yml, tools/sef_graph.py | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
+| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T06:46:32+00:00 |
+| EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T06:45:42+00:00 |
+| EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T06:45:41+00:00 |
+| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T06:46:35+00:00 |
+| EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
+| EV-harness-install | python3 -m unittest tools.test_install tools.test_install_recovery | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:45+00:00 |
+| EV-harness-integration | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:46:28+00:00 |
+| EV-harness-inventory | python3 tools/harness_inventory.py verify-sources | 0 | fresh | G4 | 2026-12-05T06:45:42+00:00 |
 | EV-launcher-tests | python3 -m unittest development.test_codex_build | 0 | fresh | D-022, RK-git-write-escalation | 2026-12-05T05:18:12+00:00 |
-| EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:18:12+00:00 |
-| EV-okf-prompts | python3 /Users/king/.claude/scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T03:35:36+00:00 |
+| EV-okf-architecture | python3 scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T06:45:44+00:00 |
+| EV-okf-prompts | python3 scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T06:45:43+00:00 |
 | EV-owner-acceptance | python3 -m unittest tools.test_check_accepted_rows | 0 | fresh | C-records | 2026-12-05T05:22:35+00:00 |
-| EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T04:49:20+00:00 |
+| EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T06:45:37+00:00 |
 
 ## Completion ladder (non-compensatory: the level is the last rung before the first missing one)
 
@@ -39,13 +40,13 @@ verified: false
 | C-adapters | Extraction adapters | implemented | yes | yes | no | yes | no | no |
 | C-baseline | Baseline and distribution | authored | yes | no | no | no | no | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | compatible | yes | yes | yes | yes | yes | no |
+| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |
 | C-kernel | Continuity kernel | authored | yes | no | no | no | no | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | yes | no | no |
 | C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
-| C-records | Record store | implemented | yes | yes | no | yes | yes | no |
+| C-records | Record store | implemented | yes | yes | no | yes | no | no |
 | C-skills | Skills library | authored | yes | no | no | no | no | no |
 | C-vocab | Semantic vocabulary | authored | yes | no | no | no | no | no |

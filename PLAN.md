@@ -2,7 +2,7 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.10.0
+plan_version: 0.11.0
 updated: 2026-12-04
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
@@ -1093,3 +1093,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.8.0 | 2026-12-04 | Owner input I-073: Codex is to build the plan end to end, unattended, and commit to GitHub. Added §9.1, `development/CODEX_BUILD.md` (9 blockers, proposed run contract, phase autonomy, EP-00 smoke test) and `development/PLANS.md` (ExecPlan rules, cookbook format); OD-31…OD-34. Checked: Codex CLI 0.157.1 flags and features, `workspace-write` and network behaviour in Codex's source, `gh` scopes, `gitleaks` over history (no leaks). | I-073 |
 | 0.9.0 | 2026-12-04 | Owner accepted the Codex build contract (D-015…D-018) and the picks for every phase-blocking decision plus OD-26 (D-019, D-020); all four source tensions are settled. Commit, private repo and first push authorized (D-021). AGENTS.md and SESSION_STATE rewritten to the contract; EP-00 (prove the loop) written; I-074: finish the build today. | D-015…D-021, I-074 |
 | 0.10.0 | 2026-12-05 | EP-00's first Codex run was blocked: `workspace-write` keeps `.git` read-only (Codex protects hooks on purpose). Owner chose "auto by codex" (D-022, I-075): `--add-dir <repo>/.git` (write access verified), and the launcher `development/codex_build.py` runs ExecPlans one after another with integrity, check, progress and push safeguards, plus the restart test (7 tests against a fake Codex). Branches stack, so the build never waits for a merge. | D-022, I-075 |
+| 0.11.0 | 2026-12-05 | EP-00 done (PR #1, CI passing; restart test passed in EP-01). EP-01 stopped on its own test bug; owner approved the fix and the rule (D-024). Owner writing format made a hard rule (D-025, I-076). | D-024, D-025, I-076 |

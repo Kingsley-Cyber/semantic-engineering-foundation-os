@@ -1,23 +1,38 @@
 # Session state
 
-EP-01 installer checkpoint, 2026-12-05 05:46 UTC, branch `codex/EP-01`. Inventory `ca18b51`, copy `01ac5f7`.
-The active plan is `development/execplans/EP-01-harness-under-git.md`; its first three Progress items
-are verified. Resume relocation/CI integration, then delivery and the owner-only link boundary.
+EP-01 local integration verified, 2026-12-05 06:46 UTC, branch `codex/EP-01`; committed base `cd9e804`.
+Active scope: `development/execplans/EP-01-harness-under-git.md`. Delivery and CI remain open.
 
-`install.py --home PATH [--dry-run | --uninstall]` uses the 56 inventory bindings and a persistent
-`.sef-install` journal with original files/directories/symlinks moved to numbered backups. It refuses
-changed destinations and symlink parents. Six real CLI tests pass, including recovery after filesystem
-permission errors during install and removal. No mocks, live home writes or existing test edits.
-`EV-harness-install` records child exit 0; `EV-harness-copy` proves all 265 source hashes/modes.
-D-023 is an assistant decision under D-017. Installer evidence does not prove live host sessions.
+## Current result
 
-Next: apply only the documented hook path adaptation, record derived hashes, test both OKF bundles and
-relocated public entrypoints, expand existing CI, commit, scan and deliver one private EP-01 PR.
-Stop at D-015's real link boundary. No other ExecPlan may be activated.
+All 47 tests passed on macOS with Python 3.9.6.
+This includes installed hooks, both relocated bundles, invalid-status rejection and final uninstall restoration.
+Both source and copy verifiers passed for 265 records and 245 unique destinations.
+The source set remains complete; external dependencies and exclusions remain in the inventory.
 
-The launcher record currently contains only EP-00's exited record; real restart proof remains
-unobserved. Fake-Codex test output is not that proof. EP-00 PR #1 is open; inherited D-022 owner review
-remains separate from Python CI results.
+The supplied AGENTS.md explicitly permits same-plan fixture corrections under D-024 without new approval.
+Applied the active plan's exact correction: plain Markdown became a document with `status: invalid`.
+Every assertion remains unchanged. This supersedes the earlier fixture-approval blocker.
+No earlier test, validator, launcher, live home, Git configuration or `.git/hooks` file changed in this run.
+
+## Delivery in progress
+
+Current local evidence is fresh; `EV-harness-integration` records exit 0 against 287 hashed subjects.
+Graph check: zero errors, warnings and stale generated files; one historical stale CI record.
+Historical `EV-ep00-ci` remains stale because its old run cannot prove the expanded workflow.
+The integration will be committed and pushed only on `codex/EP-01` after the required secret scan.
+PR #2 already exists: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
+Use `gh`, as AGENTS.md requires. No connector approval is needed for that authorized route.
+The owner-acceptance job flags inherited accepted rows; do not weaken or bypass that guard.
+D-024 and D-025 were inherited owner-authored rows, not decisions made by this run.
+
+The actual launcher log records `restart_test: pass` with no duplicate commits at `2026-12-05T05:52:59Z`.
+That observation is separate from the launcher's unit tests.
+
+Next: finish evidence, commit the verified integration, push, observe CI, and deliver the owner handoff.
+D-015 reserves live installation and fresh Claude Code/Codex sessions for the owner. Do not activate another plan.
+
+## Historical planning context
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
@@ -115,14 +130,9 @@ in `sources/`.
 
 ## Next action
 
-EP-01 is active on `codex/EP-01`; its inventory checkpoint is verified. Resume the first unchecked
-Progress item (copy/coverage). The launcher kills and restarts it once for the real restart proof.
-EP-00 has not claimed that proof yet. EP-01 stops at the owner-only real link boundary.
-
-1. The launcher (`python3 development/codex_build.py`, D-022) runs EP-00, then each next ExecPlan: EP-01 (P1, in-repo
-   part), P2, P3, P5, P6, P7. Its record: `/tmp/codex-build/runs.jsonl`.
-2. It stops by design at P1's link step, P4 and P8 (owner), at any failed gate, or at a security change.
-3. The owner merges the last PR of the stack when ready; P9 needs real use over time.
+Deliver the verified integration, observe expanded CI, and write the exact owner installation/reversal handoff.
+The fixture conflict is resolved under the supplied D-024 exception. Do not activate another plan.
+After delivery, stop at the owner-only live link boundary under D-015.
 
 Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
 run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.

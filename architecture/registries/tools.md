@@ -3,8 +3,8 @@ type: Registry
 title: Tool registry (generated)
 description: Upstream and local tools with SEF's verdict.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

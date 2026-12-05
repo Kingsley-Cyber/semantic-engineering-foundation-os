@@ -3,8 +3,8 @@ type: View
 title: Planning view (generated)
 description: Phases, their prerequisites and what each proves.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

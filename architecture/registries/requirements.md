@@ -3,8 +3,8 @@ type: Registry
 title: Requirement registry (generated)
 description: Canonical requirements, what fulfills them, and their evidence base.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

@@ -49,7 +49,10 @@ next_action: "the next unchecked Progress item, in one line"
    done when its acceptance evidence is fresh, not when its Progress list is full.
 4. **Decisions.** An open decision that blocks a step follows `OD-33`. Codex writes only `assistant` rows in
    `DECISIONS.md` and lists them in the Decision Log; it never writes `accepted`.
-5. **No gaming.** A test, threshold or check is never weakened, skipped or rewritten to pass. Record the
-   failure under Surprises & Discoveries, and stop after two failed attempts at the same step.
+5. **No gaming.** A test, threshold or check is never weakened, skipped, xfailed, hardcoded or mocked away to
+   pass. A test written in the current ExecPlan may be corrected when its assertion stays at least as strict;
+   record the before, after and reason under Surprises & Discoveries. This includes a fixture or expected value
+   that does not match the documented behavior, and it needs no new approval. Tests and checks from earlier plans or
+   from `main` change only with the owner's word (D-024). Stop after two failed attempts at the same step.
 6. **Scope.** Writes stay inside this repo and its scratch folders. Steps outside it are written as
    instructions for the owner and stop the run.

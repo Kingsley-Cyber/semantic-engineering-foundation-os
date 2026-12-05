@@ -3435,7 +3435,7 @@
       "source": "/Users/king/.claude/CLAUDE.md",
       "canonical_source": "/Users/king/.claude/CLAUDE.md",
       "destination": "global/CLAUDE.md",
-      "sha256": "0ea07aa2c2a2ee7719edf4e97a73ed54fa835b93b2263b115c7b188cd7290423",
+      "sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -4497,7 +4497,7 @@
           "reference": "import yaml"
         }
       ],
-      "status": "present on build host; relocated CI execution pending",
+      "status": "both bundles pass locally; relocated validator and hooks also pass without site packages",
       "note": "Existing CI installs pyyaml. Preserve validator and companion _paths.py bytes."
     },
     {
@@ -4518,8 +4518,8 @@
           "reference": "parent.parent / \"scripts\""
         }
       ],
-      "status": "portability adaptation required",
-      "note": "At kernel/hooks this resolves to kernel/scripts, while the copied scripts are at repository scripts/. Fix only the copied runtime path and test from a relocated checkout."
+      "status": "verified through installed hook entrypoints in a relocated checkout and scratch home on macOS",
+      "note": "Copied hooks resolve repository scripts/ via parents[2]; original sources and validator remain unchanged."
     },
     {
       "dependency": "graft npm package, node and npm",
@@ -4821,9 +4821,45 @@
       ],
       "status": "pre-existing absence of SKILL.md",
       "note": "Keep its eight support files. Do not fabricate a discoverable skill or claim host discovery for this resource-only directory."
+    },
+    {
+      "dependency": "Legacy claude-kr-kit bootstrap and migration inputs",
+      "evidence": [
+        {
+          "file": "scripts/bootstrap.py",
+          "lines": [
+            28,
+            37,
+            44
+          ],
+          "reference": "detect_kit_root"
+        },
+        {
+          "file": "scripts/migrate_global.py",
+          "lines": [
+            173
+          ],
+          "reference": "--kit-root"
+        }
+      ],
+      "status": "external template input; legacy migration unexecuted",
+      "note": "These preserved utilities expect a full claude-kr-kit template/. It is outside the admitted source set; use an explicit --kit-root for that legacy workflow. Root install.py is the EP-01 installation entrypoint. _paths.hooks_dir has no caller in the admitted scripts."
     }
   ],
-  "adaptations": [],
+  "adaptations": [
+    {
+      "destination": "kernel/hooks/session_start.py",
+      "original_sha256": "00320a04d80a110182ee753ffaf4d1da5346aad7c6b8d26515c6c7b47e3825e8",
+      "sha256": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
+      "reason": "Resolve root scripts/ from kernel/hooks/ after relocation; retain project-local override and existing hook behavior."
+    },
+    {
+      "destination": "kernel/hooks/stop_gate.py",
+      "original_sha256": "66daea85726280bc3b00055059bd8d95b9e5e76770715e0b9929940f0bb1edbb",
+      "sha256": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
+      "reason": "Resolve root scripts/ from kernel/hooks/ after relocation; retain project-local override and existing hook behavior."
+    }
+  ],
   "host_registrations": {
     ".claude/settings.json": {
       "hooks": {
@@ -5569,5 +5605,14 @@
       "The relocated hooks resolve kernel/scripts, not repository scripts; source code confirms the adaptation is needed.",
       "session_start.py imports shutil inside its GPU helper; the claimed missing import was false."
     ]
-  }
+  },
+  "source_updates": [
+    {
+      "destination": "global/CLAUDE.md",
+      "previous_sha256": "0ea07aa2c2a2ee7719edf4e97a73ed54fa835b93b2263b115c7b188cd7290423",
+      "sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
+      "authority": "D-025",
+      "reason": "Refresh the owner-edited writing format from the original source before installation."
+    }
+  ]
 }
