@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2070,
-   "edges": 9722
+   "nodes": 2077,
+   "edges": 9737
   }
  },
  "nodes": [
@@ -4913,7 +4913,10 @@
    "ran_at": "2026-12-05T22:31:57+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -5339,7 +5342,10 @@
    "ran_at": "2026-12-05T22:39:30+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -5723,7 +5729,10 @@
    "ran_at": "2026-12-05T22:33:35+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -6107,7 +6116,10 @@
    "ran_at": "2026-12-05T22:33:39+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -6491,7 +6503,10 @@
    "ran_at": "2026-12-05T22:33:37+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -6892,7 +6907,10 @@
    "ran_at": "2026-12-05T22:32:54+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -7276,7 +7294,10 @@
    "ran_at": "2026-12-05T22:32:08+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -7673,7 +7694,10 @@
    "ran_at": "2026-12-05T22:56:18+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -8091,7 +8115,10 @@
    "ran_at": "2026-12-05T23:00:33+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -8488,7 +8515,10 @@
    "ran_at": "2026-12-05T22:54:12+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -8872,8 +8902,30 @@
    "ran_at": "2026-12-05T22:34:31+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/DECISIONS.md"
+    ".github/workflows/check.yml",
+    "development/DECISIONS.md",
+    "kernel/README.md",
+    "kernel/sef.py"
    ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-proposal",
+   "kind": "Evidence",
+   "title": "Public proposal captures real OpenSpec metadata, impact and immutable input",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv npm_config_cache=/tmp/sef-ep06/npm uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_change_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
+    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
+   },
+   "ran_at": "2026-12-05T23:09:33+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9876,7 +9928,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21"
+   "sha256": "e69c1134c5ea454ae96ab989fa5e92099520a6b8a3b05e9fe6d3b80286e2b3fd"
   },
   {
    "id": "F:AGENTS.md",
@@ -10092,7 +10144,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "c18abcc8320c5489cf0841c5e53a7c207eca4c26f02dc35f1f25ee060ff34edb"
+   "sha256": "6867feecf5b7a22faf3a9d6ed2282ebf19b07f8e4dae70eecf60be9b554244f9"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -10362,7 +10414,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "f48e5099d2adcfa190823dd0ab5856aedd00a759088c7958c7b3d99b43f9904e"
+   "sha256": "52a647e49029faa3963e384dcc3df8f4ce45c31e5360562e93444367510f2913"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -10956,7 +11008,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "b29e20cc70b9718829564019e34ceabc9545049900f70c26ab2308085dbca25b"
+   "sha256": "a8518a3d2ab14d638dc72a6a1263743c6d2727ba26eb356a43d5c1c2ee0dd12a"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -11019,7 +11071,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "169808643db0dafc124d45b5692686137cbd67b623a50f9062db0b1cd275524a"
+   "sha256": "3286d93b2988f99e6bf368c724132929460a3526b9ad647b6882edbd9bf2cbd3"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -11073,7 +11125,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009"
+   "sha256": "d4dcfa306b97d0a1a73d98fd0bc2f6c8989b4a3788d8c10e36b42a4d5d8e343d"
+  },
+  {
+   "id": "F:kernel/change.py",
+   "kind": "Code",
+   "title": "kernel/change.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/change.py",
+   "sha256": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912"
   },
   {
    "id": "F:kernel/graph.py",
@@ -11127,7 +11188,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64"
+   "sha256": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -13162,6 +13223,15 @@
    "origin": "extracted",
    "path": "tools/test_baseline.py",
    "sha256": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b"
+  },
+  {
+   "id": "F:tools/test_change_cli.py",
+   "kind": "Code",
+   "title": "tools/test_change_cli.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_change_cli.py",
+   "sha256": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
   },
   {
    "id": "F:tools/test_check_accepted_rows.py",
@@ -17770,6 +17840,24 @@
    "line": 77
   },
   {
+   "id": "PY:kernel/change.py::propose",
+   "kind": "Function",
+   "title": "propose (kernel/change.py:27)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/change.py",
+   "line": 27
+  },
+  {
+   "id": "PY:kernel/change.py::register",
+   "kind": "Function",
+   "title": "register (kernel/change.py:118)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/change.py",
+   "line": 118
+  },
+  {
    "id": "PY:kernel/graph.py::Index",
    "kind": "Function",
    "title": "Index (kernel/graph.py:229)",
@@ -22070,6 +22158,24 @@
    "origin": "extracted",
    "path": "tools/test_baseline.py",
    "line": 25
+  },
+  {
+   "id": "PY:tools/test_change_cli.py::ChangeCLI",
+   "kind": "Function",
+   "title": "ChangeCLI (tools/test_change_cli.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_change_cli.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_change_cli.py::ChangeCLI.test_capture_impact_preservation_and_rejections",
+   "kind": "Function",
+   "title": "ChangeCLI.test_capture_impact_preservation_and_rejections (tools/test_change_cli.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_change_cli.py",
+   "line": 14
   },
   {
    "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests",
@@ -70938,6 +71044,48 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep06-proposal",
+   "t": "F:kernel/change.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-proposal",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-proposal",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-proposal",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-proposal",
+   "t": "C-intake",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-proposal",
+   "t": "OP-change-propose",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -78485,6 +78633,13 @@
   },
   {
    "s": "F:kernel/README.md",
+   "t": "C-intake",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:kernel/README.md",
    "t": "C-kernel",
    "type": "documents",
    "status": "proposed",
@@ -78517,6 +78672,34 @@
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
+  },
+  {
+   "s": "F:kernel/README.md",
+   "t": "OP-change-propose",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:kernel/change.py",
+   "t": "F:kernel/sef.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/change.py",
+   "t": "C-intake",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/change.py",
+   "t": "OP-change-propose",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
   },
   {
    "s": "F:kernel/graph.py",
@@ -82623,6 +82806,20 @@
   {
    "s": "PY:install.py::verify_state",
    "t": "F:install.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/change.py::propose",
+   "t": "F:kernel/change.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/change.py::register",
+   "t": "F:kernel/change.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -90267,6 +90464,20 @@
   {
    "s": "PY:tools/test_baseline.py::BaselineCLI.write",
    "t": "F:tools/test_baseline.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_change_cli.py::ChangeCLI",
+   "t": "F:tools/test_change_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_change_cli.py::ChangeCLI.test_capture_impact_preservation_and_rejections",
+   "t": "F:tools/test_change_cli.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

@@ -491,11 +491,12 @@ def hook_configuration(host: str) -> dict:
 
 
 def main(argv=None) -> int:
-    from kernel import graph
+    from kernel import change, graph
 
     parser = argparse.ArgumentParser(prog="sef")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
+    change.register(subs)
     for command in ("init", "resume", "preflight", "check", "checkpoint", "snapshot", "hooks"):
         sub = subs.add_parser(command)
         sub.add_argument("--repo", default=".")
@@ -513,6 +514,9 @@ def main(argv=None) -> int:
     try:
         if not root.is_dir():
             raise KernelError(f"Repository directory does not exist: {root}")
+        if args.command == "change":
+            print(graph.encode(change.propose(args, root)))
+            return 0
         if args.command in graph.COMMANDS:
             result, exit_code = graph.dispatch(args, root)
             print(graph.encode(result))

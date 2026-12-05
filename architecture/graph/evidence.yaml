@@ -9459,3 +9459,27 @@ evidence:
     development/evidence/ep05/intent-gap.md: 3b2c44d09439cc6f19534243cc3b5ebdc915804499e7306533761f0eb0188812
   output_tail: 'PASS: EP-05 done; EP-06 sole active plan; 16 original tests/criteria/runner files unchanged; owner review
     retained'
+- id: EV-ep06-proposal
+  title: Public proposal captures real OpenSpec metadata, impact and immutable input
+  validates:
+  - C-intake
+  - OP-change-propose
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep06/uv npm_config_cache=/tmp/sef-ep06/npm uv run --python 3.11 --with code-review-graph==2.4.0
+    --with pyyaml python -m unittest tools.test_change_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T23:09:33+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/change.py: 1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912
+    kernel/sef.py: 42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37
+    kernel/graph.py: 95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+  output_tail: '.
+
+    ----------------------------------------------------------------------
+
+    Ran 1 test in 1.516s
+
+
+    OK'

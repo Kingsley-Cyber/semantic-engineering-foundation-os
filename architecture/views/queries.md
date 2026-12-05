@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 97 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 99 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -150,7 +150,7 @@ base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-impleme
     [2] EV-ep05-graph-cli — /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli [Evidence, recorded]   via EV-ep05-graph-cli --validates--> C-query
     [2] EV-ep05-implementation-ci — Recorded CI implementation jobs and current source equality [Evidence, recorded]   via EV-ep05-implementation-ci --validates--> C-compiler
     [2] EV-ep05-prototype — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep05-prototype --validates--> C-compiler
-… 68 more lines (run the command for all)
+… 70 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -190,6 +190,7 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - constrains (inverse): D-002 — This repo's plan is where the ideas are documented; more ideas will follow. [Decision, accepted]
 - affects (inverse): D-009 — Settles OD-19: task tracking uses ExecPlans / OpenSpec tasks.md for one agent at a time. [Decision, accepted]
 - affects (inverse): D-019 — Settles OD-1, OD-3, OD-4, OD-7, OD-8, OD-16, OD-18 and OD-26 with the picks written in PLA [Decision, accepted]
+- implements (inverse): F:kernel/change.py — kernel/change.py [Code, implemented]
 - consumes: K-graph — Compiled graph format [Contract, proposed]
 - affects (inverse): OD-16 — Change system in project repos [OpenDecision, superseded]
 - affects (inverse): OD-19 — Task tracking [OpenDecision, superseded]
@@ -200,7 +201,6 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - affects (inverse): RK-fork-divergence — Forked sessions hold approvals and state the main session does not see [Risk, proposed]
 - implies: CQ-intake-cross-session-approval — Approvals given in a forked session are recorded with that session and carried back (obser [Consequence, proposed]
 - implies: CQ-intake-near-duplicate — Detect re-sent inputs that differ only in whitespace (observed: S7 re-sent with one extra  [Consequence, proposed]
-- implies: CQ-intake-notify — Running agents learn of an approved plan revision at their next checkpoint [Consequence, proposed]
 
 ## Why it exists (top of chain)
 - C-intake --fulfills--> REQ-change-correction-stop
@@ -218,8 +218,10 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - architecture/graph/intent.yaml
 - architecture/graph/planning.yaml
 - development/DECISIONS.md
+- kernel/README.md
+- kernel/change.py
 
-[16 items, ~686 tokens]
+[16 items, ~684 tokens]
 ```
 
 ## Q9. Which evidence supports its completion?

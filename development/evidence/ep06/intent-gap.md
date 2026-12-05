@@ -26,7 +26,7 @@ Search: `rg -n 'change|openspec|add_parser' kernel/sef.py kernel/graph.py` finds
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | Public proposal plus impact | OpenSpec creation with source, plan and fresh impact receipts | No change dispatcher in kernel/sef.py | MISSING | A10 unavailable | Existing graph and OpenSpec | Add one adapter and public dispatch | Public CLI with real pinned OpenSpec |
+| REQ-001 | Public proposal plus impact | OpenSpec creation with source, plan and fresh impact receipts | entrypoint: sef change propose; wiring: kernel.sef.main to kernel.change.propose; outcome: OpenSpec source, prior plan and impact files; verification:PASS EV-ep06-proposal | WORKING | A10 adapter available | Existing graph and OpenSpec | Add one adapter and public dispatch | Public CLI with real pinned OpenSpec |
 | REQ-002 | A9 complete cycle | Application outputs, graph links, native verification and fresh recovery | EP-06 not executed | MISSING | Cycle unproven | REQ-001 | Execute authored scratch scenario and preserve receipts | Public scenario verifier and actual fresh answer |
 | REQ-003 | A10 reconciliation | Mid-slice source, classification, affected work, unchanged unrelated hashes, revised plan | EP-06 not executed | MISSING | Preservation unproven | REQ-001 | Reconcile a compatible extension at its checkpoint | Source hashes and public command receipts |
 

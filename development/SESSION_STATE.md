@@ -1,12 +1,11 @@
 # Session state
 
-EP-06 is active on `codex/EP-06`, created from f69bf1e.
-The baseline passes: 48 prototype tests, 22 kernel checks, five graph checks, both OKF bundles and secret scanning.
-The missing path is `sef change propose`; existing graph impact and OpenSpec layout remain authoritative.
-D-035 and development/evidence/ep06/intent-gap.md record the admitted contract.
-GPU startup failed twice plus an alternate model; no extraction output exists.
-Next action: implement the public proposal adapter, then execute A9/A10 on an authored scratch project.
-All earlier owner outcomes remain open. Do not run a new language evaluation or start another launcher.
+EP-06 is active on `codex/EP-06`.
+The public proposal adapter passes real OpenSpec/CRG integration in EV-ep06-proposal.
+It preserves verbatim input, the mapped plan and unrelated bytes; duplicates and stale indexes fail.
+Classification remains proposed. No active plan or owner decision changes automatically.
+Next action: execute A9/A10 on an authored scratch project, then obtain actual fresh recovery.
+All earlier owner outcomes remain open. Do not run a language evaluation or start another launcher.
 
 ## Earlier session record
 

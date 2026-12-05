@@ -15,7 +15,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Implement and verify the missing public OpenSpec proposal adapter"
+next_action: "Execute the complete authored cycle and fresh recovery"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
@@ -33,7 +33,7 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 ## Progress
 
 - [x] 2026-12-05T23:04:54Z: Read the contract, traced public commands and recorded the passing baseline in evidence/ep06/intent-gap.md.
-- [ ] Implement only missing OpenSpec plus public SEF impact/proposal integration.
+- [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
 - [ ] Execute the complete cycle and mid-slice change; preserve actual source and recovery receipts.
 - [ ] Run gates, record evidence, deliver one PR and prepare the P7 ExecPlan.
 

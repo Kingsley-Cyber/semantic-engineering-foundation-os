@@ -45,6 +45,10 @@ jobs:
           python-version: "3.11"
       - run: pip install pyyaml code-review-graph==2.4.0
       - run: python -m unittest tools.test_graph_cli
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+      - run: python -m unittest tools.test_change_cli
       - run: python sef index
       - run: python sef overview
 
