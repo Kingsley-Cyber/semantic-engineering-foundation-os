@@ -921,10 +921,10 @@
    "exit": 0,
    "subjects": {
     "tools/sef_graph.py": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378",
-    ".github/workflows/check.yml": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085",
+    ".github/workflows/check.yml": "a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-05T05:23:41+00:00",
+   "ran_at": "2026-12-05T05:26:06+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -938,11 +938,11 @@
    "cmd": "gitleaks git --no-banner --redact .",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085",
+    ".github/workflows/check.yml": "a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
-   "ran_at": "2026-12-05T05:23:42+00:00",
+   "ran_at": "2026-12-05T05:26:04+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -1101,7 +1101,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085"
+   "sha256": "a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1"
   },
   {
    "id": "F:AGENTS.md",
@@ -1272,7 +1272,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "5848c2928a2d4278bf4a2d36201536c126e3a5313e0a20f94f136c85d4de92af"
+   "sha256": "e499872b0b65a31bb41a54d661dcfcb3e1d668fd7223a6a247b21fd65b446532"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1380,7 +1380,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "f14f8fb0984a68c2b20a6d5663bfc54e41ab3328acb35f1c780980faeab3b7ff"
+   "sha256": "8aa3580ea4936aed0a7536dbbf0a7132cd0d3abee076f9317db4b449b6f4608d"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1398,7 +1398,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "0f078565afc8a595ccaebeb91a74124eb777af216466760331209f087dadc834"
+   "sha256": "7904b74b2de51962063f2390dfd9d0a2ea6bc51dda7877fcb8746e959255cc9f"
   },
   {
    "id": "F:development/test_codex_build.py",

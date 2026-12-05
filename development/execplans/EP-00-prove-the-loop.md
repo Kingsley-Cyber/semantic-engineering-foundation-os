@@ -41,6 +41,12 @@ does not change.
 
 ## Surprises & Discoveries
 
+- 2026-12-05 05:26 UTC: first CI configuration failed before tests: `ubuntu-latest` selected Ubuntu 26.04,
+  and setup-python reported no Python 3.9 x64 distribution. Run `47483648902`, job `145560142069`.
+  The official actions/python-versions manifest lists Python 3.9.25 and 3.11.18 for Ubuntu 24.04.
+  Pin the matrix job to `ubuntu-24.04`; preserve both Python versions and every test. This is the
+  second CI configuration attempt.
+
 - 2026-12-05 05:08 UTC: the first branch command, `git switch -c codex/EP-00 main`, exited 128:
   `fatal: Unable to create '/Users/king/Documents/semantic-engineering-foundation-os/.git/index.lock': Operation not permitted`.
   This session permits repository file writes but explicitly makes `.git` read-only, with no approval
@@ -49,6 +55,11 @@ does not change.
   that permission boundary.
 
 ## Decision Log
+
+- Decision: pin the test runner to Ubuntu 24.04, replacing the plan's `ubuntu-latest` implementation
+  detail. Rationale: the observed Ubuntu 26.04 runner cannot install required Python 3.9, while the
+  [official manifest](https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json)
+  supplies both required runtimes on 24.04. Date/Author: 2026-12-05, Codex (assistant).
 
 - Decision: compare accepted decision IDs, so existing notes edits pass and an assistant-to-accepted
   transition is flagged. Rationale: new acceptance requires the owner. Date/Author: 2026-12-05, Codex (assistant).
@@ -197,3 +208,7 @@ PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/1
 The connector could not create the PR because it requires approval and this session uses approval policy
 `never`; the explicitly prescribed `gh pr create --body-file` succeeded. Push used no upstream-config write.
 The first push run is https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/actions/runs/47483648902.
+
+CI remediation (2026-12-05 05:26 UTC): the matrix runner is pinned to Ubuntu 24.04. No Python version, test,
+assertion, or guard was removed or bypassed. Both original-revision PR and push runs exercise the same
+failed first configuration; the repaired configuration will be evaluated once before the stop rule applies.
