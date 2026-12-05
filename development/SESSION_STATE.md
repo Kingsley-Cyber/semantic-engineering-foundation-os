@@ -1,36 +1,55 @@
 # Session state
 
-EP-01 local integration verified, 2026-12-05 06:46 UTC, branch `codex/EP-01`; committed base `cd9e804`.
-Active scope: `development/execplans/EP-01-harness-under-git.md`. Delivery and CI remain open.
+EP-01 reached the owner-only installation boundary, 2026-12-05 06:50 UTC, branch `codex/EP-01`.
+Integration commit `a5f9087` is pushed. The active scope remains EP-01, now `state: blocked` under D-015.
+No other ExecPlan is active. P1 live acceptance remains open.
 
-## Current result
+## Verified in-repo outcome
 
-All 47 tests passed on macOS with Python 3.9.6.
-This includes installed hooks, both relocated bundles, invalid-status rejection and final uninstall restoration.
-Both source and copy verifiers passed for 265 records and 245 unique destinations.
-The source set remains complete; external dependencies and exclusions remain in the inventory.
+All 47 tests pass locally on macOS with Python 3.9.6.
+Relocated installed hooks validate both bundles, produce context and graph snapshots, reject invalid status, and uninstall successfully.
+All 265 source records and 245 unique destinations pass SHA-256 and mode verification.
+The inventory records exclusions, necessary hook adaptations, source refreshes and remaining external dependencies.
 
 The supplied AGENTS.md explicitly permits same-plan fixture corrections under D-024 without new approval.
-Applied the active plan's exact correction: plain Markdown became a document with `status: invalid`.
-Every assertion remains unchanged. This supersedes the earlier fixture-approval blocker.
-No earlier test, validator, launcher, live home, Git configuration or `.git/hooks` file changed in this run.
+Plain Markdown became a document with `status: invalid`; every assertion remains unchanged.
+This supersedes the earlier fixture-approval blocker. Earlier tests and the copied validator retain their committed bytes.
 
-## Delivery in progress
+Current local evidence and `EV-ep01-ci` are fresh.
+Graph check: zero errors, warnings and stale generated files; one stale historical record, `EV-ep00-ci`.
+That old CI run cannot prove the expanded workflow; its stale status is preserved.
+The directory secret scan passed. The post-commit history scan passed before the integration push.
+The actual launcher log records `restart_test: pass` without duplicate commits at `2026-12-05T05:52:59Z`.
 
-Current local evidence is fresh; `EV-harness-integration` records exit 0 against 287 hashed subjects.
-Graph check: zero errors, warnings and stale generated files; one historical stale CI record.
-Historical `EV-ep00-ci` remains stale because its old run cannot prove the expanded workflow.
-The integration will be committed and pushed only on `codex/EP-01` after the required secret scan.
-PR #2 already exists: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
-Use `gh`, as AGENTS.md requires. No connector approval is needed for that authorized route.
-The owner-acceptance job flags inherited accepted rows; do not weaken or bypass that guard.
-D-024 and D-025 were inherited owner-authored rows, not decisions made by this run.
+## Delivery and CI
 
-The actual launcher log records `restart_test: pass` with no duplicate commits at `2026-12-05T05:52:59Z`.
-That observation is separate from the launcher's unit tests.
+PR #2: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
+Push run `47490743584` and PR run `47490748121` tested integration commit `a5f9087`.
+Both Python 3.9/3.11 jobs passed in each run; all 287 recorded test subjects match the tested commit.
+The PR run concludes failure because owner-acceptance flags inherited D-022, D-024 and D-025.
+`EV-ep01-owner-acceptance` records exit 1. The guard remains unchanged; the owner reviews these rows before merging.
+This run authored no accepted rows. Only `codex/EP-01` was pushed; the repository remains private.
+Delivery used `gh`, as AGENTS.md requires. The old connector limitation does not affect that authorized route.
 
-Next: finish evidence, commit the verified integration, push, observe CI, and deliver the owner handoff.
-D-015 reserves live installation and fresh Claude Code/Codex sessions for the owner. Do not activate another plan.
+## Owner action required by D-015
+
+From this checkout, review the planned links and install:
+
+```sh
+python3 install.py --home /Users/king --dry-run
+python3 install.py --home /Users/king
+```
+
+Open fresh Claude Code and Codex sessions. Confirm both start normally with the linked harness.
+Restore the original layout:
+
+```sh
+python3 install.py --home /Users/king --uninstall
+```
+
+Record successful startup for both hosts and successful restoration before P1 acceptance.
+No live home, launcher, Git configuration or `.git/hooks` file changed during this run.
+Do not activate another plan or claim P1 complete without those owner observations.
 
 ## Historical planning context
 
@@ -130,9 +149,8 @@ in `sources/`.
 
 ## Next action
 
-Deliver the verified integration, observe expanded CI, and write the exact owner installation/reversal handoff.
-The fixture conflict is resolved under the supplied D-024 exception. Do not activate another plan.
-After delivery, stop at the owner-only live link boundary under D-015.
+The owner performs the live installation, fresh-host checks and reversal listed above.
+The fixture conflict and in-repo integration are resolved. EP-01 is blocked under D-015; do not activate another plan.
 
 Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
 run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.

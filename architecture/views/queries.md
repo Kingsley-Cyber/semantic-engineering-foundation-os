@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 57 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 58 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -150,7 +150,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 57 nodes are a
     [2] PY:tools/sef_graph.py::cmd_impact — cmd_impact (tools/sef_graph.py:1181) [Function, implemented]   via PY:tools/sef_graph.py::cmd_impact --implements--> C-query
     [2] PY:tools/sef_graph.py::cmd_ladder — cmd_ladder (tools/sef_graph.py:1213) [Function, implemented]   via PY:tools/sef_graph.py::cmd_ladder --implements--> C-query
     [2] PY:tools/sef_graph.py::cmd_show — cmd_show (tools/sef_graph.py:1163) [Function, implemented]   via PY:tools/sef_graph.py::cmd_show --implements--> C-query
-… 22 more lines (run the command for all)
+… 23 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -271,6 +271,7 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 7  e.g. K-adapter-output
+failing evidence: 1  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline

@@ -2,7 +2,7 @@
 id: EP-01
 phase: P1
 objective: "Version the personal harness and prove reversible installation in a scratch home; stop before changing live host configuration"
-state: active
+state: blocked
 requirements: [G4, REQ-evidence-verified-completion]
 authority: [D-015, D-016, D-017, D-018, D-022]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Commit verified integration, observe expanded CI, and deliver the owner-only installation handoff"
+next_action: "Owner: python3 install.py --home /Users/king; verify fresh Claude Code/Codex sessions and uninstall restoration"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -47,8 +47,9 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
 - [x] 2026-12-05 06:47 UTC: Verified relocated installed hooks, invalid-status rejection and uninstall restoration.
       All 47 tests and both OKF bundles pass. Expanded CI retains every existing check.
       `EV-harness-integration` records exit 0 across 287 subjects. Commit this verified integration with its evidence.
-- [ ] Record final coverage, checks and PR results; write exact owner install/reversal instructions, mark
-      this plan `blocked` at the real link step, and commit/push the handoff. Do not activate another plan.
+- [x] 2026-12-05 06:50 UTC: Recorded source coverage, local checks and expanded Python 3.9/3.11 CI success.
+      Integration `a5f9087` is pushed to PR #2. This checkpoint contains the owner install/reversal handoff.
+      The owner-acceptance guard still flags D-022, D-024 and D-025. Marked blocked at D-015; no next plan activated.
 
 ## Surprises & Discoveries
 
@@ -145,17 +146,43 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Outcomes & Retrospective
 
-Local integration passes all 47 tests on macOS with Python 3.9.6.
-Relocated installed hooks validate both bundles, produce context and a graph snapshot, reject invalid status, and uninstall successfully.
-All 265 source records and 245 destinations pass hash and mode verification.
-The supplied same-plan exception permits the exact D-024 fixture correction; all assertions remain unchanged.
-The copied validator and every earlier test retain their committed bytes.
+The authorized in-repo slice is verified. P1 remains blocked at the owner-only live installation boundary.
+All 47 tests pass locally on macOS with Python 3.9.6.
+Both Linux Python 3.9/3.11 jobs pass in push run `47490743584` and PR run `47490748121`.
+Those runs exercised integration commit `a5f9087`; all 287 recorded test subjects match that commit.
+PR run conclusion is failure solely because the owner-acceptance job flags inherited D-022, D-024 and D-025.
+`EV-ep01-owner-acceptance` preserves exit 1. The guard is unchanged; added accepted rows were inherited owner edits.
 
-All current local evidence is fresh. The graph check reports zero errors, warnings and stale generated files.
-Historical `EV-ep00-ci` remains stale; its old run cannot prove this changed workflow.
-PR #2 exists; integration delivery and current Python 3.9/3.11 CI results remain pending.
-The actual launcher log records a successful restart without duplicate commits.
-P1's live installation, fresh host sessions and restoration remain owner-only under D-015.
+All 265 source records and 245 destinations pass hash and mode verification.
+Relocated installed hooks produce context and graph snapshots, reject invalid status, and uninstall successfully.
+The D-024 fixture correction preserves every assertion. Earlier tests and the copied validator retain their committed bytes.
+The real launcher restart passed without duplicate commits; this proof comes from its actual run log.
+Current local and EP-01 CI evidence is fresh. Historical `EV-ep00-ci` remains stale against the expanded workflow.
+The graph check reports zero errors, warnings and stale generated files.
+Working-tree and history secret scans pass. Only `codex/EP-01` was pushed; PR #2 remains open.
+
+The local-model review supplied hypotheses, not proof.
+Rejected recovery rewrites: the CLI already handles empty interrupted state and refuses retained backup data.
+Rejected validator changes: the preserved validator correctly accepts plain Markdown and rejects invalid status.
+External service behavior remains unverified except for the explicitly recorded offload calls.
+
+Owner handoff from this checkout:
+
+```sh
+python3 install.py --home /Users/king --dry-run
+python3 install.py --home /Users/king
+```
+
+Open fresh Claude Code and Codex sessions. Confirm both start normally with the linked harness.
+Then restore the original layout:
+
+```sh
+python3 install.py --home /Users/king --uninstall
+```
+
+Confirm restoration and record both host observations before P1 acceptance.
+No live home, launcher, Git configuration or `.git/hooks` file changed during this run.
+D-015 reserves these live actions for the owner. No other ExecPlan was activated.
 
 ## Context and Orientation
 
