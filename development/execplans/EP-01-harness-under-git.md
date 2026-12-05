@@ -35,7 +35,7 @@ P1 live acceptance stays open. Copying files or passing a scratch test does not 
 
 - [x] 2026-12-05 08:28 UTC: Applied inherited D-026; OS-2 records live startup and restoration.
       Refreshed the full suite: 47 tests passed. Graph evidence passed. Authored and activated EP-02.
-      This handoff queues owner work; it does not claim live P1 acceptance. Remote delivery remains to be recorded below.
+      This handoff queues owner work; it does not claim live P1 acceptance.
 
 - [x] 2026-12-05 05:40 UTC: Created `codex/EP-01` from `5bc54de`; graph baseline passed and all 37 original tests passed.
       Inventoried 265 source files mapped to 245 unique destinations with hashes, modes, canonical paths,
@@ -54,6 +54,11 @@ P1 live acceptance stays open. Copying files or passing a scratch test does not 
 - [x] 2026-12-05 06:50 UTC: Recorded source coverage, local checks and expanded Python 3.9/3.11 CI success.
       Integration `a5f9087` is pushed to PR #2. This checkpoint contains the owner install/reversal handoff.
       The owner-acceptance guard still flags D-022, D-024 and D-025. Marked blocked at D-015; no next plan activated.
+
+- [x] 2026-12-05 08:31 UTC: Pushed handoff `0af5d17` and updated PR #2.
+      Push run `47499394494` and PR run `47499397657` pass both Python 3.9/3.11 jobs.
+      All 287 integration subjects match the tested commit. The owner-acceptance job remains failed for inherited decisions.
+      Recorded CI and guard results without bypassing the guard. EP-02 remains the sole active plan.
 
 ## Surprises & Discoveries
 
@@ -160,7 +165,15 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 D-026 handoff: EP-01 is done for in-repo work; EP-02 is active for the next bounded run.
 OS-2 remains open. The full suite passes all 47 tests against the inherited policy changes.
 No implementation, existing test, accepted decision row or protected launcher file changed during this handoff.
-The inherited D-026 row is preserved byte-for-byte. Current remote CI is pending delivery of this checkpoint.
+The inherited D-026 row is preserved byte-for-byte. Handoff `0af5d17` is pushed to PR #2.
+Both Python 3.9/3.11 jobs pass in push run `47499394494` and PR run `47499397657`.
+`EV-ep01-ci` binds those checks to all 287 integration subjects matching the tested commit.
+The PR run concludes failure because owner-acceptance flags D-022, D-024, D-025 and D-026.
+`EV-ep01-owner-acceptance` preserves exit 1. OS-1 records the owner review and merge boundary.
+`EV-ep01-handoff` proves the launcher selects EP-02, OS-2 stays open, and existing tests remain unchanged.
+Historical EP-00 CI remains stale; this handoff does not relabel its coverage.
+
+Rejected work: runtime rewrites add no missing EP-01 outcome. Guessed host schemas and simulated compaction cannot prove P2 parity.
 
 
 The following records the 06:50 UTC checkpoint. D-026 supersedes its owner-boundary stop.

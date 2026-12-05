@@ -1,7 +1,7 @@
 # Session state
 
 EP-01 is done under D-026; EP-02 is the sole active plan, 2026-12-05.
-The handoff remains on `codex/EP-01` until delivered.
+Handoff commit `0af5d17` is pushed on `codex/EP-01`; this checkpoint records its CI results.
 The inherited owner decision supersedes the previous stop at P1 live installation.
 No runtime implementation changes are needed for this handoff.
 
@@ -17,16 +17,20 @@ The refresh preserves every existing test and assertion.
 
 The graph baseline passed with no errors, warnings or stale generated files.
 Inherited D-026 policy changes invalidated earlier integration, graph and CI evidence.
-Integration and graph evidence are refreshed. Remote CI remains part of this handoff.
+Integration and graph evidence are refreshed. Both Python 3.9/3.11 jobs pass on push and PR.
+Push run `47499394494` and PR run `47499397657` tested `0af5d17`.
+All 287 integration subjects match that commit; `EV-ep01-ci` records the comparison.
+`EV-ep01-handoff` proves EP-02 is the launcher's sole active plan and OS-2 remains open.
 Historical `EV-ep00-ci` stays stale against the expanded workflow.
-The owner-acceptance guard remains enabled; inherited accepted rows still require owner review.
+The owner-acceptance job fails for inherited D-022, D-024, D-025 and D-026.
+`EV-ep01-owner-acceptance` preserves exit 1; OS-1 retains owner review and merging.
 
 ## Delivery and owner actions
 
 PR #2: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
-The previous delivered head is `394086f`. The current handoff is not yet committed or pushed.
+The D-026 handoff is delivered as `0af5d17`; its evidence checkpoint follows on the same branch.
 `development/OWNER_STEPS.md` records OS-1 for merges and OS-2 for live installation, startup and restoration.
-No live home, protected launcher, Git configuration or Git hook changes are authorized by this handoff.
+No live home, protected launcher, Git configuration, Git hook or existing test changed during this handoff.
 
 ## Historical planning context
 
@@ -128,7 +132,7 @@ in `sources/`.
 
 The next bounded run executes `development/execplans/EP-02-kernel-v0.md`.
 Create `codex/EP-02` from current HEAD and follow its first unchecked Progress item.
-The current run must finish EP-01 delivery before returning to the launcher.
+The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
 OS-2 remains open for live P1 acceptance; it does not block the build.
 
 Before editing graph inputs or planning ledgers, run `python3 tools/sef_graph.py check`.

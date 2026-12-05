@@ -1030,14 +1030,14 @@
   {
    "id": "EV-ep01-ci",
    "kind": "Evidence",
-   "title": "EP-01 Python 3.9/3.11 checks passed on push and PR; owner-acceptance remains flagged",
+   "title": "EP-01 D-026 handoff: Python 3.9/3.11 checks passed on push and PR; owner review remains flagged",
    "status": "recorded",
    "origin": "observed",
-   "cmd": "python3 -c 'import json, subprocess, yaml\nfrom pathlib import Path\nrepo = \"Kingsley-Cyber/semantic-engineering-foundation-os\"\nsha = \"a5f90877d61c3807a558504f027ff26f4cdb18b6\"\nrecords = yaml.safe_load(Path(\"architecture/graph/evidence.yaml\").read_text())[\"evidence\"]\nsubjects = sorted(next(r for r in records if r[\"id\"] == \"EV-harness-integration\")[\"subjects\"])\nsubprocess.run([\"git\", \"diff\", \"--exit-code\", sha, \"--\", *subjects], check=True)\nfor run_id in (47490743584, 47490748121):\n    run = json.loads(subprocess.check_output([\"gh\", \"run\", \"view\", str(run_id), \"--repo\", repo, \"--json\", \"status,conclusion,headSha,jobs\"], text=True))\n    print(json.dumps({\"run\": run_id, \"head\": run[\"headSha\"], \"status\": run[\"status\"], \"overall\": run[\"conclusion\"], \"jobs\": [{\"name\": j[\"name\"], \"conclusion\": j[\"conclusion\"]} for j in run[\"jobs\"]]}))\n    assert run[\"status\"] == \"completed\" and run[\"headSha\"] == sha\n    checks = {j[\"name\"]: j[\"conclusion\"] for j in run[\"jobs\"] if j[\"name\"].startswith(\"check (\")}\n    assert checks == {\"check (3.9)\": \"success\", \"check (3.11)\": \"success\"}, checks\nprint(\"Current tested sources match CI commit:\", len(subjects))\n'",
+   "cmd": "python3 -c 'import json, subprocess, yaml\nfrom pathlib import Path\nrepo = \"Kingsley-Cyber/semantic-engineering-foundation-os\"\nsha = \"0af5d17c12365b9a4ee5ca69fee4e29f70da08ff\"\nrecords = yaml.safe_load(Path(\"architecture/graph/evidence.yaml\").read_text())[\"evidence\"]\nsubjects = sorted(next(r for r in records if r[\"id\"] == \"EV-harness-integration\")[\"subjects\"])\nsubprocess.run([\"git\", \"diff\", \"--exit-code\", sha, \"--\", *subjects], check=True)\nfor run_id in (47499394494, 47499397657):\n    run = json.loads(subprocess.check_output([\"gh\", \"run\", \"view\", str(run_id), \"--repo\", repo, \"--json\", \"status,conclusion,headSha,jobs\"], text=True))\n    print(json.dumps({\"run\": run_id, \"head\": run[\"headSha\"], \"status\": run[\"status\"], \"overall\": run[\"conclusion\"], \"jobs\": [{\"name\": j[\"name\"], \"conclusion\": j[\"conclusion\"]} for j in run[\"jobs\"]]}))\n    assert run[\"status\"] == \"completed\" and run[\"headSha\"] == sha\n    checks = {j[\"name\"]: j[\"conclusion\"] for j in run[\"jobs\"] if j[\"name\"].startswith(\"check (\")}\n    assert checks == {\"check (3.9)\": \"success\", \"check (3.11)\": \"success\"}, checks\nprint(\"Current tested sources match CI commit:\", len(subjects))\n'",
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364",
-    "PLAN.md": "75cffbf2c4fbe883257aae0eb1504911600c0a000c481914c1c6930d2e6ad162",
+    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -1059,13 +1059,13 @@
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-    "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
+    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026",
-    "development/IDEAS.md": "c4d8da3024003bea1fc7b930141609ada0ded2698a59b0b3625aac5bea9e5df8",
+    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
+    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -1324,14 +1324,9 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T06:49:35+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "PLAN.md",
-    "architecture/graph/planning.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-05T08:31:22+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "compatibility"
   },
   {
@@ -1348,7 +1343,7 @@
     "development/PLANS.md": "a23c047a20df1d5c16b02eadaf2d9fa951ef17f6c6a4044a1e7f1e71e83b32a7",
     "development/CODEX_BUILD.md": "b744376f5415266c6973e720754be2b0185b511c391dc623740750cf23d2469e",
     "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
-    "development/execplans/EP-01-harness-under-git.md": "58070b48886fd17c23d5a6087768d0d135ebcd69210dd6796c6a38fce90bf109",
+    "development/execplans/EP-01-harness-under-git.md": "816435617a534cf8fdd083ff34c0cfb2f8111ac3d4f40ae7c4c21cc348d81b58",
     "development/execplans/EP-02-kernel-v0.md": "5c71fa107ca0ae6265d3a447cf5843af628d31f349dfe9711a465567801fe0c1",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
@@ -1359,7 +1354,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T08:29:21+00:00",
+   "ran_at": "2026-12-05T08:31:52+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -1367,21 +1362,19 @@
   {
    "id": "EV-ep01-owner-acceptance",
    "kind": "Evidence",
-   "title": "Owner review remains required for inherited D-022, D-024 and D-025; guard exit 1 preserved",
+   "title": "Owner review required for inherited D-022, D-024, D-025 and D-026; guard exit 1 preserved",
    "status": "recorded",
    "origin": "observed",
-   "cmd": "python3 tools/check_accepted_rows.py --base origin/main --head a5f90877d61c3807a558504f027ff26f4cdb18b6",
+   "cmd": "python3 tools/check_accepted_rows.py --base origin/main --head 0af5d17c12365b9a4ee5ca69fee4e29f70da08ff",
    "exit": 1,
    "subjects": {
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "development/DECISIONS.md": "2a64e80ac74436f6a231be7156097777859ffe0f7cdf27f8e5391810559b4026",
+    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
     ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364"
    },
-   "ran_at": "2026-12-05T06:49:35+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "development/DECISIONS.md"
-   ],
+   "ran_at": "2026-12-05T08:30:11+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -2588,7 +2581,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "3c42271a3d1a5574e8adb663e553def4d6de8fc192717b93436baeabec7e0cff"
+   "sha256": "ca48a998cce76b9b1323dc9b9e0eaacfd7e020683b4db36a44ab5d23ad75018a"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -2705,7 +2698,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "0d7089fd759754c711e019513d26f8f33110242bdaaad20c2d927f76b6b3db6e"
+   "sha256": "cd932e386fddd9e51a96cfc275e21ad1aac1770a93dcff0f0561d25f2025b6b4"
   },
   {
    "id": "F:development/codex_build.py",
@@ -2732,7 +2725,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-01-harness-under-git.md",
-   "sha256": "58070b48886fd17c23d5a6087768d0d135ebcd69210dd6796c6a38fce90bf109"
+   "sha256": "816435617a534cf8fdd083ff34c0cfb2f8111ac3d4f40ae7c4c21cc348d81b58"
   },
   {
    "id": "F:development/execplans/EP-02-kernel-v0.md",
