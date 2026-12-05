@@ -1,5 +1,5 @@
 {
-  "patch_sha256": "bd78458d866b6734a1d52939ee96387a646f0abe6b7beeb8f33ab2f802add83d",
+  "patch_sha256": "7e2f4b2088b60bb1bd90ffca124985a69c08bd30ec7392da3c34af993bcc8cc5",
   "changes": {
     ".gitignore": {
       "before": {
@@ -20,7 +20,7 @@
         "mode": 420
       },
       "after": {
-        "sha256": "4fd88f2fcd0cd4ed68421bff35b017ee8512413e3349b3b7735b7a882f74d1d5",
+        "sha256": "44db3906005b7707d564d4ba3754a3f8ff64c4b84c85aef1239687cb54b91eb3",
         "bytes": 2030,
         "mode": 420
       }

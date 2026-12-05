@@ -1,6 +1,6 @@
 {
   "adopter": "language",
-  "scratch": "/tmp/sef-ep04-proof-ee7zi93c/language",
+  "scratch": "/tmp/sef-ep04-proof-zoxbslv_/language",
   "commands": [
     {
       "command": [
@@ -9,9 +9,9 @@
         "apply",
         "language",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 1,
       "stdout": "",
       "stderr": "Source drift: ACCEPTANCE_CRITERIA.md\n"
@@ -23,9 +23,9 @@
         "check",
         "language",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "check verified: language\n",
       "stderr": ""
@@ -37,9 +37,9 @@
         "apply",
         "language",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "apply verified: language\n",
       "stderr": ""
@@ -54,9 +54,9 @@
         "/Users/king/Documents/semantic-engineering-foundation-os/sef",
         "check",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "OK: structural checks passed\n",
       "stderr": ""
@@ -71,9 +71,9 @@
         "/Users/king/Documents/semantic-engineering-foundation-os/sef",
         "resume",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "Next action (context/SESSION_STATE.md):\nRe-anchor to AGENTS.md, GOALS.md, ACCEPTANCE_CRITERIA.md and CHECKLIST.md before resuming.\nCHECKLIST.md's 2026-12-05 owner-removal entry and D069 supersede the older unresolved-lead statements above.\nThe owner removed section 19 and its thirteen lead groups. Do not restore them as pending work.\nThe remaining inventory work is application and admission review of the defined semantic and carrier candidates.\nInspect context/semantic_carrier_deltas.json and context/semantic_inventory_removal_20261205.json before choosing that bounded review slice.\nThese candidates remain unadmitted. The wider product contract and all C01-C15 gates remain open.\nThe effort_to_spacing candidate still requires owner admission; do not activate it.\nA fourth fresh-maintainer recovery evaluation still requires an explicit owner extension of the three-round limit.\nNo paid run, test change, commit, push, default installation or external repository write follows from this checkpoint.\nState age: 0 seconds\nChanged since state write: foundation.toml\nRole pointers:\nstate: context/SESSION_STATE.md\nauthority: AGENTS.md, GOALS.md, ACCEPTANCE_CRITERIA.md, REWARD_HACKING_CONTRACT.md, AUTO_COMPACT.md, SOURCE_AUTHORITY.md\nplan: sources/complete-inputs-v3/CODEX_CONTINUE.md\ndecisions: SOURCE_AUTHORITY.md, context/semantic_carrier_deltas.json\nchecklist: CHECKLIST.md\nevidence: evidence, context\nfailures: context/SESSION_STATE.md\njournal: CHECKLIST.md\nRecorded state:\n# Session state\n\nUpdated 2026-12-05, America/Denver. Full product contract remains open. All work\nand diagnostic processes started in this session have terminated. No commit exists\nin this new repository; files remain untracked. CHECKLIST.md owns gate status.\n\n## Owner intent, authority and boundaries\n\nImplement the independent Universal Cinematic Intelligence repository at\n`/Users/king/Documents/ChatGPT/language`. Preserve GOALS, ACCEPTANCE_CRITERIA,\nREWARD_HACKING_CONTRACT and AUTO_COMPACT unchanged. Retain complete operational and\ncreative knowledge, scoped relationships, direct first-class semantic emission in\nopen carriers, optional IR, LLM contextual judgment and deterministic mechanics,\nnormally one primary directing inference where sufficient, honest budgets/failures,\nquality, reproducible maintenance and compatibility. Agent-written state cannot\nreduce these outcomes or redefine completion. C01-C15 remain unchecked.\n\nThe owner rejected using `/Users/king/video-playbook` as this build's foundation.\nOld repositories are read-only inspiration/lessons; no legacy code was imported.\nIt remains clean at a0ccea9ddca560993f94082402a8370275ab8889. Historical BR00-BR12 and\nthe delta definition were located in `/Users/king/Projects/video-prompt-school` at\nc8b97c8305d90a407b268e23698d49819ac89be0; its pre-existing .ignore and plans/ remain\nuntracked and unchanged. Do not infer original-baseline authority or bypass quality.\n\nNo protected canon/graph edits, paid comparisons/rendering, commits, pushes, default\ninstallation or changes to existing tests/assertions/evaluation code. Fix code,\nnever tests, to obtain a pass. No concurrent file editing was observed: the earlier\nimplementation/recovery chats were idle, and the fresh workers were read-only.\nUse local GPU offload first for bulk reading/judgment and routine drafts as directed\nby the owner's current AGENTS instructions; check its output before use.\n\nThe actual v3 folder is `/Users/king/Downloads/Cinematic_Codex_Complete_Inputs_v3`.\nAll 32 files were copied byte-identically to sources/complete-inputs-v3 and its\nmanifest passed. The owner approved its four concept definitions: adjustable\nintelligence, Concept Kitchen, optional measured speed profiles, Tinkering Map.\nDefinitions are resolved, behavior/quality still separately gated. Original\nexecution_v2 code/receipts remain unrecovered; none were reconstructed.\n\nThree additional owner refinements are preserved unchanged in\nsources/owner-refinements-20261204, with context/owner_refinements_import.json.\nThey require shared explicit semantics, author-once operational knowledge and\nseparate development/directing environments. Their examples are illustrative.\nThe owner separately answered \u201cAdmit for experimental use\u201d for the staged\nanimation.asynchronous_accent unit. This is not empirical or product promotion,\nand does not authorize admission of future units. SOURCE_AUTHORITY.md records it.\n\n## Current implementation and actual evidence\n\nLatest owner task: remove section 19 and its 13 unresolved representation/carrier\nlead groups because they burden the repository. They are removed from the current\ninventory and pending work, not retained as a deferred backlog. D069 records this\nexplicit scope decision and supersedes D067 in `context/semantic_carrier_deltas.json`.\nThe 22 defined semantic candidates and 25 carrier candidates are unchanged. The\ngenerated `context/SEMANTIC_STRUCTURE_INVENTORY.md` retains all original\n299/23/56/54 records and omits the removed lead section. No candidate was admitted.\n`context/render_semantic_inventory.py --check` passes. Removal, retained-record\ncomparison and file preservation are recorded in\n`context/semantic_inventory_removal_20261205.json`. The earlier\n`context/semantic_inventory_verification.json` is historical evidence for the\nprior inventory, not a current count or hash receipt. Runtime, active knowledge,\nsources, tests and prior evidence are unchanged. CHECKLIST.md retains all product\ngates. This removal task is complete; the full implementation objective remains\nopen. It does not authorize a fourth fresh-maintainer recovery evaluation.\n\nuci.py/writers.py preserve the original source discovery, whole-source read,\nprepare/generate/finalize path and exact artifact bytes. Fresh contexts expose\nabsolute read commands pinned to base index and operational generation. Explicit\nprofiles retain local deadline/failure behavior and invocation-only exclusions of\nlegacy directing/formatting skills; global settings were not changed. Earlier\nfour writer diagnostics remain in context/independent_path_verification.json.\n\nThe new integrated uci.py functions implement an operation/relationship contract,\ncapability discovery by purpose/problems/effects, direct scoped adjacency, whole\napplication knowledge, deterministic staged views, explicit admission/publication,\natomic activation and rollback. Only unconditional requires_knowledge edges expand;\ncomplements and conditional relations remain choices. No art ontology engine,\nscene IR, retimer or semantic-quality validator was invented. ARCHITECTURE.md has\nactual schema examples, commands, ownership, forward/reverse impact and recovery.\n\nAuthoring is knowledge/units; runtime reads published knowledge/generations.\nThe active experimental generation is\nfe607789b33c45df81038c42b4925c6d857b45e9980368e0760955759ffd7d60.\nOnly animation.asynchronous_accent is active. An empty baseline generation is\n1dfa89ead7b3caae71b94511298ed41f256bccdab1373597f919d5f919151b43.\nActual approved publication, failed-update refusal, rollback, a read retaining its\nprepared generation, and reactivation are recorded in\n evidence/semantic_extension_20261204/publication-events.json.\n\nMechanical round 1: 19 tests passed in 35.751s. Local review exposed a real edge-\norigin override that could hide prerequisite cycles. Code now rejects supplied\norigins and uses the same compiled edges for validation/read expansion. Round 2:\n24 executions passed in 38.967s, representing 20 distinct methods; an imported\nhelper TestCase causes four repetitions, not extra coverage. All prior 15 tests\nremain byte-identical. No test was weakened or altered. No further broad run is\nneeded while code/core remain at the recorded hashes.\n\nThe fresh night-train director had no pre-included sources. It called capabilities,\nthen read the experimental unit and C.1/C.5/C.6/C.8. It returned 4,847 bytes of\nvalid YAML in 64.938605 local seconds against the explicit 90-second diagnostic\nbudget. CREATIVE_OBSERVATIONS.md records concrete performance, support, custody,\ncontinuity and attention decisions separately from parser proof. It is not an\nindependent held-out evaluation, quality parity or qualified speed result. Actual\nupstream dispatch/retry counts and original app-arrival latency remain unknown.\n\n## Development recovery failures and next permitted work\n\nAll three fresh-maintainer diagnostics are retained under the same evidence folder:\n(1) gpu-agent reached its default tool-turn cap after 41s with no artifact;\n(2) a prepared local draft returned but failed staging because it omitted locator,\nand primary review found unsupported spacing prescriptions;\n(3) fresh Codex with the same exact prepared context reached its 90-second deadline\nat 90.014940208s, no artifact. No unassisted fresh-maintainer success is claimed.\nThe owner allows at most three evaluation/remediation rounds. Do not silently run\na fourth recovery attempt; further evaluation needs an explicit extension.\n\nPrimary review corrected the local draft into knowledge/units/effort_to_spacing.json,\nthen staged the full authoring set without editing runtime code. Final candidate\nstage: evidence/semantic_extension_20261204/effort-candidate-final-stage, generation\nd54bd51552a5d4d1f5f6f2ecb35edb72b3129c5858436cdbb2395ba8b48a76a3.\nIt is not admitted or active. Earlier invalid/corrected drafts and stages survive.\nNext authority-dependent actions are admission review of that exact candidate and\npermission for further bounded fresh recovery evaluation. Do not invent either.\n\nFull remaining contract includes source/admission reconciliation (DOC-08 full text\nmissing; eleven exclusions preserved), broader cross-domain/held-out quality,\nscoped E1/E2/E3 preservation, actual receiving-route behavior, qualified same-writer\nspeed/compatibility evidence, full maintenance/schema-migration coverage and owner\npromotion. No native-baseline identity or comparative conditions were inferred.\nDetailed traceability: context/INTENT_GAP_ANALYSIS.md. Exact current identities,\nall attempts and preservation results: context/semantic_extension_verification.json.\n\n## Next action\n\nRe-anchor to AGENTS.md, GOALS.md, ACCEPTANCE_CRITERIA.md and CHECKLIST.md before resuming.\nCHECKLIST.md's 2026-12-05 owner-removal entry and D069 supersede the older unresolved-lead statements above.\nThe owner removed section 19 and its thirteen lead groups. Do not restore them as pending work.\nThe remaining inventory work is application and admission review of the defined semantic and carrier candidates.\nInspect context/semantic_carrier_deltas.json and context/semantic_inventory_removal_20261205.json before choosing that bounded review slice.\nThese candidates remain unadmitted. The wider product contract and all C01-C15 gates remain open.\nThe effort_to_spacing candidate still requires owner admission; do not activate it.\nA fourth fresh-maintainer recovery evaluation still requires an explicit owner extension of the three-round limit.\nNo paid run, test change, commit, push, default installation or external repository write follows from this checkpoint.\n\n",
       "stderr": ""
@@ -85,7 +85,7 @@
         "--verify",
         "HEAD"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 128,
       "stdout": "",
       "stderr": "fatal: Needed a single revision\n"
@@ -96,7 +96,7 @@
         "ls-files",
         "--stage"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
       "stderr": ""
@@ -108,7 +108,7 @@
         "refs/heads/",
         "--format=%(refname) %(objectname)"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
       "stderr": ""
@@ -123,11 +123,11 @@
         "/Users/king/Documents/semantic-engineering-foundation-os/sef",
         "checkpoint",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
-      "stdout": "{\n  \"at\": \"20261205T215151.435051Z\",\n  \"transcript_path\": null,\n  \"status\": \"complete\",\n  \"head\": null,\n  \"dirty\": [\n    \"?? .gitignore\",\n    \"?? ACCEPTANCE_CRITERIA.md\",\n    \"?? AGENTS.md\",\n    \"?? ARCHITECTURE.md\",\n    \"?? AUTO_COMPACT.md\",\n    \"?? CHECKLIST.md\",\n    \"?? GOALS.md\",\n    \"?? OPERATING_CORE.md\",\n    \"?? README.md\",\n    \"?? REWARD_HACKING_CONTRACT.md\",\n    \"?? SKILL.md\",\n    \"?? SOURCE_AUTHORITY.md\",\n    \"?? context/\",\n    \"?? evidence/\",\n    \"?? foundation.toml\",\n    \"?? knowledge/\",\n    \"?? profiles/\",\n    \"?? sources/\",\n    \"?? tests/\",\n    \"?? uci.py\",\n    \"?? writers.py\",\n    \"\"\n  ],\n  \"changed_since_state\": [\n    \"foundation.toml\"\n  ],\n  \"user_prompts\": [],\n  \"snapshot\": {\n    \"ref\": \"refs/sef/snapshots/20261205T215158.433479Z-70a2d4aa70bc4809abe42c446ad5c2b0\",\n    \"commit\": \"4931c94b32dfa2509696d178fdf925da3ef61d87\",\n    \"head\": null,\n    \"excluded\": [],\n    \"large_file_policy\": {\n      \"source\": \"git core.bigFileThreshold\",\n      \"bytes\": 536870912\n    },\n    \"metadata\": \"/private/tmp/sef-ep04-proof-ee7zi93c/language/.sef/local/snapshot-20261205T215158.433479Z-70a2d4aa70bc4809abe42c446ad5c2b0.json\"\n  },\n  \"capture\": \"/private/tmp/sef-ep04-proof-ee7zi93c/language/.sef/local/capture-20261205T215151.435051Z.json\"\n}\n",
+      "stdout": "{\n  \"at\": \"20261205T215910.122963Z\",\n  \"transcript_path\": null,\n  \"status\": \"complete\",\n  \"head\": null,\n  \"dirty\": [\n    \"?? .gitignore\",\n    \"?? ACCEPTANCE_CRITERIA.md\",\n    \"?? AGENTS.md\",\n    \"?? ARCHITECTURE.md\",\n    \"?? AUTO_COMPACT.md\",\n    \"?? CHECKLIST.md\",\n    \"?? GOALS.md\",\n    \"?? OPERATING_CORE.md\",\n    \"?? README.md\",\n    \"?? REWARD_HACKING_CONTRACT.md\",\n    \"?? SKILL.md\",\n    \"?? SOURCE_AUTHORITY.md\",\n    \"?? context/\",\n    \"?? evidence/\",\n    \"?? foundation.toml\",\n    \"?? knowledge/\",\n    \"?? profiles/\",\n    \"?? sources/\",\n    \"?? tests/\",\n    \"?? uci.py\",\n    \"?? writers.py\",\n    \"\"\n  ],\n  \"changed_since_state\": [\n    \"foundation.toml\"\n  ],\n  \"user_prompts\": [],\n  \"snapshot\": {\n    \"ref\": \"refs/sef/snapshots/20261205T215917.651571Z-6670d4b9b4d94b53a61ca27edc1b311c\",\n    \"commit\": \"4eb72a4e3abf5524fb991290c26bcb0f029b0d45\",\n    \"head\": null,\n    \"excluded\": [],\n    \"large_file_policy\": {\n      \"source\": \"git core.bigFileThreshold\",\n      \"bytes\": 536870912\n    },\n    \"metadata\": \"/private/tmp/sef-ep04-proof-zoxbslv_/language/.sef/local/snapshot-20261205T215917.651571Z-6670d4b9b4d94b53a61ca27edc1b311c.json\"\n  },\n  \"capture\": \"/private/tmp/sef-ep04-proof-zoxbslv_/language/.sef/local/capture-20261205T215910.122963Z.json\"\n}\n",
       "stderr": ""
     },
     {
@@ -137,7 +137,7 @@
         "--verify",
         "HEAD"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 128,
       "stdout": "",
       "stderr": "fatal: Needed a single revision\n"
@@ -148,7 +148,7 @@
         "ls-files",
         "--stage"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
       "stderr": ""
@@ -160,7 +160,7 @@
         "refs/heads/",
         "--format=%(refname) %(objectname)"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
       "stderr": ""
@@ -172,9 +172,9 @@
         "undo",
         "language",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "undo verified: language\n",
       "stderr": ""
@@ -196,10 +196,10 @@
         "tests",
         "-v"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
-      "stderr": "test_all_original_ids_resolve_to_unmodified_context (test_cli.PublicPathTests.test_all_original_ids_resolve_to_unmodified_context) ... ok\ntest_context_change_cannot_keep_original_provenance_receipt (test_cli.PublicPathTests.test_context_change_cannot_keep_original_provenance_receipt) ... ok\ntest_invalid_known_grammar_retains_failed_output_and_refuses_overwrite (test_cli.PublicPathTests.test_invalid_known_grammar_retains_failed_output_and_refuses_overwrite) ... ok\ntest_novel_carrier_is_not_rejected_for_missing_parser (test_cli.PublicPathTests.test_novel_carrier_is_not_rejected_for_missing_parser) ... ok\ntest_public_path_preserves_expression_bytes_and_scopes_checks (test_cli.PublicPathTests.test_public_path_preserves_expression_bytes_and_scopes_checks) ... ok\ntest_route_conflict_preserves_user_format_and_full_artifact (test_cli.PublicPathTests.test_route_conflict_preserves_user_format_and_full_artifact) ... ok\ntest_unselected_fresh_context_can_read_whole_sources_from_another_directory (test_discovery.FreshContextTests.test_unselected_fresh_context_can_read_whole_sources_from_another_directory) ... ok\ntest_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle (test_knowledge_provenance.KnowledgeProvenanceTests.test_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_changed_card_cannot_be_served_as_verified_original (test_research.ResearchPathTests.test_changed_card_cannot_be_served_as_verified_original) ... ok\ntest_document_context_descends_to_original_source (test_research.ResearchPathTests.test_document_context_descends_to_original_source) ... ok\ntest_missing_and_excluded_sources_are_explicit_not_summary_substitutes (test_research.ResearchPathTests.test_missing_and_excluded_sources_are_explicit_not_summary_substitutes) ... ok\ntest_original_relationship_and_alias_survive_into_prepared_context (test_research.ResearchPathTests.test_original_relationship_and_alias_survive_into_prepared_context) ... ok\ntest_artifact_file_is_distinct_from_writer_event_stdout (test_writer_transport.WriterTransportTests.test_artifact_file_is_distinct_from_writer_event_stdout) ... ok\ntest_deadline_terminates_local_process_and_preserves_partial_output (test_writer_transport.WriterTransportTests.test_deadline_terminates_local_process_and_preserves_partial_output) ... ok\ntest_stdio_writer_preserves_bytes_without_claiming_model_calls (test_writer_transport.WriterTransportTests.test_stdio_writer_preserves_bytes_without_claiming_model_calls) ... ok\ntest_writer_failure_retains_partial_bytes_and_failure_status (test_writer_transport.WriterTransportTests.test_writer_failure_retains_partial_bytes_and_failure_status) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 38.358s\n\nOK\n",
+      "stderr": "test_all_original_ids_resolve_to_unmodified_context (test_cli.PublicPathTests.test_all_original_ids_resolve_to_unmodified_context) ... ok\ntest_context_change_cannot_keep_original_provenance_receipt (test_cli.PublicPathTests.test_context_change_cannot_keep_original_provenance_receipt) ... ok\ntest_invalid_known_grammar_retains_failed_output_and_refuses_overwrite (test_cli.PublicPathTests.test_invalid_known_grammar_retains_failed_output_and_refuses_overwrite) ... ok\ntest_novel_carrier_is_not_rejected_for_missing_parser (test_cli.PublicPathTests.test_novel_carrier_is_not_rejected_for_missing_parser) ... ok\ntest_public_path_preserves_expression_bytes_and_scopes_checks (test_cli.PublicPathTests.test_public_path_preserves_expression_bytes_and_scopes_checks) ... ok\ntest_route_conflict_preserves_user_format_and_full_artifact (test_cli.PublicPathTests.test_route_conflict_preserves_user_format_and_full_artifact) ... ok\ntest_unselected_fresh_context_can_read_whole_sources_from_another_directory (test_discovery.FreshContextTests.test_unselected_fresh_context_can_read_whole_sources_from_another_directory) ... ok\ntest_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle (test_knowledge_provenance.KnowledgeProvenanceTests.test_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_changed_card_cannot_be_served_as_verified_original (test_research.ResearchPathTests.test_changed_card_cannot_be_served_as_verified_original) ... ok\ntest_document_context_descends_to_original_source (test_research.ResearchPathTests.test_document_context_descends_to_original_source) ... ok\ntest_missing_and_excluded_sources_are_explicit_not_summary_substitutes (test_research.ResearchPathTests.test_missing_and_excluded_sources_are_explicit_not_summary_substitutes) ... ok\ntest_original_relationship_and_alias_survive_into_prepared_context (test_research.ResearchPathTests.test_original_relationship_and_alias_survive_into_prepared_context) ... ok\ntest_artifact_file_is_distinct_from_writer_event_stdout (test_writer_transport.WriterTransportTests.test_artifact_file_is_distinct_from_writer_event_stdout) ... ok\ntest_deadline_terminates_local_process_and_preserves_partial_output (test_writer_transport.WriterTransportTests.test_deadline_terminates_local_process_and_preserves_partial_output) ... ok\ntest_stdio_writer_preserves_bytes_without_claiming_model_calls (test_writer_transport.WriterTransportTests.test_stdio_writer_preserves_bytes_without_claiming_model_calls) ... ok\ntest_writer_failure_retains_partial_bytes_and_failure_status (test_writer_transport.WriterTransportTests.test_writer_failure_retains_partial_bytes_and_failure_status) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 37.505s\n\nOK\n",
       "input_identities": {
         ".gitignore": {
           "sha256": "5448acac5551c58ffa54869f8c58f47be38d605f80b68e15ae141288963d7305",
@@ -2753,9 +2753,9 @@
         "apply",
         "language",
         "--repo",
-        "/tmp/sef-ep04-proof-ee7zi93c/language"
+        "/tmp/sef-ep04-proof-zoxbslv_/language"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "apply verified: language\n",
       "stderr": ""
@@ -2777,10 +2777,10 @@
         "tests",
         "-v"
       ],
-      "cwd": "/tmp/sef-ep04-proof-ee7zi93c/language",
+      "cwd": "/tmp/sef-ep04-proof-zoxbslv_/language",
       "exit": 0,
       "stdout": "",
-      "stderr": "test_all_original_ids_resolve_to_unmodified_context (test_cli.PublicPathTests.test_all_original_ids_resolve_to_unmodified_context) ... ok\ntest_context_change_cannot_keep_original_provenance_receipt (test_cli.PublicPathTests.test_context_change_cannot_keep_original_provenance_receipt) ... ok\ntest_invalid_known_grammar_retains_failed_output_and_refuses_overwrite (test_cli.PublicPathTests.test_invalid_known_grammar_retains_failed_output_and_refuses_overwrite) ... ok\ntest_novel_carrier_is_not_rejected_for_missing_parser (test_cli.PublicPathTests.test_novel_carrier_is_not_rejected_for_missing_parser) ... ok\ntest_public_path_preserves_expression_bytes_and_scopes_checks (test_cli.PublicPathTests.test_public_path_preserves_expression_bytes_and_scopes_checks) ... ok\ntest_route_conflict_preserves_user_format_and_full_artifact (test_cli.PublicPathTests.test_route_conflict_preserves_user_format_and_full_artifact) ... ok\ntest_unselected_fresh_context_can_read_whole_sources_from_another_directory (test_discovery.FreshContextTests.test_unselected_fresh_context_can_read_whole_sources_from_another_directory) ... ok\ntest_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle (test_knowledge_provenance.KnowledgeProvenanceTests.test_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_changed_card_cannot_be_served_as_verified_original (test_research.ResearchPathTests.test_changed_card_cannot_be_served_as_verified_original) ... ok\ntest_document_context_descends_to_original_source (test_research.ResearchPathTests.test_document_context_descends_to_original_source) ... ok\ntest_missing_and_excluded_sources_are_explicit_not_summary_substitutes (test_research.ResearchPathTests.test_missing_and_excluded_sources_are_explicit_not_summary_substitutes) ... ok\ntest_original_relationship_and_alias_survive_into_prepared_context (test_research.ResearchPathTests.test_original_relationship_and_alias_survive_into_prepared_context) ... ok\ntest_artifact_file_is_distinct_from_writer_event_stdout (test_writer_transport.WriterTransportTests.test_artifact_file_is_distinct_from_writer_event_stdout) ... ok\ntest_deadline_terminates_local_process_and_preserves_partial_output (test_writer_transport.WriterTransportTests.test_deadline_terminates_local_process_and_preserves_partial_output) ... ok\ntest_stdio_writer_preserves_bytes_without_claiming_model_calls (test_writer_transport.WriterTransportTests.test_stdio_writer_preserves_bytes_without_claiming_model_calls) ... ok\ntest_writer_failure_retains_partial_bytes_and_failure_status (test_writer_transport.WriterTransportTests.test_writer_failure_retains_partial_bytes_and_failure_status) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 37.282s\n\nOK\n",
+      "stderr": "test_all_original_ids_resolve_to_unmodified_context (test_cli.PublicPathTests.test_all_original_ids_resolve_to_unmodified_context) ... ok\ntest_context_change_cannot_keep_original_provenance_receipt (test_cli.PublicPathTests.test_context_change_cannot_keep_original_provenance_receipt) ... ok\ntest_invalid_known_grammar_retains_failed_output_and_refuses_overwrite (test_cli.PublicPathTests.test_invalid_known_grammar_retains_failed_output_and_refuses_overwrite) ... ok\ntest_novel_carrier_is_not_rejected_for_missing_parser (test_cli.PublicPathTests.test_novel_carrier_is_not_rejected_for_missing_parser) ... ok\ntest_public_path_preserves_expression_bytes_and_scopes_checks (test_cli.PublicPathTests.test_public_path_preserves_expression_bytes_and_scopes_checks) ... ok\ntest_route_conflict_preserves_user_format_and_full_artifact (test_cli.PublicPathTests.test_route_conflict_preserves_user_format_and_full_artifact) ... ok\ntest_unselected_fresh_context_can_read_whole_sources_from_another_directory (test_discovery.FreshContextTests.test_unselected_fresh_context_can_read_whole_sources_from_another_directory) ... ok\ntest_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle (test_knowledge_provenance.KnowledgeProvenanceTests.test_derived_relationship_origin_cannot_be_supplied_to_hide_a_dependency_cycle) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_failed_update_preserves_active_and_pinned_request_then_explicit_rollback (test_operational_knowledge.OperationalKnowledgeTests.test_failed_update_preserves_active_and_pinned_request_then_explicit_rollback) ... ok\ntest_one_source_derives_views_and_reads_whole_application_with_scoped_edges (test_operational_knowledge.OperationalKnowledgeTests.test_one_source_derives_views_and_reads_whole_application_with_scoped_edges) ... ok\ntest_source_changes_and_silent_identity_removal_refuse_publication (test_operational_knowledge.OperationalKnowledgeTests.test_source_changes_and_silent_identity_removal_refuse_publication) ... ok\ntest_unconditional_cycles_and_tampered_derivatives_are_rejected (test_operational_knowledge.OperationalKnowledgeTests.test_unconditional_cycles_and_tampered_derivatives_are_rejected) ... ok\ntest_changed_card_cannot_be_served_as_verified_original (test_research.ResearchPathTests.test_changed_card_cannot_be_served_as_verified_original) ... ok\ntest_document_context_descends_to_original_source (test_research.ResearchPathTests.test_document_context_descends_to_original_source) ... ok\ntest_missing_and_excluded_sources_are_explicit_not_summary_substitutes (test_research.ResearchPathTests.test_missing_and_excluded_sources_are_explicit_not_summary_substitutes) ... ok\ntest_original_relationship_and_alias_survive_into_prepared_context (test_research.ResearchPathTests.test_original_relationship_and_alias_survive_into_prepared_context) ... ok\ntest_artifact_file_is_distinct_from_writer_event_stdout (test_writer_transport.WriterTransportTests.test_artifact_file_is_distinct_from_writer_event_stdout) ... ok\ntest_deadline_terminates_local_process_and_preserves_partial_output (test_writer_transport.WriterTransportTests.test_deadline_terminates_local_process_and_preserves_partial_output) ... ok\ntest_stdio_writer_preserves_bytes_without_claiming_model_calls (test_writer_transport.WriterTransportTests.test_stdio_writer_preserves_bytes_without_claiming_model_calls) ... ok\ntest_writer_failure_retains_partial_bytes_and_failure_status (test_writer_transport.WriterTransportTests.test_writer_failure_retains_partial_bytes_and_failure_status) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 37.476s\n\nOK\n",
       "input_identities": {
         ".gitignore": {
           "sha256": "586983318fa885a1433bb63c68839e436d404a496724a8b847aff39581486a32",
@@ -5351,7 +5351,7 @@
   ],
   "status": "pass",
   "checkpoint": {
-    "at": "20261205T215151.435051Z",
+    "at": "20261205T215910.122963Z",
     "transcript_path": null,
     "status": "complete",
     "head": null,
@@ -5384,17 +5384,17 @@
     ],
     "user_prompts": [],
     "snapshot": {
-      "ref": "refs/sef/snapshots/20261205T215158.433479Z-70a2d4aa70bc4809abe42c446ad5c2b0",
-      "commit": "4931c94b32dfa2509696d178fdf925da3ef61d87",
+      "ref": "refs/sef/snapshots/20261205T215917.651571Z-6670d4b9b4d94b53a61ca27edc1b311c",
+      "commit": "4eb72a4e3abf5524fb991290c26bcb0f029b0d45",
       "head": null,
       "excluded": [],
       "large_file_policy": {
         "source": "git core.bigFileThreshold",
         "bytes": 536870912
       },
-      "metadata": "/private/tmp/sef-ep04-proof-ee7zi93c/language/.sef/local/snapshot-20261205T215158.433479Z-70a2d4aa70bc4809abe42c446ad5c2b0.json"
+      "metadata": "/private/tmp/sef-ep04-proof-zoxbslv_/language/.sef/local/snapshot-20261205T215917.651571Z-6670d4b9b4d94b53a61ca27edc1b311c.json"
     },
-    "capture": "/private/tmp/sef-ep04-proof-ee7zi93c/language/.sef/local/capture-20261205T215151.435051Z.json"
+    "capture": "/private/tmp/sef-ep04-proof-zoxbslv_/language/.sef/local/capture-20261205T215910.122963Z.json"
   },
   "native_summary": {
     "before_exit": 0,

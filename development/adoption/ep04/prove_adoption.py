@@ -105,7 +105,7 @@ def main():
         applied = identities()
         checked("unaffected source files preserved", all(applied[p] == v for p, v in manifest["files"].items()
                                                         if p not in bundle["changes"]))
-        prefix = ["uv", "run", "--python", "3.11", "python", str(SEF)]
+        prefix = ["uv", "run", "--python", "3.12" if name == "urcp" else "3.11", "python", str(SEF)]
         run(prefix + ["check", "--repo", str(root)])
         resumed = run(prefix + ["resume", "--repo", str(root)])
         # Public resume must transport the complete authorized section, not a substitute action.

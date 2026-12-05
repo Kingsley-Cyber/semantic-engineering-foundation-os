@@ -3994,3 +3994,76 @@ evidence:
     \ 'cwd': '/tmp/sef-ep04-proof-nfd_0i1o/urcp', 'exit': 2, 'stdout': '', 'stderr': \"Using CPython 3.11.15\\nerror: The\
     \ requested interpreter resolved to Python 3.11.15, which is incompatible with the project's Python requirement: `>=3.12`\
     \ (from `project.requires-python`)\\n\"}"
+- id: EV-ep04-urcp-adoption-python312
+  title: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp
+  validates:
+  - W-adopt
+  - C-kernel
+  cmd: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T21:58:21+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/prove_adoption.py: a5a27a23bf32ad2fb6bd25735b398e4685b7f981d4706e9a14180466ddd5dbf6
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/urcp-source.json: b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11
+    development/adoption/ep04/urcp-patch.json: b54300f276754060709ad5dd3c5cb23278f331a980a3da21502d8d6c482f38f2
+    development/adoption/ep04/urcp.patch: 7e2f4b2088b60bb1bd90ffca124985a69c08bd30ec7392da3c34af993bcc8cc5
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+  output_tail: "    \"before_exit\": 1,\n    \"after_exit\": 1,\n    \"outcomes\": {\n      \"PASSED\": 194,\n      \"FAILED\"\
+    : 3\n    }\n  }\n}\nCloning into '/tmp/sef-ep04-proof-oxkyjo8z/urcp'...\ndone.\nCloning into '/tmp/sef-ep04-proof-oxkyjo8z/urcp'...\n\
+    done."
+- id: EV-ep04-beads-boundary
+  title: bd --sandbox -C /tmp/sef-ep04-beads config show --json
+  validates:
+  - CQ-taskdb-no-autopush
+  - CQ-taskdb-boundary
+  cmd: bd --sandbox -C /tmp/sef-ep04-beads config show --json
+  exit: 0
+  kind: run
+  ran_at: '2026-12-05T21:59:06+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/beads-trial.json: 79b3577bc40fa41b03a1cc9aa6548f6f0ff64ffed36ce5483aa6611ebc1a569a
+    development/adoption/ep04/BEADS_BOUNDARY.md: 2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef
+  output_tail: "  },\n  {\n    \"key\": \"validation.on-create\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n\
+    \  },\n  {\n    \"key\": \"validation.on-sync\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n  }\n]"
+- id: EV-ep04-beads-closed
+  title: bd --sandbox -C /tmp/sef-ep04-beads show seftrial-hfo --json
+  validates:
+  - CQ-taskdb-boundary
+  cmd: bd --sandbox -C /tmp/sef-ep04-beads show seftrial-hfo --json
+  exit: 0
+  kind: run
+  ran_at: '2026-12-05T21:59:07+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/beads-trial.json: 79b3577bc40fa41b03a1cc9aa6548f6f0ff64ffed36ce5483aa6611ebc1a569a
+    development/adoption/ep04/BEADS_BOUNDARY.md: 2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef
+  output_tail: "    \"created_at\": \"2026-12-05T21:52:28Z\",\n    \"created_by\": \"king\",\n    \"updated_at\": \"2026-12-05T21:52:44Z\"\
+    ,\n    \"started_at\": \"2026-12-05T21:52:43Z\",\n    \"closed_at\": \"2026-12-05T21:52:44Z\",\n    \"close_reason\":\
+    \ \"Scratch lifecycle observed; product acceptance remains in EP-04.\",\n    \"dependent_count\": 0,\n    \"dependency_count\"\
+    : 0,\n    \"comment_count\": 0,\n    \"revision\": \"-6130681145146452587\"\n  }\n]"
+- id: EV-ep04-language-adoption-final
+  title: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language
+  validates:
+  - W-adopt
+  - C-kernel
+  cmd: env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T22:00:40+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/prove_adoption.py: a5a27a23bf32ad2fb6bd25735b398e4685b7f981d4706e9a14180466ddd5dbf6
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+    development/adoption/ep04/language-patch.json: 304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c
+    development/adoption/ep04/language.patch: b691a82eb34f9bf8671c535ebcc74e93ce013488936b048cf93d7282d33a1a85
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+  output_tail: "    \"native failure reasons unchanged\",\n    \"native input changes only reviewed adoption paths\",\n  \
+    \  \"live source bytes and HEAD remain unchanged\"\n  ],\n  \"native\": {\n    \"before_exit\": 0,\n    \"after_exit\"\
+    : 0,\n    \"outcomes\": {\n      \"ok\": 20\n    }\n  }\n}"

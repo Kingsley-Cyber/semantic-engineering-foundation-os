@@ -3,96 +3,88 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-04-adopt-continuity.md
-**Revision:** 379d658c2fdb5c530a41659408d9011d5aeb571c; owner D-028 changes and comparison runner uncommitted
-**Audited at:** 2026-12-05T21:34:44.852606+00:00
+**Revision:** codex/EP-04; delivery checkpoint pending
+**Audited at:** 2026-12-05
 
 ## Intent Contract
 
-Prepare reversible continuity patches for language and URCP, using their current working bytes.
+Prepare reversible continuity patches for language and URCP from their actual working bytes.
 Preserve existing authority, task ownership, tests, source files and unfinished work.
-Prove scratch application, drift rejection, role resolution, recovery commands, checkpoint and reversal.
-Record the optional Beads trial with auto-push disabled.
-Deliver a private branch and PR with implementation CI, then activate EP-05.
-D-026 reserves live application and owner judgment. Those outcomes remain open until observed.
+Prove scratch application, drift rejection, role resolution, resume, checkpoint and reversal.
+Compare unchanged native test IDs, exits and failure reasons under D-028.
+Record the optional Beads boundary with auto-push disabled, and deliver verified implementation through PR #5.
+D-026 reserves live adoption and recovery judgment for the owner. These remain required outcomes, not observed successes.
 
 ## Actual Runtime
 
-Root `sef` calls `kernel/sef.py:main`.
-`load_manifest` resolves project-relative roles; `resume` reads the state's `Next action` heading.
-`check` validates configured state sections and role targets. It does not judge prose or active-task correctness.
-`checkpoint` captures working bytes through Git snapshot refs, including an unborn repository.
-`init` preserves existing manifests; otherwise `baseline/render.py:render` generates skills even with no modules.
-Those generated workflows exceed this adoption contract. Reviewed manifests avoid importing competing workflows.
+Root sef calls kernel/sef.py:main.
+load_manifest resolves project-relative roles; resume reads the mapped state's Next action section.
+check validates configured sections and role targets; it cannot judge useful recovery.
+checkpoint captures working bytes through Git snapshot refs, including language's unborn repository.
+Public adoption.py checks source and patch identities before Git applies or reverses the reviewed patch.
+prove_adoption.py exercises those public commands against actual captured working bytes.
 
-Language has no HEAD. All captured files are untracked; a HEAD-only clone would lose its entire implementation.
-Its current state already records D069. CHECKLIST and semantic_carrier_deltas.json confirm the owner removal.
-Its recovery contract forbids a fourth fresh-maintainer evaluation without explicit authorization.
-URCP has HEAD b645ea51df71890a073395e09b036bb9094b4454 and local ignore-file changes.
-Its control map owns task routing. The local Beads database is absent; checkpoint has no active task or next action.
-Do not reconstruct those missing task facts from historical prose.
+Language has no HEAD. Its 488 captured files include its untracked implementation, tests and current evidence.
+Its current state already records D069. The patch restates that removal without restoring removed lead groups.
+Its governing contract forbids a fourth recovery evaluation without an explicit owner extension.
+URCP has HEAD b645ea51df71890a073395e09b036bb9094b4454 and 162 captured working files.
+Its control map owns task routing. The actual Beads database is absent; no task was reconstructed.
+URCP requires Python 3.12. The corrected instructions use that interpreter; language retains Python 3.11.
 
 ## Gap Matrix
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | Faithful working copies | Hash comparison including untracked files | language-source.json records 488 files; urcp-source.json records 162 files including checkpoint and reconcile | PARTIAL | Prevent lost work | Source access | Verify copies and native checks | run_native.py |
-| REQ-002 | Minimal mapped adoption | Patch, source guards, resume and reverse proof | `kernel/sef.py:171` requires Next action; both sources lack that heading | MISSING | Resume currently fails without mapping | REQ-001 | Append routing and correction; add manifest and ignore entry | adoption.py proof |
-| REQ-003 | Independent language recovery | Real fresh output and bounded resumed work | `context/SESSION_STATE.md` records three exhausted rounds; EP-03 records host failures | BLOCKED | No independent recovery success | Owner extends evaluation authorization and authenticates host | Queue exact owner procedure | Preserved transcript plus artifact review |
-| REQ-004 | Beads boundary trial | Isolated lifecycle with auto-push off | bd 1.3.0 supports --sandbox, --skip-hooks and --skip-agents; Dolt 2.3.5 installed | PARTIAL | Prevent second task authority | Scratch isolation | Exercise supported lifecycle | Recorded commands and config |
-| REQ-005 | Delivered implementation | Private PR and tested commit identity | Initial SEF gates pass: 48 prototype tests, 22 kernel tests, OKF bundles, gitleaks | PARTIAL | Reviewable delivery | REQ-001, REQ-002, REQ-004 | Commit, push, inspect CI, hand off | gh run view |
+| REQ-001 | Faithful source and preserved behavior | Current hashes and unchanged native outcomes | entrypoint: adoption.py prepare/source-check; wiring: verify_source and native CLI suites; outcome: captured bytes and unchanged test IDs/exits/reasons; verification:PASS in both proof receipts | WORKING | Prevent lost work and regressions | Source access | None for captured revision | prove_adoption.py language / urcp |
+| REQ-002 | Reversible mapped adoption | Public apply, check, resume, checkpoint, rejection and undo | entrypoint: adoption.py and sef; wiring: change/load_manifest/resume/checkpoint; outcome: mapped original state, exact snapshots, unchanged HEAD/index/branches and byte-identical reversal; verification:PASS in both proof receipts | WORKING | Deterministic continuity | REQ-001 | None for captured revision | Public command records in *-proof.json |
+| REQ-003 | Useful fresh-language recovery and live adoption | Actual permitted work resumed without this conversation | Current language state explicitly requires an owner evaluation extension; OS-7 and OS-8 contain exact live procedures and undo | BLOCKED | Full P4 live outcome remains unproven | Owner extension and live application under D-026 | Owner executes OWNER_PROCEDURE.md and reviews actual outputs | Recovery transcript plus changed-work evidence |
+| REQ-004 | Optional Beads boundary trial | Isolated lifecycle, disabled auto-push and stated authority | entrypoint: bd --sandbox; wiring: embedded Dolt task storage; outcome: seftrial-hfo open/in_progress/closed with auto-push false and no remote; verification:PASS in beads-trial.json and EV-ep04-beads-closed | WORKING | Prevent competing task authority | D-009 | None for authored lifecycle scope | bd config show and bd show; BEADS_BOUNDARY.md |
+| REQ-005 | Delivered implementation | Private PR and passing implementation CI for delivered behavior | PR #5 exists; final delivery gates and tested revision pending | PARTIAL | Reviewable delivery | REQ-001, REQ-002, REQ-004 | Run final gates, commit, push and inspect CI | gh run view plus subject-byte comparison |
 
 ## Directory Contract
 
-`kernel/` retains deterministic continuity ownership. No kernel repair is admitted at this point.
-`baseline/` retains new-project generation; no template expansion is needed.
-`development/adoption/ep04/` owns hashes, patches, commands and observed receipts.
-Adopter governance retains domain intent and acceptance. Existing sources and tests are immutable.
-Language CHECKLIST remains its sole completion ledger. URCP Beads and harness retain task and proof authority.
-No new task database, task ledger, source canon, graph engine or provider enters either adoption patch.
+kernel/ retains deterministic continuity ownership; baseline/ retains new-project generation. Neither required a code change.
+development/adoption/ep04/ owns patches, source preconditions, public verification and command receipts.
+Existing adopter governance retains intent, task authority, domain acceptance and completion ledgers.
+OWNER_STEPS.md and OWNER_PROCEDURE.md own external actions; they do not count as executed live acceptance.
+No additional task database, workflow, mutable canon, graph engine or host hook enters either adoption patch.
 
 ## Remediation Order
 
-First verify captured copies and record existing check failures.
-Then create and exercise the smallest patches through public SEF commands.
-Reverse each patch and compare every original byte; reject changed-source application before writing.
-Exercise Beads separately. It must never touch either adopter's database.
-Record owner procedures, deliver CI evidence and activate EP-05.
-Rollback boundary: reverse only the hash-matched patch. Preserve unrelated work and local snapshot records.
+Deliver the verified in-repo package and observe its implementation CI.
+Activate EP-05 only after this delivery. D-026 permits that handoff while the explicit live gaps remain open.
+The owner applies patches through source guards, grants the language evaluation extension and judges actual recovery.
+Rollback reverses only unchanged patch targets, preserving unrelated work and local snapshots.
 
 ## Verification Record
 
-Language native suite: exit 0; 24 executions in 37.422 seconds, with inherited repeated methods.
-URCP native suite: exit 1; 194 passed and three failed in 90.95 seconds.
-`test_remaining_work_is_in_beads` requires the absent source task database.
-`test_mise_tasks_documented_and_executable` cannot store scratch trust in the sandbox-protected home.
-`test_status_json_reports_provider_states` requires graft UNAVAILABLE, while installed provider discovery reports AVAILABLE.
-The prior run stopped at that assertion. D-028 now authorizes before/after comparison without changing any assertion.
-`EV-ep04-urcp-baseline` preserves exit 1; adjacent JSON contains the complete result and source identities.
-The native suite changed the scratch checkpoint; the live source still matches every captured identity.
-Both `adoption.py source-check` live-source commands exit 0, recorded through the evidence runner.
-Language public apply, reverse, drift, resume and checkpoint pass in language-proof.json.
-Its unchanged native suite passes 24 executions before and after. URCP proof is running.
-Beads open, claim and close commands succeeded with auto-push disabled. Independent recovery remains owner-blocked.
+Language: 24 native unittest executions pass before and after; inherited methods produce 20 distinct method IDs.
+URCP: 197 test IDs match before and after; 194 pass and three fail with identical failure output.
+The failures concern missing .beads, sandbox-protected mise trust and installed graft versus an UNAVAILABLE expectation.
+All original source/test input hashes remain unchanged outside the reviewed patch paths. Live source hashes still match.
+Public apply/check/resume/checkpoint, source-drift refusal and reversal pass for both captured repositories.
+Checkpoint proof compares source bytes, snapshot blobs, HEAD, index and branches.
+Native tests mutate scratch files; their before tree remains saved and fresh original bytes feed the after run.
 
+The first proof stopped at an incompatible macOS temporary location before patching; its receipt remains recorded.
+The evidence recorder rejected a shell-style environment prefix because it executes argv without a shell.
+The alternative uses env TMPDIR=/tmp. No assertion changed.
+URCP's first public SEF invocation failed because uv rejected Python 3.11 against its >=3.12 project requirement.
+D-030 changes interpreter setup only; every verifier assertion remains unchanged. The failed receipt remains recorded.
+Both proofs run against the corrected verifier; evidence records distinguish those revisions.
 
-`python3 tools/sef_graph.py check`: exit 0; no errors, warnings or stale generated files.
-EP-04's listed prototype suite: exit 0; 48 tests.
-EP-04's pinned Python 3.11 kernel suite: exit 0; 22 tests.
-Both `scripts/validate_okf.py` bundles: exit 0.
-`gitleaks git --no-banner --redact .`: exit 0; 36 commits scanned, no leaks.
-`offload` returned HTTP 500 twice. Targeted source reads replaced unavailable bulk extraction.
-Native adopter results appear in adjacent command receipts. Draft tool paths have no adoption proof yet.
+Beads 1.3.0 and Dolt 2.3.5 completed the authored lifecycle in a separate scratch repository.
+Actual config output confirms auto-push false before task creation and after closure. No remote was configured.
+This proves task persistence and the documented boundary, not parallel-agent benefit or product acceptance.
+
+SEF pre-implementation gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
+Final delivery results will be recorded before this ExecPlan is closed.
 
 ## Residual Unknowns
 
-D-028 resolves the URCP environment gate. D-029 uses unchanged test IDs, exits and failure reasons before and after adoption.
-No assertion, test, installed-tool visibility or acceptance criterion was changed to obtain a pass.
-The intent report initially used CONCERNS; its validator rejected that verdict because required outcomes are blocked.
-The corrected BLOCKED verdict passes the unchanged report validator.
-
-
-Live adoption and useful fresh-language recovery remain unproven.
-An owner-authorized evaluation extension must precede another fresh-maintainer attempt.
-URCP lacks its local task database; owner task restoration or selection remains necessary.
-Ignored URCP indexes and environment caches are excluded. The capture manifest lists every exclusion.
-Source copies prove only the captured working bytes, not historical claims in their documentation.
+Live adoption and useful fresh-language recovery remain unproven under OS-7 and OS-8.
+No fourth evaluation was attempted. The prior Claude login and Codex nested-sandbox failures remain recorded in EP-03.
+URCP lacks its actual task database; OS-6 retains restoration or owner task selection without invented task facts.
+Ignored URCP environments and indexes are excluded; manifests list the exclusions and proof records list snapshot exclusions.
+Source copies prove captured bytes only. They do not validate historical claims in those source documents.
+The BLOCKED verdict preserves the live outcome gap; D-026 can still close the bounded in-repo ExecPlan after delivery.

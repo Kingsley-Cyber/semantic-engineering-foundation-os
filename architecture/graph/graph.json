@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "eefaf7ee4eb9f9bb49fd32773b69bc681f06093177616a7b6161ae08bd0b7d7c",
+   "development/DECISIONS.md": "ac0c5aea826747efd280de7acf7f8f3359210caa899be88a28ed6fd3fc49f2ca",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1969,
-   "edges": 5474
+   "nodes": 1980,
+   "edges": 5506
   }
  },
  "nodes": [
@@ -973,6 +973,15 @@
    "origin": "extracted",
    "authority": "assistant",
    "statement": "Apply D-028 case 2 to EP-04: compare unchanged native test IDs, exits and failure reasons before and after adoption. Preserve URCP's three baseline failures under OS-6."
+  },
+  {
+   "id": "D-030",
+   "kind": "Decision",
+   "title": "Apply D-028 case 1 to adoption verifier environment selection: URCP uses Python 3.12; language retains Python 3.11.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 case 1 to adoption verifier environment selection: URCP uses Python 3.12; language retains Python 3.11. All assertions remain unchanged. Correct the URCP patch commands to match."
   },
   {
    "id": "EV-ep00-ci",
@@ -3311,6 +3320,40 @@
    "evidence_kind": "compatibility"
   },
   {
+   "id": "EV-ep04-beads-boundary",
+   "kind": "Evidence",
+   "title": "bd --sandbox -C /tmp/sef-ep04-beads config show --json",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "bd --sandbox -C /tmp/sef-ep04-beads config show --json",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/beads-trial.json": "79b3577bc40fa41b03a1cc9aa6548f6f0ff64ffed36ce5483aa6611ebc1a569a",
+    "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef"
+   },
+   "ran_at": "2026-12-05T21:59:06+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "run"
+  },
+  {
+   "id": "EV-ep04-beads-closed",
+   "kind": "Evidence",
+   "title": "bd --sandbox -C /tmp/sef-ep04-beads show seftrial-hfo --json",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "bd --sandbox -C /tmp/sef-ep04-beads show seftrial-hfo --json",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/beads-trial.json": "79b3577bc40fa41b03a1cc9aa6548f6f0ff64ffed36ce5483aa6611ebc1a569a",
+    "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef"
+   },
+   "ran_at": "2026-12-05T21:59:07+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "run"
+  },
+  {
    "id": "EV-ep04-checkpoint-graph",
    "kind": "Evidence",
    "title": "python3 tools/sef_graph.py check",
@@ -3329,6 +3372,7 @@
    "ran_at": "2026-12-05T21:39:57+00:00",
    "fresh": false,
    "stale_subjects": [
+    "development/adoption/ep04/README.md",
     "development/adoption/ep04/intent-gap.md",
     "development/execplans/EP-04-adopt-continuity.md"
    ],
@@ -3352,8 +3396,10 @@
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86"
    },
    "ran_at": "2026-12-05T21:51:10+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/adoption/ep04/prove_adoption.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3374,6 +3420,30 @@
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86"
    },
    "ran_at": "2026-12-05T21:53:22+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "development/adoption/ep04/prove_adoption.py"
+   ],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-language-adoption-final",
+   "kind": "Evidence",
+   "title": "env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/prove_adoption.py": "a5a27a23bf32ad2fb6bd25735b398e4685b7f981d4706e9a14180466ddd5dbf6",
+    "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
+    "development/adoption/ep04/language-source.json": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251",
+    "development/adoption/ep04/language-patch.json": "304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c",
+    "development/adoption/ep04/language.patch": "b691a82eb34f9bf8671c535ebcc74e93ce013488936b048cf93d7282d33a1a85",
+    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86"
+   },
+   "ran_at": "2026-12-05T22:00:40+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -3447,6 +3517,32 @@
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86"
    },
    "ran_at": "2026-12-05T21:53:58+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "development/adoption/ep04/prove_adoption.py",
+    "development/adoption/ep04/urcp-patch.json",
+    "development/adoption/ep04/urcp.patch"
+   ],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-urcp-adoption-python312",
+   "kind": "Evidence",
+   "title": "env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/prove_adoption.py": "a5a27a23bf32ad2fb6bd25735b398e4685b7f981d4706e9a14180466ddd5dbf6",
+    "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
+    "development/adoption/ep04/urcp-source.json": "b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11",
+    "development/adoption/ep04/urcp-patch.json": "b54300f276754060709ad5dd3c5cb23278f331a980a3da21502d8d6c482f38f2",
+    "development/adoption/ep04/urcp.patch": "7e2f4b2088b60bb1bd90ffca124985a69c08bd30ec7392da3c34af993bcc8cc5",
+    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86"
+   },
+   "ran_at": "2026-12-05T21:58:21+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -4701,7 +4797,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "4e5c795e486f55d493b74ff475586fac5a34909120dbeb1ad9582d783d87d333"
+   "sha256": "98a6f285a75599a13989e6378a497a6cd7f9c86ef8e6ba9eb971a63bb89203d1"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -4935,7 +5031,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "eefaf7ee4eb9f9bb49fd32773b69bc681f06093177616a7b6161ae08bd0b7d7c"
+   "sha256": "ac0c5aea826747efd280de7acf7f8f3359210caa899be88a28ed6fd3fc49f2ca"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -4953,7 +5049,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "63e5e6454873e6408873a3263187c2b1474a62950485568d2744cf8abb266cba"
+   "sha256": "f20e514105fa34824676acdca94c51480e228f1b009fa63a76c77cdc009e5781"
   },
   {
    "id": "F:development/PLANS.md",
@@ -4971,7 +5067,25 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "dcca4a18568b20fe9fde53ca2cb5422cbd1c29f7627f401637f701e7d8c35fc1"
+   "sha256": "02f0724ed0efc56b7a535b66787d1d5097ec3f2c701c7cf601092bc7b32314f2"
+  },
+  {
+   "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "kind": "Doc",
+   "title": "development/adoption/ep04/BEADS_BOUNDARY.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/BEADS_BOUNDARY.md",
+   "sha256": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef"
+  },
+  {
+   "id": "F:development/adoption/ep04/OWNER_PROCEDURE.md",
+   "kind": "Doc",
+   "title": "development/adoption/ep04/OWNER_PROCEDURE.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/OWNER_PROCEDURE.md",
+   "sha256": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1"
   },
   {
    "id": "F:development/adoption/ep04/README.md",
@@ -4980,7 +5094,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/README.md",
-   "sha256": "4875573746f999e3bac6b9a80d460bffcf8d5897d33e95015befca34c1f5752b"
+   "sha256": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21"
   },
   {
    "id": "F:development/adoption/ep04/adoption.py",
@@ -5007,7 +5121,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/intent-gap.md",
-   "sha256": "99cc76dd87631ae4299c896a2ce41044f3a1b4cf9cd32a6eac5369eaecf11264"
+   "sha256": "e74c413089c91c5f2a200ea5bb018bcb4ebecfdf30aa1cd0532f7ccd821787f2"
   },
   {
    "id": "F:development/adoption/ep04/language-before-tests-cached.json",
@@ -5034,7 +5148,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/language-comparison-after-native.json",
-   "sha256": "a6ff8d3b1b3d402bf91c60bbab63340896c99c8ed4f517e073e97413e3baf530"
+   "sha256": "de199fb2ad777e50e625339040359ab3a7192d063d1f6c075dae296e3cc2a593"
   },
   {
    "id": "F:development/adoption/ep04/language-comparison-before-native.json",
@@ -5043,7 +5157,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/language-comparison-before-native.json",
-   "sha256": "2c0a0f462d1791f042403f657698eb985f915b21f943bba267d4e2339d64574e"
+   "sha256": "1d5e248c226d0d93f33c52e7ea60cf1b0c54692c7d1c83b9547aeb10f64a1c0e"
   },
   {
    "id": "F:development/adoption/ep04/language-patch.json",
@@ -5070,7 +5184,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/language-proof.json",
-   "sha256": "57b62825f47c65149aa639e98987779001d485b6225a05b64c6a0c22693a9e3c"
+   "sha256": "8f09d7f08d4a1f8257a12fb38cdab27abf22fa65690690ace442d7cd7f9216f2"
   },
   {
    "id": "F:development/adoption/ep04/language-source.json",
@@ -5088,7 +5202,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/prove_adoption.py",
-   "sha256": "de79833baa6432034799266a838aa194118c2498afbda4144ef8cdd25cc38783"
+   "sha256": "a5a27a23bf32ad2fb6bd25735b398e4685b7f981d4706e9a14180466ddd5dbf6"
   },
   {
    "id": "F:development/adoption/ep04/run_native.py",
@@ -5109,13 +5223,40 @@
    "sha256": "06bee1b8a05727fa6cdbcbdcfc6cd502d63cfeee8155e3e11dc71a28c14f02fa"
   },
   {
+   "id": "F:development/adoption/ep04/urcp-comparison-after-native.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-comparison-after-native.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-comparison-after-native.json",
+   "sha256": "3216ef35cc70ae6b82b988af14af8f664ac04bc8c27e112e1b51dda24348598d"
+  },
+  {
+   "id": "F:development/adoption/ep04/urcp-comparison-before-native.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-comparison-before-native.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-comparison-before-native.json",
+   "sha256": "7627477e72dfc79a831628366101178c8ad49ee47db6117ec37047f20d2b1fa0"
+  },
+  {
    "id": "F:development/adoption/ep04/urcp-patch.json",
    "kind": "Data",
    "title": "development/adoption/ep04/urcp-patch.json",
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/urcp-patch.json",
-   "sha256": "730ac9086bbc6be04bfd8f1dfb6ac233a2e4665b4bc7c363f191128474eab644"
+   "sha256": "b54300f276754060709ad5dd3c5cb23278f331a980a3da21502d8d6c482f38f2"
+  },
+  {
+   "id": "F:development/adoption/ep04/urcp-proof-check-failure.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-proof-check-failure.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-proof-check-failure.json",
+   "sha256": "b855a9ff1f03ab5b4f2a1a33ec68cf921da9e37fb77c2c8dd44229ba61a035fe"
   },
   {
    "id": "F:development/adoption/ep04/urcp-proof.json",
@@ -5124,7 +5265,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/adoption/ep04/urcp-proof.json",
-   "sha256": "b855a9ff1f03ab5b4f2a1a33ec68cf921da9e37fb77c2c8dd44229ba61a035fe"
+   "sha256": "82a4c9e233a4e7e0ec0b7b36f1989ea26352129c1090193d615cee380ab012c2"
   },
   {
    "id": "F:development/adoption/ep04/urcp-source.json",
@@ -5304,7 +5445,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-04-adopt-continuity.md",
-   "sha256": "030b1a944b27a4313305c04fba324ed0b545494ad5a23866669950e047b013d3"
+   "sha256": "67433ec4181bf38517b7fd8e662ced14505e3e1139aa66dec263a30c08b1ddde"
+  },
+  {
+   "id": "F:development/execplans/EP-05-graph-v0.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-05-graph-v0.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-05-graph-v0.md",
+   "sha256": "f8bc61ce598d4fecfcdfbb15aa9fb174f32263af88fe8e2588f17219e7cee50c"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -35550,6 +35700,55 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep04-beads-boundary",
+   "t": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-boundary",
+   "t": "F:development/adoption/ep04/beads-trial.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-boundary",
+   "t": "CQ-taskdb-boundary",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-boundary",
+   "t": "CQ-taskdb-no-autopush",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-closed",
+   "t": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-closed",
+   "t": "F:development/adoption/ep04/beads-trial.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-beads-closed",
+   "t": "CQ-taskdb-boundary",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep04-checkpoint-graph",
    "t": "F:development/adoption/ep04/README.md",
    "type": "observes",
@@ -35697,6 +35896,55 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "F:development/adoption/ep04/language-patch.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "F:development/adoption/ep04/language-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "F:development/adoption/ep04/prove_adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-adoption-final",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep04-language-baseline",
    "t": "F:development/adoption/ep04/language-source.json",
    "type": "observes",
@@ -35803,6 +36051,55 @@
   },
   {
    "s": "EV-ep04-urcp-adoption",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "F:development/adoption/ep04/prove_adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "F:development/adoption/ep04/urcp-patch.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "F:development/adoption/ep04/urcp-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-adoption-python312",
    "t": "W-adopt",
    "type": "validates",
    "status": "recorded",
@@ -43131,6 +43428,48 @@
    "origin": "extracted"
   },
   {
+   "s": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "t": "CQ-taskdb-boundary",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "t": "CQ-taskdb-no-autopush",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
+   "t": "W-adopt",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/OWNER_PROCEDURE.md",
+   "t": "C-kernel",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/OWNER_PROCEDURE.md",
+   "t": "K-foundation",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/OWNER_PROCEDURE.md",
+   "t": "W-adopt",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "F:development/adoption/ep04/README.md",
    "t": "C-adapters",
    "type": "documents",
@@ -43273,6 +43612,41 @@
   {
    "s": "F:development/execplans/EP-04-adopt-continuity.md",
    "t": "W-adopt",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-05-graph-v0.md",
+   "t": "C-adapters",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-05-graph-v0.md",
+   "t": "C-compiler",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-05-graph-v0.md",
+   "t": "C-evidence",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-05-graph-v0.md",
+   "t": "C-query",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-05-graph-v0.md",
+   "t": "REQ-bounded-graph-context",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"

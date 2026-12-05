@@ -1,19 +1,23 @@
 # Session state
 
-EP-04 resumed under D-028 on 2026-12-05. Current branch: `codex/EP-04`.
-The owner-authorized before/after gate supersedes the historical baseline stop below.
+EP-04 scratch adoption is verified under D-028 on 2026-12-05. Branch: `codex/EP-04`.
 
-## Current run
+## Current contract and evidence
 
-Contract: verify reversible language and URCP adoption, preserve their authority, trial Beads, and deliver EP-04.
-Both live source inventories still match. Baseline checks pass: 48 prototype tests, 22 kernel tests, both OKF bundles and gitleaks.
-D-029 records the unchanged-native-suite comparison. No original test or assertion changes.
-Language proof passes public apply, check, resume, checkpoint, drift rejection and exact reversal.
-Its unchanged suite passed 24 executions before and after. URCP comparison is running.
-Next: finish URCP proof, record Beads evidence, prepare owner procedures and deliver the verified branch.
-Fresh language recovery still needs an explicit evaluation extension; live writes remain owner-only under D-026.
-The existing patches and source hashes remain the implementation boundary. No kernel or baseline repair is admitted.
-Local GPU extraction again returned HTTP 500. Targeted source reads replaced that unavailable path.
+Deliver reversible language and URCP adoption, preserve existing authority, trial Beads, and prepare the P5 handoff.
+Both patches pass source guards, public apply/check/resume/checkpoint, snapshot preservation, drift rejection and exact reversal.
+Language's final shared-verifier comparison passes 24 native executions before and after.
+URCP retains 194 passes and three identical failures under D-028. No original test or assertion changed.
+D-030 fixes URCP's interpreter selection to Python 3.12. Its rejected Python 3.11 attempt remains recorded.
+The Beads canary completed open/claim/close with auto-push false and no remote. It proves no parallel-agent benefit.
+Both live source inventories still match. No live adoption or new language recovery evaluation occurred.
+OS-7 and OS-8 retain exact owner commands, undo, the evaluation extension and actual live recovery judgment.
+
+## Next action
+
+Finish final language comparison, implementation gates, commit and PR #5 delivery CI.
+Then mark EP-04 done under D-026 and activate the drafted EP-05 without executing it in this run.
+Do not start another launcher or change the protected launcher, Git configuration or hooks.
 
 ## Historical blocked checkpoint
 

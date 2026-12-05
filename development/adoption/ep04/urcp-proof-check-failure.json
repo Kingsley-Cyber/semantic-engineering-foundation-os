@@ -1,0 +1,74 @@
+{
+  "adopter": "urcp",
+  "scratch": "/tmp/sef-ep04-proof-nfd_0i1o/urcp",
+  "commands": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/adoption.py",
+        "apply",
+        "urcp",
+        "--repo",
+        "/tmp/sef-ep04-proof-nfd_0i1o/urcp"
+      ],
+      "cwd": "/tmp/sef-ep04-proof-nfd_0i1o/urcp",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Source drift: .control/contracts/control_map.yaml\n"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/adoption.py",
+        "check",
+        "urcp",
+        "--repo",
+        "/tmp/sef-ep04-proof-nfd_0i1o/urcp"
+      ],
+      "cwd": "/tmp/sef-ep04-proof-nfd_0i1o/urcp",
+      "exit": 0,
+      "stdout": "check verified: urcp\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/adoption.py",
+        "apply",
+        "urcp",
+        "--repo",
+        "/tmp/sef-ep04-proof-nfd_0i1o/urcp"
+      ],
+      "cwd": "/tmp/sef-ep04-proof-nfd_0i1o/urcp",
+      "exit": 0,
+      "stdout": "apply verified: urcp\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--python",
+        "3.11",
+        "python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "check",
+        "--repo",
+        "/tmp/sef-ep04-proof-nfd_0i1o/urcp"
+      ],
+      "cwd": "/tmp/sef-ep04-proof-nfd_0i1o/urcp",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Using CPython 3.11.15\nerror: The requested interpreter resolved to Python 3.11.15, which is incompatible with the project's Python requirement: `>=3.12` (from `project.requires-python`)\n"
+    }
+  ],
+  "source_manifest_sha256": "b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11",
+  "patch_bundle_sha256": "730ac9086bbc6be04bfd8f1dfb6ac233a2e4665b4bc7c363f191128474eab644",
+  "checks": [
+    "captured working bytes match before any adoption",
+    "drift rejection names source and changes no captured bytes",
+    "unaffected source files preserved"
+  ],
+  "status": "incomplete",
+  "error": "{'command': ['uv', 'run', '--python', '3.11', 'python', '/Users/king/Documents/semantic-engineering-foundation-os/sef', 'check', '--repo', '/tmp/sef-ep04-proof-nfd_0i1o/urcp'], 'cwd': '/tmp/sef-ep04-proof-nfd_0i1o/urcp', 'exit': 2, 'stdout': '', 'stderr': \"Using CPython 3.11.15\\nerror: The requested interpreter resolved to Python 3.11.15, which is incompatible with the project's Python requirement: `>=3.12` (from `project.requires-python`)\\n\"}"
+}

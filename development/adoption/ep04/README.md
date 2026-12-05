@@ -1,79 +1,71 @@
 ---
 x-documents: [W-adopt, C-adapters, C-kernel]
 ---
-# EP-04 adoption checkpoint
+# EP-04 continuity adoption
 
-EP-04 stopped at the original URCP baseline. These patches are unapplied drafts, not verified adoption packages.
+These packages preserve existing authority and prepare reversible continuity adoption for language and URCP.
+Live application and useful fresh-language recovery remain owner actions under D-026.
+See OWNER_PROCEDURE.md for exact apply, verification, fresh-session and undo commands.
 
-## Captured sources
+## Captured sources and changes
 
-| Repository | Identity | Captured working content | Task authority |
+| Repository | Source identity | Captured content | Authority |
 |---|---|---|---|
-| language | Unborn main; no commits | 488 files, including untracked sources, tests, knowledge and current evidence | AGENTS, governance, SOURCE_AUTHORITY and CHECKLIST |
-| URCP | b645ea51df71890a073395e09b036bb9094b4454 | 162 files, including changed ignore files and existing checkpoint/reconcile records | .control/control-plane.yaml; Beads tasks and harness proof |
+| language | Unborn main; no HEAD | 488 working files, including untracked sources and tests | Existing governance and CHECKLIST |
+| URCP | b645ea51df71890a073395e09b036bb9094b4454 | 162 working files, including dirty ignore files and checkpoint | .control/control-plane.yaml, Beads task routing and harness proof |
 
-The `*-source.json` files contain each source path, hash, mode, size, status and exclusions.
-No source content was copied into this repository except patch context and relevant command output.
-Complete working copies remain under `/tmp/sef-ep04/language` and `/tmp/sef-ep04/urcp`.
-URCP's ignored environments and indexes are excluded. Its actual source has no `.beads` database.
-Its retained checkpoint records null task and next action, with unknown proof freshness.
-No task was reconstructed from historical documentation.
+Each source manifest records hashes, modes, sizes, status and exclusions.
+Neither live source repository was modified. No external source tree is vendored into this repository.
+URCP's ignored environments and indexes are excluded. Its actual source has no .beads database.
+Its retained checkpoint has null task and next action. The patch does not invent missing task facts.
 
-## Native baseline results
+Each patch changes only foundation.toml, .gitignore, AGENTS.md and the existing state document.
+Language keeps context/SESSION_STATE.md; URCP keeps LIVE-IMPLEMENTATION.md.
+Every original state heading remains required. New Next action sections expose existing recovery and authorization boundaries.
+Language's current state already records D069; the added section restates that correction for deterministic resume.
+URCP commands use its required Python 3.12. Language uses Python 3.11.
+No runtime, test, baseline workflow, installed hook or task database enters either patch.
 
-| Command | Result | Receipt |
-|---|---|---|
-| language: `uv run --python 3.11 --with pyyaml python -B -m unittest discover -s tests -v` | 24 executions pass; inherited methods repeat | language-before-tests-cached.json |
-| URCP: `uv run --python 3.12 pytest -q` | 194 pass, three fail | urcp-before-tests.json |
+## Proof
 
-The first language attempt failed at the protected uv home cache, before tests started.
-The retry used `UV_CACHE_DIR=/tmp/sef-ep04-uv` and passed. Both exits remain recorded.
-All native commands ran against scratch. `run_native.py` checked captured bytes before running them.
+`prove_adoption.py` exercises the public apply/check/undo CLI and public SEF check/resume/checkpoint commands.
+It rejects changed source bytes before patching and compares every unaffected captured file.
+It verifies snapshot contents, HEAD, index and branches, then reverses the patch and compares original bytes.
+The native suite runs before and after adoption at the same scratch path and with the same environment.
+Native tests can mutate scratch state; the before tree is retained and fresh captured bytes feed the after run.
+The gate compares test IDs, outcomes, exits and failure reasons. It also confirms original test input hashes.
+Complete commands and outputs are in `*-proof.json` and `*-comparison-*-native.json`.
 
-URCP failures, before any adoption patch:
+Language's unchanged suite passes 24 executions, representing 20 distinct methods with inherited repetition.
+URCP's original suite reports 194 passes and three failures under this environment.
+URCP preserves those exact test IDs, outcomes and failure reasons after adoption.
 
-1. `test_remaining_work_is_in_beads`: the actual `.beads` task database is absent.
-2. `test_mise_tasks_documented_and_executable`: the sandbox denies storing scratch trust in the protected home.
-3. `test_status_json_reports_provider_states`: the assertion requires graft UNAVAILABLE; the installed provider reports AVAILABLE.
+URCP's failures are retained under D-028 and OS-6:
 
-The third result triggers the owner's test-integrity stop rule.
-Do not hide graft, skip the test, change its expected output, or replace actual provider discovery.
-The native suite also changed the scratch checkpoint; the live checkpoint still matches its source hash.
-The reported failures are not adoption regressions or successful acceptance.
+1. The actual source checkout lacks the Beads database required by test_remaining_work_is_in_beads.
+2. The sandbox cannot store mise trust required by test_mise_tasks_documented_and_executable.
+3. Installed graft reports AVAILABLE where test_status_json_reports_provider_states expects UNAVAILABLE.
 
-## Draft patch boundaries
+No provider is hidden, and no original test or assertion is changed.
+The shared verifier's URCP interpreter setup changed under D-030; every assertion stayed unchanged.
+The failed macOS scratch-location receipt and failed Python 3.11 URCP receipt remain beside the successful proofs.
 
-Each patch changes only `foundation.toml`, `.gitignore`, `AGENTS.md` and the existing state document.
-Language keeps `context/SESSION_STATE.md`; URCP keeps `LIVE-IMPLEMENTATION.md`.
-Every original state heading remains structurally required. Each patch appends an explicit Next action section.
-Language's addition preserves the newer D069 owner removal; deleted lead groups must not return as pending work.
-URCP's addition routes to existing harness recovery and retains the missing task-state gap.
-No project runtime, source, test, baseline workflow, installed hook or task database changes.
-
-`adoption.py` checks all recorded source hashes and HEAD before an apply.
-It also checks patch identity and affected-file identities before applying or reversing.
-These apply/reverse paths have not run. Their presence is not proof of preservation, drift refusal or reversal.
-`*-patch.json` records intended before/after identities; these are authored expectations, not observed outcomes.
-
-## Resume after the test conflict is resolved
-
-Keep the original URCP baseline receipt. Use a new scratch destination to avoid its mutated checkpoint.
-The following creates a copy only after the live source still matches all recorded identities:
+To reproduce in fresh scratch storage from unchanged live source bytes:
 
 ```sh
-python3 development/adoption/ep04/adoption.py prepare urcp --repo /tmp/sef-ep04-urcp-resumed
+env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language
+env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp
 ```
 
-If source drift is reported, inspect it and prepare a new reviewed patch; never override the guard.
-Finish patch, command, reversal and drift evidence before authoring live apply instructions in OWNER_STEPS.
-Do not run an extra language fresh-maintainer evaluation without the owner's explicit extension.
-Its state retains three exhausted rounds. EP-03's host authentication and sandbox failures remain unresolved.
-Complete the isolated Beads lifecycle trial with auto-push disabled; help output alone is not trial evidence.
-Record verified delivery before activating EP-05.
+These commands run the actual native suites. Retain their outputs and do not bypass source guards.
+The proof receipts contain the exact generated scratch paths and local snapshot references.
+`adoption.py prepare` can recreate a scratch copy only while its live source still matches the recorded manifest.
 
-## Verification scope
+## Remaining boundaries
 
-EV-ep04-source-preservation and EV-ep04-urcp-source-preservation confirm original live file identities after native tests.
-EV-ep04-language-baseline-retry records the passing language run.
-EV-ep04-urcp-baseline preserves exit 1. No test or acceptance criterion changed.
-The adjacent intent-gap report distinguishes existing runtime behavior from unexecuted draft tooling.
+BEADS_BOUNDARY.md and beads-trial.json record an authored open/claim/close trial with auto-push disabled and no remote.
+That trial does not establish parallel-agent value or convert a task closure into accepted product evidence.
+OS-7 covers live application. OS-8 covers the explicit evaluation extension and actual language recovery judgment.
+Language forbids a fourth recovery evaluation without that extension. This run did not perform one.
+The separate host failures from EP-03 remain recorded; no failed initialization or summary counts as useful recovery.
+`intent-gap.md` keeps the live recovery requirement blocked even when the in-repo ExecPlan is delivered.

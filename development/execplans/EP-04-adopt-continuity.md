@@ -36,10 +36,11 @@ Only the owner applies those patches to live repositories and judges live recove
 - [x] 2026-12-05T21:38:23Z: Created codex/EP-04 from e18a151; all listed SEF baseline checks pass.
 - [x] 2026-12-05T21:38:23Z: Captured language and URCP working bytes, role mappings, source hashes and native baseline results.
 - [x] 2026-12-05T21:54:26Z: Language patch passes drift, application, check, resume, snapshot, reversal and unchanged native comparison.
-- [ ] Complete the same adoption proof for URCP, preserving its existing native failures.
-- [ ] Evaluate the optional Beads boundary in scratch under D-009; record the result and auto-push configuration.
-- [ ] Attempt independent fresh-session recovery; preserve real outputs and queue genuine owner-only acceptance.
-- [ ] Record evidence, commit, push, observe CI, and queue live apply, verification and undo commands.
+- [x] 2026-12-05T21:59:33Z: URCP passes the adoption proof; native comparison preserves 194 passes and the same three failures.
+- [x] 2026-12-05T21:59:33Z: Beads open/claim/close trial passes; auto-push remains false and no remote is configured.
+- [x] 2026-12-05T21:59:33Z: Recorded the explicit evaluation-extension boundary and exact OS-7/OS-8 procedures; live recovery remains unproven.
+- [x] 2026-12-05T22:01:13Z: Recorded both adoption proofs and Beads receipts; OS-7/OS-8 contain exact live commands and undo.
+- [ ] Complete final gates, push the verified package and inspect delivered-revision CI.
 - [ ] Mark EP-04 done under D-026; write EP-05 for P5 and mark only EP-05 active.
 
 ## Surprises & Discoveries
@@ -76,6 +77,11 @@ A new run must use unchanged evidence rather than repeat already exhausted host 
 OS-1, OS-2 and OS-3 also remain open. They do not replace this phase's evidence requirements.
 
 ## Decision Log
+
+D-030 corrects verifier interpreter setup under D-028 case 1, preserving every assertion.
+Before: both adopters used Python 3.11. After: URCP uses its required Python 3.12; language retains 3.11.
+The URCP patch receives the same command correction. uv rejected the former invocation before SEF ran.
+Both proofs rerun because the shared verifier changed. The failed receipt remains recorded.
 
 D-029 applies D-028 case 2 using unchanged native test IDs, exits and failure reasons.
 Source checks and all frontmatter baseline gates passed again before implementation.
@@ -116,16 +122,14 @@ Do not substitute a new empty fixture for the required additional existing repos
 
 ## Outcomes & Retrospective
 
-Current run: language adoption is verified in scratch; URCP comparison is running under D-028.
-The following paragraph records the earlier stop and does not override D-028.
-
-Blocked at native baseline validation. SEF checks pass; the URCP baseline has an original environment-assumption conflict.
-Captured source manifests, native outputs, draft patches and guarded apply tooling remain reviewable.
-No adoption patch was applied. Drift, reversal, checkpoint and fresh-session acceptance remain unproven.
-The Beads lifecycle trial remains unexecuted. Installed help and versions alone do not prove that boundary.
-Both live repositories still match every captured source hash.
-No existing test, protected launcher, Git hook, Git configuration or accepted decision row changed.
-EP-04 stays blocked. EP-05 is not activated because this plan's in-repo outcomes remain incomplete.
+Both captured repositories pass scratch apply, source-drift refusal, structural check, resume, checkpoint and exact reversal.
+URCP's unchanged suite retains 194 passes and three identical failures before and after adoption.
+Language's final shared-verifier comparison passes all 24 executions before and after adoption.
+Beads completed an authored task lifecycle with auto-push disabled and no remote.
+OS-7 preserves live apply; OS-8 preserves the explicit language evaluation extension and actual recovery judgment.
+No fourth language evaluation was performed. A useful fresh-session recovery outcome remains unproven.
+The live source hashes still match. All original tests and assertions remain unchanged.
+Delivery CI and the EP-05 activation remain pending.
 
 ## Context and Orientation
 
@@ -239,7 +243,7 @@ All implementation gates pass. Inherited owner-acceptance CI remains separately 
 Create the branch from current HEAD. Do not reset prior work or start another build launcher.
 Keep scratch copies and patches tied to hashes; reject drift before applying changes.
 An interrupted rerun reuses verified artifacts only when their subjects still match.
-Stop after two failed attempts at the same step, as the build contract requires.
+After repeated failures, use D-028's alternate approach and retain every failed receipt.
 Never weaken tests, alter protected Git configuration, edit the launcher, or write accepted decision rows.
 Queue external writes in OWNER_STEPS with exact commands, verification and undo. Continue independent in-repo work under D-026.
 
