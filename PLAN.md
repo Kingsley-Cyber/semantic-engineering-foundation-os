@@ -2,9 +2,9 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.2.0
+plan_version: 0.4.0
 updated: 2026-12-04
-sources: [S1, S2, S3, S4, S5]
+sources: [S1, S2, S3, S4, S5, S6, S7, S8]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
@@ -14,7 +14,7 @@ sources: [S1, S2, S3, S4, S5]
 > proposal until the owner accepts it. More ideas are coming; they enter through
 > [development/IDEAS.md](development/IDEAS.md) (see §12).
 
-**How to read claims.** Each claim names its source (`[S1]`–`[S5]`, see [sources/INDEX.md](sources/INDEX.md)).
+**How to read claims.** Each claim names its source (`[S1]`–`[S8]`, see [sources/INDEX.md](sources/INDEX.md)).
 Provenance: `explicit` = said by the owner or read directly from a file or command output;
 `inferred` = concluded from evidence; `assumed` = taken as true without evidence. Status is separate:
 `accepted` (owner decided), `proposed`, `open`.
@@ -39,7 +39,8 @@ The universal layer governs **how systems are built and maintained**. It never d
 project does**. The knowledge architecture is reusable; the knowledge itself is project-specific. [S4]
 In [S5]'s words, the target is a graph-assisted engineering operating system for LLMs, built on
 persistent semantic understanding, architecture-aware planning, controlled evolution and
-evidence-backed autonomy.
+evidence-backed autonomy. Most of the machinery comes from existing open-source tools; SEF owns the
+semantic layer that connects them (§5.7). [S6]
 
 ---
 
@@ -86,6 +87,8 @@ must become hooks and checks that the host runs. [S1] says the same: governance 
 - No giant `AGENTS.md`. OpenAI reported a massive one became counterproductive. [S1]
 - No multi-agent orchestration framework now ([S1] rates it 4/10) and no unbounded continuation loop ([S1] rates a Ralph-style loop 3/10).
 - No fixed taxonomy for all projects. OKF gives the format; each project gives its vocabulary. [S4]
+- No forced stack. Adopted projects keep their own application language, domain model and dependency
+  stack; they adopt only the modules they need. [S7] §19
 - No infrastructure layer without a named operational problem. [S1][S4]
 
 ---
@@ -109,6 +112,12 @@ From [S4] §6, plus owner rules and lessons from URCP:
 | Code owns mechanics, the LLM owns meaning | Parsing, IDs, schemas, counts and checks are code. Relevance, composition and judgment are the model's. Never grade prose by keyword. | owner global `CLAUDE.md` §4 |
 | Authority order | `SOURCE > DETERMINISTIC > DECLARED/HUMAN > DERIVED > LLM_INFERRED > UNKNOWN`. Lower authority may add detail but never overrides higher; UNKNOWN is never "clear". | URCP `AGENTS.md` |
 | The repo is the system of record | Chat is never the only copy of a decision, plan or result. | [S1] |
+| Reuse, connect, own little | Reuse specialized upstream tools; SEF owns only the connecting semantic layer (§5.7). | [S6] |
+| Tool presence is not understanding | An installed tool or a valid schema proves nothing about architectural understanding or completeness. | [S6] |
+| One schema authority | Never two competing authoritative schema systems. | [S6] |
+| Consequence discovery | Every important decision is followed to its downstream responsibilities, classified necessary / optional / speculative / unnecessary, before it becomes an omission (§5.12). | [S7][S8] |
+| Identity over dates | Freshness is decided by hashes and commits; dates order events and show age (§5.10). | [S8] |
+| Intent is not rewritten to fit code | Agents never change requirements or the intended architecture so that documentation agrees with wrong code; a mismatch is a defect or an owner decision. | [S7] §11, §12 |
 
 ---
 
@@ -233,7 +242,8 @@ Universal skills from [S4] §4, mapped to what already exists:
 | `compatibility-review` | Preserve existing behavior | new |
 | `baseline-upgrade` | Migrate a repo to a newer baseline | new ([S4] §8) |
 
-Skills are stored once and exposed to both hosts: Codex reads repo skills from `.agents/skills/`
+Skill files follow the Agent Skills specification (`agentskills/agentskills`, [S6]); the owner's
+current `SKILL.md` files already use name/description frontmatter (`inferred`). Skills are stored once and exposed to both hosts: Codex reads repo skills from `.agents/skills/`
 ([S4]); Claude Code reads `.claude/skills/`, which links to the same folder. (`inferred`; confirm in P1.)
 
 **Agents.** `builder`, `verifier`, `kr-librarian`, `oss-scout`, `cpcs-stage` move under `agents/`.
@@ -321,8 +331,9 @@ blockers, authority boundaries, exhausted budgets or evidence-backed completion.
 
 - **Install.** The OS repo is cloned once per machine; `install.py` links kernel hooks, skills,
   agents and global instructions into `~/.claude` and `~/.codex`. Uninstall restores the previous files.
-- **New projects.** `sef init` copies `baseline/` (works offline and on existing repos). A GitHub
-  template repo ([S4] §3) is optional, for the "Use this template" button.
+- **New projects.** `sef init` copies `baseline/` (works offline and on existing repos). Proposed
+  engine: Copier, which generates projects from a template and later updates them as the template
+  evolves ([S6], OD-18). A GitHub template repo ([S4] §3) is optional, for the "Use this template" button.
 - **Versioning** [S4] §8. `baseline/BASELINE_VERSION` is semver. Each project records:
 
   ```toml
@@ -340,7 +351,9 @@ blockers, authority boundaries, exhausted budgets or evidence-backed completion.
   # …one line per role
   ```
 
-- **Upgrades.** The `baseline-upgrade` skill and `sef upgrade` compare the installed baseline with
+- **Upgrades.** If Copier is adopted, `sef upgrade` wraps `copier update` and Copier's answers file
+  records the template version, so `foundation.toml` keeps roles and modules but not a second version
+  number (one source of truth). The `baseline-upgrade` skill and `sef upgrade` compare the installed baseline with
   the new one, classify each change (safe / needs review / conflicts with an override) and propose a
   migration. They never overwrite project overrides.
 - **Registry and audit.** `registry.toml` lists adopted repos. A weekly scheduled `sef audit --all`
@@ -452,7 +465,8 @@ URCP L1.3), `graphify` (knowledge graph from code and docs), URCP `harness impac
 `harness context` (context compiler with authority normalization), `sqlite3`. Not installed:
 Tree-sitter CLI, SCIP, Aider, GitNexus. Graph v0 imports from existing tools where they fit and
 builds only what is missing: intent, architecture and evidence nodes, edge status, the context
-builder. Run `github-oss-radar` / `oss-scout` before building any engine.
+builder. Run `github-oss-radar` / `oss-scout` before building any engine. [S6] proposes Code Review
+Graph as the initial as-implemented code view; candidates and the bake-off are in §5.7 (OD-17).
 
 ### 5.6 Change management — continuous ideation, controlled implementation (proposed, [S5] §8)
 
@@ -472,11 +486,265 @@ The owner keeps developing the vision; agents implement against a **pinned plan 
    | compatible extension | integrate at the next checkpoint |
    | future possibility | keep in the discovery backlog |
 
-4. **Checkpoints.** Agents check for new authoritative revisions at defined checkpoints (end of each
+4. **Owner corrections win.** A pinned plan is never a reason to ignore an explicit owner correction;
+   it stops the affected work at once. [S7] §15
+5. **Checkpoints.** Agents check for new authoritative revisions at defined checkpoints (end of each
    slice; the continuity kernel can surface new `critical` items at `SessionStart` and
    `UserPromptSubmit`). They do not drop the current task for every new idea.
-5. **Reconciled plan revision.** Progress kept, dependencies updated, acceptance stated explicitly,
+6. **Reconciled plan revision.** Progress kept, dependencies updated, acceptance stated explicitly,
    change-log line added.
+
+**Candidate implementation: OpenSpec** ([S6] §3, `proposed`). In project repos, OpenSpec already
+keeps change proposals separate from accepted specs and supports revising them after implementation
+starts:
+
+```
+openspec/
+├── specs/                 accepted specifications, by area
+└── changes/
+    ├── <change-id>/       proposal.md · design.md · tasks.md · specs/ (spec deltas)
+    └── archive/           finished changes
+```
+
+SEF adds one step OpenSpec does not have: **impact analysis before a proposal becomes active**
+(affected requirements, contracts, code dependencies, compatibility, plan revision). An *ideation
+agent* develops proposals while an *implementation agent* works on an approved change; only the
+affected plan changes. `development/IDEAS.md` stays the inbox for this plan repo (OD-16).
+
+### 5.7 Upstream reuse — what SEF connects and what it owns (proposed, [S6])
+
+**Rule.** Reuse specialized upstream projects and connect them through SEF's shared contracts; do
+not rebuild a spec framework, graph engine, skill format or template system. Several candidates are
+alternatives, so none is a mandatory dependency by default. Pin the versions that pass validation on
+this machine. A tool being installed proves nothing about architectural understanding or
+completeness. [S6]
+
+**Candidates.** Priority is [S6]'s rating. GitHub data checked with `gh api` on 2026-12-04
+(`explicit`); "local" from `command -v` the same day.
+
+| Repository | Role in SEF | [S6] | Stars · last push · license | Local | Proposed use |
+|---|---|---|---|---|---|
+| Fission-AI/OpenSpec | change proposals, spec deltas, tasks, archive | 10 | 76.4k · 2026-12-04 · MIT | no | adopt first (§5.6) |
+| tirth8205/code-review-graph | as-implemented code graph: SQLite, impact analysis, incremental updates, edge confidence, token-budget queries | 10 | 33.0k · 2026-11-16 · MIT | no | adopt first, after a bake-off against graft (OD-17) |
+| agentskills/agentskills | portable skill specification | 10 | 27.9k · 2026-11-04 · Apache-2.0 | n/a (spec) | skill format for the library (§5.2) |
+| copier-org/copier | project generation and versioned template updates | 10 | 3.8k · 2026-11-28 · MIT | no | adopt first for `sef init` / `sef upgrade` (§5.4, OD-18) |
+| python-jsonschema/jsonschema | structural validation, schema references | 9 | 5.0k · 2026-11-30 · MIT | no CLI | contract validation (OD-14) |
+| linkml/linkml | semantic modeling, typed relationships, generated schemas and docs | 9 | 0.7k · 2026-12-04 · Apache-2.0 | no | deferred (OD-20) |
+| Codex ExecPlans (openai-cookbook article) | durable plan conventions | 9 | — | n/a | already the ExecPlan format (§5.3) |
+| import-linter/import-linter | Python architecture boundaries | 9 (Python) | 1.3k · 2026-12-01 · BSD-2 | no | optional module (OD-21). [S6] links `seddonym/import-linter`, which now redirects here. |
+| structurizr/structurizr | architecture as code | 8 | 0.6k · 2026-11-07 · Apache-2.0 | no | optional module (OD-21) |
+| gastownhall/beads | persistent task dependencies | 8 | 29.4k · 2026-12-04 · MIT | `bd` 1.3.0 | optional adapter; URCP already uses it (OD-19) |
+| pre-commit/pre-commit | run mechanical checks automatically | 8 | 15.7k · 2026-11-09 · MIT | no | optional module (OD-21) |
+| yamadashy/repomix | portable repo context packages | 7 | 29.6k · 2026-12-02 · MIT | yes | optional (OD-21) |
+
+**Code graph: choose one first** ([S6] §4). [S6] picks Code Review Graph and also lists:
+
+| Repository | Contribution | Check (2026-12-04) |
+|---|---|---|
+| DeusData/codebase-memory-mcp | persistent graphs across code, docs, infrastructure | 49.6k · 2026-12-04 · MIT |
+| GitNexus | code intelligence, execution-flow maps, visualization | [S6] links `nxpatterns/gitnexus` (192 stars); the widely used repo is `abhigyanpatwari/GitNexus` (49.1k · 2026-12-04). Both report license `NOASSERTION`; check before any use. |
+| CodeGraphContext/CodeGraphContext | queryable code relationships, optional SCIP | 4.5k · 2026-12-04 · MIT |
+| Aider-AI/aider | budget-aware, graph-ranked repo maps | 50.4k · last push 2026-05-22: fails the owner's 90-day activity rule; borrow the design only |
+| graft (not in [S6]) | already installed (0.18.0) and wired into Claude Code and Codex hooks | `nanonets/graft` now redirects to `trailhq/Trail-Code` (11.6k · 2026-12-03 · MIT) |
+
+[S6] notes that Code Review Graph's own documentation admits limits in call-flow detection and
+impact-analysis accuracy. So its edges enter the graph as `extracted`, never `observed`, and the P5
+contrast test (impact on a change with known consumers vs one with none) measures that accuracy.
+
+The chosen tool supplies the **as-implemented** code view only. SEF keeps the intended architecture
+and semantic relationships. Running two code graphs with their own hooks would duplicate work and
+context injection, so P5 compares graft and Code Review Graph on one repo and keeps one (OD-17).
+
+**What SEF owns** ([S6] §5) — the small layer that makes the tools cooperate:
+
+| Component | Why it belongs to SEF |
+|---|---|
+| Universal meta-ontology | Defines requirements, capabilities, operations, contracts, implementations, evidence |
+| Typed reference registry | Connects architecture concepts to real artifacts and code symbols |
+| Relationship semantics | Defines what `depends_on`, `complements`, `implements`, `derives`, `supersedes` mean |
+| Unified architecture index | Connects intended architecture with extracted code relationships (§5.5) |
+| Context assembler | Gives agents relevant meanings, locations and dependencies (§5.5) |
+| Change reconciliation | Protects active work from uncontrolled plan revisions (§5.6) |
+| Completion contract | No success claim without the right evidence (§10) |
+
+**Schemas: one authority.** Start with light YAML metadata and JSON Schema. Adopt LinkML only when
+keeping several hand-written representations in sync becomes a real problem; then LinkML becomes the
+single source and the rest are generated. Never two competing authoritative schema systems. [S6] §6
+
+**Three main operations** ([S6] §8, proposed interfaces):
+
+| Command | Does | Built on |
+|---|---|---|
+| `sef init <project>` | install the pinned baseline, skills, governance, contracts and chosen tools | Copier |
+| `sef change propose` | capture an idea, find its architectural impact, prepare a controlled spec change | OpenSpec + SEF impact step |
+| `sef resume` | recover plan, affected architecture, relevant code graph, contracts, blockers, evidence | continuity kernel + graph (§5.1, §5.5) |
+
+**Install commands in [S6]** (recorded, **not run**): `brew install openspec`,
+`uv tool install code-review-graph`, `openspec init`, `code-review-graph build`,
+`code-review-graph detect-changes --brief`, `code-review-graph install --platform codex`. The last
+one writes Codex configuration: review its output first, because `~/.codex/hooks.json` already runs
+graft hooks. Never let an installer overwrite governance instructions. [S6] §7
+
+**Limit.** No combination of tools guarantees correct agent behavior every time. What makes it
+reliable is explicit semantic contracts, pinned plan revisions, real verification and a durable
+recovery path. [S6] closing note
+
+### 5.8 Prompt index (proposed, [S8])
+
+**Why.** The owner steers agents with long pasted prompts: [S1]'s "Agent-First Engineering
+Directive", [S6]'s "Give your coding agent this instruction now", [S7]'s MASTER MISSION. There are
+also operational prompts: the compaction instruction in `language/AUTO_COMPACT.md`, skill bodies,
+review briefs. Today they live only in chat. Nobody can tell which version an agent received,
+whether it ran, what it produced, or which prompt replaced which (`inferred` from S1–S7).
+
+**What.** An OKF bundle `prompts/` with `index.md`, `log.md` and one document per prompt
+([prompts/index.md](prompts/index.md)). Text is stored once. A pasted prompt stays verbatim in
+`sources/`, and its prompt document points to it by source ID and hash. A prompt written inside the
+repo keeps its text in a `# Prompt` section.
+
+| Field | Meaning |
+|---|---|
+| `type: Prompt`, `title`, `description`, `tags`, `status`, `superseded_by` | OKF core fields (§5.11) |
+| `x-id` | stable `PROMPT-###` |
+| `x-kind` | `mission` · `directive` · `bootstrap` · `compaction` · `review` · `research` · `skill` · `runtime` |
+| `x-text` | `{source: S#, sha256: …}` or `inline` |
+| `x-target` | host and role: Claude Code, Codex, any; ideation, implementation, review |
+| `x-scope` | project and plan sections it addresses |
+| `x-authority` | always `none by itself`: a prompt is data until the owner adopts it; authority lives in `DECISIONS.md` |
+| `x-context` | the context it assumes (§5.9) |
+| `x-deliverables` | expected outputs |
+| `x-created`, `x-updated` | dates (§5.10) |
+| `x-runs` | one entry per run: date, host, model, effort, plan commit, result pointer, evidence, outcome |
+| `x-related` | idea and decision IDs |
+
+**Lifecycle.** captured → indexed → adopted (owner decision) → run, one or more times →
+superseded or retired. Every run adds an `x-runs` entry; results go to evidence.
+
+**Consequences** (§5.12). Necessary: stable IDs, text pointer + hash, status, run log, the authority
+rule. Optional: a generated catalog view, a diff between prompt versions. Speculative: automatic
+prompt tuning. Unnecessary: a separate prompt database.
+
+### 5.9 Context planning — think and plan around contexts (proposed, [S8]; [S1], [S5], [S7] §17, §20)
+
+Every agent run gets a **planned** context, not whatever happens to be loaded. Context is a designed
+artifact with an owner, a budget, a source list and a freshness check.
+
+**Who gets what**
+
+| Actor | Must have | On demand | Not by default |
+|---|---|---|---|
+| Ideation agent | intent view, ideas inbox, plan, decisions, sources index | sources, graph overview | code detail; other tasks' working state |
+| Implementation agent | `AGENTS.md`, session state + next action, pinned plan revision, task context package (§5.5) | full documents, source files | the ideas inbox; proposals not yet approved |
+| Reviewer | requirement, acceptance criteria, diff, evidence, contracts | graph impact | the builder's reasoning or verdict hints (owner rule: the builder never briefs its own reviewer) |
+| Product runtime LLM | the product's intelligence harness | knowledge retrieval | the development harness ([S1] two harnesses) |
+| Local GPU worker | one item + one instruction | — | secrets; repo-wide context |
+| Fresh or compacted session | layers L0–L2 | L3 | old chat |
+
+**Layers.** L0 bootstrap: `AGENTS.md`, about 60 lines, always loaded by the host. L1 state: session
+state, next action, blockers, about 500–900 words. L2 task package: the context builder's output for
+this task, with a budget per task type. L3 depth: full documents, sources and code, read by path when
+L2 is not enough. Budgets are `assumed` until measured (A7, A11).
+
+**Plans declare their context.** ExecPlans get a `context:` block: which layers and which graph
+queries the task needs, so a fresh agent rebuilds the same context.
+
+**Runs record their context.** Each run stores a context manifest (files and their hashes) with its
+evidence or prompt run. That makes runs reproducible and lets a check say "this decision was made on
+old context" (§5.10).
+
+**Compaction.** Only L1, the pinned plan revision and the latest manifest pointer must survive;
+everything else can be rebuilt.
+
+**Consequences.** Necessary: per-actor context templates, context manifests, measured budgets.
+Optional: a context diff between two runs. Speculative: learned context selection.
+
+### 5.10 Time — how update dates are used (proposed, [S8])
+
+**Two clocks.**
+
+1. **Content identity** (commit hash, file blob hash, source SHA-256) decides freshness. Machines
+   compare identities, not dates.
+2. **Calendar time** (ISO 8601 with UTC offset; date-only allowed in human logs) orders events,
+   shows age, and triggers time-based checks for facts that change outside the repo.
+
+| Record | Date fields | How the dates are used |
+|---|---|---|
+| Source | `captured` | order of inputs; the hash is its identity; never edited |
+| Idea | `captured`, `triaged` | order only. A newer idea never overrides an older one by date; only an explicit `supersedes` link or an owner decision does |
+| Decision | `decided`, `valid_from`, `superseded_by` | in force from its date until explicitly superseded; history kept |
+| Plan | `plan_version`, `updated`, commit | agents pin by commit; `updated` is for people |
+| Session state | `updated` (date-time) | behind when HEAD or changed files are newer than it (continuity kernel rule, §5.1) |
+| Evidence | `observed_at`, `subject_version` (commit or blob hash), tool versions | **stale when the subject's hash changed**, whatever its age; age is only displayed |
+| Graph edge | `source_version`, `extracted_at` | becomes `stale` when `source_version` ≠ current (§5.5) |
+| Generated view | `generated_at`, `source_commit` | regenerate when its inputs changed since `source_commit` |
+| External fact (stars, last push, upstream version, tool claims) | `checked` | expires after a TTL (OD-24); re-check before a decision relies on it (e.g. §5.7 data, checked 2026-12-04) |
+| Upstream pin | `pinned_version`, `validated_on` | re-validate when the version changes on pull (§5.12) |
+| Prompt | `x-created`, `x-updated`, run dates | which version an agent received |
+| Knowledge doc | OKF `stale_after` | for knowledge with a known shelf life |
+
+**Bitemporal claims** (owner `CLAUDE.md` §2): `valid_from` is when something became true in the
+project; `recorded` is when it was written. They differ when a later session records an earlier
+decision.
+
+**Failure modes.** Clocks differ between machines, so order across machines by commits. Copying
+files resets modification times, so prefer git over mtime. Hand-written "last updated" lines drift,
+so generate them from git where possible. Store times with an offset; compare in UTC; a date-only
+value means the start of that local day.
+
+### 5.11 Record format — OKF records, generated tables (proposed, [S8]; [S7] §10)
+
+Every authored record (idea, decision, prompt, requirement, knowledge unit, registry entry) becomes
+one OKF v0.3 Markdown document with frontmatter. Tables such as `IDEAS.md`, `DECISIONS.md` and
+registries become **generated views** of those records: one authoritative source per fact, many
+views. [S7] §10 asks for exactly this: a few authoritative sources, several generated registry views.
+
+- OKF core fields: `type`, `title`, `description`, `tags`, `status`, `superseded_by`,
+  `stale_after`, `generated`, `verified`, `sources`. SEF-specific fields use `x-*` keys, which OKF
+  preserves.
+- Provenance per claim with `[^id]` footnotes matching `sources[].id`. Links are standard Markdown;
+  never wikilinks.
+- Typed graph edges come from frontmatter keys (for example `x-related`, `x-implements`); the
+  architecture graph is compiled from the records as a derived snapshot (OD-23).
+- Closed-world validation with the owner's `validate_okf.py`.
+- The prompt index (§5.8) is the first bundle in this format. Moving ideas and decisions to records
+  is a P0b step (OD-22).
+
+### 5.12 Architectural consequence discovery (proposed, [S7]; [S8])
+
+**Method.** For each important claim or decision, ask [S7] §8's questions: what must exist, what
+needs a stable ID, what must be documented, what can be generated, what the LLM and the software must
+each understand, what depends on it, what happens when it changes, what can go wrong, how it is
+verified, how it is maintained, how a fresh agent finds and uses it, and what it costs in speed,
+portability and compatibility. Classify each consequence as **necessary**, **optional**,
+**speculative** or **unnecessary**. Record consequences as `implies` edges in the graph, not
+automatically as new components: one decision often adds a responsibility to a part that already
+exists. Stop refining when the important operational gaps are closed.
+
+**Example 1 — "SEF has a CLI"** ([S7] §9).
+
+| Class | Consequences |
+|---|---|
+| Necessary | an operation registry entry per supported command (ID, arguments, input/output contracts, side effects, exit codes, idempotency, platforms, permissions class read-only vs state-changing); help text generated from the registry; mapping to the upstream tool and its pinned version; a test per command |
+| Optional | shell completion; extracting upstream command inventories from `--help` output or manifests |
+| Speculative | a GUI |
+| Unnecessary | wrapping every upstream command |
+
+Keep five sets apart: the upstream tool's full inventory, commands SEF integrates, commands SEF
+exposes, internal operations, experimental or unsupported operations.
+
+**Example 2 — "pulling"** ([S8]). Three different pulls:
+
+| Pull | Necessary | Optional | Unnecessary |
+|---|---|---|---|
+| **`git pull` / merge** of someone else's commits into a project | detect that HEAD moved since the last checkpoint (`SessionStart` compares the stored HEAD); re-index only changed files; mark evidence whose subject hash changed as stale (§5.10); run change analysis on incoming commits that touch the active plan's components and classify them like ideas (§5.6); note in session state "pulled N commits; affected: …" | a git `post-merge` hook that starts re-indexing; a summary of incoming changes per graph view | re-running all verification after every pull |
+| **Upstream tool update** (new OpenSpec or Code Review Graph version) | pins move only on purpose; re-extract the tool's command inventory; diff it against SEF's supported operations; re-run that tool's integration test; update `validated_on`; flag the adapters, skills and docs that use changed commands ([S7] Scenario H) | a weekly "new upstream versions" line in `sef audit` | automatic upgrades |
+| **Foundation update** (`sef upgrade` / `copier update`) | reviewed migration; local overrides kept; conflicts listed; snapshot ref before applying; `sef check` after (§5.4, A5) | a changelog digest per project | forced upgrades |
+
+Pulling the SEF repo itself on another machine must keep install links and registry paths valid, so
+no absolute paths are stored in records.
+
+**Example 3 — "a prompt index exists"** (§5.8): IDs, text pointer + hash, status, run log and the
+authority rule are necessary; a prompt database is not.
 
 ---
 
@@ -548,7 +816,8 @@ loops (3/10) and one massive implementation prompt (2/10).
 | Global `CLAUDE.md` (+ 11 backups), `~/.codex/AGENTS.md` | home folders | Move to `global/` under git; links back. |
 | Hooks `session_start.py`, `stop_gate.py`, `pre_tool_guard.py`, graft hooks | `~/.claude/hooks`, `~/.codex/hooks` | Keep running; add kernel hooks alongside; merge later. |
 | Agents | `~/.claude/agents` | Move to `agents/`. |
-| graft 0.18.0, codegraph, graphify | `/opt/homebrew/bin`, `~/.local/bin` | Candidate code-view and knowledge-view sources for the graph (§5.5). Evaluate before building an extractor. |
+| graft 0.18.0, codegraph, graphify | `/opt/homebrew/bin`, `~/.local/bin` | Candidate code-view and knowledge-view sources for the graph (§5.5). Evaluate before building an extractor. graft is in the P5 bake-off against Code Review Graph (OD-17). |
+| Beads `bd` 1.3.0, Repomix | `/opt/homebrew/bin` | Already installed. Optional modules (OD-19, OD-21). |
 
 ---
 
@@ -557,12 +826,13 @@ loops (3/10) and one massive implementation prompt (2/10).
 | Phase | Work | Done when (evidence) |
 |---|---|---|
 | **P0** Plan | This repo: plan, verbatim sources, ideas log, decisions, state. | Owner has reviewed; ideas keep arriving through `IDEAS.md`. **In progress.** |
+| **P0b** Architecture package | Work through [S7]'s 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs. | A14 passes; every deliverable is either written or listed as a gap with a reason. |
 | **P1** Harness under git | Move skills, agents, hooks, scripts and global instructions into this repo; `install.py` links them back. | New Claude Code and Codex sessions start normally; `git log` tracks harness changes; uninstall restores the old layout. |
 | **P2** Kernel v0 | `sef` (preflight, init, checkpoint, check, snapshot) + hooks for both hosts. | On a scratch repo: (a) 3+ edits → `Stop` blocks once; (b) forced compaction → `SessionStart` restores the next action; (c) a fresh session with no chat names the correct next action; (d) the same in Codex. |
-| **P3** Baseline v1.0.0 | `baseline/`, `foundation.toml`, governance templates, universal skills v0. | A new repo initialized from Claude Code and from Codex with "Initialize this project using my foundation"; `sef check` passes; a fresh agent explains the repo correctly. |
+| **P3** Baseline v1.0.0 | `baseline/` as a Copier template (OD-18), `foundation.toml`, governance templates, universal skills v0 in Agent Skills format; OpenSpec in the baseline if OD-16 is accepted. Pin every validated tool version. | A new repo initialized from Claude Code and from Codex with "Initialize this project using my foundation"; `sef check` passes; a fresh agent explains the repo correctly. |
 | **P4** Adopt continuity | `language` (role map, no renames) + one more repo. Comes before the graph because compaction loss hurts now. | Another LLM resumes active work in `language` without this conversation ([S1] §9 step 4). |
-| **P5** Graph v0 | Read the [S5] research; survey reuse (graft, codegraph, graphify, URCP context, SCIP, Tree-sitter, Aider repo map). One SQLite index with intent, architecture, code (Python), planning and evidence views; edge status on every edge; context builder; `overview`, `explain`, `relationships`, `consumers`, `impact`, `resume`, `gaps`. | On a real Python repo: `sef impact` on a schema change lists the consumers that `grep` / graft confirm, and lists none for an unrelated change (contrast); the context package stays within its budget; A11 comparison run. |
-| **P6** Complete cycle | [S5] §11: new requirement → semantic contract → architecture → code → graph update → verification → fresh-session recovery. Then a new requirement arrives mid-implementation. | A9 and A10 pass with evidence files. |
+| **P5** Graph v0 | Read the [S5] research; bake-off of graft vs Code Review Graph on one repo, keep one (OD-17); survey the rest (codegraph, graphify, URCP context, SCIP, Tree-sitter, Aider's repo-map design). One SQLite index with intent, architecture, code (Python), planning and evidence views; edge status on every edge; context builder; `overview`, `explain`, `relationships`, `consumers`, `impact`, `resume`, `gaps`. | On a real Python repo: `sef impact` on a schema change lists the consumers that `grep` / graft confirm, and lists none for an unrelated change (contrast); the context package stays within its budget; A11 comparison run. |
+| **P6** Complete cycle | [S5] §11: new requirement → semantic contract → architecture → code → graph update → verification → fresh-session recovery. Then a new requirement arrives mid-implementation, entered with `sef change propose` (OpenSpec + SEF impact step). | A9 and A10 pass with evidence files. |
 | **P7** Knowledge seed | 5–10 OKF concept cards (harness engineering, ExecPlan, traceability, compaction contract, reward hacking, two-harness rule, baseline upgrade, three views of truth, edge reliability). | `validate_okf.py` passes and `retrieval-eval` with real queries and negative cases shows the cards are found. A valid schema alone is not proof. |
 | **P8** Audit + upgrade | Registry, weekly `sef audit --all`, `baseline-upgrade` skill. | Bump baseline to 1.1.0; the upgrade reaches an adopted repo; local overrides survive. |
 | **P9** Observed view + learning | Execution view from structured logs or traces; `sef flow`, `sef drift`; FAILURES → lessons → checks. | A12 passes; one real recurring failure becomes a check that later catches it. |
@@ -585,6 +855,8 @@ loops (3/10) and one massive implementation prompt (2/10).
 | A10 | Change during implementation | A new requirement mid-slice is classified (§5.6), affected work is identified, unrelated progress is kept, and a reconciled plan revision is recorded. |
 | A11 | The graph earns its place | On the same tasks, graph-assisted planning is at least as correct as plain file exploration with fewer files read or tokens; if not, the graph stays optional. |
 | A12 | Three views of truth hold | A requirement whose modules exist but whose observed behavior disagrees is not marked `VERIFIED`. |
+| A13 | Upstream tools pinned and proven | Each adopted upstream tool has a pinned version and a recorded integration run on this machine; no capability is claimed from installation alone. |
+| A14 | The graph answers real questions | SEF's own architecture graph answers [S7] §24's questions (why does this component exist, which requirement does it fulfill, what changes if this contract changes, which documentation goes stale, which evidence supports completion, what remains unresolved) by query, each answer citing its sources. |
 
 Evidence goes in `development/evidence/`. Mechanical checks passing does not prove a repo is
 understood or well built; A1, A3 and A4 need real agent runs. [S1]
@@ -612,6 +884,16 @@ proven complete cycle "would prove more than creating fifty schemas and twenty s
 | OD-13 | Code extraction | reuse graft / codegraph output first; add Tree-sitter or SCIP adapters only for gaps | build an own extractor |
 | OD-14 | Contract format | YAML or JSON with a declared JSON Schema ([S5]); the continuity kernel itself reads only the TOML manifest | one format everywhere |
 | OD-15 | Order of graph work | after continuity is adopted (P4 before P5) | graph first, as [S5] §11 suggests |
+| OD-16 | Change system in project repos | OpenSpec `changes/` + SEF impact step; `IDEAS.md` stays the inbox of this plan repo | SEF's own `IDEAS.md` format everywhere |
+| OD-17 | Code graph tool | bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph ([S6] pick); keep one | install both |
+| OD-18 | Template and upgrade engine | Copier | own copy + diff logic in `sef` |
+| OD-19 | Task tracking | ExecPlans / OpenSpec `tasks.md`; Beads only as an optional adapter | Beads in the baseline |
+| OD-20 | Semantic modeling | YAML + JSON Schema first; LinkML later, as the single source, if needed | LinkML from the start |
+| OD-21 | Optional modules | Import Linter, pre-commit, Structurizr, Repomix chosen per project | in every baseline |
+| OD-22 | Record format | ideas, decisions, prompts and requirements as OKF records; `IDEAS.md` / `DECISIONS.md` become generated tables (P0b) | keep hand-written tables |
+| OD-23 | Graph source and format | nodes and edges authored as OKF record frontmatter; `architecture/graph.json` compiled from them, plus generated Mermaid views | hand-written graph file; LinkML model |
+| OD-24 | TTL for external facts | 30 days (stars, versions, upstream docs claims) | 7 days; none |
+| OD-25 | Timestamp format | ISO 8601 with UTC offset; date-only allowed in human logs | UTC only |
 
 ---
 
@@ -621,7 +903,7 @@ The owner has more ideas ([S4] owner note, `explicit`). This follows the change 
 
 1. **Capture** the idea in [development/IDEAS.md](development/IDEAS.md) as `I-###` with date, source
    and the owner's words (verbatim when possible). Long inputs go to `sources/` as a new `S#`,
-   copied byte-exact.
+   copied byte-exact. A pasted prompt also gets a `PROMPT-###` entry in [prompts/](prompts/index.md) (§5.8).
 2. **Classify** it: independent addition · critical correction · compatible extension · future
    possibility. Note the affected plan sections and phases.
 3. **Triage** status: `captured` → `planned` (link the plan section), `parked`, or `rejected` (with reason).
@@ -630,9 +912,90 @@ The owner has more ideas ([S4] owner note, `explicit`). This follows the change 
 
 ---
 
-## 13. Change log
+## 13. Architecture package — the [S7] MASTER MISSION as a work program
+
+[S7] is a prompt addressed to Claude (indexed as `PROMPT-003`). It asks for a 24-part architecture
+package. It is planning work with no installs, so it runs as phase **P0b**, over several sessions.
+Output goes to `architecture/`: Markdown per deliverable, the compiled graph (OD-23) and generated
+views. §10 still applies: the package must stay compact, and working cycles count more than
+artifact volume. A complete graph is not one diagram with every node; views stay small.
+Consolidation reads every source, S1 onward: the newest description does not contain everything
+valuable from earlier ones. [S7] §4, §24
+
+**New concepts in [S7] beyond [S5] and [S6]** (ideas I-048…I-062):
+
+- Eleven graph views: [S5]'s eight plus knowledge, documentation, and tool & operation views.
+- A relationship vocabulary (requires, implements, fulfills, consumes, produces, constrains,
+  complements, enables, extends, refines, validates, contradicts, supersedes, derives from,
+  references, owns, documents, observes, affects), each with direction, valid endpoints,
+  transitivity and traversal rules. `complements` never becomes `requires`; declared ≠ extracted.
+  Relationships between knowledge concepts, between software components and between operations are
+  kept as separate domains, even when they share a name.
+- Four views of truth for adoption: as intended, as designed, as implemented, as observed.
+- A command and operation registry with five sets (§5.12 example 1), kept in sync with upstream.
+- Registry architecture: about 25 candidate registries, built from few authoritative sources as
+  generated views (§5.11).
+- Reverse engineering for existing repos without a rewrite.
+- Documentation architecture (foundation, project, generated) and documentation capture driven by
+  change impact, not by every edit.
+- Planning depth proportional to risk, from product architecture to defect repair.
+- Eight kinds of incoming change (new idea, clarification, new requirement, correction,
+  architectural extension, breaking change, experimental proposal, future opportunity) and six
+  responses (continue, integrate at a checkpoint, pause, revise the plan, preserve, ask the owner);
+  approved revisions reach agents without pasted master prompts; worktrees.
+- Fifteen dimensions per knowledge unit; one approved unit produces search, graph, capability and
+  context views; research inventions never become authoritative automatically.
+- More tools to evaluate: uv, Ruff, Pyright, pytest, Griffe, Lychee, Gitleaks, dependency auditing,
+  OpenTelemetry, git worktrees, Codex Goals and hooks.
+- A completion ladder: authored → implemented → integrated → verified → compatible → accepted,
+  non-compensatory.
+- Scenarios A–I and a final adversarial pass.
+
+**Deliverables against the current plan**
+
+| # | Deliverable | Now | Where | Main gap |
+|---|---|---|---|---|
+| 1 | Premise and project narrative | partial | §0–§2 | the owner's lifecycle story |
+| 2 | Consolidated knowledge and decision register | partial | `sources/`, ideas, decisions | evidence gap E-1 below |
+| 3 | Canonical Architecture Intelligence Graph | none | — | everything |
+| 4 | Graph schema and vocabulary | partial | §5.5 edge statuses | relationship semantics |
+| 5 | Graph visualization views | none | — | generated views |
+| 6 | Architectural gap analysis | partial | §1, coverage passes | §5.12 applied to every decision |
+| 7 | Refined architecture specification | partial | §5 | consolidation after 3–6 |
+| 8 | Registry architecture | none | §5.11 principle only | which registries, which sources |
+| 9 | Command and operation architecture | partial | §5.1, §5.5, §5.7, §5.12 | registry entries, sync |
+| 10 | Upstream tool integration matrix | partial | §5.7 (17 repos checked) | tools listed in [S7] not yet checked |
+| 11 | Reverse-engineering architecture | none | adapters in §5.1 | everything |
+| 12 | Documentation architecture | none | — | everything |
+| 13 | Change capture and documentation sync | none | — | everything |
+| 14 | Architectural code-planning workflow | partial | §5.5 | planning levels |
+| 15 | Ideation and change reconciliation | partial | §5.6 | eight kinds, six responses, notification |
+| 16 | Knowledge-engineering lifecycle | partial | §5.2 | dimensions, views, promotion |
+| 17 | Graph-assisted context delivery | partial | §5.5, §5.9 | comparison of retrieval methods |
+| 18 | Continuity and autonomy contracts | partial | §5.1, §5.3 | written contract |
+| 19 | Cross-platform distribution | partial | §5.4 | locking, cancellation, rollback |
+| 20 | Review and completion governance | partial | §10 | completion ladder |
+| 21 | Implementation sequence | partial | §9 | dependency graph of phases |
+| 22 | Repository organization | partial | §5.3 | SEF repo itself |
+| 23 | Scenarios A–I | none | — | all nine |
+| 24 | Unresolved decisions, risks, gaps | partial | §11, session state | risk register |
+
+**Order** (each step uses the previous): 2 → 4 → 3 → 6 → 7, 8, 9 → 10 → 11–18 → 19–22 → 23 → 24,
+then the adversarial pass.
+
+**Evidence gap E-1.** [S7] cites commands (`sef adopt`, `sef doctor`, `sef understand`,
+`sef idea`, `sef review`, `sef status`, `sef capture`, `sef docs sync`) and tools (uv, Ruff,
+Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that are not in
+`sources/`. Until that conversation is exported into `sources/`, deliverable 2 marks these
+"referenced in S7, source missing".
+
+---
+
+## 14. Change log
 
 | Version | Date | Change | Refs |
 |---|---|---|---|
 | 0.1.0 | 2026-12-04 | First plan from S1–S4. Name accepted. Coverage pass against S1 and S4 added rationale and assumptions to session state, and acceptance A8. | D-001, D-002, I-001…I-019 |
 | 0.2.0 | 2026-12-04 | Added [S5]: Architecture Intelligence Graph (§5.5), change management (§5.6), goals G8–G10, [S5] subsystem map, roadmap P4–P9 reordered, acceptance A9–A12, OD-12–OD-15, OD-1 short name SEF. §5.1 renamed continuity kernel. Coverage pass against S5 added the "working cycles, not artifact count" note to §10. | I-020…I-031 |
+| 0.3.0 | 2026-12-04 | Added [S6]: §5.7 upstream reuse (candidates checked with `gh api`, SEF-owned layer, one schema authority, `sef init` / `change propose` / `resume`), OpenSpec under §5.6, Copier under §5.4, Agent Skills format, three principles, A13, OD-16…OD-21, P3/P5/P6 updated. Install commands recorded, not run. Coverage pass against S6 added Code Review Graph's accuracy limits and the no-guarantee note. | I-032…I-042 |
+| 0.4.0 | 2026-12-04 | Added [S7] and [S8]: §5.8 prompt index, §5.9 context planning, §5.10 how dates are used, §5.11 OKF records with generated tables, §5.12 consequence discovery with worked examples (CLI, pulling, prompt index), §13 architecture package work program and evidence gap E-1, phase P0b, A14, OD-22…OD-25, two principles. `prompts/` bundle started. Coverage pass against S7 added six rules (owner corrections win, intent not rewritten to fit code, separate relationship domains, compact views, read all sources, no forced stack). | I-043…I-062 |

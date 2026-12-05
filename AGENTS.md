@@ -5,10 +5,11 @@ Status: planning repo (phase P0). Nothing is built yet.
 ## Read in this order
 
 1. `development/SESSION_STATE.md` — where things stand and the next action.
-2. `PLAN.md` — the plan. Claims cite sources `[S1]`–`[S5]`.
+2. `PLAN.md` — the plan. Claims cite sources `[S1]`–`[S8]`.
 3. `development/IDEAS.md` — every idea and its status.
 4. `development/DECISIONS.md` — only `accepted` rows are owner decisions.
 5. `sources/INDEX.md` — verbatim inputs.
+6. `prompts/index.md` — prompts that steer the work (OKF bundle; validate with `validate_okf.py prompts`).
 
 ## Rules
 

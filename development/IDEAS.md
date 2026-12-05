@@ -38,5 +38,36 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 | I-029 | 2026-12-04 | S5 | Initial technology: SQLite, parsers / Tree-sitter, SCIP, generated Mermaid / DOT / SVG, ADRs, logs and tracing; defer graph DB and GNNs; Python first. | compatible extension | planned | §5.5, OD-12…OD-14 |
 | I-030 | 2026-12-04 | S5 | First build proves one complete cycle, then a requirement change mid-implementation. | compatible extension | planned | P6, A9, A10, OD-15 |
 | I-031 | 2026-12-04 | S5 | Name form "Semantic Engineering Foundation — SEF". | compatible extension | planned | OD-1 (D-001 stands) |
+| I-032 | 2026-12-04 | S6 | Reuse specialized upstream repositories; SEF connects them through shared contracts instead of rebuilding them. | compatible extension | planned | §5.7, §3 |
+| I-033 | 2026-12-04 | S6 | Adopt four first: OpenSpec, Code Review Graph, Agent Skills, Copier. | compatible extension | planned | §5.7, OD-16…OD-18 |
+| I-034 | 2026-12-04 | S6 | OpenSpec separates ideation (proposals) from approved implementation; SEF adds impact analysis before a proposal becomes active. | compatible extension | planned | §5.6, OD-16 |
+| I-035 | 2026-12-04 | S6 | One code graph first; Code Review Graph as the initial as-implemented view; alternatives codebase-memory-mcp, GitNexus, CodeGraphContext, Aider's repo map. | compatible extension | planned | §5.5, §5.7, OD-17 |
+| I-036 | 2026-12-04 | S6 | SEF owns: meta-ontology, typed reference registry, relationship semantics, unified architecture index, context assembler, change reconciliation, completion contract. | compatible extension | planned | §5.7 |
+| I-037 | 2026-12-04 | S6 | LinkML optional; start with YAML + JSON Schema; never two competing authoritative schema systems. | compatible extension | planned | §5.7, §3, OD-20 |
+| I-038 | 2026-12-04 | S6 | Copier for project generation and versioned foundation upgrades. | compatible extension | planned | §5.4, OD-18 |
+| I-039 | 2026-12-04 | S6 | Three main operations: `sef init`, `sef change propose`, `sef resume`. | compatible extension | planned | §5.7, OD-1 |
+| I-040 | 2026-12-04 | S6 | Pin validated versions; review installer output before trusting its hooks; a tool's presence does not prove understanding or completeness. | compatible extension | planned | §3, §5.7, A13 |
+| I-041 | 2026-12-04 | S6 | Optional modules: Import Linter, pre-commit, Structurizr, Repomix, Beads; JSON Schema and ExecPlans as conventions. | compatible extension | planned | §5.7, OD-19, OD-21 |
+| I-042 | 2026-12-04 | S6 | "Give your coding agent this instruction now": build SEF as a versioned baseline and skills collection, integrating the upstream tools selectively. | compatible extension | planned | Roadmap P1–P6; not started, needs the owner's go |
+| I-043 | 2026-12-04 | S8 | "it should also have a prompt indexe" | compatible extension | planned | §5.8, `prompts/` |
+| I-044 | 2026-12-04 | S8 | "okf, format": OKF as the record format. | compatible extension | planned | §5.11, OD-22 |
+| I-045 | 2026-12-04 | S8 | "think and plan around contexts" | compatible extension | planned | §5.9 |
+| I-046 | 2026-12-04 | S8 | "refine the idea on how it should work based on important claims. for example if pulling." | compatible extension | planned | §5.12 |
+| I-047 | 2026-12-04 | S8 | "how dates of updates are used" | compatible extension | planned | §5.10, OD-24, OD-25 |
+| I-048 | 2026-12-04 | S7 | MASTER MISSION: a 24-deliverable architecture package produced by Claude. | compatible extension | planned | §13, P0b, PROMPT-003 |
+| I-049 | 2026-12-04 | S7 | Eleven graph views: adds knowledge, documentation, and tool & operation views to S5's eight. | compatible extension | planned | §13 (deliverables 3–5) |
+| I-050 | 2026-12-04 | S7 | Relationship vocabulary of 19 types with direction, endpoints, transitivity, traversal; complements never become requires. | compatible extension | planned | §13 (deliverable 4) |
+| I-051 | 2026-12-04 | S7 | Command and operation registry with five sets, kept in sync with upstream tools. | compatible extension | planned | §5.12, §13 (deliverable 9) |
+| I-052 | 2026-12-04 | S7 | Registry architecture: few authoritative sources, generated registry views. | compatible extension | planned | §5.11, §13 (deliverable 8) |
+| I-053 | 2026-12-04 | S7 | Reverse engineering and adoption of existing repos; four views (as intended, designed, implemented, observed). | compatible extension | planned | §13 (deliverable 11) |
+| I-054 | 2026-12-04 | S7 | Documentation architecture and documentation capture driven by change impact. | compatible extension | planned | §13 (deliverables 12–13) |
+| I-055 | 2026-12-04 | S7 | Planning depth proportional to risk, from product architecture to defect repair. | compatible extension | planned | §13 (deliverable 14) |
+| I-056 | 2026-12-04 | S7 | Eight kinds of incoming change and six responses; approved revisions reach agents without pasted prompts; worktrees. | compatible extension | planned | §5.6, §13 (deliverable 15) |
+| I-057 | 2026-12-04 | S7 | Fifteen knowledge-unit dimensions; one unit produces many views; inventions are not authoritative automatically. | compatible extension | planned | §13 (deliverable 16) |
+| I-058 | 2026-12-04 | S7 | More tools to evaluate: uv, Ruff, Pyright, pytest, Griffe, Lychee, Gitleaks, dependency auditing, OpenTelemetry, worktrees, Codex Goals and hooks. | compatible extension | planned | §13 (deliverable 10) |
+| I-059 | 2026-12-04 | S7 | Completion ladder authored → implemented → integrated → verified → compatible → accepted, non-compensatory. | compatible extension | planned | §13 (deliverable 20), §10 |
+| I-060 | 2026-12-04 | S7 | Scenarios A–I with owner, LLM, software, graph and completion views. | compatible extension | planned | §13 (deliverable 23) |
+| I-061 | 2026-12-04 | S7 | Final adversarial refinement against 17 questions. | compatible extension | planned | §13 |
+| I-062 | 2026-12-04 | S7 | Architectural consequence discovery as the governing method. | compatible extension | planned | §5.12, §3 |
 
-<!-- Add new ideas above this line: next ID is I-032. -->
+<!-- Add new ideas above this line: next ID is I-063. -->

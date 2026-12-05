@@ -33,5 +33,26 @@
     "kind": "external-proposal",
     "chars": 25281,
     "body_sha256": "ff28dae64b1f5cedc7aa8399096b4d7c64c921d95389b4887f1fc83925b6ec92"
+  },
+  {
+    "id": "S6",
+    "file": "2026-12-04_S6_upstream-reuse-proposal.md",
+    "kind": "external-proposal",
+    "chars": 15683,
+    "body_sha256": "4592c079f7410d1fbb942387af4c71ea094ab7c70a3fbcaa06f817241f2766b7"
+  },
+  {
+    "id": "S7",
+    "file": "2026-12-04_S7_master-mission-architecture-intelligence.md",
+    "kind": "external-proposal",
+    "chars": 33878,
+    "body_sha256": "2c275487ee3a96a9cd67af929f608af4c17d0e0e846516fb3d5acf161f27c94e"
+  },
+  {
+    "id": "S8",
+    "file": "2026-12-04_S8_owner-prompt-index-okf-contexts-dates.md",
+    "kind": "owner-statement",
+    "chars": 245,
+    "body_sha256": "6655c74ccc63b27eac2279d67da019e446b9901a0030e4f65090af0e25e9565d"
   }
 ]

@@ -14,7 +14,8 @@ builds an Architecture Intelligence Graph so agents plan changes against real re
 | [development/SESSION_STATE.md](development/SESSION_STATE.md) | Current state and next action |
 | [development/IDEAS.md](development/IDEAS.md) | Ideas log, `I-###` |
 | [development/DECISIONS.md](development/DECISIONS.md) | Decisions, `D-###` |
-| [sources/INDEX.md](sources/INDEX.md) | Verbatim inputs `S1`–`S5` with hashes |
+| [sources/INDEX.md](sources/INDEX.md) | Verbatim inputs `S1`–`S8` with hashes |
+| [prompts/index.md](prompts/index.md) | Prompt index, `PROMPT-###` (OKF bundle) |
 
 ## Tree
 
@@ -28,8 +29,12 @@ semantic-engineering-foundation-os/
 │   ├── DECISIONS.md
 │   ├── IDEAS.md
 │   └── SESSION_STATE.md
+├── prompts/
+│   ├── index.md
+│   ├── log.md
+│   └── PROMPT-001 … PROMPT-004
 └── sources/
     ├── INDEX.md
     ├── MANIFEST.json
-    └── 2026-12-04_S1 … S5 source files
+    └── 2026-12-04_S1 … S8 source files
 ```
