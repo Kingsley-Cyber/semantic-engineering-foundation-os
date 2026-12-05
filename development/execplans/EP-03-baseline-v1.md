@@ -2,7 +2,7 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: active
+state: blocked
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Fix init so the state file is written last (implementation bug); finish host validation; apply the capture-test setup change only if the owner approved OS-4"
+next_action: "Await explicit OS-4 test-setup authorization; preserve OS-5 host acceptance and the recorded failing compatibility gate"
 x-documents: [C-baseline, K-foundation, K-session-state]
 ---
 
@@ -33,8 +33,11 @@ The product's domain intelligence stays separate from its development harness.
 - [x] 2026-12-05T09:11:18Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
 - [x] 2026-12-05T09:28:17Z: Built the Copier baseline; public scratch initialization and `sef check` pass. Full compatibility awaits OS-4.
 - [x] 2026-12-05T09:28:17Z: Fixed new-state ordering; all nine original hook and baseline checks pass (EV-ep03-state-order).
-- [ ] Add necessary governance templates and universal Agent Skills; verify mappings, optional modules and preservation on repeat initialization.
-- [ ] Exercise both hosts with the requested initialization prompt and fresh-session explanation; preserve actual evidence and genuine access boundaries.
+- [x] 2026-12-05T09:34:03Z: Governance and universal skills pass the five baseline contracts for mapping, modules and preservation.
+- [x] 2026-12-05T09:34:03Z: OpenSpec created, validated and archived an authored scratch change; the implemented command matched its manifest.
+- [x] 2026-12-05T09:34:03Z: Attempted both real hosts; archived actual authentication and sandbox failures under OS-5.
+- [ ] Complete both-host initialization and fresh explanation under OS-5; those results remain unproven.
+- [ ] Resolve OS-4 explicitly; the original capture test remains unchanged and failing.
 - [ ] Refresh evidence, retain existing CI checks, deliver one PR, queue owner steps and activate EP-04.
 
 ## Surprises & Discoveries
@@ -54,8 +57,9 @@ The complete default baseline already maps traceability. The append creates inva
 The old test assumes EP-02's minimal initializer. No test or assertion was changed.
 Changing TOML table order merely to redirect that appended key would conceal the conflict; that shortcut is rejected.
 `test_trivial_explanation_and_stale_nudge` also fails: generated files written after state make initialization appear stale.
-That second failure is an implementation defect. Write new state after installing generated content when work resumes.
-The user's current test-integrity instruction requires stopping at the first specification/test conflict.
+That second failure was an implementation defect. The new-state ordering repair now passes its unchanged original test.
+The current test-integrity instruction blocks the conflicting test change without explicit owner approval.
+The reactivated plan permits the independent repair and validation work recorded below.
 It overrides D-024's narrower permission for tests authored during an ExecPlan.
 
 The local GPU extracted the plan and drafted skill procedures. Final wrappers discard unsupported paths and domain-specific assumptions.
@@ -92,15 +96,20 @@ No unrequested limit, tool version or acceptance threshold is presumed here. Rec
 
 ## Outcomes & Retrospective
 
-EP-03 is blocked and incomplete. The branch preserves a draft implementation and actual failing compatibility evidence.
-Copier generated `/tmp/sef-ep03-project`; `sef check` and `sef resume` succeeded through the public CLI.
-Five new tests pass for full generation, optional modules, preservation, explicit mappings and destination conflicts.
-The original kernel suite fails the duplicate-key conflict and initial state freshness check described above.
-Both-host P3 acceptance, completed OpenSpec change exercise and delivered-revision success remain unproven.
-EP-04 is not activated because the in-repo compatibility contract remains unmet.
-Draft implementation `ff8a80a` is pushed in PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
-Graph, architecture OKF and report validation pass. Working-tree and history secret scans pass.
-The two failing kernel tests remain recorded; successful delivery is not claimed from the draft PR.
+EP-03 remains blocked on OS-4; no test or assertion changed.
+The freshness defect is fixed. Nine hook and baseline checks pass, including owner-file preservation.
+The full current suite runs 22 tests: 21 pass; the original duplicate-key capture setup fails.
+EV-ep03-current-compatibility retains exit 1. No manifest reshaping conceals the conflict.
+
+OpenSpec 2.3.0 completed an authored scratch change, implementation check, archive and strict specification validation.
+The actual command output matched foundation.toml. This proves CLI integration, not independent product or host acceptance.
+Claude initialization returned `Not logged in`. Codex authenticated on retry but its tools failed with sandbox exit 71.
+The Codex process returned zero while reporting the blockage; neither host created a foundation manifest.
+Fresh explanations remain unproven. OS-5 records exact owner steps without treating host failure as acceptance.
+
+Commit `9a906c3` contains the repair and CI dependency setup. Existing CI commands remain intact.
+PR #4 remains a draft. Delivery observations follow after the push; EP-04 remains inactive because OS-4 blocks compatibility.
+No live homes, protected launcher, Git hooks, Git configuration or existing tests changed.
 
 ## Context and Orientation
 

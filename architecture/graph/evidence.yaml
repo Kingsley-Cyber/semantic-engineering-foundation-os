@@ -2597,18 +2597,6 @@ evidence:
   output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
 
     OK: 0 errors, 0 warnings, 0 stale generated files, 14 stale evidence records.'
-- id: EV-ep03-contract
-  title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
-  validates:
-  - C-baseline
-  cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
-  exit: 0
-  kind: check
-  ran_at: '2026-12-05T09:11:14+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    development/evidence/ep03/intent-gap.md: 7f6847f9831dfc95d5c3ae466595f307228ddf6ca8bda527e9b33b44070b9e21
-  output_tail: 'OK: development/evidence/ep03/intent-gap.md'
 - id: EV-ep03-kernel-regression
   title: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --w
   validates:
@@ -2794,3 +2782,82 @@ evidence:
 
 
     OK'
+- id: EV-ep03-current-compatibility
+  title: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --w
+  validates:
+  - C-baseline
+  - C-kernel
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+  exit: 1
+  kind: compatibility
+  ran_at: '2026-12-05T09:30:43+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    baseline/render.py: baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_baseline.py: 6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b
+  output_tail: "======================================================================\nFAIL: test_missing_sections_and_false_verified_rows_fail\
+    \ (tools.test_kernel_capture.CaptureTests.test_missing_sections_and_false_verified_rows_fail)\n----------------------------------------------------------------------\n\
+    Traceback (most recent call last):\n  File \"/Users/king/Documents/semantic-engineering-foundation-os/tools/test_kernel_capture.py\"\
+    , line 98, in test_missing_sections_and_false_verified_rows_fail\n    self.assertIn(\"VERIFIED row has no evidence\",\
+    \ output)\nAssertionError: 'VERIFIED row has no evidence' not found in 'sef: Cannot overwrite a value (at line 23, column\
+    \ 47)\\n'\n\n----------------------------------------------------------------------\nRan 22 tests in 40.916s\n\nFAILED\
+    \ (failures=1)"
+- id: EV-ep03-openspec-cycle
+  title: Live strict validation after authored OpenSpec scratch change and archive
+  validates:
+  - C-baseline
+  cmd: python3 -c 'import os; os.chdir('"'"'/private/tmp/sef-ep03-openspec-cycle'"'"'); os.environ["OPENSPEC_TELEMETRY"]="0";
+    os.environ["XDG_CONFIG_HOME"]="/tmp/sef-ep03-openspec-home/.config"; os.execvp("npm",['"'"'npm'"'"', '"'"'--cache'"'"',
+    '"'"'/tmp/sef-ep03-npm'"'"', '"'"'exec'"'"', '"'"'--yes'"'"', '"'"'--package'"'"', '"'"'@fission-ai/openspec@2.3.0'"'"',
+    '"'"'--'"'"', '"'"'openspec'"'"', '"'"'validate'"'"', '"'"'--specs'"'"', '"'"'--strict'"'"'])'
+  exit: 0
+  kind: run
+  ran_at: '2026-12-05T09:32:33+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/openspec-workflow.json: 5dcbeac6002349f5ca6ae8d79d42603273911a48b352f3eb1d8edd2448b32aab
+    development/evidence/ep03/openspec-artifacts.json: fe1646d0a7fead0954816bd509ed9870fd06fa5d8f52cabb6f2375908c844867
+  output_tail: '✓ spec/foundation-summary
+
+    Totals: 1 passed, 0 failed (1 items)'
+- id: EV-ep03-host-outcomes
+  title: Host initialization remains incomplete after recorded authentication and sandbox failures
+  validates:
+  - C-baseline
+  cmd: python3 -c 'import pathlib,json,sys; root=pathlib.Path("/tmp/sef-ep03-live"); results={host:(root/host/"project/foundation.toml").is_file()
+    for host in ("codex","claude")}; print(json.dumps({"initialized_by_host":results,"scope":"Artifact inspection after recorded
+    live attempts; not a new host execution."})); sys.exit(0 if all(results.values()) else 1)'
+  exit: 1
+  kind: check
+  ran_at: '2026-12-05T09:32:34+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/codex-init-retry-answer.txt: f85afff9ca086fb877080d86e1e4fd7200a89f6697a939341ffdb598aeafbefc
+    development/evidence/ep03/claude-init-result.json: 9c9c9c4f358a0b677bd659c76b65c1556950682d335ef6d67e8ef45255801ccb
+    development/evidence/ep03/codex-init.jsonl: e6ca5807471422f0431677a2c1e418f4f9486fb2add47b0218c95bace5b9afbb
+    development/evidence/ep03/codex-sandbox-errors.jsonl: f18cff5bc4dba4124484903caa681e0f9500f7d729a7be37a3e1d5a34a0ba595
+    development/evidence/ep03/codex-init-result.json: ca47f2e2ba37dd0bef02d156f7079af832773f10266a1afce0d3b36ed141afe5
+    development/evidence/ep03/claude-init.json: 3ca9065bd595b005c20399c76bca78768072632083c5495552876a4f417ebeb8
+    development/evidence/ep03/host-provenance.json: cad8a57989b27d2a9532d4ae6ca3d7f8033640b26d1b85f50541b0461db14459
+    development/evidence/ep03/codex-init-retry.jsonl: 5586507931c60264715639ff746a84639e4565cd2bd72d61e748c0d898b83f5f
+    development/evidence/ep03/codex-init-retry-result.json: b8315ce8bc7a5e15f5013999990f2ce30d7961c7bef5aacabf2c904d35b78203
+  output_tail: '{"initialized_by_host": {"codex": false, "claude": false}, "scope": "Artifact inspection after recorded live
+    attempts; not a new host execution."}'
+- id: EV-ep03-contract
+  title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
+  validates:
+  - C-baseline
+  cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T09:34:54+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/intent-gap.md: 573d529fc5a52256fce334cf1310ee427008976122d50da8800ff108c810de18
+  output_tail: 'OK: development/evidence/ep03/intent-gap.md'

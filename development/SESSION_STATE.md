@@ -1,19 +1,28 @@
 # Session state
 
-EP-03 is active again on `codex/EP-03`, 2026-12-05.
-The inherited plan explicitly permits independent work while OS-4 awaits the owner.
-The owner has been asked about the conditional capture-test setup change; no approval has arrived.
-No existing test changed. Do not reshape manifest tables or defaults to conceal its duplicate-key conflict.
+EP-03 is blocked on OS-4, on `codex/EP-03`, 2026-12-05.
+The reactivated plan's independent work is complete; original tests remain unchanged.
+The conditional capture-test setup change was requested through chat, but no approval arrived.
+Do not alter tests, reorder manifest tables, remove traceability defaults, or activate EP-04 without resolving this conflict.
 
-The new-state ordering defect is fixed in `baseline/render.py`.
+Commit `9a906c3` fixes new-state ordering and installs pinned Copier in CI.
 EV-ep03-state-order records nine passing hook and baseline tests, including owner-file preservation.
-All 48 original prototype checks, both OKF bundles and graph baseline passed before this repair.
-The unchanged kernel baseline reproduced its two known failures; the hook failure is now fixed.
+EV-ep03-current-compatibility records 22 tests: 21 pass; the duplicate-key capture setup fails.
+All 48 original prototype checks, both OKF bundles and graph baseline passed at resume.
 
-Next: finish OpenSpec and real-host validation, retain their actual evidence, then deliver the remaining authorized work.
+OpenSpec completed a real authored scratch workflow: creation, strict validation, implementation verification and archive.
+EV-ep03-openspec-cycle passes strict validation of its archived specification.
+This is CLI integration evidence; it does not prove product usefulness or real-host initialization.
+
+Both real host attempts are archived in development/evidence/ep03/.
+Claude needs login. Codex authenticated on retry, then sandbox tools failed with exit 71.
+Neither host initialized a manifest; fresh explanations remain unproven. OS-5 records the owner steps under D-026.
+EV-ep03-host-outcomes preserves exit 1 for the missing initialization outcomes.
+
 PR #4 remains a draft: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
-OS-4 still prevents complete compatibility acceptance and EP-04 activation.
-OS-1 through OS-3 remain open. No live homes, protected launcher or existing tests changed.
+Next: finish the evidence delivery, then await OS-4 authorization. Do not repeat unchanged failed checks.
+No live homes, protected launcher, Git configuration, Git hooks or existing tests changed.
+OS-1, OS-2, OS-3 and OS-5 remain open owner actions; OS-4 is the in-repo compatibility blocker.
 
 ## Current delivery
 
@@ -30,7 +39,7 @@ The inherited owner-acceptance job fails on earlier owner decisions; its recorde
 The final handoff only changes planning state and evidence. Its own CI is visible in PR #3.
 Historical evidence whose subjects changed remains visibly stale; fresh final records cover the delivered implementation.
 
-## Next action and boundaries
+## Historical EP-02 handoff boundaries
 
 Read `development/execplans/EP-03-baseline-v1.md`; create `codex/EP-03` from current HEAD.
 Inspect baseline contracts and pin exercised Copier/OpenSpec interfaces before implementing the template.
@@ -171,13 +180,9 @@ in `sources/`.
 
 ## Next action
 
-The next bounded run executes `development/execplans/EP-03-baseline-v1.md`.
-Create `codex/EP-03` from current HEAD and follow its first unchecked Progress item.
-The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
-OS-2 remains open for live P1 acceptance; it does not block the build.
-
-Before editing graph inputs or planning ledgers, run `python3 tools/sef_graph.py check`.
-Afterward, compile and refresh affected evidence.
+Await explicit OS-4 authorization before changing the original capture test setup.
+Do not create a new branch, launch another runner, or activate EP-04 while compatibility remains blocked.
+The current EP-03 state at the top supersedes historical handoffs below it.
 
 ## Stop conditions
 

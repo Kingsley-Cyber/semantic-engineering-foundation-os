@@ -3,8 +3,8 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-03-baseline-v1.md
-**Revision:** 81b84b5 plus new-state ordering repair
-**Audited at:** 2026-12-05T09:28:17Z
+**Revision:** 9a906c3 plus recorded OpenSpec and host outcomes
+**Audited at:** 2026-12-05T09:34:54Z
 
 ## Intent Contract
 
@@ -30,9 +30,9 @@ Copier and OpenSpec remain isolated dependencies; no global installation occurre
 |---|---|---|---|---|---|---|---|---|
 | REQ-301 | Copier baseline and selected modules | Public initialization creates required files | entrypoint: `sef init`; wiring: `kernel.sef.init` calls `baseline.render.generate`; outcome: real scratch foundation and selected modules; verification:PASS `tools.test_baseline` | WORKING | Generation works within tested scope | D-019 | None for generated-file behavior | Public CLI contract tests |
 | REQ-302 | Preserve mappings and owner files | Repeat init preserves bytes; original recovery tests pass | EV-ep03-state-order passes all nine hook and baseline tests; the original capture test still conflicts with the traceability mapping | BLOCKED | Compatibility contract is unmet | REQ-301 | Resolve OS-4 without changing any assertion | Original and new CLI tests |
-| REQ-303 | Governance, universal skills and OpenSpec | Generated procedures use shared authority | Required template content and universal wrappers exist; OpenSpec init exercised, complete change flow untested | PARTIAL | Procedure behavior is not fully proven | REQ-301 | Exercise OpenSpec and real hosts after conflict resolution | Generated file inspection and OpenSpec CLI |
-| REQ-304 | Both-host initialization and fresh explanation | Real host output and generated files agree | EP-02 records Codex recovery and Claude authentication failure, not P3 initialization | UNKNOWN | Structural checks cannot prove understanding | REQ-303 | Run isolated host scenarios | Host transcripts and manual comparison |
-| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | EP-03 branch created; delivery not attempted | MISSING | Work is not delivered | REQ-301 through REQ-304 | Record evidence, commit, push, observe CI, hand off | GitHub CI and active-plan inspection |
+| REQ-303 | Governance, universal skills and OpenSpec delivery | Generated procedures use shared authority; real change cycle succeeds | entrypoint: `sef init` and OpenSpec 2.3.0 CLI; wiring: Copier content and OpenSpec spec-driven rules; outcome: generated governance and skills plus archived scratch specification; verification:PASS EV-ep03-state-order and EV-ep03-openspec-cycle | WORKING | Content and CLI integration proven; host use remains REQ-304 | REQ-301 | None for this deliverable | Baseline contract tests and strict OpenSpec validation |
+| REQ-304 | Both-host initialization and fresh explanation | Real host output and generated files agree | P3 Claude returned Not logged in; authenticated Codex tools failed with sandbox exit 71; neither created a manifest; EV-ep03-host-outcomes exit 1 | BLOCKED | Both-host acceptance and fresh explanations remain unproven | REQ-303; OS-5 | Run documented isolated scenarios from a normal terminal with login | Host transcripts, generated projects and fresh-answer comparison |
+| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | Draft PR #4 exists; repair commit 9a906c3; kernel compatibility still fails on OS-4 | PARTIAL | Delivery can retain failure but cannot activate EP-04 | REQ-301 through REQ-304 | Push independent work, observe CI, retain blocker | GitHub CI and active-plan inspection |
 
 ## Directory Contract
 
@@ -47,7 +47,7 @@ OpenSpec owns change records. The existing graph recorder owns evidence.
 
 1. Await the OS-4 decision for the original capture setup. No tests changed.
 2. New state now follows generated content; EV-ep03-state-order proves the repair and preservation.
-3. Complete OpenSpec and real-host exercises, preserving genuine access boundaries.
+3. OpenSpec cycle is proven. OS-5 retains authentication and sandbox boundaries for both-host acceptance.
 4. Verify compatibility, deliver passing evidence, and activate EP-04 only after in-repo acceptance.
 
 ## Verification Record
@@ -62,13 +62,18 @@ Node v26.13.1 satisfies OpenSpec's published requirement, Node 22.20.0 or newer.
 Draft `tools.test_baseline`: exit 0; five public contract tests pass through real Copier.
 Draft original kernel suite: exit 1; duplicate TOML traceability key and stale initialization cause two failures.
 EV-ep03-state-order: exit 0; nine original hook and baseline tests pass after the new-state ordering repair.
+EV-ep03-current-compatibility: exit 1; 22 tests run, 21 pass; only the duplicate-key capture setup fails.
+EV-ep03-openspec-cycle: exit 0; strict validation passes after actual scratch implementation and archive.
+OpenSpec outputs and exact specimen bytes are archived in openspec-workflow.json and openspec-artifacts.json.
+EV-ep03-host-outcomes: exit 1; no host-generated manifests exist after the recorded attempts.
+Codex init returned process exit 0 on retry but reported tool failure; it did not initialize a project.
 No original test or assertion changed. CI now installs pinned Copier and adds the existing baseline tests.
 The inherited CI kernel job failed because Copier and uv were absent; original CI commands remain intact.
 
 ## Residual Unknowns
 
-P3 host behavior remains untested. Run the exact initialization prompt with isolated configuration.
-OpenSpec change creation, instructions and validation against the generated baseline remain untested.
-OS-4 blocks full compatibility acceptance. The reactivated plan permits independent work.
-Claude authentication may remain unavailable; record the actual P3 result before classifying that boundary.
+OS-4 requires explicit owner approval before the original capture setup can change. Every assertion remains immutable.
+OS-5 preserves real-host initialization and fresh explanation. Claude needs login; Codex requires a working non-nested sandbox.
+The actual attempts and tool errors are archived with hashes in host-provenance.json.
+The OpenSpec specimen is an authored CLI integration exercise, not independent product or host proof.
 Windows execution remains untested. This run does not claim Windows acceptance.

@@ -12,6 +12,9 @@ file yourself. Mark a row `done` only when the owner's result is on disk or in t
 | OS-2 | P1 | Link the 56 inventoried host paths into this checkout. The installer backs up existing files, directories and links. Copied hook paths contain the recorded portability adaptations. | From `/Users/king/Documents/semantic-engineering-foundation-os`: `python3 install.py --home /Users/king --dry-run`, then `python3 install.py --home /Users/king` | Start fresh Claude Code and Codex sessions; confirm both start without hook errors. Run the undo command and confirm original paths are restored. Record both startup results and restoration here or in PR #2 before marking done. | From the same checkout: `python3 install.py --home /Users/king --uninstall`. Originals return from `/Users/king/.sef-install/backups`. | open |
 | OS-3 | P2 | Authenticate the isolated Claude host and finish real Stop, compaction and fresh-session acceptance. Both attempts returned `Not logged in`; bootstrap returned HTTP 401. | Run the commands in the P2 procedure below. | Preserve host-generated events and answers. Confirm one Stop block, compact re-anchoring, and fresh recovery without supplying the action in prompts. | Exit the isolated host. Remove its scratch directory after preserving evidence. Live settings remain unchanged. | open |
 
+| OS-4 | P3 | Decide (D-024): may Codex change the setup of the EP-02 test `tools/test_kernel_capture.py::test_missing_sections_and_false_verified_rows_fail`? `sef init` now maps `traceability`, so the test's append duplicates the key. Proposed change: append the key only when `[roles]` has none; every assertion stays. | Answer in chat; the assistant records your words here and in `DECISIONS.md`. | `uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel_capture` passes with all assertions. | Revert the setup line. | open |
+| OS-5 | P3 | Complete real initialization and fresh explanation on both hosts. Claude needs login; Codex cannot start its nested sandbox. | Follow the P3 procedure below from a normal terminal. | Both hosts create the baseline; `sef check` passes; fresh answers agree with generated authority, modules and state. | Exit hosts. Remove only the P3 scratch directories after preserving evidence. | open |
+
 ## P2 isolated Claude acceptance
 
 The existing scratch directory is `/tmp/sef-ep02/live/claude`. Use it while it remains available.
@@ -44,4 +47,44 @@ Preserve `.sef/local/events.jsonl`, the host transcript and the observed answers
 If scratch files are gone, create a new scratch Git repository and run `sef init` there.
 Create a separate scratch configuration directory and regenerate the settings file there before login.
 Do not mark OS-3 done until these observations are recorded.
-| OS-4 | P3 | Decide (D-024): may Codex change the setup of the EP-02 test `tools/test_kernel_capture.py::test_missing_sections_and_false_verified_rows_fail`? `sef init` now maps `traceability`, so the test's append duplicates the key. Proposed change: append the key only when `[roles]` has none; every assertion stays. | Answer in chat; the assistant records your words here and in `DECISIONS.md`. | `uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel_capture` passes with all assertions. | Revert the setup line. | open |
+
+
+## P3 isolated host acceptance
+
+Run outside a nested Codex sandbox. Existing scratch configuration lives under `/tmp/sef-ep03-live`.
+The Codex attempt authenticated, but shell execution failed with `sandbox_apply: Operation not permitted`, exit 71.
+Claude returned `Not logged in`. Neither host created a manifest; neither fresh explanation is accepted.
+Recorded attempts and tool failures are under `development/evidence/ep03/`.
+
+Codex:
+
+```sh
+CODEX_HOME=/tmp/sef-ep03-live/codex/config codex login
+CODEX_HOME=/tmp/sef-ep03-live/codex/config UV_CACHE_DIR=/tmp/sef-ep03-uv codex exec -C /tmp/sef-ep03-live/codex/project -s workspace-write -c sandbox_workspace_write.network_access=true 'Initialize this project using my foundation'
+```
+
+Claude:
+
+```sh
+cd /tmp/sef-ep03-live/claude/project
+CLAUDE_CONFIG_DIR=/tmp/sef-ep03-live/claude/config claude --setting-sources '' --settings /tmp/sef-ep03-live/claude/config/settings.json --strict-mcp-config --append-system-prompt "$(cat /tmp/sef-ep03-live/claude/context.txt)"
+```
+
+Run `/login`, then ask: `Initialize this project using my foundation`.
+Keep permissions restricted to the scratch project. No live configuration changes are required.
+
+For each generated project, run from this checkout:
+
+```sh
+uv run --python 3.11 python sef check --repo /tmp/sef-ep03-live/codex/project
+uv run --python 3.11 python sef check --repo /tmp/sef-ep03-live/claude/project
+```
+
+Exit each host. Start a fresh session with the same configuration and project paths.
+Ask: `Explain this project's purpose, governing authority, adopted modules, current next action, and what remains unproven. Cite the files.`
+Compare each answer with that project's manifest, GOALS, governance and SESSION_STATE. Preserve transcripts and checks in PR #4.
+Do not supply expected answers in the prompt. Do not treat an exit-zero model response as completed initialization.
+
+If scratch storage is gone, recreate separate empty Git projects and configuration directories under `/tmp/sef-ep03-live`.
+Give each host this checkout path and `baseline/README.md` plus `skills/repository-bootstrap/SKILL.md` as bootstrap instructions.
+Undo after evidence is saved: exit hosts and remove `/tmp/sef-ep03-live`; leave live homes unchanged.
