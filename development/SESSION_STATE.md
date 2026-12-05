@@ -1,5 +1,42 @@
 # Session state
 
+EP-04 is blocked at an original URCP baseline test conflict, 2026-12-05T21:38:23Z.
+Current branch: `codex/EP-04`, created from e18a151. No adoption patch has been applied.
+Do not start another launcher, activate EP-05, or change tests to bypass this stop.
+
+## Current contract and evidence
+
+Prepare reversible adoption patches for language and another existing repository, then prove scratch recovery and delivery.
+URCP was selected from PLAN section 8. Both working copies include the actual uncommitted source bytes.
+`development/adoption/ep04/` holds source manifests, full native outputs, draft patches and guarded apply tooling.
+The SEF baseline passed: 48 prototype checks, 22 kernel checks, both OKF bundles and gitleaks.
+Language's original suite passed 24 executions. Its source has no HEAD and 488 untracked files.
+URCP's original suite returned 194 passes and three failures, before adoption changes.
+
+## Blocked action
+
+Scratch adoption cannot be declared verified against the original URCP baseline.
+`test_status_json_reports_provider_states` asserts graft is UNAVAILABLE; the installed provider reports AVAILABLE.
+The test-integrity instruction requires a stop when passing needs a changed test or a disallowed shortcut.
+Do not hide the installed tool, change expected output, or mark the test skipped.
+The owner must resolve how to treat this pre-existing environment assumption before implementation resumes.
+The other baseline failures are missing source .beads state and sandbox-restricted mise trust storage.
+The suite modified its scratch checkpoint. Preserve that result; the live checkpoint remains byte-identical.
+
+## Resume boundary
+
+Read EP-04 and `development/adoption/ep04/intent-gap.md` before resuming.
+Retain the failed baseline receipts. Do not rerun unchanged failures just to obtain a different result.
+After owner resolution, prepare a fresh URCP scratch copy from the recorded source hashes.
+Then prove patch application, drift rejection, structural checks, resume, checkpoint and reversal.
+Complete the optional isolated Beads trial and exact owner procedures before marking this phase done.
+Language also needs an explicit extension before a fourth fresh-maintainer evaluation.
+Its D069 owner decision removed thirteen lead groups; preserve that correction during recovery.
+Both live repositories passed source-hash preservation checks after native validation.
+Original tests, live source files, protected Git configuration, hooks and launcher remain unchanged.
+
+## Earlier session record
+
 EP-03 is done under D-026. EP-04 is the sole active plan, 2026-12-05.
 Remain on `codex/EP-03` for this handoff; the next bounded run creates `codex/EP-04` from current HEAD.
 Do not start another launcher or execute EP-04 within the EP-03 run.

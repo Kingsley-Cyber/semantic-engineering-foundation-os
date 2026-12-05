@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1931,
-   "edges": 5406
+   "nodes": 1956,
+   "edges": 5451
   }
  },
  "nodes": [
@@ -2465,8 +2465,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-05T21:25:46+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-04-adopt-continuity.md",
+    "development/SESSION_STATE.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -3275,6 +3278,112 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-checkpoint-graph",
+   "kind": "Evidence",
+   "title": "python3 tools/sef_graph.py check",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 tools/sef_graph.py check",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
+    "development/adoption/ep04/README.md": "4875573746f999e3bac6b9a80d460bffcf8d5897d33e95015befca34c1f5752b",
+    "development/adoption/ep04/intent-gap.md": "8b3b1208cf0d2ecfe55c4c60372a4690adb9ae63028318d1060ce43645441bd9",
+    "development/execplans/EP-04-adopt-continuity.md": "7f85a300b1167447a95b621f6cd1503df18be115e699371642ea11ae74a6f21b",
+    "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
+    "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
+   },
+   "ran_at": "2026-12-05T21:39:57+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep04-language-baseline",
+   "kind": "Evidence",
+   "title": "python3 development/adoption/ep04/run_native.py language before-tests -- uv run ",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/adoption/ep04/run_native.py language before-tests -- uv run --python 3.11 --with pyyaml python -B -m unittest discover -s tests -v",
+   "exit": 2,
+   "subjects": {
+    "development/adoption/ep04/language-source.json": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251",
+    "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
+   },
+   "ran_at": "2026-12-05T21:33:27+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-language-baseline-retry",
+   "kind": "Evidence",
+   "title": "python3 development/adoption/ep04/run_native.py language before-tests-cached -- ",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/adoption/ep04/run_native.py language before-tests-cached -- uv run --python 3.11 --with pyyaml python -B -m unittest discover -s tests -v",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/language-source.json": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251",
+    "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
+   },
+   "ran_at": "2026-12-05T21:34:13+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-source-preservation",
+   "kind": "Evidence",
+   "title": "python3 development/adoption/ep04/adoption.py source-check language --repo /User",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/adoption/ep04/adoption.py source-check language --repo /Users/king/Documents/ChatGPT/language",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
+    "development/adoption/ep04/language-source.json": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251"
+   },
+   "ran_at": "2026-12-05T21:37:32+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep04-urcp-baseline",
+   "kind": "Evidence",
+   "title": "python3 development/adoption/ep04/run_native.py urcp before-tests -- uv run --py",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/adoption/ep04/run_native.py urcp before-tests -- uv run --python 3.12 pytest -q",
+   "exit": 1,
+   "subjects": {
+    "development/adoption/ep04/urcp-source.json": "b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11",
+    "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
+   },
+   "ran_at": "2026-12-05T21:36:16+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep04-urcp-source-preservation",
+   "kind": "Evidence",
+   "title": "python3 development/adoption/ep04/adoption.py source-check urcp --repo /Users/ki",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/adoption/ep04/adoption.py source-check urcp --repo /Users/king/Documents/universal-repository-control-plane",
+   "exit": 0,
+   "subjects": {
+    "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
+    "development/adoption/ep04/urcp-source.json": "b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11"
+   },
+   "ran_at": "2026-12-05T21:37:33+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
   },
   {
    "id": "EV-graph-check",
@@ -4490,7 +4599,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "2d134dddbc909204b54ed678fdeb4a2d07d1d6f9757b6dfaf2ba22dfb70a371c"
+   "sha256": "f522ea6331f7154cc581ef78fff996cc1b6c889e9bdc26a1c3a08822a1e4e67c"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -4760,7 +4869,106 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "640a78167c61f90041db5d7d1b24e43819c7f49dedd9f1127cd16ce5e09ef464"
+   "sha256": "515e23fb417cf6bc2557318a78c9e3bcf352405804daf73b309e9ed978bc9233"
+  },
+  {
+   "id": "F:development/adoption/ep04/README.md",
+   "kind": "Doc",
+   "title": "development/adoption/ep04/README.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/README.md",
+   "sha256": "4875573746f999e3bac6b9a80d460bffcf8d5897d33e95015befca34c1f5752b"
+  },
+  {
+   "id": "F:development/adoption/ep04/adoption.py",
+   "kind": "Code",
+   "title": "development/adoption/ep04/adoption.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "sha256": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33"
+  },
+  {
+   "id": "F:development/adoption/ep04/intent-gap.md",
+   "kind": "Doc",
+   "title": "development/adoption/ep04/intent-gap.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/intent-gap.md",
+   "sha256": "8b3b1208cf0d2ecfe55c4c60372a4690adb9ae63028318d1060ce43645441bd9"
+  },
+  {
+   "id": "F:development/adoption/ep04/language-before-tests-cached.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/language-before-tests-cached.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/language-before-tests-cached.json",
+   "sha256": "a2e99961be6519a1998790541e98644fc5ff371d2e8a9aadaedc1b776f7dd444"
+  },
+  {
+   "id": "F:development/adoption/ep04/language-before-tests.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/language-before-tests.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/language-before-tests.json",
+   "sha256": "740cc246ff2e6ae1b7ed553c7f94bb58e394f2cba0099e2f0cda334e3e233d6e"
+  },
+  {
+   "id": "F:development/adoption/ep04/language-patch.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/language-patch.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/language-patch.json",
+   "sha256": "304d43ac030b7ceb68f5dfcd4e9407eaaf56d4ffcdf26f7201883369537a681c"
+  },
+  {
+   "id": "F:development/adoption/ep04/language-source.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/language-source.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/language-source.json",
+   "sha256": "55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251"
+  },
+  {
+   "id": "F:development/adoption/ep04/run_native.py",
+   "kind": "Code",
+   "title": "development/adoption/ep04/run_native.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/run_native.py",
+   "sha256": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
+  },
+  {
+   "id": "F:development/adoption/ep04/urcp-before-tests.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-before-tests.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-before-tests.json",
+   "sha256": "06bee1b8a05727fa6cdbcbdcfc6cd502d63cfeee8155e3e11dc71a28c14f02fa"
+  },
+  {
+   "id": "F:development/adoption/ep04/urcp-patch.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-patch.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-patch.json",
+   "sha256": "730ac9086bbc6be04bfd8f1dfb6ac233a2e4665b4bc7c363f191128474eab644"
+  },
+  {
+   "id": "F:development/adoption/ep04/urcp-source.json",
+   "kind": "Data",
+   "title": "development/adoption/ep04/urcp-source.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/urcp-source.json",
+   "sha256": "b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11"
   },
   {
    "id": "F:development/codex_build.py",
@@ -4931,7 +5139,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-04-adopt-continuity.md",
-   "sha256": "ca90f5aabb8d5ccc6dbc8829964cbc85bd734ba1d8c3cdf812dbcd15738af093"
+   "sha256": "7f85a300b1167447a95b621f6cd1503df18be115e699371642ea11ae74a6f21b"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -11194,6 +11402,78 @@
    "origin": "extracted",
    "path": "baseline/render.py",
    "line": 43
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::change",
+   "kind": "Function",
+   "title": "change (development/adoption/ep04/adoption.py:71)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 71
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::git",
+   "kind": "Function",
+   "title": "git (development/adoption/ep04/adoption.py:33)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 33
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::identity",
+   "kind": "Function",
+   "title": "identity (development/adoption/ep04/adoption.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 13
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::main",
+   "kind": "Function",
+   "title": "main (development/adoption/ep04/adoption.py:91)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 91
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::prepare",
+   "kind": "Function",
+   "title": "prepare (development/adoption/ep04/adoption.py:49)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 49
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::target",
+   "kind": "Function",
+   "title": "target (development/adoption/ep04/adoption.py:24)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 24
+  },
+  {
+   "id": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "kind": "Function",
+   "title": "verify_source (development/adoption/ep04/adoption.py:40)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/adoption.py",
+   "line": 40
+  },
+  {
+   "id": "PY:development/adoption/ep04/run_native.py::main",
+   "kind": "Function",
+   "title": "main (development/adoption/ep04/run_native.py:10)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/adoption/ep04/run_native.py",
+   "line": 10
   },
   {
    "id": "PY:development/codex_build.py::active_plan",
@@ -35096,6 +35376,160 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:development/adoption/ep04/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:development/adoption/ep04/intent-gap.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:development/adoption/ep04/run_native.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:development/execplans/EP-04-adopt-continuity.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-checkpoint-graph",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline",
+   "t": "F:development/adoption/ep04/language-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline",
+   "t": "F:development/adoption/ep04/run_native.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline-retry",
+   "t": "F:development/adoption/ep04/language-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline-retry",
+   "t": "F:development/adoption/ep04/run_native.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-language-baseline-retry",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-source-preservation",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-source-preservation",
+   "t": "F:development/adoption/ep04/language-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-source-preservation",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-baseline",
+   "t": "F:development/adoption/ep04/run_native.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-baseline",
+   "t": "F:development/adoption/ep04/urcp-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-baseline",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-source-preservation",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-source-preservation",
+   "t": "F:development/adoption/ep04/urcp-source.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep04-urcp-source-preservation",
+   "t": "W-adopt",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -42376,6 +42810,27 @@
    "origin": "extracted"
   },
   {
+   "s": "F:development/adoption/ep04/README.md",
+   "t": "C-adapters",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/README.md",
+   "t": "C-kernel",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/adoption/ep04/README.md",
+   "t": "W-adopt",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "F:development/execplans/EP-01-harness-under-git.md",
    "t": "G4",
    "type": "documents",
@@ -45794,6 +46249,146 @@
   {
    "s": "PY:baseline/render.py::render",
    "t": "F:baseline/render.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::change",
+   "t": "PY:development/adoption/ep04/adoption.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::change",
+   "t": "PY:development/adoption/ep04/adoption.py::identity",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::change",
+   "t": "PY:development/adoption/ep04/adoption.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::change",
+   "t": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::change",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::git",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::identity",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::main",
+   "t": "PY:development/adoption/ep04/adoption.py::change",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::main",
+   "t": "PY:development/adoption/ep04/adoption.py::prepare",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::main",
+   "t": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::main",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::prepare",
+   "t": "PY:development/adoption/ep04/adoption.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::prepare",
+   "t": "PY:development/adoption/ep04/adoption.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::prepare",
+   "t": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::prepare",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::target",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "t": "PY:development/adoption/ep04/adoption.py::identity",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "t": "PY:development/adoption/ep04/adoption.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/adoption.py::verify_source",
+   "t": "F:development/adoption/ep04/adoption.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/adoption/ep04/run_native.py::main",
+   "t": "F:development/adoption/ep04/run_native.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

@@ -2,7 +2,7 @@
 id: EP-04
 phase: P4
 objective: "Prepare continuity adoption for language and another existing repository, preserving their authority and active work"
-state: active
+state: blocked
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-009, D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-024, D-026, D-027]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-04 from current HEAD; inspect language and candidate adopters read-only; record their authority and continuity contracts"
+next_action: "Resolve the original URCP baseline test conflict; preserve all tests and recorded failures before resuming scratch adoption"
 x-documents: [C-kernel, C-adapters, K-foundation, K-session-state, W-adopt]
 ---
 
@@ -33,8 +33,8 @@ Only the owner applies those patches to live repositories and judges live recove
 ## Progress
 
 - [x] 2026-12-05T21:25:46Z: EP-03 delivered passing implementation CI; authored and activated this P4 handoff under D-026.
-- [ ] Create codex/EP-04 from current HEAD and record the baseline checks.
-- [ ] Inspect both adopters read-only; record source revisions, working bytes, authority and role mappings.
+- [x] 2026-12-05T21:38:23Z: Created codex/EP-04 from e18a151; all listed SEF baseline checks pass.
+- [x] 2026-12-05T21:38:23Z: Captured language and URCP working bytes, role mappings, source hashes and native baseline results.
 - [ ] Prepare minimal adoption patches; apply them to faithful scratch copies and verify preservation and recovery.
 - [ ] Evaluate the optional Beads boundary in scratch under D-009; record the result and auto-push configuration.
 - [ ] Attempt independent fresh-session recovery; preserve real outputs and queue genuine owner-only acceptance.
@@ -43,6 +43,25 @@ Only the owner applies those patches to live repositories and judges live recove
 
 ## Surprises & Discoveries
 
+EP-04 stopped before applying either adoption patch. URCP's original suite returned 194 passes and three failures.
+`test_status_json_reports_provider_states` requires graft UNAVAILABLE; the installed provider reports AVAILABLE.
+Hiding graft or altering that assertion would violate the active test-integrity instructions without owner direction.
+`test_remaining_work_is_in_beads` fails because the actual source checkout has no .beads database.
+`test_mise_tasks_documented_and_executable` fails because scratch trust cannot be stored in the protected home.
+These are baseline results, before adoption changes. No test was changed, hidden, skipped or mocked.
+The full output and exact source identities are in development/adoption/ep04/urcp-before-tests.json.
+The native suite changed its scratch checkpoint. The original live checkpoint still matches its captured hash.
+
+Language's unchanged suite passed 24 executions, including repeated inherited methods, in 37.422 seconds.
+The first native invocation failed because uv selected its protected home cache.
+The retry used the prescribed /tmp cache and passed; both evidence exits remain recorded.
+Local GPU extraction returned HTTP 500 twice. Targeted source reads replaced unavailable extraction.
+Language has no commit; all 488 captured files are untracked working content.
+Its CHECKLIST records D069, removing thirteen unresolved lead groups; its older session state omits that correction.
+Its current contract forbids a fourth fresh-maintainer evaluation without an explicit owner extension.
+EP-03's host failures remain unchanged evidence, not successful recovery.
+
+
 EP-03's D-027 setup correction passes all 22 kernel, baseline and replay checks without changing assertions.
 EP-03 host acceptance remains open under OS-5. Claude needs login; Codex's nested sandbox failed with exit 71.
 Those failures cannot count as successful initialization or fresh explanation.
@@ -50,6 +69,18 @@ A new run must use unchanged evidence rather than repeat already exhausted host 
 OS-1, OS-2 and OS-3 also remain open. They do not replace this phase's evidence requirements.
 
 ## Decision Log
+
+Assumed choice, confirmed by source inspection: URCP is the second adopter.
+Its .control map, Python CLI, checkpoint and original checks are accessible.
+CPCS V2 is empty; the other inspected compiler and polymath locations have broader or different active contracts.
+URCP's task database is absent, so the patch routes recovery without inventing an active task.
+The two draft patches each affect only the manifest, ignore file, entry instructions and existing state file.
+Existing manifest loading supports these mappings. No kernel or baseline change is necessary.
+Automatic template generation would add skills beyond this adoption contract; those files were rejected.
+All existing state headings remain required. Appended Next action sections preserve actual authorization boundaries.
+The language addition also points to D069's newer correction without deleting historical state.
+These drafts remain unapplied and unverified; they are not live-adoption instructions yet.
+
 
 D-026 authorizes in-repo preparation and scratch verification while reserving live adoption for the owner.
 D-009 keeps ExecPlans or OpenSpec task files authoritative for one agent.
@@ -64,7 +95,13 @@ Do not substitute a new empty fixture for the required additional existing repos
 
 ## Outcomes & Retrospective
 
-Not executed. Live apply and owner-judged recovery remain distinct from scratch verification.
+Blocked at native baseline validation. SEF checks pass; the URCP baseline has an original environment-assumption conflict.
+Captured source manifests, native outputs, draft patches and guarded apply tooling remain reviewable.
+No adoption patch was applied. Drift, reversal, checkpoint and fresh-session acceptance remain unproven.
+The Beads lifecycle trial remains unexecuted. Installed help and versions alone do not prove that boundary.
+Both live repositories still match every captured source hash.
+No existing test, protected launcher, Git hook, Git configuration or accepted decision row changed.
+EP-04 stays blocked. EP-05 is not activated because this plan's in-repo outcomes remain incomplete.
 
 ## Context and Orientation
 

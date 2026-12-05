@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 69 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 71 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -128,6 +128,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 69 nodes are a
     [1] F:architecture/05-architecture.md — architecture/05-architecture.md [Doc, implemented]   via F:architecture/05-architecture.md --documents--> K-vocabulary
     [2] F:architecture/06-registries-and-operations.md — architecture/06-registries-and-operations.md [Doc, implemented]   via F:architecture/06-registries-and-operations.md --documents--> OP-graph-compile
     [2] F:architecture/08-adoption-documentation-change.md — architecture/08-adoption-documentation-change.md [Doc, implemented]   via F:architecture/08-adoption-documentation-change.md --documents--> C-adapters
+    [2] F:development/adoption/ep04/README.md — development/adoption/ep04/README.md [Doc, implemented]   via F:development/adoption/ep04/README.md --documents--> C-adapters
     [2] F:development/execplans/EP-04-adopt-continuity.md — development/execplans/EP-04-adopt-continuity.md [Doc, implemented]   via F:development/execplans/EP-04-adopt-continuity.md --documents--> C-adapters
     [3] F:architecture/02-register.md — architecture/02-register.md [Doc, implemented]   via F:architecture/02-register.md --documents--> RG-requirements
     [3] F:architecture/07-upstream-matrix.md — architecture/07-upstream-matrix.md [Doc, implemented]   via F:architecture/07-upstream-matrix.md --documents--> RG-tools
@@ -149,8 +150,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 69 nodes are a
     [2] PY:tools/sef_graph.py::cmd_compile — cmd_compile (tools/sef_graph.py:1059) [Function, implemented]   via PY:tools/sef_graph.py::cmd_compile --implements--> C-compiler
     [2] PY:tools/sef_graph.py::cmd_context — cmd_context (tools/sef_graph.py:1223) [Function, implemented]   via PY:tools/sef_graph.py::cmd_context --implements--> C-query
     [2] PY:tools/sef_graph.py::cmd_gaps — cmd_gaps (tools/sef_graph.py:1232) [Function, implemented]   via PY:tools/sef_graph.py::cmd_gaps --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_impact — cmd_impact (tools/sef_graph.py:1214) [Function, implemented]   via PY:tools/sef_graph.py::cmd_impact --implements--> C-query
-… 36 more lines (run the command for all)
+… 38 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -165,6 +165,7 @@ architecture/06-registries-and-operations.md
 architecture/07-upstream-matrix.md
 architecture/08-adoption-documentation-change.md
 architecture/09-planning-ideation-knowledge-context.md
+development/adoption/ep04/README.md
 development/execplans/EP-04-adopt-continuity.md
 ```
 
@@ -273,10 +274,10 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 7  e.g. EV-ep01-owner-acceptance
+failing evidence: 9  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 25  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 26  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

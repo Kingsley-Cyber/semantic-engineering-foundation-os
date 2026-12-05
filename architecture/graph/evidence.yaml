@@ -3806,3 +3806,120 @@ evidence:
   subjects:
     development/evidence/ep03/intent-gap.md: df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7
   output_tail: 'OK: development/evidence/ep03/intent-gap.md'
+- id: EV-ep04-language-baseline
+  title: 'python3 development/adoption/ep04/run_native.py language before-tests -- uv run '
+  validates:
+  - W-adopt
+  cmd: python3 development/adoption/ep04/run_native.py language before-tests -- uv run --python 3.11 --with pyyaml python
+    -B -m unittest discover -s tests -v
+  exit: 2
+  kind: compatibility
+  ran_at: '2026-12-05T21:33:27+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+    development/adoption/ep04/run_native.py: e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05
+  output_tail: "error: Failed to initialize cache at `/Users/king/.cache/uv`\n  Caused by: failed to open file `/Users/king/.cache/uv/sdists-v9/.git`:\
+    \ Operation not permitted (os error 1)"
+- id: EV-ep04-language-baseline-retry
+  title: 'python3 development/adoption/ep04/run_native.py language before-tests-cached -- '
+  validates:
+  - W-adopt
+  cmd: python3 development/adoption/ep04/run_native.py language before-tests-cached -- uv run --python 3.11 --with pyyaml
+    python -B -m unittest discover -s tests -v
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T21:34:13+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+    development/adoption/ep04/run_native.py: e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05
+  output_tail: 'test_document_context_descends_to_original_source (test_research.ResearchPathTests.test_document_context_descends_to_original_source)
+    ... ok
+
+    test_missing_and_excluded_sources_are_explicit_not_summary_substitutes (test_research.ResearchPathTests.test_missing_and_excluded_sources_are_explicit_not_summary_substitutes)
+    ... ok
+
+    test_original_relationship_and_alias_survive_into_prepared_context (test_research.ResearchPathTests.test_original_relationship_and_alias_survive_into_prepared_context)
+    ... ok
+
+    test_artifact_file_is_distinct_from_writer_event_stdout (test_writer_transport.WriterTransportTests.test_artifact_file_is_distinct_from_writer_event_stdout)
+    ... ok
+
+    test_deadline_terminates_local_process_and_preserves_partial_output (test_writer_transport.WriterTransportTests.test_deadline_terminates_local_process_and_preserves_partial_output)
+    ... ok
+
+    test_stdio_writer_preserves_bytes_without_claiming_model_calls (test_writer_transport.WriterTransportTests.test_stdio_writer_preserves_bytes_without_claiming_model_calls)
+    ... ok
+
+    test_writer_failure_retains_partial_bytes_and_failure_status (test_writer_transport.WriterTransportTests.test_writer_failure_retains_partial_bytes_and_failure_status)
+    ... ok
+
+
+    ----------------------------------------------------------------------
+
+    Ran 24 tests in 37.422s
+
+
+    OK'
+- id: EV-ep04-urcp-baseline
+  title: python3 development/adoption/ep04/run_native.py urcp before-tests -- uv run --py
+  validates:
+  - W-adopt
+  cmd: python3 development/adoption/ep04/run_native.py urcp before-tests -- uv run --python 3.12 pytest -q
+  exit: 1
+  kind: compatibility
+  ran_at: '2026-12-05T21:36:16+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/urcp-source.json: b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11
+    development/adoption/ep04/run_native.py: e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05
+  output_tail: "3 failed, 194 passed in 90.95s (0:01:30)\nUsing CPython 3.12.13\nCreating virtual environment at: .venv\n\
+    \   Building urcp @ file:///private/tmp/sef-ep04/urcp\nDownloading pygments (1.2MiB)\nDownloading pydantic-core (1.8MiB)\n\
+    Downloading ruff (9.4MiB)\n Downloaded pydantic-core\n Downloaded pygments\n Downloaded ruff\n      Built urcp @ file:///private/tmp/sef-ep04/urcp\n\
+    Installed 19 packages in 21ms"
+- id: EV-ep04-source-preservation
+  title: python3 development/adoption/ep04/adoption.py source-check language --repo /User
+  validates:
+  - W-adopt
+  cmd: python3 development/adoption/ep04/adoption.py source-check language --repo /Users/king/Documents/ChatGPT/language
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T21:37:32+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/language-source.json: 55d83190333aaec4ffbc98222dc1bb29128cab147829c6dbe19ef1cfdd1c8251
+  output_tail: 'source-check verified: language'
+- id: EV-ep04-urcp-source-preservation
+  title: python3 development/adoption/ep04/adoption.py source-check urcp --repo /Users/ki
+  validates:
+  - W-adopt
+  cmd: python3 development/adoption/ep04/adoption.py source-check urcp --repo /Users/king/Documents/universal-repository-control-plane
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T21:37:33+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/urcp-source.json: b2c6a41c4f41849752ffc8179c9b15a02ce98d4bebcffec1a0d59caa93d8cc11
+  output_tail: 'source-check verified: urcp'
+- id: EV-ep04-checkpoint-graph
+  title: python3 tools/sef_graph.py check
+  validates:
+  - W-adopt
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T21:39:57+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5
+    development/adoption/ep04/README.md: 4875573746f999e3bac6b9a80d460bffcf8d5897d33e95015befca34c1f5752b
+    development/adoption/ep04/intent-gap.md: 8b3b1208cf0d2ecfe55c4c60372a4690adb9ae63028318d1060ce43645441bd9
+    development/execplans/EP-04-adopt-continuity.md: 7f85a300b1167447a95b621f6cd1503df18be115e699371642ea11ae74a6f21b
+    development/adoption/ep04/adoption.py: ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33
+    development/adoption/ep04/run_native.py: e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05
+  output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
+
+    OK: 0 errors, 0 warnings, 0 stale generated files, 26 stale evidence records.'
