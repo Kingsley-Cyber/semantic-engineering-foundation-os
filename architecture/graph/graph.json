@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1909,
-   "edges": 4797
+   "nodes": 1910,
+   "edges": 4820
   }
  },
  "nodes": [
@@ -1762,6 +1762,7 @@
    "ran_at": "2026-12-05T09:02:58+00:00",
    "fresh": false,
    "stale_subjects": [
+    ".github/workflows/check.yml",
     "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
@@ -1804,7 +1805,8 @@
    "fresh": false,
    "stale_subjects": [
     "development/execplans/EP-03-baseline-v1.md",
-    "development/SESSION_STATE.md"
+    "development/SESSION_STATE.md",
+    "development/OWNER_STEPS.md"
    ],
    "evidence_kind": "check"
   },
@@ -1908,8 +1910,10 @@
     ".github/workflows/check.yml": "ef243404b6207a365b41e37e3cfdd896b46d3d61d986e29756a4134086661cf1"
    },
    "ran_at": "2026-12-05T09:01:23+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -2230,8 +2234,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T08:58:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2295,8 +2301,10 @@
     "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1"
    },
    "ran_at": "2026-12-05T09:19:57+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "baseline/render.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2371,6 +2379,58 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14"
    },
    "ran_at": "2026-12-05T09:19:33+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "baseline/render.py"
+   ],
+   "evidence_kind": "compatibility"
+  },
+  {
+   "id": "EV-ep03-state-order",
+   "kind": "Evidence",
+   "title": "env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --w",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel_hooks tools.test_baseline",
+   "exit": 0,
+   "subjects": {
+    "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
+    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
+    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
+    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
+    "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
+    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/README.md.jinja": "e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5",
+    "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
+    "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md": "8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md": "73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c",
+    "baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}": "5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124",
+    "baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}": "4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a",
+    "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
+    "baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}": "52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba",
+    "baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}": "b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3",
+    "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
+    "baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md": "e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45",
+    "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md": "9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md": "e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a"
+   },
+   "ran_at": "2026-12-05T09:27:10+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -3370,7 +3430,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "ef243404b6207a365b41e37e3cfdd896b46d3d61d986e29756a4134086661cf1"
+   "sha256": "2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384"
   },
   {
    "id": "F:AGENTS.md",
@@ -3586,7 +3646,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "385783fb65de7cfc07a4e60e7650accc2e37fb41d12c4cee720ee2e3966186ec"
+   "sha256": "4410ba06b99693afac17cdd611b46e81626e9e835ea16aa0848ec8bb74c214bd"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -3676,7 +3736,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "baseline/render.py",
-   "sha256": "3686232ca2526dfe0830d05139bfa4c8be5bd992cd13e14b04ef1ecc8609edd8"
+   "sha256": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6"
   },
   {
    "id": "F:baseline/template/ARCHITECTURE.md",
@@ -3838,7 +3898,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "9ab49cfce25e18a6434db12d5647620ee2b7365c5dac0112f7fe9e7fde92c448"
+   "sha256": "ca6db42e8abb9eb39bbfb0fac2d02f5532ec143f8bbe6a217b1df92eefcb6209"
   },
   {
    "id": "F:development/PLANS.md",
@@ -3856,7 +3916,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "075aff429e87a093ef085a553c918eacb76157405d6927a069834aeb0ba6fdd5"
+   "sha256": "3b1f6a934d4d2e2a71453c6c51d1e07249d2ad7103f34d19ffa2f5fe2a9fe0e5"
   },
   {
    "id": "F:development/codex_build.py",
@@ -3901,7 +3961,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep03/intent-gap.md",
-   "sha256": "44df7f42d735b824bdfc0978a59048c0b111dcbe0fdb977b975482b0d10e6cba"
+   "sha256": "a134cc02d8cf07b9c6185617f1a6f94e375bd6e2ee4e4679382fc48084991556"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -3937,7 +3997,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-03-baseline-v1.md",
-   "sha256": "3ca0b331b53cca905186483541db1286eb42305798261d95eaeef4895708c5bc"
+   "sha256": "e16d586b1953bbc1d9f851dd4d92f77d5a0f9e8abe4cb540c6f16c615cd5802a"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -29868,6 +29928,167 @@
   },
   {
    "s": "EV-ep03-kernel-regression",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/copier.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/render.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/ARCHITECTURE.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/CLAUDE.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/GOALS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:kernel/hooks/continuity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
+   "t": "C-baseline",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-state-order",
    "t": "C-kernel",
    "type": "validates",
    "status": "recorded",

@@ -1,25 +1,19 @@
 # Session state
 
-EP-03 is blocked on `codex/EP-03`, created from 811d4a5, 2026-12-05.
-Draft PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
-Draft implementation commit: `ff8a80a`. The branch is pushed; no merge or complete P3 acceptance is claimed.
-Gitleaks passed for the working tree and all 30 commits before this delivery.
-Push CI run `47503754670` was in progress at the delivery checkpoint.
-Do not start EP-04 or another launcher. Resolve the test contract before resuming implementation.
-The user's current immutable-test rule requires stopping when original tests conflict with the requested behavior.
-Full default initialization maps traceability; an original capture test appends the same key and creates invalid TOML.
-No existing test changed. Reordering manifest tables to hide this conflict is explicitly rejected.
-The hook stale-nudge test also finds a real defect: new state is written before later generated files.
-Fix that ordering after the contract conflict is resolved; preserve existing owner state bytes.
+EP-03 is active again on `codex/EP-03`, 2026-12-05.
+The inherited plan explicitly permits independent work while OS-4 awaits the owner.
+The owner has been asked about the conditional capture-test setup change; no approval has arrived.
+No existing test changed. Do not reshape manifest tables or defaults to conceal its duplicate-key conflict.
 
-The draft baseline runs Copier 9.19.1 and passes five new public contract tests.
-A real scratch project passed `sef check` and `sef resume`; this does not establish complete P3 acceptance.
-The initial 48 original checks and 16 kernel checks passed before implementation.
-After implementation, the kernel suite fails the two cases above; see EV-ep03-kernel-regression.
-OpenSpec 2.3.0 initialization ran in scratch storage; its complete change workflow remains unproven.
-P3 real-host initialization and fresh explanations have not run.
-The current gap report is `development/evidence/ep03/intent-gap.md`.
-OS-1, OS-2 and OS-3 remain open. No live homes, protected launcher or existing tests changed.
+The new-state ordering defect is fixed in `baseline/render.py`.
+EV-ep03-state-order records nine passing hook and baseline tests, including owner-file preservation.
+All 48 original prototype checks, both OKF bundles and graph baseline passed before this repair.
+The unchanged kernel baseline reproduced its two known failures; the hook failure is now fixed.
+
+Next: finish OpenSpec and real-host validation, retain their actual evidence, then deliver the remaining authorized work.
+PR #4 remains a draft: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
+OS-4 still prevents complete compatibility acceptance and EP-04 activation.
+OS-1 through OS-3 remain open. No live homes, protected launcher or existing tests changed.
 
 ## Current delivery
 

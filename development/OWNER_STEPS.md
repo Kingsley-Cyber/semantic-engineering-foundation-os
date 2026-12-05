@@ -44,3 +44,4 @@ Preserve `.sef/local/events.jsonl`, the host transcript and the observed answers
 If scratch files are gone, create a new scratch Git repository and run `sef init` there.
 Create a separate scratch configuration directory and regenerate the settings file there before login.
 Do not mark OS-3 done until these observations are recorded.
+| OS-4 | P3 | Decide (D-024): may Codex change the setup of the EP-02 test `tools/test_kernel_capture.py::test_missing_sections_and_false_verified_rows_fail`? `sef init` now maps `traceability`, so the test's append duplicates the key. Proposed change: append the key only when `[roles]` has none; every assertion stays. | Answer in chat; the assistant records your words here and in `DECISIONS.md`. | `uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel_capture` passes with all assertions. | Revert the setup line. | open |

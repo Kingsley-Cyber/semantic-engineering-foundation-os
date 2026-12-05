@@ -2,7 +2,7 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: blocked
+state: active
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Resolve the original-test conflict with default baseline initialization; preserve tests and failing implementation evidence"
+next_action: "Fix init so the state file is written last (implementation bug); finish host validation; apply the capture-test setup change only if the owner approved OS-4"
 x-documents: [C-baseline, K-foundation, K-session-state]
 ---
 
@@ -31,12 +31,22 @@ The product's domain intelligence stays separate from its development harness.
 ## Progress
 
 - [x] 2026-12-05T09:11:18Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
-- [ ] Build baseline v1.0.0 and its Copier entry path; initialize a real scratch project and run `sef check`.
+- [x] 2026-12-05T09:28:17Z: Built the Copier baseline; public scratch initialization and `sef check` pass. Full compatibility awaits OS-4.
+- [x] 2026-12-05T09:28:17Z: Fixed new-state ordering; all nine original hook and baseline checks pass (EV-ep03-state-order).
 - [ ] Add necessary governance templates and universal Agent Skills; verify mappings, optional modules and preservation on repeat initialization.
 - [ ] Exercise both hosts with the requested initialization prompt and fresh-session explanation; preserve actual evidence and genuine access boundaries.
 - [ ] Refresh evidence, retain existing CI checks, deliver one PR, queue owner steps and activate EP-04.
 
 ## Surprises & Discoveries
+
+2026-12-05: Resumed the reactivated plan and preserved its inherited edits. OS-4 remains unapproved.
+All 48 original prototype checks, both OKF bundles and the graph baseline pass.
+The unchanged kernel baseline reproduced both recorded failures before the repair.
+New state now follows generated files, ignore rules, skill linking and manifest creation. Existing state remains untouched.
+EV-ep03-state-order records nine passing hook and baseline checks after that repair.
+The inherited CI kernel job lacked Copier and uv. CI now installs pinned Copier before its unchanged kernel command.
+A separate baseline command runs its five existing checks; no original evaluation command changed.
+A failed final state write removes the new manifest so initialization can retry.
 
 2026-12-05: Five new public baseline tests pass. The original kernel suite fails two tests after default initialization changed.
 `test_missing_sections_and_false_verified_rows_fail` appends a traceability key to the manifest's roles table.
@@ -59,6 +69,19 @@ Claude model acceptance required isolated login; OS-3 retains that boundary. Att
 OS-2 remains the owner's live installation action. It does not block scratch implementation under D-026.
 
 ## Decision Log
+
+- Decision: `test_trivial_explanation_and_stale_nudge` fails because of an implementation bug, not the test.
+  `baseline/render.py` copies the staged files in sorted order, so `development/SESSION_STATE.md` is written before
+  14 other generated files (`foundation.toml`, `.gitignore`, `governance/*`, `openspec/*`, ...). A fresh project then
+  reports "state is behind 18" instead of 3. Fix the code: write the state file last, so a fresh `sef init` is not
+  behind. Do not change the test.
+- Decision: `test_missing_sections_and_false_verified_rows_fail` (EP-02) appends `traceability = [...]` to
+  `foundation.toml`; `sef init` now maps `traceability` already, so the append duplicates a `[roles]` key. Changing
+  that test's setup needs the owner's word (D-024): it is queued as OS-4 in `development/OWNER_STEPS.md`. Do not
+  reshape the manifest, the role order or the defaults to make the old append work: that would pass the test by
+  accident. If OS-4 shows the owner's approval, change only the setup line (append the key only when `[roles]` has
+  no `traceability`) and keep every assertion. Otherwise finish everything else, then stop with only OS-4 open.
+  Date/Author: 2026-12-05, assistant under D-024 and D-026.
 
 D-019 chooses one repository, `foundation.toml`, Copier and OpenSpec changes with SEF impact analysis.
 D-011 requires Python 3.11+ through uv for new tools. Keep the prototype's Python 3.9 checks intact.

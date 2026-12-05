@@ -138,9 +138,10 @@ def render(request):
         recorded = yaml.safe_load(answers.read_text())
         recorded["overrides"] = overrides
         answers.write_text(yaml.safe_dump(recorded, sort_keys=False))
-        # Install the manifest last. A retry can recover a partially copied baseline.
+        # New state describes the complete baseline, so write it after all other content.
+        state = stage / roles["state"]
         for path in files:
-            if path == manifest:
+            if path in (manifest, state):
                 continue
             target = root / path.relative_to(stage)
             if not target.exists():
@@ -156,6 +157,16 @@ def render(request):
             link.symlink_to("../.agents/skills", target_is_directory=True)
         with (root / "foundation.toml").open("xb") as output:
             output.write(manifest.read_bytes())
+        target = root / roles["state"]
+        try:
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("xb") as output:
+                    output.write(state.read_bytes())
+        except OSError:
+            # Keep initialization retryable if the final state write fails.
+            (root / "foundation.toml").unlink()
+            raise
 
 
 if __name__ == "__main__":

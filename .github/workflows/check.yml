@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml
+      - run: pip install copier==9.19.1
+      - run: python -m unittest tools.test_baseline
       - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
 
   owner-acceptance:

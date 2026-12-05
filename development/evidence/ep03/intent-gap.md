@@ -3,8 +3,8 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-03-baseline-v1.md
-**Revision:** 0084002 plus draft baseline implementation
-**Audited at:** 2026-12-05T09:19:36Z
+**Revision:** 81b84b5 plus new-state ordering repair
+**Audited at:** 2026-12-05T09:28:17Z
 
 ## Intent Contract
 
@@ -21,7 +21,7 @@ Original tests remain immutable. The language repository remains read-only.
 The inherited handler wrote a minimal manifest and state file, preserving existing state and competing continuity systems.
 `resume` reads the mapped next action. `check` validates structural sections and role paths.
 The draft `init` now calls `baseline.render.generate`, which stages files through Copier 9.19.1.
-Five new public tests pass. Two original kernel tests fail; full acceptance remains blocked.
+Five new public tests pass. The freshness repair passes all nine hook and baseline tests; capture compatibility remains blocked.
 Copier and OpenSpec remain isolated dependencies; no global installation occurred.
 
 ## Gap Matrix
@@ -29,7 +29,7 @@ Copier and OpenSpec remain isolated dependencies; no global installation occurre
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
 | REQ-301 | Copier baseline and selected modules | Public initialization creates required files | entrypoint: `sef init`; wiring: `kernel.sef.init` calls `baseline.render.generate`; outcome: real scratch foundation and selected modules; verification:PASS `tools.test_baseline` | WORKING | Generation works within tested scope | D-019 | None for generated-file behavior | Public CLI contract tests |
-| REQ-302 | Preserve mappings and owner files | Repeat init preserves bytes; original recovery tests pass | Preservation checks pass; original capture test conflicts with the generated traceability mapping; stale-nudge test exposes initialization order defect | BLOCKED | Compatibility contract is unmet | REQ-301 | Resolve original-test contract, then fix new-state ordering | Original and new CLI tests |
+| REQ-302 | Preserve mappings and owner files | Repeat init preserves bytes; original recovery tests pass | EV-ep03-state-order passes all nine hook and baseline tests; the original capture test still conflicts with the traceability mapping | BLOCKED | Compatibility contract is unmet | REQ-301 | Resolve OS-4 without changing any assertion | Original and new CLI tests |
 | REQ-303 | Governance, universal skills and OpenSpec | Generated procedures use shared authority | Required template content and universal wrappers exist; OpenSpec init exercised, complete change flow untested | PARTIAL | Procedure behavior is not fully proven | REQ-301 | Exercise OpenSpec and real hosts after conflict resolution | Generated file inspection and OpenSpec CLI |
 | REQ-304 | Both-host initialization and fresh explanation | Real host output and generated files agree | EP-02 records Codex recovery and Claude authentication failure, not P3 initialization | UNKNOWN | Structural checks cannot prove understanding | REQ-303 | Run isolated host scenarios | Host transcripts and manual comparison |
 | REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | EP-03 branch created; delivery not attempted | MISSING | Work is not delivered | REQ-301 through REQ-304 | Record evidence, commit, push, observe CI, hand off | GitHub CI and active-plan inspection |
@@ -45,8 +45,8 @@ OpenSpec owns change records. The existing graph recorder owns evidence.
 
 ## Remediation Order
 
-1. Resolve the original capture test's minimal-initializer assumption against the new default baseline contract.
-2. Fix initialization freshness by writing newly generated state after other generated content. Preserve existing state bytes.
+1. Await the OS-4 decision for the original capture setup. No tests changed.
+2. New state now follows generated content; EV-ep03-state-order proves the repair and preservation.
 3. Complete OpenSpec and real-host exercises, preserving genuine access boundaries.
 4. Verify compatibility, deliver passing evidence, and activate EP-04 only after in-repo acceptance.
 
@@ -61,12 +61,14 @@ OpenSpec 2.3.0 `init --tools none --scope project --profile core --no-animation`
 Node v26.13.1 satisfies OpenSpec's published requirement, Node 22.20.0 or newer.
 Draft `tools.test_baseline`: exit 0; five public contract tests pass through real Copier.
 Draft original kernel suite: exit 1; duplicate TOML traceability key and stale initialization cause two failures.
-No original test, assertion or evaluation file was modified.
+EV-ep03-state-order: exit 0; nine original hook and baseline tests pass after the new-state ordering repair.
+No original test or assertion changed. CI now installs pinned Copier and adds the existing baseline tests.
+The inherited CI kernel job failed because Copier and uv were absent; original CI commands remain intact.
 
 ## Residual Unknowns
 
 P3 host behavior remains untested. Run the exact initialization prompt with isolated configuration.
 OpenSpec change creation, instructions and validation against the generated baseline remain untested.
-The default initializer contract needs reconciliation with the immutable original capture test before implementation resumes.
+OS-4 blocks full compatibility acceptance. The reactivated plan permits independent work.
 Claude authentication may remain unavailable; record the actual P3 result before classifying that boundary.
 Windows execution remains untested. This run does not claim Windows acceptance.
