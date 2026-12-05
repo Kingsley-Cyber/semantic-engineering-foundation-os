@@ -229,8 +229,8 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 `python3 tools/sef_graph.py ladder C-compiler`
 
 ```text
-C-compiler ladder level: compatible
-  authored=Y implemented=Y integrated=Y verified=Y compatible=Y accepted=n
+C-compiler ladder level: verified
+  authored=Y implemented=Y integrated=Y verified=Y compatible=n accepted=n
   EV-ep00-ci: exit=0 STALE  cmd: python3 -c 'import json, subprocess
 run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True))
 print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]}))
@@ -293,7 +293,7 @@ for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])
 print(f"PASS: all four implementation jobs on push and PR; {len(subjects)} subjects match {sha}")
 '
   EV-ep06-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep06-implementation-ci: exit=0 fresh  cmd: python3 -c 'import json,subprocess
+  EV-ep06-implementation-ci: exit=0 STALE  cmd: python3 -c 'import json,subprocess
 from pathlib import Path
 here=Path("development/evidence/ep06")
 expected={"check (3.9)","check (3.11)","kernel","graph"}
@@ -351,5 +351,5 @@ integrated operation not verified against its tool inventory: 2  e.g. OP-int-cop
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 56  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 57  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

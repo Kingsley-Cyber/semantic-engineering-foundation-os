@@ -1,5 +1,37 @@
 # Session state
 
+EP-06 remains blocked: the permitted fresh answer fails the frozen recovery contract.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 . Branch: `codex/EP-06`.
+EP-07 stays draft. Do not activate it or start another launcher during this run.
+
+## Current contract and proven work
+
+Close A9 only with correct fresh recovery. Preserve the already proven authored A10 reconciliation and unrelated work.
+The permitted answer is archived byte-for-byte in development/evidence/ep06/recovery-permitted/.
+recovery-review.md cites each criterion, actual answer passages, command events and frozen source paths.
+The prompt, criteria, cycle driver, recovery driver, original tests and source snapshots remain unchanged.
+The unchanged cycle audit passes: 52 source files and one alias match working and snapshot commit bytes.
+All local suites pass: 48 prototype, 22 kernel and seven graph/proposal checks. Both OKF bundles and secret scanning pass.
+Dependency tests use the authorized /tmp/sef-ep06/uv cache after the default cache was denied.
+
+EV-ep06-recovery-archive records archive integrity only; recovery-integrity.json records unchanged original tests and frozen inputs.
+The review checkpoint updates draft PR #7. Its CI results remain available in that PR; no A9 success is claimed.
+
+## Open contract gap and next action
+
+The answer omits the native-slice reconciliation checkpoint and falsely claims no commit anchors the evidence.
+It identifies the prior plan without its revision number and does not explain the manifest role mappings.
+Snapshot 062a3272ea7104f50fc8cf6f0e7d34a6197d812e exists under refs/sef/snapshots; unborn HEAD does not negate it.
+D-038 retains A9 as unproven. A successful provider exit is not semantic recovery.
+The unchanged recovery driver still fails here before app-server initialization: Operation not permitted, exit 1.
+recovery-review-resume/ preserves that failure, empty answer and absent usage. Local GPU startup also returned HTTP 500.
+Next action: execute OS-12's frozen recovery procedure from a permitted runtime and review all results against the unchanged criteria.
+One semantic evaluation has completed and failed. Preserve it through any remaining evaluation rounds; do not select only favorable results.
+OS-10 is complete for execution only. OS-11 and all earlier owner outcomes remain open.
+No live adoption, owner acceptance, host configuration or protected launcher changed.
+
+## Earlier session record
+
 EP-06 is blocked on fresh recovery. Its mechanics and evidence are delivered in draft PR #7.
 PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 .
 Branch: `codex/EP-06`. P7 is prepared as draft only; do not activate it or start another launcher.

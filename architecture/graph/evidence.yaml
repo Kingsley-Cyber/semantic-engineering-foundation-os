@@ -10095,3 +10095,33 @@ evidence:
     ci-pr.json overall: failure owner-acceptance: failure
 
     PASS: implementation jobs on push and PR; 435 implementation/proof subjects match d1ca3d58a17a81c6a627bff00011917789ddc504'
+- id: EV-ep06-recovery-archive
+  title: Recovery archive integrity; builder review leaves A9 unproven
+  validates:
+  - C-evidence
+  cmd: python3 development/evidence/ep06/audit_recovery.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T23:34:17+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep06/audit_recovery.py: 0c725469213d75946fa4db29c398d13e12823fcef19205a770ce116132d12adc
+    development/evidence/ep06/recovery-provenance.json: 88270273475e8d9a61af51ecfe6cee54bd9e79a0c42d491c0f0143523c61a5e5
+    development/evidence/ep06/recovery-review.md: 4d20b93b2c0dc3495e9220a245cdc27dfbd038347086fb0b36a9aaddf3dbe801
+    development/evidence/ep06/recovery-criteria.md: bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d
+    development/evidence/ep06/recovery/prompt.txt: 44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac
+    development/evidence/ep06/recovery-permitted/answer.md: f10623356836ab027ef74f0f53344b3b555f8c2768ecaf84a01d9fca70936144
+    development/evidence/ep06/recovery-permitted/events.jsonl: e378a329c7ca99eff2a8d6b4e85fe62e348d48700e62d6931d0f197bd2ebc625
+    development/evidence/ep06/recovery-permitted/prompt.txt: 44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac
+    development/evidence/ep06/recovery-permitted/receipt.json: 136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f
+    development/evidence/ep06/recovery-permitted/stderr.txt: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    development/evidence/ep06/recovery-review-resume/answer.md: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    development/evidence/ep06/recovery-review-resume/events.jsonl: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    development/evidence/ep06/recovery-review-resume/prompt.txt: 44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac
+    development/evidence/ep06/recovery-review-resume/receipt.json: 8165d94c74f30bb793b8cb635dce253e291fd9470c6ff5f184b9f8be24ed6d00
+    development/evidence/ep06/recovery-review-resume/stderr.txt: 2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473
+    development/evidence/ep06/cycle-integrated/final.json: 8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7
+    development/evidence/ep06/cycle-integrated/proof.json: 79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942
+  output_tail: "        }\n      ]\n    },\n    \"recovery-review-resume\": {\n      \"process_exit\": 1,\n      \"answer_present\"\
+    : false,\n      \"artifacts\": 5,\n      \"usage\": []\n    }\n  },\n  \"semantic_verdict\": \"Not determined by this\
+    \ audit; see recovery-review.md\"\n}"

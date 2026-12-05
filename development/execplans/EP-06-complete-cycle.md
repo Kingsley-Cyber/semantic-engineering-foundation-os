@@ -15,13 +15,13 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Run frozen recovery from a permitted runtime, review the actual answer, and close A9 only if it passes"
+next_action: "Use OS-12 for the remaining frozen recovery evaluation from a permitted runtime; retain failed review and keep EP-07 draft"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-This plan is blocked on fresh recovery after mechanical execution. Delivery continues with the missing observation explicit.
+The fresh answer fails the frozen recovery contract. A9 remains unproven; this runtime cannot start another fresh session.
 
 ## Purpose / Big Picture
 
@@ -32,14 +32,23 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-05T23:35:15.278110+00:00: EV-ep06-recovery-archive proves archive integrity only. Original tests and frozen inputs retain their bytes; all local gates pass.
+
 - [x] 2026-12-05T23:04:54Z: Read the contract, traced public commands and recorded the passing baseline in evidence/ep06/intent-gap.md.
 - [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
 - [x] 2026-12-05T23:13:36Z: Authored mechanical cycle passes; source snapshots, proposal impact, native checks and checkpoint preserved.
-- [ ] Fresh recovery remains blocked: two Codex startup failures and a local GPU alternative produced no answer.
+- [x] 2026-12-05T23:33:50.312262+00:00: Archived the permitted recovery and reviewed every frozen criterion in evidence/ep06/recovery-review.md.
+- [ ] A9 remains unproven: the answer omits revision/mapping detail and the reconciliation checkpoint, and misstates snapshot provenance.
+- [x] 2026-12-05T23:33:50.312262+00:00: The unchanged recovery driver still fails before app-server initialization here. OS-12 records permitted-runtime execution.
 - [x] 2026-12-05T23:24:09.224216+00:00: Delivered draft PR #7. d1ca3d5 passes all implementation jobs on push 47581945673 and PR 47581965596. Owner-acceptance remains failed.
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
+
+The permitted answer inferred missing provenance from an unborn HEAD. SEF had already stored a valid snapshot ref.
+The default uv cache is outside the sandbox. The same test commands pass with UV_CACHE_DIR=/tmp/sef-ep06/uv.
+No assertion, evaluator or frozen source was changed.
+
 
 EP-05 supplies optional graph queries and bounded context. Both A11 graph-enabled planners used plain exploration.
 D-034 retains optional status because graph-assisted benefit remains unproven. Do not infer value from mechanical tests.
@@ -53,6 +62,19 @@ The failed registration ran no child test; gate-invocation-error.log preserves t
 
 ## Decision Log
 
+D-038 records the failed semantic review and current runtime gap. Preserve the answer; do not substitute an exit-zero receipt.
+No implementation change is admitted: the existing snapshot works and the model did not inspect its ref.
+
+
+- Decision: the OS-10 runtime blocker is cleared. The supervising assistant ran the frozen procedure from a normal
+  shell outside the Codex sandbox on 2026-12-05: `python3 development/evidence/ep06/audit_cycle.py` (exit 0, frozen
+  bytes verified), then `python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx
+  /tmp/sef-ep06-recovery-permitted` (exit 0, 47 s, `answer.md` 3,948 bytes). The prompt, criteria and scripts were not
+  changed, and the fresh session was not briefed. Next: copy that directory into `development/evidence/ep06/`, judge
+  the answer against every item in `recovery-criteria.md` with source citations, and record A9 as builder review.
+  A process exit is not recovery: if the answer fails a criterion, record that honestly. OS-11 stays the owner's.
+  Date/Author: 2026-12-05, assistant.
+
 D-019 selects OpenSpec changes plus SEF impact analysis. Preserve that boundary rather than creating another task authority.
 D-026 queues owner review without converting missing execution into a successful observation.
 Record implementation judgments as assistant decisions. Never create an accepted row.
@@ -62,12 +84,16 @@ D-037 preserves the runtime blocker. Missing recovery is not an owner-review sub
 
 ## Outcomes & Retrospective
 
-The authored cycle proves mechanical A10 reconciliation and preservation. A9 lacks an actual fresh answer.
-All native and public checks pass; 52 files and one alias match working and checkpoint bytes.
-Codex failed before app-server startup twice. The local GPU alternative failed before generation.
-Draft PR #7 delivers the verified mechanics and preserved failures. P7 remains draft until A9 has actual recovery evidence.
-EV-ep06-implementation-ci matches 435 implementation/proof subjects to tested commit d1ca3d5.
-The separate owner-acceptance job fails on inherited accepted decisions; OS-1 retains review and merging.
+The authored cycle proves mechanical A10 reconciliation and preservation. A9 now has an actual answer, but it fails review.
+The answer recovers behavior and authority limits. It omits the reconciliation checkpoint and falsely denies a commit anchor.
+Its prior-plan and role-mapping account is incomplete. The frozen criteria remain unchanged.
+The real snapshot commit still matches all 52 source files and one alias. No implementation or original test changed.
+The supplied recovery process succeeded; the local resumption still fails before app-server startup with Operation not permitted.
+Draft PR #7 retains the raw answer, failed review and startup receipts. P7 stays draft.
+OS-10 records the completed permitted execution. OS-12 records the remaining runtime requirement; OS-11 retains owner review.
+All local suites pass: 48 prototype, 22 kernel and seven graph/proposal checks. Both OKF bundles and secret scans pass.
+EV-ep06-implementation-ci retains the earlier implementation comparison to tested commit d1ca3d5.
+The separate owner-acceptance job still concerns inherited accepted decisions; OS-1 retains review and merging.
 
 ## Context and Orientation
 

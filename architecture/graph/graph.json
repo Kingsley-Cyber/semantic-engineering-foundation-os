@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "3cfc9b292877de2905711e4ef331b27de8cadbae79ce360b1547258dbc6edc38",
+   "development/DECISIONS.md": "6edbfd19321d7223106e15776b2ecb3998f7298b119a89a63da25b69878a6d14",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2112,
-   "edges": 10147
+   "nodes": 2122,
+   "edges": 10159
   }
  },
  "nodes": [
@@ -9417,8 +9417,10 @@
     "development/evidence/ep06/ci-subjects.json": "09ba1586cbebb67f0535e169b24b8bf63a5457ab8b46d5b3b0df76136d123a32"
    },
    "ran_at": "2026-12-05T23:23:27+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -9491,6 +9493,38 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep06-recovery-archive",
+   "kind": "Evidence",
+   "title": "Recovery archive integrity; builder review leaves A9 unproven",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep06/audit_recovery.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep06/audit_recovery.py": "0c725469213d75946fa4db29c398d13e12823fcef19205a770ce116132d12adc",
+    "development/evidence/ep06/recovery-provenance.json": "88270273475e8d9a61af51ecfe6cee54bd9e79a0c42d491c0f0143523c61a5e5",
+    "development/evidence/ep06/recovery-review.md": "4d20b93b2c0dc3495e9220a245cdc27dfbd038347086fb0b36a9aaddf3dbe801",
+    "development/evidence/ep06/recovery-criteria.md": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d",
+    "development/evidence/ep06/recovery/prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+    "development/evidence/ep06/recovery-permitted/answer.md": "f10623356836ab027ef74f0f53344b3b555f8c2768ecaf84a01d9fca70936144",
+    "development/evidence/ep06/recovery-permitted/events.jsonl": "e378a329c7ca99eff2a8d6b4e85fe62e348d48700e62d6931d0f197bd2ebc625",
+    "development/evidence/ep06/recovery-permitted/prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+    "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f",
+    "development/evidence/ep06/recovery-permitted/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-review-resume/answer.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-review-resume/events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-review-resume/prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+    "development/evidence/ep06/recovery-review-resume/receipt.json": "8165d94c74f30bb793b8cb635dce253e291fd9470c6ff5f184b9f8be24ed6d00",
+    "development/evidence/ep06/recovery-review-resume/stderr.txt": "2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473",
+    "development/evidence/ep06/cycle-integrated/final.json": "8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7",
+    "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
+   },
+   "ran_at": "2026-12-05T23:34:17+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
   },
   {
    "id": "EV-ep06-recovery-retry",
@@ -10726,7 +10760,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "601675ca2f4530ef2d2e866220b5af6ae837022ecfc488aa29e96d95bede6136"
+   "sha256": "8122ef0d8645f6ba492450f6ef7355f0dec995173c2f73ed61405454ac80bf2a"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -10960,7 +10994,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "3cfc9b292877de2905711e4ef331b27de8cadbae79ce360b1547258dbc6edc38"
+   "sha256": "6edbfd19321d7223106e15776b2ecb3998f7298b119a89a63da25b69878a6d14"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -10978,7 +11012,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "b058456db125f7750ee803c2a3dd5749bfe493b3e240838495bfd8c831ad388b"
+   "sha256": "c2e91401e8314cdfc8bdb7aaeae595fd2bd287fcc37baca33ba7f69cb8915d72"
   },
   {
    "id": "F:development/PLANS.md",
@@ -10996,7 +11030,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "a496e221d716cc13ba51f10a34f82bc9670303a1ce1166b9567e8bb7ba1b98bc"
+   "sha256": "dfb9071bb55966d966e91b5294684fc71fc02d5714e3a330ee6a2a38c390e658"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -11593,6 +11627,15 @@
    "sha256": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c"
   },
   {
+   "id": "F:development/evidence/ep06/audit_recovery.py",
+   "kind": "Code",
+   "title": "development/evidence/ep06/audit_recovery.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_recovery.py",
+   "sha256": "0c725469213d75946fa4db29c398d13e12823fcef19205a770ce116132d12adc"
+  },
+  {
    "id": "F:development/evidence/ep06/ci-pr.json",
    "kind": "Data",
    "title": "development/evidence/ep06/ci-pr.json",
@@ -11698,7 +11741,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "f5df55fc612438fc9e98d974cad73d91d3c0d16d31c968e551ec78f5b601e77c"
+   "sha256": "e3ad3c8146391f9de5d226d05a09a5c65734c6492676dda2d7992a5c6300b5b7"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -11728,6 +11771,15 @@
    "sha256": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d"
   },
   {
+   "id": "F:development/evidence/ep06/recovery-integrity.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-integrity.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-integrity.json",
+   "sha256": "68b811f8007eed89039a2b2525e617ee8e008f35c39e814e4435eabdd567f201"
+  },
+  {
    "id": "F:development/evidence/ep06/recovery-local/receipt.json",
    "kind": "Data",
    "title": "development/evidence/ep06/recovery-local/receipt.json",
@@ -11735,6 +11787,33 @@
    "origin": "extracted",
    "path": "development/evidence/ep06/recovery-local/receipt.json",
    "sha256": "23eb07c566b53487499e3d39091a8877f73cd6adb00d812e68b27b4a97087678"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-permitted/answer.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery-permitted/answer.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-permitted/answer.md",
+   "sha256": "f10623356836ab027ef74f0f53344b3b555f8c2768ecaf84a01d9fca70936144"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-permitted/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-permitted/receipt.json",
+   "sha256": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-provenance.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-provenance.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-provenance.json",
+   "sha256": "88270273475e8d9a61af51ecfe6cee54bd9e79a0c42d491c0f0143523c61a5e5"
   },
   {
    "id": "F:development/evidence/ep06/recovery-retry/answer.md",
@@ -11753,6 +11832,33 @@
    "origin": "extracted",
    "path": "development/evidence/ep06/recovery-retry/receipt.json",
    "sha256": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-review-resume/answer.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery-review-resume/answer.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-review-resume/answer.md",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-review-resume/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/recovery-review-resume/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-review-resume/receipt.json",
+   "sha256": "8165d94c74f30bb793b8cb635dce253e291fd9470c6ff5f184b9f8be24ed6d00"
+  },
+  {
+   "id": "F:development/evidence/ep06/recovery-review.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep06/recovery-review.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/recovery-review.md",
+   "sha256": "4d20b93b2c0dc3495e9220a245cdc27dfbd038347086fb0b36a9aaddf3dbe801"
   },
   {
    "id": "F:development/evidence/ep06/recovery/answer.md",
@@ -11842,7 +11948,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "e6695da16ac140bbb18de6cfcb885933e728ac03f05b64fffbb02cfc29686001"
+   "sha256": "f9b57ea60d7c6b2962710fe19dc9c85909b7283763e2d0f9b4be7bebec22bba6"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -18437,6 +18543,15 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/audit_cycle.py",
+   "line": 10
+  },
+  {
+   "id": "PY:development/evidence/ep06/audit_recovery.py::audit",
+   "kind": "Function",
+   "title": "audit (development/evidence/ep06/audit_recovery.py:10)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/audit_recovery.py",
    "line": 10
   },
   {
@@ -74722,6 +74837,83 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/audit_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/cycle-integrated/final.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/cycle-integrated/proof.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-criteria.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-permitted/answer.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-provenance.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-review-resume/answer.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-review-resume/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "F:development/evidence/ep06/recovery-review.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-recovery-archive",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep06-recovery-retry",
    "t": "F:development/evidence/ep06/cycle-integrated/final.json",
    "type": "observes",
@@ -86134,6 +86326,13 @@
   {
    "s": "PY:development/evidence/ep06/audit_cycle.py::audit",
    "t": "F:development/evidence/ep06/audit_cycle.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep06/audit_recovery.py::audit",
+   "t": "F:development/evidence/ep06/audit_recovery.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

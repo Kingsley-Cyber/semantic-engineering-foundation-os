@@ -122,13 +122,15 @@ Undo after evidence is saved: exit hosts and remove `/tmp/sef-ep03-live`; leave 
 
 ## P6 fresh recovery and review
 
-OS-10 is a runtime access gap, not acceptance of missing evidence.
+OS-10 execution succeeded. The archived answer fails builder review; A9 remains unproven.
+OS-12 records the current runtime prerequisite. Missing recovery is not owner acceptance.
 EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
 
 | # | Phase | Step | Commands | Verify | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | open |
+| OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | done by the supervising assistant from a normal shell, not by the owner: audit exit 0; recovery exit 0, answer in `/tmp/sef-ep06-recovery-permitted`; review is EP-06's |
 | OS-11 | P6 | Review the authored A9/A10 evidence after recovery succeeds. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Confirm the requirement-to-recovery chain and unchanged unrelated work. Record owner judgment separately from builder proof. | No mutation required; reject or request a scoped correction. | open |
+| OS-12 | P6 | Execute the remaining frozen recovery evaluation from a permitted runtime. The supplied answer fails review; local startup still returns Operation not permitted. | Run the remaining-evaluation commands below from a normal terminal. | Retain every result and review every unchanged criterion. No criterion, answer briefing or favorable-result selection is allowed. | Preserve the output before removing that new output directory; leave frozen project sources unchanged. | open; execution prerequisite, not owner judgment |
 
 From this checkout in a normal terminal:
 
@@ -145,3 +147,16 @@ If the scratch project is missing, restore the exact files and directory link fr
 Its file hashes are frozen in that artifact. Recreate the Git checkpoint and verify those hashes before running recovery.
 The two failed Codex attempts and failed local alternative remain under development/evidence/ep06/recovery*.
 Only after actual recovery passes may EP-06 become done and EP-07 become active.
+
+For OS-12, from this checkout in a permitted terminal:
+
+```sh
+python3 development/evidence/ep06/audit_cycle.py
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx /tmp/sef-ep06-recovery-permitted-round2
+```
+
+The supplied answer and builder review are in `recovery-permitted/` and `recovery-review.md` under `development/evidence/ep06/`.
+One semantic evaluation has completed and failed. The repository's maximum three evaluation rounds applies.
+Keep the prompt, criteria and source snapshots unchanged. Do not give the review or expected corrections to the fresh session.
+Archive the new output and judge every criterion, retaining the first failure alongside any later result.
+If sources change, record the change and affected evidence before evaluating; never reuse frozen hashes for changed inputs.

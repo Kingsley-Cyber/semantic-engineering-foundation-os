@@ -1,0 +1,22 @@
+{
+  "recovery-permitted": {
+    "source": "/tmp/sef-ep06-recovery-permitted",
+    "sha256": {
+      "answer.md": "f10623356836ab027ef74f0f53344b3b555f8c2768ecaf84a01d9fca70936144",
+      "events.jsonl": "e378a329c7ca99eff2a8d6b4e85fe62e348d48700e62d6931d0f197bd2ebc625",
+      "prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+      "receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "recovery-review-resume": {
+    "source": "/tmp/sef-ep06-recovery-review-resume",
+    "sha256": {
+      "answer.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+      "receipt.json": "8165d94c74f30bb793b8cb635dce253e291fd9470c6ff5f184b9f8be24ed6d00",
+      "stderr.txt": "2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473"
+    }
+  }
+}
