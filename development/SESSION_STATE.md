@@ -15,7 +15,8 @@ OS-7 and OS-8 retain exact owner commands, undo, the evaluation extension and ac
 
 ## Next action
 
-Finish final language comparison, implementation gates, commit and PR #5 delivery CI.
+Both final native comparisons and all SEF implementation gates pass.
+Next: commit gate evidence, push codex/EP-04 and inspect PR #5 delivery CI.
 Then mark EP-04 done under D-026 and activate the drafted EP-05 without executing it in this run.
 Do not start another launcher or change the protected launcher, Git configuration or hooks.
 

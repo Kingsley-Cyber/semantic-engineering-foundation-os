@@ -50,14 +50,19 @@ verified: false
 | EV-ep03-openspec-cycle | python3 -c 'import os; os.chdir('"'"'/private/tmp/sef-ep03-openspec-cycle'"'"'); os.environ["OPENSPEC_TELEMETRY"]="0"; os.environ["XDG_CONFIG_HOME"]="/tmp/sef-ep03-openspec-home/.config"; os.execvp("npm",['"'"'npm'"'"', '"'"'--cache'"'"', '"'"'/tmp/sef-ep03-npm'"'"', '"'"'exec'"'"', '"'"'--yes'"'"', '"'"'--package'"'"', '"'"'@fission-ai/openspec@2.3.0'"'"', '"'"'--'"'"', '"'"'openspec'"'"', '"'"'validate'"'"', '"'"'--specs'"'"', '"'"'--strict'"'"'])' | 0 | fresh | C-baseline | 2026-12-05T09:32:33+00:00 |
 | EV-ep03-prototype-final | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay | 0 | STALE: development/DECISIONS.md, development/IDEAS.md | C-baseline, C-kernel | 2026-12-05T21:21:06+00:00 |
 | EV-ep03-state-order | env UV_CACHE_DIR=/tmp/sef-ep03-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel_hooks tools.test_baseline | 0 | fresh | C-baseline, C-kernel | 2026-12-05T09:27:10+00:00 |
+| EV-ep04-architecture-final | python3 scripts/validate_okf.py architecture | 0 | fresh | C-docs | 2026-12-05T22:03:11+00:00 |
 | EV-ep04-beads-boundary | bd --sandbox -C /tmp/sef-ep04-beads config show --json | 0 | fresh | CQ-taskdb-no-autopush, CQ-taskdb-boundary | 2026-12-05T21:59:06+00:00 |
 | EV-ep04-beads-closed | bd --sandbox -C /tmp/sef-ep04-beads show seftrial-hfo --json | 0 | fresh | CQ-taskdb-boundary | 2026-12-05T21:59:07+00:00 |
 | EV-ep04-checkpoint-graph | python3 tools/sef_graph.py check | 0 | STALE: development/adoption/ep04/README.md, development/adoption/ep04/intent-gap.md, development/execplans/EP-04-adopt-continuity.md | W-adopt | 2026-12-05T21:39:57+00:00 |
+| EV-ep04-kernel-final | env UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay | 0 | fresh | C-kernel | 2026-12-05T22:03:08+00:00 |
 | EV-ep04-language-adoption | python3 development/adoption/ep04/prove_adoption.py language | 1 | STALE: development/adoption/ep04/prove_adoption.py | W-adopt, C-kernel | 2026-12-05T21:51:10+00:00 |
 | EV-ep04-language-adoption-env | env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language | 0 | STALE: development/adoption/ep04/prove_adoption.py | W-adopt, C-kernel | 2026-12-05T21:53:22+00:00 |
 | EV-ep04-language-adoption-final | env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py language | 0 | fresh | W-adopt, C-kernel | 2026-12-05T22:00:40+00:00 |
 | EV-ep04-language-baseline | python3 development/adoption/ep04/run_native.py language before-tests -- uv run --python 3.11 --with pyyaml python -B -m unittest discover -s tests -v | 2 | fresh | W-adopt | 2026-12-05T21:33:27+00:00 |
 | EV-ep04-language-baseline-retry | python3 development/adoption/ep04/run_native.py language before-tests-cached -- uv run --python 3.11 --with pyyaml python -B -m unittest discover -s tests -v | 0 | fresh | W-adopt | 2026-12-05T21:34:13+00:00 |
+| EV-ep04-prompts-final | python3 scripts/validate_okf.py prompts | 0 | fresh | C-docs | 2026-12-05T22:03:09+00:00 |
+| EV-ep04-prototype-final | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay | 0 | fresh | C-compiler, C-evidence, C-adapters | 2026-12-05T22:02:26+00:00 |
+| EV-ep04-secrets-final | gitleaks git --no-banner --redact . | 0 | fresh | W-adopt | 2026-12-05T22:03:14+00:00 |
 | EV-ep04-source-preservation | python3 development/adoption/ep04/adoption.py source-check language --repo /Users/king/Documents/ChatGPT/language | 0 | fresh | W-adopt | 2026-12-05T21:37:32+00:00 |
 | EV-ep04-urcp-adoption | env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp | 1 | STALE: development/adoption/ep04/prove_adoption.py, development/adoption/ep04/urcp-patch.json, development/adoption/ep04/urcp.patch | W-adopt, C-kernel | 2026-12-05T21:53:58+00:00 |
 | EV-ep04-urcp-adoption-python312 | env TMPDIR=/tmp python3 development/adoption/ep04/prove_adoption.py urcp | 0 | fresh | W-adopt, C-kernel | 2026-12-05T21:58:21+00:00 |
@@ -78,10 +83,10 @@ verified: false
 
 | Component | Title | Level | authored | implemented | integrated | verified | compatible | accepted |
 |---|---|---|---|---|---|---|---|---|
-| C-adapters | Extraction adapters | implemented | yes | yes | no | no | no | no |
+| C-adapters | Extraction adapters | implemented | yes | yes | no | yes | no | no |
 | C-baseline | Baseline and distribution | implemented | yes | yes | no | yes | yes | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | integrated | yes | yes | yes | no | no | no |
+| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |

@@ -78,7 +78,8 @@ Actual config output confirms auto-push false before task creation and after clo
 This proves task persistence and the documented boundary, not parallel-agent benefit or product acceptance.
 
 SEF pre-implementation gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
-Final delivery results will be recorded before this ExecPlan is closed.
+Final local gates also pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
+Delivery CI remains pending.
 
 ## Residual Unknowns
 

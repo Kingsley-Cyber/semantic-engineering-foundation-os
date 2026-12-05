@@ -40,7 +40,8 @@ Only the owner applies those patches to live repositories and judges live recove
 - [x] 2026-12-05T21:59:33Z: Beads open/claim/close trial passes; auto-push remains false and no remote is configured.
 - [x] 2026-12-05T21:59:33Z: Recorded the explicit evaluation-extension boundary and exact OS-7/OS-8 procedures; live recovery remains unproven.
 - [x] 2026-12-05T22:01:13Z: Recorded both adoption proofs and Beads receipts; OS-7/OS-8 contain exact live commands and undo.
-- [ ] Complete final gates, push the verified package and inspect delivered-revision CI.
+- [x] 2026-12-05T22:03:39Z: Final gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
+- [ ] Push the verified package and inspect delivered-revision CI.
 - [ ] Mark EP-04 done under D-026; write EP-05 for P5 and mark only EP-05 active.
 
 ## Surprises & Discoveries
@@ -129,7 +130,7 @@ Beads completed an authored task lifecycle with auto-push disabled and no remote
 OS-7 preserves live apply; OS-8 preserves the explicit language evaluation extension and actual recovery judgment.
 No fourth language evaluation was performed. A useful fresh-session recovery outcome remains unproven.
 The live source hashes still match. All original tests and assertions remain unchanged.
-Delivery CI and the EP-05 activation remain pending.
+All local implementation gates pass. Delivery CI and the EP-05 activation remain pending.
 
 ## Context and Orientation
 
