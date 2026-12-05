@@ -2,9 +2,9 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: blocked
+state: active
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
-authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
+authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026, D-027]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Await explicit OS-4 test-setup authorization; preserve OS-5 host acceptance and the recorded failing compatibility gate"
+next_action: "Finish validation and delivery CI, then mark EP-03 done and activate EP-04 under D-026"
 x-documents: [C-baseline, K-foundation, K-session-state]
 ---
 
@@ -30,6 +30,7 @@ The product's domain intelligence stays separate from its development harness.
 
 ## Progress
 
+- [x] 2026-12-05T21:21:55Z: D-027 repair passes all 22 compatibility and 48 prototype checks; OKF and report validation pass.
 - [x] 2026-12-05T09:11:18Z: Created codex/EP-03 from 811d4a5; inspected contracts and exercised Copier/OpenSpec interfaces.
 - [x] 2026-12-05T09:28:17Z: Built the Copier baseline; public scratch initialization and `sef check` pass. Full compatibility awaits OS-4.
 - [x] 2026-12-05T09:28:17Z: Fixed new-state ordering; all nine original hook and baseline checks pass (EV-ep03-state-order).
@@ -37,12 +38,21 @@ The product's domain intelligence stays separate from its development harness.
 - [x] 2026-12-05T09:34:03Z: OpenSpec created, validated and archived an authored scratch change; the implemented command matched its manifest.
 - [x] 2026-12-05T09:34:03Z: Attempted both real hosts; archived actual authentication and sandbox failures under OS-5.
 - [ ] Complete both-host initialization and fresh explanation under OS-5; those results remain unproven.
-- [ ] Resolve OS-4 explicitly; the original capture test remains unchanged and failing.
+- [x] 2026-12-05T21:20:55Z: Applied D-027 to the single setup line; all 22 kernel, baseline and replay checks pass.
 - [x] 2026-12-05T09:37:43Z: Pushed b7d5491 to draft PR #4; preserved failed compatibility and host evidence; queued OS-5.
 - [x] 2026-12-05T09:37:43Z: Observed PR CI 47505057629; prototype and baseline checks pass; kernel and inherited owner-acceptance fail.
 - [ ] Establish complete compatibility after OS-4, then activate EP-04; owner-host acceptance stays explicit under D-026.
 
 ## Surprises & Discoveries
+
+2026-12-05: D-027 resolves the earlier OS-4 authorization conflict.
+Before: the setup unconditionally appended `traceability = ["development/TRACEABILITY.md"]` to the manifest.
+After: the same append runs only when parsed `[roles]` lacks `traceability`.
+The single line uses Python 3.11's `tomllib` through `__import__` to preserve every other test line.
+Reason: the default baseline already supplies that role; duplicate TOML prevented the original assertions from executing.
+A byte comparison confirms exactly one setup line changed and every assertion remains identical.
+The resume baseline reproduced that sole kernel failure; all 48 prototype checks and both OKF bundles passed.
+Graph check and gitleaks passed. Local GPU reading failed twice with HTTP 500; direct inspection supplied the required context.
 
 2026-12-05: Resumed the reactivated plan and preserved its inherited edits. OS-4 remains unapproved.
 All 48 original prototype checks, both OKF bundles and the graph baseline pass.
@@ -76,6 +86,12 @@ OS-2 remains the owner's live installation action. It does not block scratch imp
 
 ## Decision Log
 
+- Decision: the owner approved OS-4 (D-027, "Yes, approve"). Change only the setup line of
+  `test_missing_sections_and_false_verified_rows_fail`: append `traceability = [...]` only when `[roles]` has no
+  `traceability` key. Keep every assertion and every other line. Record before, after and reason under Surprises &
+  Discoveries. Then run all gates, mark EP-03 `done`, and hand off to EP-04 (P4) under D-026.
+  Date/Author: 2026-12-05, assistant recording the owner's D-027.
+
 - Decision: `test_trivial_explanation_and_stale_nudge` fails because of an implementation bug, not the test.
   `baseline/render.py` copies the staged files in sorted order, so `development/SESSION_STATE.md` is written before
   14 other generated files (`foundation.toml`, `.gitignore`, `governance/*`, `openspec/*`, ...). A fresh project then
@@ -98,23 +114,17 @@ No unrequested limit, tool version or acceptance threshold is presumed here. Rec
 
 ## Outcomes & Retrospective
 
-EP-03 remains blocked on OS-4; no test or assertion changed.
-The freshness defect is fixed. Nine hook and baseline checks pass, including owner-file preservation.
-The full current suite runs 22 tests: 21 pass; the original duplicate-key capture setup fails.
-EV-ep03-current-compatibility retains exit 1. No manifest reshaping conceals the conflict.
+D-027 resolves OS-4. Only the approved setup line changed; every assertion and every other test line stays identical.
+EV-ep03-approved-compatibility records all 22 kernel, baseline and replay checks passing.
+The prior failed compatibility record remains available as historical evidence.
+The remaining in-repo work is final validation, delivery CI and the EP-04 handoff.
 
 OpenSpec 2.3.0 completed an authored scratch change, implementation check, archive and strict specification validation.
-The actual command output matched foundation.toml. This proves CLI integration, not independent product or host acceptance.
-Claude initialization returned `Not logged in`. Codex authenticated on retry but its tools failed with sandbox exit 71.
-The Codex process returned zero while reporting the blockage; neither host created a foundation manifest.
-Fresh explanations remain unproven. OS-5 records exact owner steps without treating host failure as acceptance.
+This proves CLI integration. Both-host initialization and fresh explanation remain unproven under OS-5.
+Claude needs login. Authenticated Codex tools failed with sandbox exit 71; neither host created a manifest.
+D-026 preserves those owner outcomes without blocking the next in-repo phase.
 
-Commit `9a906c3` contains the repair and CI dependency setup. Existing CI commands remain intact.
-PR #4 remains a draft, delivered as b7d5491. CI run 47505057629 tested that revision.
-Both prototype jobs and the baseline step pass. The kernel step fails only the duplicate-key capture setup.
-The inherited owner-acceptance job also fails; EV-ep03-ci preserves both failures.
-EP-04 remains inactive because OS-4 blocks compatibility. The final checkpoint changes only evidence and continuity.
-No live homes, protected launcher, Git hooks, Git configuration or existing tests changed.
+No live homes, protected launcher, Git hooks or Git configuration changed.
 
 ## Context and Orientation
 

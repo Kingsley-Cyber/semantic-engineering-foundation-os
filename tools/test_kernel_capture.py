@@ -91,7 +91,7 @@ class CaptureTests(unittest.TestCase):
     def test_missing_sections_and_false_verified_rows_fail(self):
         self.cli("check")
         manifest = self.root / "foundation.toml"
-        manifest.write_text(manifest.read_text() + 'traceability = ["development/TRACEABILITY.md"]\n')
+        if "traceability" not in __import__("tomllib").loads(manifest.read_text())["roles"]: manifest.write_text(manifest.read_text() + 'traceability = ["development/TRACEABILITY.md"]\n')
         trace = self.root / "development/TRACEABILITY.md"
         trace.write_text("| REQ | Implemented by (paths) | Contracts | Evidence | Status |\n|---|---|---|---|---|\n| R1 | `missing.py` | | | VERIFIED |\n")
         output = self.cli("check", ok=False)

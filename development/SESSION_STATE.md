@@ -1,32 +1,19 @@
 # Session state
 
-EP-03 is blocked on OS-4, on `codex/EP-03`, 2026-12-05.
-The reactivated plan's independent work is complete; original tests remain unchanged.
-The conditional capture-test setup change was requested through chat, but no approval arrived.
-Do not alter tests, reorder manifest tables, remove traceability defaults, or activate EP-04 without resolving this conflict.
+EP-03 is active on `codex/EP-03`, 2026-12-05.
+D-027 supersedes the former OS-4 blocker and explicitly approves the single setup-line change.
+The edit is applied. Byte comparison proves every assertion and every other line remains unchanged.
+EV-ep03-approved-compatibility passes all 22 kernel, baseline and replay checks.
 
-Commit `9a906c3` fixes new-state ordering and installs pinned Copier in CI.
-EV-ep03-state-order records nine passing hook and baseline tests, including owner-file preservation.
-EV-ep03-current-compatibility records 22 tests: 21 pass; the duplicate-key capture setup fails.
-All 48 original prototype checks, both OKF bundles and graph baseline passed at resume.
+Resume baseline: 48 prototype checks, both OKF bundles, graph check and gitleaks pass.
+The kernel suite reproduced only the approved duplicate-key setup conflict before the edit.
+Final local validation: all 48 prototype checks and both OKF bundles pass; the intent-gap report validates.
+Next: commit and push the approved repair, observe delivery CI, and activate EP-04.
+D-026 queues OS-5 host acceptance; existing authentication and nested-sandbox failures remain recorded.
+No live homes, protected launcher, Git configuration or Git hooks changed.
+Preserve inherited D-027 and owner-step edits. Never write an accepted decision row.
 
-OpenSpec completed a real authored scratch workflow: creation, strict validation, implementation verification and archive.
-EV-ep03-openspec-cycle passes strict validation of its archived specification.
-This is CLI integration evidence; it does not prove product usefulness or real-host initialization.
-
-Both real host attempts are archived in development/evidence/ep03/.
-Claude needs login. Codex authenticated on retry, then sandbox tools failed with exit 71.
-Neither host initialized a manifest; fresh explanations remain unproven. OS-5 records the owner steps under D-026.
-EV-ep03-host-outcomes preserves exit 1 for the missing initialization outcomes.
-
-PR #4 remains a draft: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
-Delivery commit `b7d5491` is pushed. PR CI run `47505057629` completed.
-Both Python 3.9 and 3.11 prototype jobs pass. The added baseline step passes.
-The kernel step fails only the original duplicate-key capture setup. The inherited owner-acceptance job also fails.
-EV-ep03-ci retains the failure. This final checkpoint changes evidence and continuity only.
-Next: await OS-4 authorization. Do not repeat unchanged failed checks.
-No live homes, protected launcher, Git configuration, Git hooks or existing tests changed.
-OS-1, OS-2, OS-3 and OS-5 remain open owner actions; OS-4 is the in-repo compatibility blocker.
+## Earlier delivery checkpoints
 
 ## Current delivery
 
