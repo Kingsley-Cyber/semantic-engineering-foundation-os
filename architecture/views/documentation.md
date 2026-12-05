@@ -29,5 +29,6 @@ verified: false
 | architecture/11-roadmap.md | P0, P0b, P1, P2, P3, P4, P5, P6, P7, P8, P9, OD-31, CQ-execplan-per-phase, CQ-owner-gates-in-runs |
 | architecture/12-scenarios.md | W-bootstrap, W-adopt, W-idea-intake, W-change-capture, W-knowledge-integration, W-resume, W-review, W-tool-update, W-upgrade |
 | architecture/13-open-items-and-adversarial.md | RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs, RK-git-write-escalation |
+| development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 
 An impact query on any node lists these documents as possibly stale when the node changes.

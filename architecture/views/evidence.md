@@ -19,7 +19,7 @@ verified: false
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
 | EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | fresh | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
-| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:26:06+00:00 |
+| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:31:14+00:00 |
 | EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T05:26:04+00:00 |
 | EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T05:23:38+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:18:14+00:00 |

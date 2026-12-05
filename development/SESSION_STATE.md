@@ -6,7 +6,7 @@ The non-required owner-acceptance job correctly flags inherited, owner-approved 
 overall PR run red. The original tests, decisions and launcher are unchanged by this run.
 The initial Ubuntu 26.04 runtime failure was fixed by pinning the test matrix to Ubuntu 24.04, where
 the official manifest supplies both required Python versions. Evidence is recorded through `evidence run`.
-Next: write EP-01 and hand back to the launcher. The real kill/restart proof remains open until the
+EP-00 in-run steps are committed; EP-01 is now the single active plan. Next: the launcher starts EP-01. The real kill/restart proof remains open until the
 launcher observes EP-01's first commit and restarts it; fake-Codex tests are not that proof.
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
@@ -104,6 +104,10 @@ with their recommended picks as `assistant` rows (D-017). Evidence gap E-1 (§13
 in `sources/`.
 
 ## Next action
+
+EP-01 is active. It must branch from the current EP-00 HEAD, inventory the complete personal harness,
+and commit that verified checkpoint. The launcher kills and restarts it once for the real restart proof.
+EP-00 has not claimed that proof yet. EP-01 stops at the owner-only real link boundary.
 
 1. The launcher (`python3 development/codex_build.py`, D-022) runs EP-00, then each next ExecPlan: EP-01 (P1, in-repo
    part), P2, P3, P5, P6, P7. Its record: `/tmp/codex-build/runs.jsonl`.

@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1173,
-   "edges": 2177
+   "nodes": 1174,
+   "edges": 2179
   }
  },
  "nodes": [
@@ -946,7 +946,7 @@
     ".github/workflows/check.yml": "a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-05T05:26:06+00:00",
+   "ran_at": "2026-12-05T05:31:14+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -1294,7 +1294,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "3cbf64ece146105ab520d549780bcb075642fb20ded539962f85de9aaeac9ab1"
+   "sha256": "54f749e7935a2132da70c31543befe42700a8511175b51d8cb679c2faf723abb"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1402,7 +1402,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "2fad101b79cd1ada3bdaca508cb39bb43550be8056d5b34fb321b3d3f2a996a6"
+   "sha256": "78a0d610e3f4454a939f7cc97cf951b26e5e76b2c0d3cbdd6e24c6eb153c052e"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1420,7 +1420,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "5c84c4c9126dce8597370d11e12f3fdd9acb09b1fdcd650515858ec561a36888"
+   "sha256": "15dcebd860bd461317eac6a214d4ba37bb2077ed737435dd0dc6bffd23637943"
+  },
+  {
+   "id": "F:development/execplans/EP-01-harness-under-git.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-01-harness-under-git.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-01-harness-under-git.md",
+   "sha256": "5e5e3513c4359f6be1e40e5d8777f5f3d78ef5b2e419f5c20749c1b3dd10f541"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -17341,6 +17350,20 @@
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
+  },
+  {
+   "s": "F:development/execplans/EP-01-harness-under-git.md",
+   "t": "G4",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-01-harness-under-git.md",
+   "t": "REQ-evidence-verified-completion",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
   },
   {
    "s": "F:development/test_codex_build.py",

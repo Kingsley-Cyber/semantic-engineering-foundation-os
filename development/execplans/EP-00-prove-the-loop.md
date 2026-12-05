@@ -2,7 +2,7 @@
 id: EP-00
 phase: P0
 objective: "Prove the Codex build loop: branch, one commit per verified step, CI, PR, an owner-only acceptance guard, restart safety"
-state: active
+state: done
 requirements: [REQ-evidence-verified-completion]
 authority: [D-015, D-016, D-017, D-018, D-021]
 blocked_by: []
@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Write the EP-01 handoff; preserve the launcher-owned restart acceptance gap"
+next_action: "Launcher starts active EP-01 and performs the real kill/restart proof after its first commit"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -36,7 +36,7 @@ does not change.
 - [x] (2026-12-05 05:24 UTC) Run every command in `verification_required`; `EV-ep00-unit-tests`, `EV-ep00-graph-check` and `EV-ep00-secrets` all record exit 0.
 - [x] (2026-12-05 05:24 UTC) Push `codex/EP-00` and open PR #1, "EP-00: prove the Codex build loop", against `main`.
 - [x] (2026-12-05 05:28 UTC) Observe passing Python 3.9 and 3.11 PR jobs in run `47483826035`; record `EV-ep00-ci`. The non-required owner-acceptance job fails on inherited D-022, as prescribed; the overall PR run is not green.
-- [ ] Write Outcomes & Retrospective, then write `development/execplans/EP-01-harness-under-git.md` (P1, in-repo
+- [x] (2026-12-05 05:30 UTC) Write Outcomes & Retrospective, then write `development/execplans/EP-01-harness-under-git.md` (P1, in-repo
       part only) with `state: active`, and set this plan to `state: done`.
 
 ## Surprises & Discoveries
@@ -79,9 +79,16 @@ does not change.
 
 ## Outcomes & Retrospective
 
-Execution resumed under D-022 with writable `.git`. Branch creation passed. The guard, CI, PR and
-launcher-run restart proof remain unproven. Baseline: graph check clean; 31 existing tests pass
-(24 graph tests and 7 launcher tests).
+The in-run Progress items are delivered on `codex/EP-00` in private PR #1. The guard passes all six
+CLI integration tests; the full local suite passes 37 tests. Both required Python CI jobs pass. The first
+CI configuration failed because Ubuntu 26.04 lacks Python 3.9; pinning the test runner to Ubuntu 24.04
+resolved setup without removing a runtime or test. The non-required acceptance job remains failed on
+inherited, already owner-approved D-022; the overall PR run is therefore red. No guard exemption was added.
+
+This plan is marked `done` for the prescribed handoff to active EP-01. Its full restart acceptance is
+STILL UNPROVEN until the launcher kills and restarts EP-01 after its first commit and records no duplicate
+step. EP-01 carries that open obligation; this run cannot observe its own later launcher transition.
+The P1 live link and fresh-session proofs remain owner-gated under D-015.
 
 ## Context and Orientation
 
@@ -220,3 +227,8 @@ The guard is deliberately non-required per this plan's existing Decision Log. D-
 the owner's approval and explicitly permits stacked builds without waiting for merges. This is an
 owner-review flag, not permission for the agent to merge or suppress a check. `EV-ep00-ci` preserves
 the overall failure and every job conclusion while asserting success for both required Python jobs.
+
+Handoff review: EP-01 covers the full personal harness inventory, hash-verified ingestion, scratch-home
+install/uninstall, existing validator behavior and CI, with the live link boundary explicit. The local
+model draft was corrected for invented hook names and graph IDs, incomplete source roots, sampled
+coverage, inconsistent layout and its omitted CI validator integration.

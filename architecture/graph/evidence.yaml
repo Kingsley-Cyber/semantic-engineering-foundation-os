@@ -222,20 +222,6 @@ evidence:
     10:26PM INF scanned ~1845906 bytes (1.85 MB) in 692ms
 
     10:26PM INF no leaks found'
-- id: EV-ep00-graph-check
-  title: EP-00 graph validation
-  validates:
-  - C-compiler
-  cmd: python3 tools/sef_graph.py check
-  exit: 0
-  kind: check
-  ran_at: '2026-12-05T05:26:06+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
-    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
-    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
-  output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 1 stale evidence records.'
 - id: EV-ep00-ci
   title: EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022
   validates:
@@ -270,3 +256,17 @@ evidence:
     development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
   output_tail: '{"run": 47483826035, "status": "completed", "conclusion": "failure", "jobs": [{"name": "owner-acceptance",
     "conclusion": "failure"}, {"name": "check (3.11)", "conclusion": "success"}, {"name": "check (3.9)", "conclusion": "success"}]}'
+- id: EV-ep00-graph-check
+  title: EP-00 graph validation
+  validates:
+  - C-compiler
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:31:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+  output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 0 stale evidence records.'
