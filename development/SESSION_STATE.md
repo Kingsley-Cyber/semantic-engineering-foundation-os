@@ -20,7 +20,11 @@ Neither host initialized a manifest; fresh explanations remain unproven. OS-5 re
 EV-ep03-host-outcomes preserves exit 1 for the missing initialization outcomes.
 
 PR #4 remains a draft: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
-Next: finish the evidence delivery, then await OS-4 authorization. Do not repeat unchanged failed checks.
+Delivery commit `b7d5491` is pushed. PR CI run `47505057629` completed.
+Both Python 3.9 and 3.11 prototype jobs pass. The added baseline step passes.
+The kernel step fails only the original duplicate-key capture setup. The inherited owner-acceptance job also fails.
+EV-ep03-ci retains the failure. This final checkpoint changes evidence and continuity only.
+Next: await OS-4 authorization. Do not repeat unchanged failed checks.
 No live homes, protected launcher, Git configuration, Git hooks or existing tests changed.
 OS-1, OS-2, OS-3 and OS-5 remain open owner actions; OS-4 is the in-repo compatibility blocker.
 

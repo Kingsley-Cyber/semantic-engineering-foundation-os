@@ -38,7 +38,9 @@ The product's domain intelligence stays separate from its development harness.
 - [x] 2026-12-05T09:34:03Z: Attempted both real hosts; archived actual authentication and sandbox failures under OS-5.
 - [ ] Complete both-host initialization and fresh explanation under OS-5; those results remain unproven.
 - [ ] Resolve OS-4 explicitly; the original capture test remains unchanged and failing.
-- [ ] Refresh evidence, retain existing CI checks, deliver one PR, queue owner steps and activate EP-04.
+- [x] 2026-12-05T09:37:43Z: Pushed b7d5491 to draft PR #4; preserved failed compatibility and host evidence; queued OS-5.
+- [x] 2026-12-05T09:37:43Z: Observed PR CI 47505057629; prototype and baseline checks pass; kernel and inherited owner-acceptance fail.
+- [ ] Establish complete compatibility after OS-4, then activate EP-04; owner-host acceptance stays explicit under D-026.
 
 ## Surprises & Discoveries
 
@@ -108,7 +110,10 @@ The Codex process returned zero while reporting the blockage; neither host creat
 Fresh explanations remain unproven. OS-5 records exact owner steps without treating host failure as acceptance.
 
 Commit `9a906c3` contains the repair and CI dependency setup. Existing CI commands remain intact.
-PR #4 remains a draft. Delivery observations follow after the push; EP-04 remains inactive because OS-4 blocks compatibility.
+PR #4 remains a draft, delivered as b7d5491. CI run 47505057629 tested that revision.
+Both prototype jobs and the baseline step pass. The kernel step fails only the duplicate-key capture setup.
+The inherited owner-acceptance job also fails; EV-ep03-ci preserves both failures.
+EP-04 remains inactive because OS-4 blocks compatibility. The final checkpoint changes only evidence and continuity.
 No live homes, protected launcher, Git hooks, Git configuration or existing tests changed.
 
 ## Context and Orientation

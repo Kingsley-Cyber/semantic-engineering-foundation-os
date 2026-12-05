@@ -2849,6 +2849,25 @@ evidence:
     development/evidence/ep03/codex-init-retry-result.json: b8315ce8bc7a5e15f5013999990f2ce30d7961c7bef5aacabf2c904d35b78203
   output_tail: '{"initialized_by_host": {"codex": false, "claude": false}, "scope": "Artifact inspection after recorded live
     attempts; not a new host execution."}'
+- id: EV-ep03-ci
+  title: Completed delivery CI retains kernel and inherited owner-acceptance failures
+  validates:
+  - C-baseline
+  cmd: python3 -c 'import json,sys; d=json.load(open("development/evidence/ep03/ci-run.json")); print("Tested revision:",d["headSha"]);
+    print("; ".join(j["name"]+"="+j["conclusion"] for j in d["jobs"])); sys.exit(0 if d["conclusion"]=="success" else 1)'
+  exit: 1
+  kind: check
+  ran_at: '2026-12-05T09:37:43+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/ci-run.json: fd622dca0cddc96f4079b89c93ed81ca06ccbcd7e793fba97ba56afe3348382c
+    .github/workflows/check.yml: 2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384
+    baseline/render.py: baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    tools/test_kernel_capture.py: 6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e
+  output_tail: 'Tested revision: b7d54910fb1930db06d5a7951538116073dbd365
+
+    kernel=failure; check (3.9)=success; check (3.11)=success; owner-acceptance=failure'
 - id: EV-ep03-contract
   title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
   validates:
@@ -2856,8 +2875,8 @@ evidence:
   cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
   exit: 0
   kind: check
-  ran_at: '2026-12-05T09:34:54+00:00'
+  ran_at: '2026-12-05T09:37:58+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
-    development/evidence/ep03/intent-gap.md: 573d529fc5a52256fce334cf1310ee427008976122d50da8800ff108c810de18
+    development/evidence/ep03/intent-gap.md: 52b4f58d981d094b437a68383e03ececa0d1beb13993abe898aa3e343362da29
   output_tail: 'OK: development/evidence/ep03/intent-gap.md'

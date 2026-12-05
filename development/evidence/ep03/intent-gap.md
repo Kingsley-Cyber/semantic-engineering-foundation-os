@@ -32,7 +32,7 @@ Copier and OpenSpec remain isolated dependencies; no global installation occurre
 | REQ-302 | Preserve mappings and owner files | Repeat init preserves bytes; original recovery tests pass | EV-ep03-state-order passes all nine hook and baseline tests; the original capture test still conflicts with the traceability mapping | BLOCKED | Compatibility contract is unmet | REQ-301 | Resolve OS-4 without changing any assertion | Original and new CLI tests |
 | REQ-303 | Governance, universal skills and OpenSpec delivery | Generated procedures use shared authority; real change cycle succeeds | entrypoint: `sef init` and OpenSpec 2.3.0 CLI; wiring: Copier content and OpenSpec spec-driven rules; outcome: generated governance and skills plus archived scratch specification; verification:PASS EV-ep03-state-order and EV-ep03-openspec-cycle | WORKING | Content and CLI integration proven; host use remains REQ-304 | REQ-301 | None for this deliverable | Baseline contract tests and strict OpenSpec validation |
 | REQ-304 | Both-host initialization and fresh explanation | Real host output and generated files agree | P3 Claude returned Not logged in; authenticated Codex tools failed with sandbox exit 71; neither created a manifest; EV-ep03-host-outcomes exit 1 | BLOCKED | Both-host acceptance and fresh explanations remain unproven | REQ-303; OS-5 | Run documented isolated scenarios from a normal terminal with login | Host transcripts, generated projects and fresh-answer comparison |
-| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | Draft PR #4 exists; repair commit 9a906c3; kernel compatibility still fails on OS-4 | PARTIAL | Delivery can retain failure but cannot activate EP-04 | REQ-301 through REQ-304 | Push independent work, observe CI, retain blocker | GitHub CI and active-plan inspection |
+| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | Draft PR #4 delivers b7d5491; CI 47505057629 passes both prototype jobs and baseline step; kernel fails on OS-4 | PARTIAL | Delivery can retain failure but cannot activate EP-04 | REQ-301 through REQ-304 | Resolve OS-4 before claiming compatibility or activating EP-04 | GitHub CI and active-plan inspection |
 
 ## Directory Contract
 
@@ -48,7 +48,7 @@ OpenSpec owns change records. The existing graph recorder owns evidence.
 1. Await the OS-4 decision for the original capture setup. No tests changed.
 2. New state now follows generated content; EV-ep03-state-order proves the repair and preservation.
 3. OpenSpec cycle is proven. OS-5 retains authentication and sandbox boundaries for both-host acceptance.
-4. Verify compatibility, deliver passing evidence, and activate EP-04 only after in-repo acceptance.
+4. Delivery and failed CI are recorded. Resolve OS-4 before compatibility acceptance or EP-04 activation.
 
 ## Verification Record
 
@@ -69,6 +69,9 @@ EV-ep03-host-outcomes: exit 1; no host-generated manifests exist after the recor
 Codex init returned process exit 0 on retry but reported tool failure; it did not initialize a project.
 No original test or assertion changed. CI now installs pinned Copier and adds the existing baseline tests.
 The inherited CI kernel job failed because Copier and uv were absent; original CI commands remain intact.
+
+Delivery CI 47505057629: both prototype jobs and baseline step pass; kernel fails only the capture setup.
+The inherited owner-acceptance job fails separately. EV-ep03-ci retains exit 1.
 
 ## Residual Unknowns
 

@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1920,
-   "edges": 4837
+   "nodes": 1922,
+   "edges": 4843
   }
  },
  "nodes": [
@@ -2308,6 +2308,26 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-ep03-ci",
+   "kind": "Evidence",
+   "title": "Completed delivery CI retains kernel and inherited owner-acceptance failures",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'import json,sys; d=json.load(open(\"development/evidence/ep03/ci-run.json\")); print(\"Tested revision:\",d[\"headSha\"]); print(\"; \".join(j[\"name\"]+\"=\"+j[\"conclusion\"] for j in d[\"jobs\"])); sys.exit(0 if d[\"conclusion\"]==\"success\" else 1)'",
+   "exit": 1,
+   "subjects": {
+    "development/evidence/ep03/ci-run.json": "fd622dca0cddc96f4079b89c93ed81ca06ccbcd7e793fba97ba56afe3348382c",
+    ".github/workflows/check.yml": "2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "tools/test_kernel_capture.py": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e"
+   },
+   "ran_at": "2026-12-05T09:37:43+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
    "id": "EV-ep03-contract",
    "kind": "Evidence",
    "title": "python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme",
@@ -2316,9 +2336,9 @@
    "cmd": "python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md",
    "exit": 0,
    "subjects": {
-    "development/evidence/ep03/intent-gap.md": "573d529fc5a52256fce334cf1310ee427008976122d50da8800ff108c810de18"
+    "development/evidence/ep03/intent-gap.md": "52b4f58d981d094b437a68383e03ececa0d1beb13993abe898aa3e343362da29"
    },
-   "ran_at": "2026-12-05T09:34:54+00:00",
+   "ran_at": "2026-12-05T09:37:58+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -3707,7 +3727,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "85429b56be138b5f1c25c7525026a8c6a4fd36ebdd3aa5067ae5cfc79efd93e2"
+   "sha256": "b2656f176f365d417a16bb46e5b36c8c163161d20e8547020fb9f3aa33c14f80"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -3977,7 +3997,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "1a2ebefbbd3794b309aea67f2644a429fa5cab9d1f6525331b04f289360efa4e"
+   "sha256": "8a3fb6c3387930fa797e2330e2322541536c8c2e632d6a7754b9cf73a310eb17"
   },
   {
    "id": "F:development/codex_build.py",
@@ -4014,6 +4034,15 @@
    "origin": "extracted",
    "path": "development/evidence/ep02/provenance.json",
    "sha256": "bce36ebba17aafff72c0367810ecbacf24f44b650db75e3be3b5049559fcbabb"
+  },
+  {
+   "id": "F:development/evidence/ep03/ci-run.json",
+   "kind": "Data",
+   "title": "development/evidence/ep03/ci-run.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep03/ci-run.json",
+   "sha256": "fd622dca0cddc96f4079b89c93ed81ca06ccbcd7e793fba97ba56afe3348382c"
   },
   {
    "id": "F:development/evidence/ep03/claude-init-result.json",
@@ -4067,7 +4096,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep03/intent-gap.md",
-   "sha256": "573d529fc5a52256fce334cf1310ee427008976122d50da8800ff108c810de18"
+   "sha256": "52b4f58d981d094b437a68383e03ececa0d1beb13993abe898aa3e343362da29"
   },
   {
    "id": "F:development/evidence/ep03/openspec-artifacts.json",
@@ -4121,7 +4150,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-03-baseline-v1.md",
-   "sha256": "cd1ab30b8d2860906cf02de0df3cc6609f6da7d62873da56ff9621c0de7afe55"
+   "sha256": "535ddd2468d8600dd46be01da74fd3c513e1962ee0d0c953bad82f1b11dadc14"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -29842,6 +29871,48 @@
   },
   {
    "s": "EV-ep03-baseline-contract",
+   "t": "C-baseline",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
+   "t": "F:baseline/render.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
+   "t": "F:development/evidence/ep03/ci-run.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep03-ci",
    "t": "C-baseline",
    "type": "validates",
    "status": "recorded",
