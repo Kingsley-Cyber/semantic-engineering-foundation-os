@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1174,
-   "edges": 2179
+   "nodes": 1185,
+   "edges": 2202
   }
  },
  "nodes": [
@@ -1014,6 +1014,23 @@
    "evidence_kind": "check"
   },
   {
+   "id": "EV-harness-inventory",
+   "kind": "Evidence",
+   "title": "EP-01 complete admitted harness inventory before copy",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 tools/harness_inventory.py verify-sources",
+   "exit": 0,
+   "subjects": {
+    "tools/harness_inventory.py": "efe4fd739f88b4644a364a3d0577bb9eb9668b1edb4faf102b2738602d2b8f17",
+    "development/harness-inventory.json": "3550079ec4d726f87ce6d161062056ee0f215a8e2dd9ff8244a78e35e83795af"
+   },
+   "ran_at": "2026-12-05T05:39:29+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
    "id": "EV-launcher-tests",
    "kind": "Evidence",
    "title": "Codex build launcher against a fake Codex (planted hook, remote, launcher edit, no progress, failing check, main push, restart)",
@@ -1294,7 +1311,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "54f749e7935a2132da70c31543befe42700a8511175b51d8cb679c2faf723abb"
+   "sha256": "3c88ab079881d54f533ff1588b218b7e70e5039599898db375c7df8b513a4ae3"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1402,7 +1419,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "78a0d610e3f4454a939f7cc97cf951b26e5e76b2c0d3cbdd6e24c6eb153c052e"
+   "sha256": "0ed73094aec7dfe0c1233e61821fa18bfae3c600f5544344a7ea51b7f52f3243"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1429,7 +1446,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-01-harness-under-git.md",
-   "sha256": "5e5e3513c4359f6be1e40e5d8777f5f3d78ef5b2e419f5c20749c1b3dd10f541"
+   "sha256": "eff6ae67d5bc37be87026f330d2f66f60e33103f30c9bbd41e85210e508a1d49"
+  },
+  {
+   "id": "F:development/harness-inventory.json",
+   "kind": "Data",
+   "title": "development/harness-inventory.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/harness-inventory.json",
+   "sha256": "3550079ec4d726f87ce6d161062056ee0f215a8e2dd9ff8244a78e35e83795af"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -1601,6 +1627,15 @@
    "origin": "extracted",
    "path": "tools/check_accepted_rows.py",
    "sha256": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
+  },
+  {
+   "id": "F:tools/harness_inventory.py",
+   "kind": "Code",
+   "title": "tools/harness_inventory.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "sha256": "efe4fd739f88b4644a364a3d0577bb9eb9668b1edb4faf102b2738602d2b8f17"
   },
   {
    "id": "F:tools/sef_graph.py",
@@ -5910,6 +5945,78 @@
    "origin": "extracted",
    "path": "tools/check_accepted_rows.py",
    "line": 22
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::capture",
+   "kind": "Function",
+   "title": "capture (tools/harness_inventory.py:62)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 62
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::copy_files",
+   "kind": "Function",
+   "title": "copy_files (tools/harness_inventory.py:148)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 148
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::digest",
+   "kind": "Function",
+   "title": "digest (tools/harness_inventory.py:27)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 27
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::enumerate_tree",
+   "kind": "Function",
+   "title": "enumerate_tree (tools/harness_inventory.py:35)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 35
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::main",
+   "kind": "Function",
+   "title": "main (tools/harness_inventory.py:172)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 172
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::mode",
+   "kind": "Function",
+   "title": "mode (tools/harness_inventory.py:31)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 31
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::verify_copies",
+   "kind": "Function",
+   "title": "verify_copies (tools/harness_inventory.py:162)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 162
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::verify_sources",
+   "kind": "Function",
+   "title": "verify_sources (tools/harness_inventory.py:139)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 139
   },
   {
    "id": "PY:tools/sef_graph.py::Graph",
@@ -14965,6 +15072,27 @@
    "origin": "observed"
   },
   {
+   "s": "EV-harness-inventory",
+   "t": "F:development/harness-inventory.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-inventory",
+   "t": "F:tools/harness_inventory.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-inventory",
+   "t": "G4",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-launcher-tests",
    "t": "F:development/codex_build.py",
    "type": "observes",
@@ -20728,6 +20856,146 @@
   {
    "s": "PY:tools/check_accepted_rows.py::read_revision",
    "t": "F:tools/check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::capture",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::capture",
+   "t": "PY:tools/harness_inventory.py::enumerate_tree",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::capture",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::capture",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::copy_files",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::copy_files",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::copy_files",
+   "t": "PY:tools/harness_inventory.py::verify_copies",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::copy_files",
+   "t": "PY:tools/harness_inventory.py::verify_sources",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::copy_files",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::digest",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::enumerate_tree",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::capture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::verify_sources",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::mode",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::verify_copies",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::verify_copies",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::verify_copies",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::verify_sources",
+   "t": "PY:tools/harness_inventory.py::capture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::verify_sources",
+   "t": "F:tools/harness_inventory.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

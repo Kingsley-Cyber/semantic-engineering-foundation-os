@@ -1,13 +1,31 @@
 # Session state
 
-EP-00 checkpoint, 2026-12-05 05:28 UTC: private PR #1 is open from `codex/EP-00`.
-Both Python 3.9 and 3.11 PR jobs pass on `19779fb` (run `47483826035`); all 37 local tests pass.
-The non-required owner-acceptance job correctly flags inherited, owner-approved D-022 and leaves the
-overall PR run red. The original tests, decisions and launcher are unchanged by this run.
-The initial Ubuntu 26.04 runtime failure was fixed by pinning the test matrix to Ubuntu 24.04, where
-the official manifest supplies both required Python versions. Evidence is recorded through `evidence run`.
-EP-00 in-run steps are committed; EP-01 is now the single active plan. Next: the launcher starts EP-01. The real kill/restart proof remains open until the
-launcher observes EP-01's first commit and restarts it; fake-Codex tests are not that proof.
+EP-01 inventory checkpoint, 2026-12-05 05:40 UTC: branch `codex/EP-01` starts from EP-00 HEAD `5bc54de`.
+The active plan is `development/execplans/EP-01-harness-under-git.md`; its first Progress item is verified
+and committed with this checkpoint. Resume its second unchecked item after any restart; do not recreate
+the branch or duplicate the inventory step.
+
+Baseline: graph check passed (0 errors/warnings/stale); all 37 original graph/guard/launcher tests passed.
+`development/harness-inventory.json` accounts for 265 personal source files, 245 destinations and 56 host
+bindings. `python3 tools/harness_inventory.py verify-sources` and independent filesystem reconciliation
+passed coverage, SHA-256 and modes. `EV-harness-inventory` recorded exit 0. Directory gitleaks passed.
+No harness bytes have been copied yet; there is no root installer yet.
+
+Important inventory findings: preserve both ADHD skill variants; the CuaDriver vendor symlink is broken;
+`mlx-finetune-extraction` has resources but no SKILL.md; host-managed skill trees and generated evaluation
+workspaces are excluded with reasons. Dependency records preserve repo-specific playbooks and external
+provider limits. The hooks' scripts fallback needs an adaptation after the byte-for-byte copy because
+`kernel/hooks/../scripts` is not the admitted root `scripts/`. The copied OKF validator must stay unchanged.
+
+Next authorized action: verify unchanged sources, run `python3 tools/harness_inventory.py copy`, scan
+copied content with gitleaks before any commit, verify copy hashes/modes, record evidence and commit
+Progress item 2. Stop on any secret finding. Continue through scratch installer and CI/PR delivery,
+then mark EP-01 blocked at D-015's live-home link boundary. Do not activate another ExecPlan.
+
+The launcher owns the real kill/restart proof after this checkpoint. Read `/tmp/codex-build/runs.jsonl`
+and Git history for the observed result; the 37 tests include fake-Codex cases and do not prove the real
+restart. EP-00's private PR #1 is open; both Python jobs passed on `19779fb` (run `47483826035`). The inherited
+D-022 owner-acceptance flag remains separate from Python/test results. Original tests and launcher unchanged.
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
@@ -105,8 +123,8 @@ in `sources/`.
 
 ## Next action
 
-EP-01 is active. It must branch from the current EP-00 HEAD, inventory the complete personal harness,
-and commit that verified checkpoint. The launcher kills and restarts it once for the real restart proof.
+EP-01 is active on `codex/EP-01`; its inventory checkpoint is verified. Resume the first unchecked
+Progress item (copy/coverage). The launcher kills and restarts it once for the real restart proof.
 EP-00 has not claimed that proof yet. EP-01 stops at the owner-only real link boundary.
 
 1. The launcher (`python3 development/codex_build.py`, D-022) runs EP-00, then each next ExecPlan: EP-01 (P1, in-repo

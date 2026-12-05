@@ -270,3 +270,16 @@ evidence:
     .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
     tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
   output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 0 stale evidence records.'
+- id: EV-harness-inventory
+  title: EP-01 complete admitted harness inventory before copy
+  validates:
+  - G4
+  cmd: python3 tools/harness_inventory.py verify-sources
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:39:29+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/harness_inventory.py: efe4fd739f88b4644a364a3d0577bb9eb9668b1edb4faf102b2738602d2b8f17
+    development/harness-inventory.json: 3550079ec4d726f87ce6d161062056ee0f215a8e2dd9ff8244a78e35e83795af
+  output_tail: 'PASS: source coverage, canonical paths, SHA-256 and modes match; 265 sources, 245 unique destinations'

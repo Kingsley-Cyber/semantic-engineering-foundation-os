@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Create codex/EP-01 from current HEAD, inventory the personal harness, and commit the verified inventory with its Progress line"
+next_action: "Resume after the inventory checkpoint: verify unchanged sources, copy all admitted content, scan secrets, prove byte/mode coverage, and commit step 2"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -33,8 +33,10 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
 
 ## Progress
 
-- [ ] Create `codex/EP-01` from current `HEAD`, run baseline checks, inventory the actual personal harness,
-      record source-to-destination mappings and exclusions, and commit the verified inventory with this line.
+- [x] 2026-12-05 05:40 UTC: Created `codex/EP-01` from `5bc54de`; graph baseline passed and all 37 original tests passed.
+      Inventoried 265 source files mapped to 245 unique destinations with hashes, modes, canonical paths,
+      host bindings, exclusions and dependencies. Source verifier and independent `os.walk` reconciliation passed;
+      evidence `EV-harness-inventory` records child exit 0. This line is committed with the inventory.
 - [ ] Copy all admitted harness content into the repository; prove full inventory coverage and byte hashes,
       preserve executable modes and required resources, and commit the copied content with this line.
 - [ ] Implement root `install.py` and `tools/test_install.py`; prove install, repeat install, dry run,
@@ -46,8 +48,19 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
 
 ## Surprises & Discoveries
 
-No P1 inventory has run yet. Source paths below are starting points from the plan, not claims that every
-path exists or that every dependency has been discovered. EP-00 proved Python 3.9/3.11 CI on Ubuntu 24.04.
+Inventory observed 56 host bindings, one different-content name collision (`i-have-adhd`, preserved as
+`skills/i-have-adhd` and `skills/i-have-adhd-codex`), and one dangling vendor link
+(`~/.agents/skills/cua-driver`, target absent). Vendor-managed `synced` and `.system` trees, evaluation
+workspace outputs, backups and caches are excluded with reasons. Personal linked skill subtrees are
+included even when their canonical source is another repository; unrelated repository content is not.
+
+The copied hooks will need a path-only adaptation: their `parent.parent / "scripts"` fallback would resolve
+to `kernel/scripts` after relocation, while the admitted scripts belong at root `scripts/`. The original
+validator and its `_okf.py` / `_paths.py` dependencies will be copied unchanged. `mlx-finetune-extraction`
+has support files but no `SKILL.md`; preserve that fact instead of claiming discovery. Repo-specific
+playbooks and external tools/services remain identified dependencies, not proven runtime integrations.
+
+EP-00 proved Python 3.9/3.11 CI on Ubuntu 24.04.
 The non-required acceptance guard flags inherited owner-approved D-022 until it reaches the PR base.
 
 ## Decision Log
@@ -61,7 +74,8 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
 
 ## Outcomes & Retrospective
 
-Not executed. The launcher owns EP-00's real restart test during this run. The live link and fresh-host
+Inventory checkpoint verified; copying, installation, relocation tests and delivery remain open.
+The launcher owns EP-00's real restart test during this run. The live link and fresh-host
 session acceptance remain owner-gated even after the in-repo work succeeds.
 
 ## Context and Orientation
@@ -168,6 +182,15 @@ from links it created and permit safe restoration after a partial install. Test 
 needed by its implementation. Commits contain their UTC Progress entry so a killed run resumes once.
 
 ## Artifacts and Notes
+
+Inventory authority: `development/harness-inventory.json`; reproducible capture/copy/source and copy
+verification: `tools/harness_inventory.py`. All 265 files passed an independent `os.walk` coverage
+reconciliation, SHA-256 and mode comparison in addition to the source verifier. `gitleaks dir
+--no-banner --redact .` passed before this checkpoint. No personal source bytes have been copied yet.
+
+Local-GPU metadata classification and dependency extraction supplied leads; filesystem checks and
+source-line assertions determined the inventory. Rejected leads are recorded in the inventory, including
+a false relocated hook-path inference. External providers have not been exercised by this step.
 
 Expected artifacts are the complete inventory, copied harness, installer and integration tests, expanded
 CI, evidence, and the owner handoff in SESSION_STATE. Record the branch, commits, PR URL, CI run IDs and
