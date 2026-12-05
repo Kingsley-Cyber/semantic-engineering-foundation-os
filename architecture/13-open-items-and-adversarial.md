@@ -19,7 +19,7 @@ sources:
     title: "Compose an agent control plane (external proposal)"
     url: ../sources/2026-12-04_S9_compose-agent-control-plane-proposal.md
 x-deliverables: [D24]
-x-documents: [RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs]
+x-documents: [RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs, RK-git-write-escalation]
 ---
 
 # Open items and adversarial pass
@@ -67,6 +67,7 @@ authority and are extracted, not moved). The plan's change log records each chan
 | `RK-python-env` | low | System Python differs across machines. | `uv run` with a pinned Python. |
 | `RK-full-access-unattended` | high | The global Codex config (approval `never`, `danger-full-access`) lets an unattended run write anywhere. | `OD-34`: per-run `workspace-write`. |
 | `RK-agent-self-acceptance` | high | An agent writes an `accepted` decision row itself; the compiler cannot tell who wrote it. | `OD-32`: the owner merges each PR; new `accepted` rows show in the diff. |
+| `RK-git-write-escalation` | high | With `.git` writable (D-022) an agent could plant a hook or git config that runs outside the sandbox. | The launcher hashes hooks, security-relevant config and itself around every run and stops on change. |
 | `RK-autonomous-drift` | medium | Long unattended runs drift from intent while every check passes. | `OD-31`: bounded runs, one PR per ExecPlan, adversarial pass per phase. |
 
 ## Assumptions (provenance: assumed)

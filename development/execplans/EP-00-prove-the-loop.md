@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create branch codex/EP-00 from main"
+next_action: "Create branch codex/EP-00 from main (.git is writable since D-022)"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -41,10 +41,19 @@ does not change.
 
 ## Surprises & Discoveries
 
-None yet.
+- 2026-12-05 05:08 UTC: the first branch command, `git switch -c codex/EP-00 main`, exited 128:
+  `fatal: Unable to create '/Users/king/Documents/semantic-engineering-foundation-os/.git/index.lock': Operation not permitted`.
+  This session permits repository file writes but explicitly makes `.git` read-only, with no approval
+  escalation available. The branch was not created; HEAD remains on `main`. D-018's unverified
+  assumption about `.git` access failed in this environment. Repeating the same command cannot change
+  that permission boundary.
 
 ## Decision Log
 
+- Decision: `.git` is writable in build runs, and the launcher `development/codex_build.py` starts runs, pushes when
+  a run cannot, and runs the restart test (D-022, after this plan's first run was blocked by the read-only `.git`).
+  Rationale: the owner wants no one driving. Wherever this plan says "the driver" below, read "the launcher".
+  Date/Author: 2026-12-05, Claude (assistant), recording the owner's D-022.
 - Decision: the restart test is run by the driver (whoever starts `codex exec`), not by Codex.
   Rationale: a Codex run cannot kill its own process and then observe the restart.
   Date/Author: 2026-12-04, Claude (assistant).
@@ -54,7 +63,11 @@ None yet.
 
 ## Outcomes & Retrospective
 
-Not started.
+Execution blocked at branch creation on 2026-12-05. The baseline graph check and all 24 existing tests
+pass, but no Progress item is complete. No implementation, commit, push, PR or CI run was performed.
+This plan remains active so the next run resumes here. The driver must provide write access to this
+repository's `.git` directory before the required branch and per-step commits can run. EP-01 and its
+driver-run restart test remain pending.
 
 ## Context and Orientation
 
@@ -134,7 +147,17 @@ A killed run resumes from the last commit and the first unchecked Progress item.
 
 ## Artifacts and Notes
 
-None yet. Record the PR URL, the CI result per Python version, and the evidence IDs here.
+Baseline observations from the blocked run (2026-12-05 UTC):
+
+- Starting revision: `0d0b1e3942fd95b1e6bcc587725e1b3686edd221`; clean `main...origin/main`.
+- `python3 tools/sef_graph.py check`: exit 0; 0 errors, 0 warnings, 0 stale generated files,
+  0 stale evidence records.
+- `python3 -m unittest tools.test_sef_graph`: exit 0; 24 tests passed in 2.036 seconds.
+- `git switch -c codex/EP-00 main`: exit 128, as recorded above. `git status --short --branch`
+  afterwards still showed clean `main...origin/main`.
+
+These are baseline observations, not proof of EP-00 acceptance. No new evidence IDs, PR URL or CI
+results exist for this run. The checkpoint edits remain uncommitted because `.git` is read-only.
 
 ## Interfaces and Dependencies
 

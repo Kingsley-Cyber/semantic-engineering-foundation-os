@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d",
+   "PLAN.md": "a16d7e6a7d6db6d4ea9139f45e108525025d235490d2f50e783f316fb519385e",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-   "architecture/graph/planning.yaml": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873",
+   "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6",
-   "development/IDEAS.md": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20",
+   "development/DECISIONS.md": "a9b4d5c1dd9a0e00ced4c6e0ed4bf30506ccfded075837c04a884bc58c3104dc",
+   "development/IDEAS.md": "56bcecfbc5a0f2cf111a7db9fedea1ed1db0a256a9eec5cffd13308171758195",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1119,
-   "edges": 2053
+   "nodes": 1151,
+   "edges": 2118
   }
  },
  "nodes": [
@@ -903,6 +903,15 @@
    "statement": "Commit plan v0.7.0 to v0.9.0 locally, create the private GitHub repo semantic-engineering-foundation-os under the owner's account, and push main."
   },
   {
+   "id": "D-022",
+   "kind": "Decision",
+   "title": "Codex runs make this repo's .git writable (--add-dir <repo>/.git), so Codex commits and pushes itself; this turns off Codex's read-only pro…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Codex runs make this repo's .git writable (--add-dir <repo>/.git), so Codex commits and pushes itself; this turns off Codex's read-only protection of .git for this repo (amends D-018). Nobody drives: development/codex_build.py starts the runs one after another. After each run it stops if .git/hooks, security-relevant git config or the launcher changed, or if check fails. It pushes a codex/ branch and opens its PR only if the run could not, and never touches main. Each ExecPlan's branch starts from the previous one, so building never waits for a merge."
+  },
+  {
    "id": "EV-graph-check",
    "kind": "Evidence",
    "title": "Graph and generated views match the authored records",
@@ -916,16 +925,33 @@
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
-    "architecture/graph/planning.yaml": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873",
+    "architecture/graph/planning.yaml": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d",
-    "development/DECISIONS.md": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6",
-    "development/IDEAS.md": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20"
+    "PLAN.md": "a16d7e6a7d6db6d4ea9139f45e108525025d235490d2f50e783f316fb519385e",
+    "development/DECISIONS.md": "a9b4d5c1dd9a0e00ced4c6e0ed4bf30506ccfded075837c04a884bc58c3104dc",
+    "development/IDEAS.md": "56bcecfbc5a0f2cf111a7db9fedea1ed1db0a256a9eec5cffd13308171758195"
    },
-   "ran_at": "2026-12-05T05:05:09+00:00",
+   "ran_at": "2026-12-05T05:18:14+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
+  },
+  {
+   "id": "EV-launcher-tests",
+   "kind": "Evidence",
+   "title": "Codex build launcher against a fake Codex (planted hook, remote, launcher edit, no progress, failing check, main push, restart)",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest development.test_codex_build",
+   "exit": 0,
+   "subjects": {
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51"
+   },
+   "ran_at": "2026-12-05T05:18:12+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
   },
   {
    "id": "EV-okf-architecture",
@@ -937,7 +963,7 @@
    "exit": 0,
    "subjects": {
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
-    "architecture/log.md": "cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e",
+    "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/01-premise.md": "7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89",
     "architecture/02-register.md": "8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7",
     "architecture/03-graph.md": "afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1",
@@ -950,9 +976,9 @@
     "architecture/10-continuity-distribution-governance.md": "f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b",
     "architecture/11-roadmap.md": "fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e",
     "architecture/12-scenarios.md": "2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd",
-    "architecture/13-open-items-and-adversarial.md": "2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36"
+    "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae"
    },
-   "ran_at": "2026-12-05T05:05:07+00:00",
+   "ran_at": "2026-12-05T05:18:12+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -1003,7 +1029,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "6680b7148a2cfbbadca4ea8cf4a917a92b6a95ea75786129627ee04c92d4acfb"
+   "sha256": "4d6f10259930fff610e3633decd51b8800e157a6bcdf59aab7daf829b0edd7be"
   },
   {
    "id": "F:CLAUDE.md",
@@ -1021,7 +1047,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d"
+   "sha256": "a16d7e6a7d6db6d4ea9139f45e108525025d235490d2f50e783f316fb519385e"
   },
   {
    "id": "F:README.md",
@@ -1147,7 +1173,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/13-open-items-and-adversarial.md",
-   "sha256": "2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36"
+   "sha256": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae"
   },
   {
    "id": "F:architecture/graph/architecture.yaml",
@@ -1165,7 +1191,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "27db04cb190695ab8b6a618bd29f32a2cd7b8c8e9f1e1b8508ab624498b56992"
+   "sha256": "5790d328000b85238e20d7509a3d92b0fd52536e9e8b842675eb3edbfe2445a8"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1192,7 +1218,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/planning.yaml",
-   "sha256": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873"
+   "sha256": "4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5"
   },
   {
    "id": "F:architecture/graph/vocabulary.yaml",
@@ -1219,7 +1245,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/log.md",
-   "sha256": "cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e"
+   "sha256": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27"
   },
   {
    "id": "F:architecture/register/register.yaml",
@@ -1237,7 +1263,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/CODEX_BUILD.md",
-   "sha256": "c7d653e2f4e88d9be66c3e2910a2eb990b569163b52f804919681da184841fcc"
+   "sha256": "b48a0107198fb59e1ae3afef549f951b9ca0232f25fc0d2ab035cb28e0b5b9d1"
   },
   {
    "id": "F:development/DECISIONS.md",
@@ -1246,7 +1272,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6"
+   "sha256": "a9b4d5c1dd9a0e00ced4c6e0ed4bf30506ccfded075837c04a884bc58c3104dc"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -1255,7 +1281,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20"
+   "sha256": "56bcecfbc5a0f2cf111a7db9fedea1ed1db0a256a9eec5cffd13308171758195"
   },
   {
    "id": "F:development/PLANS.md",
@@ -1264,7 +1290,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/PLANS.md",
-   "sha256": "9768ba6a9ace187e6bb8b7c4968be02d0f708bcb5310ab81d4873f0aa13ddf59"
+   "sha256": "44993dace5dc7689596112b86278c9af5f803ac684da7dc8508cf41e0017f795"
   },
   {
    "id": "F:development/SESSION_STATE.md",
@@ -1273,7 +1299,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "81248b599e0b90d046474351c9371ab9254e5eff4d836ce721082f922e0dae42"
+   "sha256": "9b5acd2f5e8d105f07b486c2e8d550798942fb00befb0ed00aaa201f81e4a504"
+  },
+  {
+   "id": "F:development/codex_build.py",
+   "kind": "Code",
+   "title": "development/codex_build.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "sha256": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -1282,7 +1317,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "a2325b76c1ef54e685fb2e9616c10adbcf653179954c9535035f8d221d4eb770"
+   "sha256": "6b3f6ab5abb22836937ab6424b68c4b9ad489dc19cce401b45e36844b005db2a"
+  },
+  {
+   "id": "F:development/test_codex_build.py",
+   "kind": "Code",
+   "title": "development/test_codex_build.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "sha256": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -2200,6 +2244,15 @@
    "origin": "extracted",
    "class": "compatible extension",
    "plan": "§9.1, `development/execplans/EP-00-prove-the-loop.md`"
+  },
+  {
+   "id": "I-075",
+   "kind": "Idea",
+   "title": "\"auto by codex i dont want to drive nothing\" The build runs on its own: Codex commits and pushes, and no person starts …",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "D-022, `development/codex_build.py`"
   },
   {
    "id": "K-adapter-output",
@@ -5466,6 +5519,240 @@
    "status": "proposed",
    "origin": "extracted",
    "path": "prompts/PROMPT-004_initialize-project-with-foundation.md"
+  },
+  {
+   "id": "PY:development/codex_build.py::active_plan",
+   "kind": "Function",
+   "title": "active_plan (development/codex_build.py:61)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 61
+  },
+  {
+   "id": "PY:development/codex_build.py::branch",
+   "kind": "Function",
+   "title": "branch (development/codex_build.py:86)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 86
+  },
+  {
+   "id": "PY:development/codex_build.py::codex_cmd",
+   "kind": "Function",
+   "title": "codex_cmd (development/codex_build.py:126)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 126
+  },
+  {
+   "id": "PY:development/codex_build.py::commit_count",
+   "kind": "Function",
+   "title": "commit_count (development/codex_build.py:90)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 90
+  },
+  {
+   "id": "PY:development/codex_build.py::duplicate_subjects",
+   "kind": "Function",
+   "title": "duplicate_subjects (development/codex_build.py:95)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 95
+  },
+  {
+   "id": "PY:development/codex_build.py::git",
+   "kind": "Function",
+   "title": "git (development/codex_build.py:48)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 48
+  },
+  {
+   "id": "PY:development/codex_build.py::head",
+   "kind": "Function",
+   "title": "head (development/codex_build.py:82)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 82
+  },
+  {
+   "id": "PY:development/codex_build.py::main",
+   "kind": "Function",
+   "title": "main (development/codex_build.py:156)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 156
+  },
+  {
+   "id": "PY:development/codex_build.py::now",
+   "kind": "Function",
+   "title": "now (development/codex_build.py:44)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 44
+  },
+  {
+   "id": "PY:development/codex_build.py::plan_state",
+   "kind": "Function",
+   "title": "plan_state (development/codex_build.py:56)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 56
+  },
+  {
+   "id": "PY:development/codex_build.py::plans",
+   "kind": "Function",
+   "title": "plans (development/codex_build.py:52)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 52
+  },
+  {
+   "id": "PY:development/codex_build.py::push_fallback",
+   "kind": "Function",
+   "title": "push_fallback (development/codex_build.py:100)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 100
+  },
+  {
+   "id": "PY:development/codex_build.py::run_once",
+   "kind": "Function",
+   "title": "run_once (development/codex_build.py:132)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 132
+  },
+  {
+   "id": "PY:development/codex_build.py::security_state",
+   "kind": "Function",
+   "title": "security_state (development/codex_build.py:66)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/codex_build.py",
+   "line": 66
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests",
+   "kind": "Function",
+   "title": "LauncherTests (development/test_codex_build.py:62)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 62
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "kind": "Function",
+   "title": "LauncherTests.launch (development/test_codex_build.py:82)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 82
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.setUp",
+   "kind": "Function",
+   "title": "LauncherTests.setUp (development/test_codex_build.py:63)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 63
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.tearDown",
+   "kind": "Function",
+   "title": "LauncherTests.tearDown (development/test_codex_build.py:74)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 74
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_failing_check_stops",
+   "kind": "Function",
+   "title": "LauncherTests.test_failing_check_stops (development/test_codex_build.py:117)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 117
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_launcher_edit_is_a_security_change",
+   "kind": "Function",
+   "title": "LauncherTests.test_launcher_edit_is_a_security_change (development/test_codex_build.py:122)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 122
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_no_progress_stops",
+   "kind": "Function",
+   "title": "LauncherTests.test_no_progress_stops (development/test_codex_build.py:112)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 112
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_planted_hook_stops_the_launcher",
+   "kind": "Function",
+   "title": "LauncherTests.test_planted_hook_stops_the_launcher (development/test_codex_build.py:102)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 102
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_planted_remote_stops_the_launcher",
+   "kind": "Function",
+   "title": "LauncherTests.test_planted_remote_stops_the_launcher (development/test_codex_build.py:107)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 107
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_push_fallback_never_pushes_main",
+   "kind": "Function",
+   "title": "LauncherTests.test_push_fallback_never_pushes_main (development/test_codex_build.py:130)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 130
+  },
+  {
+   "id": "PY:development/test_codex_build.py::LauncherTests.test_runs_plans_in_order_with_restart_test",
+   "kind": "Function",
+   "title": "LauncherTests.test_runs_plans_in_order_with_restart_test (development/test_codex_build.py:89)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 89
+  },
+  {
+   "id": "PY:development/test_codex_build.py::make_repo",
+   "kind": "Function",
+   "title": "make_repo (development/test_codex_build.py:50)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/test_codex_build.py",
+   "line": 50
   },
   {
    "id": "PY:tools/sef_graph.py::Graph",
@@ -11493,6 +11780,15 @@
    "origin": "declared"
   },
   {
+   "id": "RK-git-write-escalation",
+   "kind": "Risk",
+   "severity": "high",
+   "status": "proposed",
+   "title": "With .git writable (D-022) an agent could plant a git hook or config that runs outside the sandbox",
+   "mitigation": "The launcher hashes .git/hooks, security-relevant git config and itself around every run and stops the build on any change.",
+   "origin": "declared"
+  },
+  {
    "id": "RK-hook-noise",
    "kind": "Risk",
    "severity": "medium",
@@ -14238,6 +14534,34 @@
    "origin": "observed"
   },
   {
+   "s": "EV-launcher-tests",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-launcher-tests",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-launcher-tests",
+   "t": "D-022",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-launcher-tests",
+   "t": "RK-git-write-escalation",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-okf-architecture",
    "t": "F:architecture/01-premise.md",
    "type": "observes",
@@ -16255,6 +16579,13 @@
   },
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "RK-git-write-escalation",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "RK-hook-noise",
    "type": "documents",
    "status": "proposed",
@@ -16565,6 +16896,13 @@
    "s": "F:development/PLANS.md",
    "t": "F:development/CODEX_BUILD.md",
    "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/test_codex_build.py",
+   "t": "F:development/codex_build.py",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -17306,6 +17644,13 @@
   {
    "s": "I-073",
    "t": "OD-32",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "I-075",
+   "t": "D-022",
    "type": "affects",
    "status": "proposed",
    "origin": "declared"
@@ -19478,6 +19823,405 @@
    "t": "S4",
    "type": "derives_from",
    "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::active_plan",
+   "t": "PY:development/codex_build.py::plan_state",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::active_plan",
+   "t": "PY:development/codex_build.py::plans",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::active_plan",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::branch",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::branch",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::codex_cmd",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::commit_count",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::commit_count",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::duplicate_subjects",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::duplicate_subjects",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::git",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::head",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::head",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::active_plan",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::branch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::codex_cmd",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::duplicate_subjects",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::head",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::now",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::plan_state",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::plans",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::push_fallback",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::run_once",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "PY:development/codex_build.py::security_state",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::main",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::now",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::plan_state",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::plans",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::push_fallback",
+   "t": "PY:development/codex_build.py::branch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::push_fallback",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::push_fallback",
+   "t": "PY:development/codex_build.py::head",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::push_fallback",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::run_once",
+   "t": "PY:development/codex_build.py::codex_cmd",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::run_once",
+   "t": "PY:development/codex_build.py::commit_count",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::run_once",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::security_state",
+   "t": "PY:development/codex_build.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/codex_build.py::security_state",
+   "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "t": "PY:development/test_codex_build.py::make_repo",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.setUp",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.tearDown",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_failing_check_stops",
+   "t": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_failing_check_stops",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_launcher_edit_is_a_security_change",
+   "t": "PY:development/test_codex_build.py::make_repo",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_launcher_edit_is_a_security_change",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_no_progress_stops",
+   "t": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_no_progress_stops",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_planted_hook_stops_the_launcher",
+   "t": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_planted_hook_stops_the_launcher",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_planted_remote_stops_the_launcher",
+   "t": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_planted_remote_stops_the_launcher",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_push_fallback_never_pushes_main",
+   "t": "PY:development/test_codex_build.py::make_repo",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_push_fallback_never_pushes_main",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_runs_plans_in_order_with_restart_test",
+   "t": "PY:development/test_codex_build.py::LauncherTests.launch",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::LauncherTests.test_runs_plans_in_order_with_restart_test",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/test_codex_build.py::make_repo",
+   "t": "F:development/test_codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
    "origin": "extracted"
   },
   {
@@ -26239,6 +26983,13 @@
   {
    "s": "RK-full-access-unattended",
    "t": "OD-34",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "RK-git-write-escalation",
+   "t": "D-022",
    "type": "affects",
    "status": "proposed",
    "origin": "declared"

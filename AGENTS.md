@@ -29,7 +29,9 @@ Status: the plan is complete enough to build. Codex builds it through ExecPlans 
 - **In a Codex build run** (`development/CODEX_BUILD.md`, D-015…D-018): commit each verified step on a
   `codex/<EP-id>` branch, run `gitleaks git` before pushing, push only that branch, and open one PR per
   ExecPlan. Never push to `main`, force-push, delete branches, change repo visibility, or write an
-  `accepted` row: only the owner accepts.
+  `accepted` row: only the owner accepts. Create each branch from the current `HEAD` (the previous ExecPlan's
+  branch). Never change `.git/hooks`, git config (remotes, hooks, credentials, aliases, filters) or
+  `development/codex_build.py`: the launcher stops the build if any of them changes (D-022).
 - Outside a build run: no commits or pushes without the owner's word.
 - No writes outside this repo and its scratch folders (`~/.claude`, `~/.codex`, other repositories) without the
   owner's word. P1's link step, P4 and P8 stop for the owner.

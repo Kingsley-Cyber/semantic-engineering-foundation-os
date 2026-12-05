@@ -71,6 +71,7 @@ nodes:
   - {id: CQ-owner-gates-in-runs, kind: Consequence, class: necessary, status: proposed, title: "Steps that need the owner (writes outside the repo, owner-held decisions, owner-judged proofs) end the run with written instructions"}
   - {id: RK-full-access-unattended, kind: Risk, severity: high, status: proposed, title: "The global Codex config (approval never, danger-full-access) lets an unattended run write anywhere on the machine", mitigation: "OD-34: per-run workspace-write; the global config is the owner's and is not changed."}
   - {id: RK-agent-self-acceptance, kind: Risk, severity: high, status: proposed, title: "An agent writes an accepted decision row itself; the compiler cannot tell who wrote a row", mitigation: "OD-32: the owner merges each PR, and the diff shows any new accepted row; CI can flag them for review."}
+  - {id: RK-git-write-escalation, kind: Risk, severity: high, status: proposed, title: "With .git writable (D-022) an agent could plant a git hook or config that runs outside the sandbox", mitigation: "The launcher hashes .git/hooks, security-relevant git config and itself around every run and stops the build on any change."}
   - {id: RK-autonomous-drift, kind: Risk, severity: medium, status: proposed, title: "Long unattended runs drift from the owner's intent while every check passes", mitigation: "OD-31: bounded runs, one PR per ExecPlan, owner review; an adversarial pass per phase."}
 
 edges:
@@ -224,3 +225,5 @@ edges:
   - [RK-full-access-unattended, affects, OD-34]
   - [RK-agent-self-acceptance, affects, RG-decisions]
   - [RK-autonomous-drift, affects, OD-31]
+  - [RK-git-write-escalation, affects, D-022]
+  - [I-075, affects, D-022]

@@ -18,8 +18,9 @@ verified: false
 
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
-| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:05:09+00:00 |
-| EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:05:07+00:00 |
+| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:18:14+00:00 |
+| EV-launcher-tests | python3 -m unittest development.test_codex_build | 0 | fresh | D-022, RK-git-write-escalation | 2026-12-05T05:18:12+00:00 |
+| EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:18:12+00:00 |
 | EV-okf-prompts | python3 /Users/king/.claude/scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T03:35:36+00:00 |
 | EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T04:49:20+00:00 |
 
