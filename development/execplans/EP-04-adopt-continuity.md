@@ -1,0 +1,200 @@
+---
+id: EP-04
+phase: P4
+objective: "Prepare continuity adoption for language and another existing repository, preserving their authority and active work"
+state: active
+requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
+authority: [D-009, D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-024, D-026, D-027]
+blocked_by: []
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  - uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+  - python3 scripts/validate_okf.py prompts
+  - python3 scripts/validate_okf.py architecture
+  - gitleaks git --no-banner --redact .
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "Create codex/EP-04 from current HEAD; inspect language and candidate adopters read-only; record their authority and continuity contracts"
+x-documents: [C-kernel, C-adapters, K-foundation, K-session-state, W-adopt]
+---
+
+# EP-04: Adopt continuity
+
+This living plan follows `development/PLANS.md` and `development/CODEX_BUILD.md`.
+
+## Purpose / Big Picture
+
+Prepare continuity adoption for `language` and one additional existing repository, as PLAN section 9 requires.
+A fresh LLM must recover language's actual authorized work from repository files without this conversation.
+Preserve each repository's governance, state paths, task authority and existing behavior. Do not rename its files.
+This run prepares reviewed patches and proves them on faithful scratch copies.
+Only the owner applies those patches to live repositories and judges live recovery under D-026.
+
+## Progress
+
+- [x] 2026-12-05T21:25:46Z: EP-03 delivered passing implementation CI; authored and activated this P4 handoff under D-026.
+- [ ] Create codex/EP-04 from current HEAD and record the baseline checks.
+- [ ] Inspect both adopters read-only; record source revisions, working bytes, authority and role mappings.
+- [ ] Prepare minimal adoption patches; apply them to faithful scratch copies and verify preservation and recovery.
+- [ ] Evaluate the optional Beads boundary in scratch under D-009; record the result and auto-push configuration.
+- [ ] Attempt independent fresh-session recovery; preserve real outputs and queue genuine owner-only acceptance.
+- [ ] Record evidence, commit, push, observe CI, and queue live apply, verification and undo commands.
+- [ ] Mark EP-04 done under D-026; write EP-05 for P5 and mark only EP-05 active.
+
+## Surprises & Discoveries
+
+EP-03's D-027 setup correction passes all 22 kernel, baseline and replay checks without changing assertions.
+EP-03 host acceptance remains open under OS-5. Claude needs login; Codex's nested sandbox failed with exit 71.
+Those failures cannot count as successful initialization or fresh explanation.
+A new run must use unchanged evidence rather than repeat already exhausted host attempts without changed conditions.
+OS-1, OS-2 and OS-3 also remain open. They do not replace this phase's evidence requirements.
+
+## Decision Log
+
+D-026 authorizes in-repo preparation and scratch verification while reserving live adoption for the owner.
+D-009 keeps ExecPlans or OpenSpec task files authoritative for one agent.
+Beads remains optional; its P4 trial must disable Dolt auto-push and document the task-state boundary.
+D-019 retains foundation.toml, Copier, OpenSpec, snapshot refs and the configured Stop policy.
+D-027 permits only its already-applied EP-03 setup correction. Other existing tests remain immutable.
+
+Assumed: choose the additional adopter from accessible repositories named in PLAN section 8.
+Prefer a repository with active on-disk work and accessible checks, after inspecting its actual contracts.
+Record the choice and its evidence here before generating its patch.
+Do not substitute a new empty fixture for the required additional existing repository.
+
+## Outcomes & Retrospective
+
+Not executed. Live apply and owner-judged recovery remain distinct from scratch verification.
+
+## Context and Orientation
+
+Read `AGENTS.md`, `development/SESSION_STATE.md`, accepted decisions, PLAN sections 5.1, 8 and 9, and this plan.
+Read `architecture/08-adoption-documentation-change.md` for W-adopt and its authority boundaries.
+Read `kernel/README.md`, `baseline/README.md`, `kernel/sef.py` and `baseline/render.py` for executable contracts.
+Use the intent-gap skill before implementation; use local GPU extraction for bulk source reading.
+
+The primary adopter is `/Users/king/Documents/ChatGPT/language`.
+Its existing `context/SESSION_STATE.md`, `AUTO_COMPACT.md` and governance contracts motivated the foundation.
+Inspect their current contents and local instructions. Historical references do not establish current authority.
+PLAN section 8 names URCP, CPCS and polymath as possible additional adopters.
+URCP's known path is `/Users/king/Documents/universal-repository-control-plane`.
+Resolve other paths from existing local instructions or a read-only directory inventory before using them.
+
+Root `sef` dispatches to `kernel/sef.py`. `init` detects existing state and invokes Copier through `baseline/render.py`.
+An existing foundation.toml owns its mappings. Conflicting state requires an explicit reviewed mapping.
+A `.control/` repository points to its existing harness; preserve that boundary instead of installing competing task authority.
+`sef check` validates structure and references. Its success does not prove semantic correctness or useful agent recovery.
+The graph evidence recorder owns observed evidence. Generated graph and view files are never edited by hand.
+
+## Plan of Work
+
+Inventory each adopter without writing there. Capture its HEAD, dirty status, relevant tracked and untracked working bytes, and hashes.
+Read its local instructions, goals, accepted decisions, current plan, state, evidence, checks and task-manager contracts.
+Separate source authority from generated files and record unresolved contradictions explicitly.
+Do not copy secrets or ignored private data into this repository or its Git history.
+Document exclusions and their effect on scratch fidelity. Missing required data is a named gap, not successful adoption.
+
+Create faithful scratch copies inside permitted scratch storage, retaining the current working content needed for each acceptance path.
+Do not treat a HEAD-only clone as equivalent when the source has relevant uncommitted work.
+Run each adopter's existing checks before changing its scratch copy; preserve their original failures separately.
+Use existing `sef init --state` and `--role` contracts where they satisfy the mapping.
+If a real mapping or preservation defect blocks adoption, admit only that repair and prove it through the public command.
+Do not implement graph extraction, drift tools or baseline upgrades from later phases.
+
+Map existing authority, state, plan, decisions, evidence, failures and journal paths without renames.
+Keep existing state and domain contracts authoritative; avoid generating competing files for mapped roles.
+An existing state vocabulary can use `[check].required_sections` only when that vocabulary comes from its governing contract.
+Never omit a required section or weaken a check merely to obtain a passing result.
+Make host entry instructions discover the manifest and actual resume command through a minimal, reviewable change.
+Retain current next action, its rationale, authorization and open gaps. Do not replace active work with boilerplate.
+
+Produce patches and a source-hash manifest under `development/adoption/ep04/` only when those artifacts have actual content.
+Record per-adopter preconditions, changed paths, exclusions, apply command, verification commands and exact undo.
+Prove the patch applies to the recorded source bytes and refuses incompatible drift.
+Prove reverse application restores the scratch copy's original affected bytes and preserves unrelated files.
+Do not mutate live repositories, their Git configuration, hooks, branches or task databases.
+
+Exercise the adopted scratch repository through `sef check`, `sef resume`, checkpoint and fresh-session recovery.
+Compare resume output against the existing authorized next action and its authoritative source.
+For language, use a separate LLM session with no conversation history and no expected answer in its prompt.
+Ask it to identify the authorized work, authority, constraints, blockers and next action from the repository.
+Where authorized and executable, let it resume the existing bounded task in scratch and inspect the resulting work.
+Assess behavior against language's own contract; a plausible summary or schema-valid manifest alone is insufficient.
+Preserve prompts, host configuration, actual outputs, source hashes and observed limitations.
+If authentication or host isolation prevents the experiment, retain the failure and queue the exact owner procedure.
+
+Inspect installed `bd` and Dolt help before the D-009 trial; record versions and supported isolation settings.
+Keep the trial entirely in scratch. Explicitly disable and inspect Dolt auto-push before any task mutation.
+Document which operational task facts Beads owns and which decisions, plans, evidence and authority stay in repository records.
+Exercise only the task lifecycle needed to assess that boundary, using actual supported commands.
+Do not add Beads to the baseline or claim parallel-agent value without evidence.
+If safe isolation requires an owner-only action, record that specific observed limitation and owner procedure.
+
+## Concrete Steps
+
+From this checkout:
+
+    git status --short --branch
+    git switch -c codex/EP-04
+    python3 tools/sef_graph.py check
+
+If resuming on codex/EP-04, retain the existing branch and its verified commits.
+Run frontmatter verification commands before implementation. Set `UV_CACHE_DIR=/tmp/sef-ep04-uv` for dependency caches.
+Run read-only source inventory:
+
+    git -C /Users/king/Documents/ChatGPT/language status --short --branch
+    git -C /Users/king/Documents/ChatGPT/language rev-parse HEAD
+    rg --files --hidden /Users/king/Documents/ChatGPT/language -g AGENTS.md -g '*STATE*' -g '*COMPACT*' -g '*GOALS*' -g '*AUTHORITY*'
+
+Record the second adopter's resolved path and equivalent commands before creating scratch copies.
+Keep source reads read-only, including tool discovery commands that could initialize state implicitly.
+Inspect the actual public options:
+
+    UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.11 python sef init --help
+    bd --version
+    bd --help
+
+Record exact init, check, resume, patch and reversal commands after resolving the real role paths.
+Run them against scratch copies. Do not invent options or assume tool presence proves integration.
+Add contract checks only for required behavior not covered by existing checks. Never alter existing tests without explicit approval.
+Record each verified slice through `python3 tools/sef_graph.py evidence run`; inspect its child exit code.
+Update this plan and SESSION_STATE, compile, check and commit each verified slice.
+Run gitleaks, push only codex/EP-04, open one PR targeting main, and inspect delivered-revision CI.
+
+## Validation and Acceptance
+
+Both real repositories have reviewable adoption patches tied to their actual source revision and relevant working bytes.
+Scratch application preserves existing files, role names, authority, project behavior and the original active work.
+Role resolution, `sef check`, `sef resume` and checkpoint behavior agree with those repositories' governing contracts.
+Patch application, incompatible-source detection and reversal have command evidence with source hashes.
+Language's independent recovery scenario has real outputs or an explicit external blocker with exact owner steps.
+Full live acceptance requires another LLM to resume actual language work without this conversation.
+D-026 queues live apply and owner judgment; it never converts missing recovery evidence into a pass.
+The D-009 trial records actual configuration and task-boundary observations, or a specific owner-only prerequisite.
+All implementation gates pass. Inherited owner-acceptance CI remains separately reported.
+
+## Idempotence and Recovery
+
+Create the branch from current HEAD. Do not reset prior work or start another build launcher.
+Keep scratch copies and patches tied to hashes; reject drift before applying changes.
+An interrupted rerun reuses verified artifacts only when their subjects still match.
+Stop after two failed attempts at the same step, as the build contract requires.
+Never weaken tests, alter protected Git configuration, edit the launcher, or write accepted decision rows.
+Queue external writes in OWNER_STEPS with exact commands, verification and undo. Continue independent in-repo work under D-026.
+
+## Artifacts and Notes
+
+Store source-hash manifests, patches, scratch proof and actual host outputs under the relevant development paths.
+Evidence records must distinguish authored fixtures, faithful source copies, real host runs and owner observations.
+Do not publish credentials or private source content unrelated to the adoption contract.
+After verified delivery, mark this plan done under D-026 and activate a self-contained EP-05 for P5.
+EP-05 must preserve PLAN's research, graph-tool bake-off, real-repository impact contrast and A11 context evaluation.
+Leave its execution to the next bounded launcher run.
+
+## Interfaces and Dependencies
+
+Existing adopter governance owns project intent and authorization. foundation.toml maps those authorities without replacing them.
+`kernel/sef.py` owns deterministic continuity; `baseline/` owns Copier generation; upstream hosts own model sessions.
+`development/adoption/ep04/` owns reviewable patches and their source preconditions.
+`development/OWNER_STEPS.md` owns external apply and live acceptance procedures.
+Beads is an optional operational adapter only. ExecPlans and OpenSpec retain their accepted single-agent task contract.

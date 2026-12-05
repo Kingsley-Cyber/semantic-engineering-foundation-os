@@ -2,7 +2,7 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: active
+state: done
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026, D-027]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Finish validation and delivery CI, then mark EP-03 done and activate EP-04 under D-026"
+next_action: "EP-04 is active for the next bounded launcher run; OS-5 retains real-host acceptance"
 x-documents: [C-baseline, K-foundation, K-session-state]
 ---
 
@@ -41,7 +41,7 @@ The product's domain intelligence stays separate from its development harness.
 - [x] 2026-12-05T21:20:55Z: Applied D-027 to the single setup line; all 22 kernel, baseline and replay checks pass.
 - [x] 2026-12-05T09:37:43Z: Pushed b7d5491 to draft PR #4; preserved failed compatibility and host evidence; queued OS-5.
 - [x] 2026-12-05T09:37:43Z: Observed PR CI 47505057629; prototype and baseline checks pass; kernel and inherited owner-acceptance fail.
-- [ ] Establish complete compatibility after OS-4, then activate EP-04; owner-host acceptance stays explicit under D-026.
+- [x] 2026-12-05T21:25:46Z: Delivered implementation CI passes; activated EP-04 under D-026. OS-5 remains unproven.
 
 ## Surprises & Discoveries
 
@@ -117,7 +117,12 @@ No unrequested limit, tool version or acceptance threshold is presumed here. Rec
 D-027 resolves OS-4. Only the approved setup line changed; every assertion and every other test line stays identical.
 EV-ep03-approved-compatibility records all 22 kernel, baseline and replay checks passing.
 The prior failed compatibility record remains available as historical evidence.
-The remaining in-repo work is final validation, delivery CI and the EP-04 handoff.
+EP-03 is done under D-026; EP-04 is the sole active plan for the next bounded launcher run.
+All 48 prototype checks and both OKF bundles pass. Graph validation and secret scanning pass.
+Commit d689add passes every implementation job on push and PR.
+EV-ep03-implementation-ci confirms 335 behavior subjects match the tested commit.
+EV-ep03-approved-ci retains exit 1 for the separate owner-acceptance job, which flags D-022 and D-024 through D-027.
+PR #4 contains this delivery; OS-1 preserves the owner review and merge step.
 
 OpenSpec 2.3.0 completed an authored scratch change, implementation check, archive and strict specification validation.
 This proves CLI integration. Both-host initialization and fresh explanation remain unproven under OS-5.

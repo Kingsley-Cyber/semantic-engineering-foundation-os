@@ -1,17 +1,31 @@
 # Session state
 
-EP-03 is active on `codex/EP-03`, 2026-12-05.
-D-027 supersedes the former OS-4 blocker and explicitly approves the single setup-line change.
-The edit is applied. Byte comparison proves every assertion and every other line remains unchanged.
-EV-ep03-approved-compatibility passes all 22 kernel, baseline and replay checks.
+EP-03 is done under D-026. EP-04 is the sole active plan, 2026-12-05.
+Remain on `codex/EP-03` for this handoff; the next bounded run creates `codex/EP-04` from current HEAD.
+Do not start another launcher or execute EP-04 within the EP-03 run.
 
-Resume baseline: 48 prototype checks, both OKF bundles, graph check and gitleaks pass.
-The kernel suite reproduced only the approved duplicate-key setup conflict before the edit.
-Final local validation: all 48 prototype checks and both OKF bundles pass; the intent-gap report validates.
-Next: commit and push the approved repair, observe delivery CI, and activate EP-04.
-D-026 queues OS-5 host acceptance; existing authentication and nested-sandbox failures remain recorded.
+D-027's approved setup correction is delivered in d689add. Only that line changed; all assertions remain identical.
+EV-ep03-approved-compatibility passes all 22 kernel, baseline and replay checks.
+EV-ep03-prototype-final passes all 48 prototype checks. Both OKF bundles, graph validation and gitleaks pass.
+Push run 47570785934 and PR run 47570791188 pass every implementation job on d689add.
+EV-ep03-implementation-ci confirms 335 behavior subjects match the tested commit.
+EV-ep03-approved-ci preserves exit 1 for the separate owner-acceptance job. OS-1 retains review and merging.
+The final handoff changes planning state and evidence; inspect its own CI in PR #4.
+PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
+
+OS-4 is resolved. OS-1, OS-2, OS-3 and OS-5 remain open owner actions under D-026.
+OS-5 still requires real initialization and fresh explanation on both hosts.
+Claude needs login. Codex's authenticated attempt failed at nested sandbox execution with exit 71.
+Neither host initialized a manifest. Those outcomes remain unproven; failed evidence remains recorded.
+The OpenSpec authored scratch cycle proves CLI integration only. Windows behavior remains untested.
 No live homes, protected launcher, Git configuration or Git hooks changed.
-Preserve inherited D-027 and owner-step edits. Never write an accepted decision row.
+
+## Next action
+
+Execute `development/execplans/EP-04-adopt-continuity.md` in the next bounded run.
+Prepare continuity adoption for language and another existing repository using current read-only source inventories.
+Preserve source authority and active work; prove reviewable patches in scratch and queue live apply and owner judgment.
+The EP-04 plan includes D-009's optional Beads trial and the boundary against competing task authority.
 
 ## Earlier delivery checkpoints
 
@@ -169,9 +183,9 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 with their recommended picks as `assistant` rows (D-017). Evidence gap E-1 (§13): the conversation behind S7 is not
 in `sources/`.
 
-## Next action
+## Historical blocked next action (superseded by D-027)
 
-Await explicit OS-4 authorization before changing the original capture test setup.
+The earlier checkpoint required explicit OS-4 authorization before changing the original capture test setup.
 Do not create a new branch, launch another runner, or activate EP-04 while compatibility remains blocked.
 The current EP-03 state at the top supersedes historical handoffs below it.
 

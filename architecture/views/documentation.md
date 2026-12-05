@@ -33,6 +33,7 @@ verified: false
 | development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 | development/execplans/EP-02-kernel-v0.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion |
 | development/execplans/EP-03-baseline-v1.md | C-baseline, K-foundation, K-session-state |
+| development/execplans/EP-04-adopt-continuity.md | C-kernel, C-adapters, K-foundation, K-session-state, W-adopt |
 | kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact |
 
 An impact query on any node lists these documents as possibly stale when the node changes.

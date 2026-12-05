@@ -3,7 +3,7 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-03-baseline-v1.md
-**Revision:** 406b9c8 plus the D-027 approved setup correction
+**Revision:** d689add plus EP-04 handoff and recorded delivery CI
 **Audited at:** 2026-12-05T21:21:22.581715+00:00
 
 ## Intent Contract
@@ -34,7 +34,7 @@ Copier and OpenSpec remain isolated dependencies; no global installation occurre
 | REQ-302 | Preserve mappings and owner files | Repeat init preserves bytes; original recovery assertions pass | entrypoint: `sef init`, `sef check`, `sef resume`; wiring: `kernel.sef` and `baseline.render.generate`; outcome: preserved owner bytes and valid mapped manifest; verification:PASS EV-ep03-approved-compatibility, all 22 checks | WORKING | Capture validation now reaches every original assertion | REQ-301; D-027 | None for exercised compatibility | Original and new CLI tests |
 | REQ-303 | Governance, universal skills and OpenSpec delivery | Generated procedures use shared authority; real change cycle succeeds | entrypoint: `sef init` and OpenSpec 2.3.0 CLI; wiring: Copier content and OpenSpec spec-driven rules; outcome: generated governance and skills plus archived scratch specification; verification:PASS EV-ep03-state-order and EV-ep03-openspec-cycle | WORKING | Content and CLI integration proven; host use remains REQ-304 | REQ-301 | None for this deliverable | Baseline contract tests and strict OpenSpec validation |
 | REQ-304 | Both-host initialization and fresh explanation | Real host output and generated files agree | P3 Claude returned Not logged in; authenticated Codex tools failed with sandbox exit 71; neither created a manifest; EV-ep03-host-outcomes exit 1 | BLOCKED | Both-host acceptance and fresh explanations remain unproven | REQ-303; OS-5 | Run documented isolated scenarios from a normal terminal with login | Host transcripts, generated projects and fresh-answer comparison |
-| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | PR #4 exists; approved setup passes local compatibility; delivered-revision CI and EP-04 handoff remain pending | PARTIAL | Final delivery evidence remains required | REQ-301 through REQ-303; D-026 queues REQ-304 | Push the verified repair, observe CI, and activate EP-04 | GitHub CI and launcher active-plan inspection |
+| REQ-305 | Verified delivery and next plan | Fresh evidence, branch PR, observed CI, EP-04 | entrypoint: PR #4 and `development.codex_build.active_plan`; wiring: branch CI and ExecPlan frontmatter; outcome: d689add passes implementation jobs and EP-04 is sole active plan; verification:PASS EV-ep03-implementation-ci and EV-ep03-handoff | WORKING | D-026 handoff is proven; owner acceptance remains separate | REQ-301 through REQ-303; D-026 queues REQ-304 | None for the in-repo handoff | GitHub CI and launcher active-plan inspection |
 
 ## Directory Contract
 
@@ -49,8 +49,8 @@ Only D-027's approved test setup line changed; assertions and all other test lin
 ## Remediation Order
 
 1. D-027's one-line correction passes all 22 kernel, baseline and replay checks.
-2. Finish final prototype and document validation, then commit and observe delivered-revision CI.
-3. Activate EP-04 after implementation checks pass; preserve OS-5 under D-026.
+2. Final prototype validation passes all 48 checks; both OKF bundles and graph validation pass.
+3. Delivered implementation CI passes; EP-04 is active under D-026. OS-5 remains open.
 
 ## Verification Record
 
@@ -76,6 +76,12 @@ The inherited CI kernel job failed because Copier and uv were absent; original C
 
 Delivery CI 47505057629: both prototype jobs and baseline step pass; kernel fails only the capture setup.
 The inherited owner-acceptance job fails separately. EV-ep03-ci retains exit 1.
+
+EV-ep03-prototype-final: exit 0; all 48 prototype checks pass after D-027.
+EV-ep03-implementation-ci: exit 0; all implementation jobs pass; 335 current behavior subjects match d689add.
+EV-ep03-approved-ci: exit 1; the separate owner-acceptance job flags D-022 and D-024 through D-027.
+EV-ep03-handoff: exit 0; the launcher selects only EP-04, EP-03 is done, and OS-5 remains open.
+The BLOCKED verdict concerns full host acceptance. D-026 authorizes the completed in-repo phase and next-plan handoff.
 
 ## Residual Unknowns
 

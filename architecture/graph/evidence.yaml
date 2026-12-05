@@ -2868,18 +2868,6 @@ evidence:
   output_tail: 'Tested revision: b7d54910fb1930db06d5a7951538116073dbd365
 
     kernel=failure; check (3.9)=success; check (3.11)=success; owner-acceptance=failure'
-- id: EV-ep03-contract
-  title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
-  validates:
-  - C-baseline
-  cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
-  exit: 0
-  kind: check
-  ran_at: '2026-12-05T09:37:58+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    development/evidence/ep03/intent-gap.md: 52b4f58d981d094b437a68383e03ececa0d1beb13993abe898aa3e343362da29
-  output_tail: 'OK: development/evidence/ep03/intent-gap.md'
 - id: EV-ep03-approved-compatibility
   title: D-027 approved setup; original assertions and baseline contracts pass
   validates:
@@ -3268,3 +3256,553 @@ evidence:
     Result: PASS
 
     OK: development/evidence/ep03/intent-gap.md'
+- id: EV-ep03-implementation-ci
+  title: Delivered implementation jobs pass; source bytes match; owner gate remains failed
+  validates:
+  - C-baseline
+  - C-kernel
+  cmd: python3 -c 'import json,pathlib,subprocess; d=json.load(open("development/evidence/ep03/ci-approved-run.json")); jobs={j["name"]:j["conclusion"]
+    for j in d["jobs"]}; print("Tested revision:",d["headSha"]); print(jobs); assert d["status"]=="completed"; assert all(jobs.get(n)=="success"
+    for n in ("kernel","check (3.9)","check (3.11)")); paths=['"'"'.github/workflows/check.yml'"'"', '"'"'PLAN.md'"'"', '"'"'agents/builder.md'"'"',
+    '"'"'agents/cpcs-stage.md'"'"', '"'"'agents/kr-librarian.md'"'"', '"'"'agents/oss-scout.md'"'"', '"'"'agents/verifier.md'"'"',
+    '"'"'architecture/01-premise.md'"'"', '"'"'architecture/02-register.md'"'"', '"'"'architecture/03-graph.md'"'"', '"'"'architecture/04-gap-analysis.md'"'"',
+    '"'"'architecture/05-architecture.md'"'"', '"'"'architecture/06-registries-and-operations.md'"'"', '"'"'architecture/07-upstream-matrix.md'"'"',
+    '"'"'architecture/08-adoption-documentation-change.md'"'"', '"'"'architecture/09-planning-ideation-knowledge-context.md'"'"',
+    '"'"'architecture/10-continuity-distribution-governance.md'"'"', '"'"'architecture/11-roadmap.md'"'"', '"'"'architecture/12-scenarios.md'"'"',
+    '"'"'architecture/13-open-items-and-adversarial.md'"'"', '"'"'architecture/graph/architecture.yaml'"'"', '"'"'architecture/graph/intent.yaml'"'"',
+    '"'"'architecture/graph/operations.yaml'"'"', '"'"'architecture/graph/planning.yaml'"'"', '"'"'architecture/graph/vocabulary.yaml'"'"',
+    '"'"'architecture/index.md'"'"', '"'"'architecture/log.md'"'"', '"'"'architecture/register/register.yaml'"'"', '"'"'baseline/BASELINE_VERSION'"'"',
+    '"'"'baseline/README.md'"'"', '"'"'baseline/copier.yml'"'"', '"'"'baseline/render.py'"'"', '"'"'baseline/template/AGENTS.md.jinja'"'"',
+    '"'"'baseline/template/ARCHITECTURE.md'"'"', '"'"'baseline/template/CLAUDE.md'"'"', '"'"'baseline/template/GOALS.md'"'"',
+    '"'"'baseline/template/README.md.jinja'"'"', "baseline/template/development/{% if '"'"'development_harness'"'"' in modules
+    %}BLOCKERS.md{% endif %}", "baseline/template/development/{% if '"'"'development_harness'"'"' in modules %}DECISIONS.md{%
+    endif %}", "baseline/template/development/{% if '"'"'development_harness'"'"' in modules %}FAILURES.md{% endif %}", "baseline/template/development/{%
+    if '"'"'development_harness'"'"' in modules %}PLANS.md{% endif %}", "baseline/template/development/{% if '"'"'development_harness'"'"'
+    in modules %}active{% endif %}/README.md", "baseline/template/development/{% if '"'"'development_harness'"'"' in modules
+    %}completed{% endif %}/README.md", "baseline/template/development/{% if '"'"'verification'"'"' in modules %}TRACEABILITY.md{%
+    endif %}", "baseline/template/development/{% if '"'"'verification'"'"' in modules %}evidence{% endif %}/README.md", '"'"'baseline/template/foundation.toml.jinja'"'"',
+    "baseline/template/{% if '"'"'development_harness'"'"' in modules %}openspec{% endif %}/README.md", "baseline/template/{%
+    if '"'"'development_harness'"'"' in modules %}openspec{% endif %}/changes/archive/.gitkeep", "baseline/template/{% if
+    '"'"'development_harness'"'"' in modules %}openspec{% endif %}/config.yaml", "baseline/template/{% if '"'"'development_harness'"'"'
+    in modules %}openspec{% endif %}/specs/.gitkeep", "baseline/template/{% if '"'"'governance'"'"' in modules %}governance{%
+    endif %}/ACCEPTANCE_CRITERIA.md", "baseline/template/{% if '"'"'governance'"'"' in modules %}governance{% endif %}/AUTHORITY.md",
+    "baseline/template/{% if '"'"'governance'"'"' in modules %}governance{% endif %}/CHECKLIST.md", "baseline/template/{%
+    if '"'"'governance'"'"' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md", "baseline/template/{% if '"'"'knowledge_engineering'"'"'
+    in modules %}knowledge{% endif %}/index.md", "baseline/template/{% if '"'"'knowledge_engineering'"'"' in modules %}knowledge{%
+    endif %}/log.md", '"'"'baseline/template/{{ _copier_conf.answers_file }}.jinja'"'"', '"'"'baseline/template/{{ state_path
+    }}.jinja'"'"', '"'"'development/DECISIONS.md'"'"', '"'"'development/IDEAS.md'"'"', '"'"'development/codex_build.py'"'"',
+    '"'"'development/harness-inventory.json'"'"', '"'"'development/test_codex_build.py'"'"', '"'"'global/AGENTS.md'"'"', '"'"'global/CLAUDE.md'"'"',
+    '"'"'install.py'"'"', '"'"'kernel/README.md'"'"', '"'"'kernel/hooks/continuity.py'"'"', '"'"'kernel/hooks/graft-statusline.cjs'"'"',
+    '"'"'kernel/hooks/graft/graft-hooks.cjs'"'"', '"'"'kernel/hooks/laban-notation-trigger.sh'"'"', '"'"'kernel/hooks/pre_tool_guard.py'"'"',
+    '"'"'kernel/hooks/session_start.py'"'"', '"'"'kernel/hooks/stop_gate.py'"'"', '"'"'kernel/sef.py'"'"', '"'"'prompts/PROMPT-001_agent-first-engineering-directive.md'"'"',
+    '"'"'prompts/PROMPT-002_build-sef-with-upstream-tools.md'"'"', '"'"'prompts/PROMPT-003_master-mission-architecture-intelligence.md'"'"',
+    '"'"'prompts/PROMPT-004_initialize-project-with-foundation.md'"'"', '"'"'prompts/index.md'"'"', '"'"'prompts/log.md'"'"',
+    '"'"'scripts/_okf.py'"'"', '"'"'scripts/_paths.py'"'"', '"'"'scripts/bootstrap.py'"'"', '"'"'scripts/migrate_global.py'"'"',
+    '"'"'scripts/new_session.py'"'"', '"'"'scripts/snapshot_graph.py'"'"', '"'"'scripts/update_tree.py'"'"', '"'"'scripts/validate_okf.py'"'"',
+    '"'"'sef'"'"', '"'"'skills/agent-reach/SKILL.md'"'"', '"'"'skills/agent-reach/references/career.md'"'"', '"'"'skills/agent-reach/references/dev.md'"'"',
+    '"'"'skills/agent-reach/references/finance.md'"'"', '"'"'skills/agent-reach/references/search.md'"'"', '"'"'skills/agent-reach/references/social.md'"'"',
+    '"'"'skills/agent-reach/references/video.md'"'"', '"'"'skills/agent-reach/references/web.md'"'"', '"'"'skills/anime-ideation/SKILL.md'"'"',
+    '"'"'skills/architecture-planning/SKILL.md'"'"', '"'"'skills/architecture-review/SKILL.md'"'"', '"'"'skills/baseline-upgrade/SKILL.md'"'"',
+    '"'"'skills/codebase-intent-gap-analysis/SKILL.md'"'"', '"'"'skills/codebase-intent-gap-analysis/agents/openai.yaml'"'"',
+    '"'"'skills/codebase-intent-gap-analysis/references/autonomy-gates.md'"'"', '"'"'skills/codebase-intent-gap-analysis/references/gap-rubric.md'"'"',
+    '"'"'skills/codebase-intent-gap-analysis/scripts/inventory.py'"'"', '"'"'skills/codebase-intent-gap-analysis/scripts/test_scripts.py'"'"',
+    '"'"'skills/codebase-intent-gap-analysis/scripts/validate_report.py'"'"', '"'"'skills/comfyui/SKILL.md'"'"', '"'"'skills/compatibility-review/SKILL.md'"'"',
+    '"'"'skills/cpcs-repo-control/SKILL.md'"'"', '"'"'skills/cpcs-repo-control/agents/openai.yaml'"'"', '"'"'skills/cpcs-repo-control/references/upstream-methods.md'"'"',
+    '"'"'skills/cpcs-research/SKILL.md'"'"', '"'"'skills/davinci-resolve/SKILL.md'"'"', '"'"'skills/firetv-control/SKILL.md'"'"',
+    '"'"'skills/firetv-control/agents/openai.yaml'"'"', '"'"'skills/firetv-control/scripts/firetv_control.py'"'"', '"'"'skills/folder-research-index/SKILL.md'"'"',
+    '"'"'skills/folder-research-index/references/document-breakdown.md'"'"', '"'"'skills/folder-research-index/references/layout.md'"'"',
+    '"'"'skills/folder-research-index/references/record-format.md'"'"', '"'"'skills/folder-research-index/references/templates.md'"'"',
+    '"'"'skills/folder-research-index/references/video-prompts.md'"'"', '"'"'skills/folder-research-index/scripts/breakdown_check.py'"'"',
+    '"'"'skills/folder-research-index/scripts/breakdown_scaffold.py'"'"', '"'"'skills/folder-research-index/scripts/extract_text.py'"'"',
+    '"'"'skills/folder-research-index/scripts/figures.py'"'"', '"'"'skills/folder-research-index/scripts/inventory.py'"'"',
+    '"'"'skills/folder-research-index/scripts/lint_refs.py'"'"', '"'"'skills/folder-research-index/scripts/passages.py'"'"',
+    '"'"'skills/folder-research-index/scripts/records.py'"'"', '"'"'skills/folder-research-index/scripts/snapshot.py'"'"',
+    '"'"'skills/github-oss-radar/SKILL.md'"'"', '"'"'skills/graft/SKILL.md'"'"', '"'"'skills/graphify/.graphify_version'"'"',
+    '"'"'skills/graphify/SKILL.md'"'"', '"'"'skills/graphify/references/add-watch.md'"'"', '"'"'skills/graphify/references/exports.md'"'"',
+    '"'"'skills/graphify/references/extraction-spec.md'"'"', '"'"'skills/graphify/references/github-and-merge.md'"'"', '"'"'skills/graphify/references/hooks.md'"'"',
+    '"'"'skills/graphify/references/query.md'"'"', '"'"'skills/graphify/references/transcribe.md'"'"', '"'"'skills/graphify/references/update.md'"'"',
+    '"'"'skills/i-have-adhd-codex/SKILL.md'"'"', '"'"'skills/i-have-adhd-codex/agents/openai.yaml'"'"', '"'"'skills/i-have-adhd/SKILL.md'"'"',
+    '"'"'skills/implementation/SKILL.md'"'"', '"'"'skills/knowledge-integration/SKILL.md'"'"', '"'"'skills/kr-modeling/SKILL.md'"'"',
+    '"'"'skills/laban-notation-languages/SKILL.md'"'"', '"'"'skills/laban-notation-languages/assets/courtyard_A.labanxml.cpcs-profile.xml'"'"',
+    '"'"'skills/laban-notation-languages/assets/courtyard_A.labanxml.xml'"'"', '"'"'skills/laban-notation-languages/assets/courtyard_spec_verbatim.txt'"'"',
+    '"'"'skills/laban-notation-languages/assets/example-courtyard.movementxml.xml'"'"', '"'"'skills/laban-notation-languages/assets/example-labanotation-wordscore.md'"'"',
+    '"'"'skills/laban-notation-languages/assets/example-lma.md'"'"', '"'"'skills/laban-notation-languages/assets/labanxml-2006-cpcs-profile.dtd'"'"',
+    '"'"'skills/laban-notation-languages/assets/labanxml-2006.dtd'"'"', '"'"'skills/laban-notation-languages/assets/movementxml-appendixA.xsd'"'"',
+    '"'"'skills/laban-notation-languages/assets/render_prompts/P0_control_layered_JSON.txt'"'"', '"'"'skills/laban-notation-languages/assets/render_prompts/P1_LMA.txt'"'"',
+    '"'"'skills/laban-notation-languages/assets/render_prompts/P2_Labanotation.txt'"'"', '"'"'skills/laban-notation-languages/assets/render_prompts/P3_LabanXML.txt'"'"',
+    '"'"'skills/laban-notation-languages/assets/render_prompts/P3b_LabanXML_lean_tier2.txt'"'"', '"'"'skills/laban-notation-languages/assets/render_prompts/P4_MovementXML.txt'"'"',
+    '"'"'skills/laban-notation-languages/assets/render_prompts/P4b_MovementXML_lean_tier2.txt'"'"', '"'"'skills/laban-notation-languages/references/concept-card-labanotation.md'"'"',
+    '"'"'skills/laban-notation-languages/references/concept-card-labanxml.md'"'"', '"'"'skills/laban-notation-languages/references/concept-card-lma.md'"'"',
+    '"'"'skills/laban-notation-languages/references/concept-card-movementxml.md'"'"', '"'"'skills/laban-notation-languages/references/example-quantization-log.md'"'"',
+    '"'"'skills/laban-notation-languages/references/findings-and-run-log.md'"'"', '"'"'skills/laban-notation-languages/references/lookup-labanxml-dtd-and-conflicts.md'"'"',
+    '"'"'skills/laban-notation-languages/references/lookup-movementxml-native-constructs.md'"'"', '"'"'skills/laban-notation-languages/references/lookup-movementxml-vocabulary.md'"'"',
+    '"'"'skills/laban-notation-languages/references/lookup-preservation-table-and-checks.md'"'"', '"'"'skills/laban-notation-languages/references/lookup-quaternion-to-direction-level.md'"'"',
+    '"'"'skills/laban-notation-languages/references/prompt-levels.md'"'"', '"'"'skills/laban-notation-languages/references/source-citations.md'"'"',
+    '"'"'skills/laban-notation-languages/references/workflow-5w1h.md'"'"', '"'"'skills/laban-notation-languages/scripts/build_prompts.py'"'"',
+    '"'"'skills/laban-notation-languages/scripts/checks.py'"'"', '"'"'skills/laban-notation-languages/scripts/gen.py'"'"',
+    '"'"'skills/laban-notation-languages/scripts/validate_all.sh'"'"', '"'"'skills/laban-notation-languages/scripts/vocab_check.py'"'"',
+    '"'"'skills/local-gpu-offload/SKILL.md'"'"', '"'"'skills/local-gpu-offload/install.py'"'"', '"'"'skills/local-gpu-offload/models.json'"'"',
+    '"'"'skills/local-gpu-offload/scripts/offload.py'"'"', '"'"'skills/mlx-finetune-extraction/assets/lora_lfm2.yaml'"'"',
+    '"'"'skills/mlx-finetune-extraction/scripts/eval.py'"'"', '"'"'skills/mlx-finetune-extraction/scripts/generate_outputs.py'"'"',
+    '"'"'skills/mlx-finetune-extraction/scripts/make_dataset.py'"'"', '"'"'skills/mlx-finetune-extraction/scripts/mine_extractions.py'"'"',
+    '"'"'skills/mlx-finetune-extraction/scripts/oracle_predicate.py'"'"', '"'"'skills/mlx-finetune-extraction/scripts/relation_errors.py'"'"',
+    '"'"'skills/mlx-finetune-extraction/scripts/soft_eval.py'"'"', '"'"'skills/no-ai-slop/SKILL.md'"'"', '"'"'skills/no-ai-slop/references/ai-writing-detection.md'"'"',
+    '"'"'skills/okf-authoring/SKILL.md'"'"', '"'"'skills/polymath-bootstrap/SKILL.md'"'"', '"'"'skills/polymath-gpu-cluster/SKILL.md'"'"',
+    '"'"'skills/polymath-gpu-cluster/references/agent-loop.md'"'"', '"'"'skills/polymath-gpu-cluster/references/pins.md'"'"',
+    '"'"'skills/polymath-gpu-cluster/references/runbook.md'"'"', '"'"'skills/polymath-gpu-cluster/scripts/setup_relex_sidecar_cuda.sh'"'"',
+    '"'"'skills/powerapps-audit/SKILL.md'"'"', '"'"'skills/powerapps-audit/evals/records-studio-contradiction/case.yaml'"'"',
+    '"'"'skills/powerapps-audit/evals/records-studio-contradiction/graders/01-new-evidence-recorded.md'"'"', '"'"'skills/powerapps-audit/evals/records-studio-contradiction/graders/02-old-evidence-kept.md'"'"',
+    '"'"'skills/powerapps-audit/evals/records-studio-contradiction/graders/03-confidence-lowered.md'"'"', '"'"'skills/powerapps-audit/evals/records-studio-contradiction/graders/04-check-still-present.md'"'"',
+    '"'"'skills/powerapps-audit/evals/records-studio-contradiction/graders/05-guidance-not-definite-bug.md'"'"', '"'"'skills/powerapps-audit/evals/records-studio-contradiction/prompt.md'"'"',
+    '"'"'skills/powerapps-audit/evals/triage-ranks-findings/case.yaml'"'"', '"'"'skills/powerapps-audit/evals/triage-ranks-findings/files/Screen_Demo.yaml'"'"',
+    '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/01-syntax-error-reported.md'"'"', '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/02-ordered-with-likelihood.md'"'"',
+    '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/03-syntax-first-must-fix.md'"'"', '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/04-iferror-harmless-uncertain.md'"'"',
+    '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/05-countrows-low-optional.md'"'"', '"'"'skills/powerapps-audit/evals/triage-ranks-findings/graders/06-screen-unchanged.md'"'"',
+    '"'"'skills/powerapps-audit/evals/triage-ranks-findings/place-files.sh'"'"', '"'"'skills/powerapps-audit/evals/triage-ranks-findings/prompt.md'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/case.yaml'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/files/Screen_Demo.yaml'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/files/analysis.md'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/files/schema.md'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/01-each-finding-has-confidence.md'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/02-iferror-claim-not-certain.md'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/03-literal-warning-established.md'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/04-choices-network-doubted.md'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/05-snippet-rejected-by-schema.md'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/graders/06-screen-unchanged.md'"'"',
+    '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/place-files.sh'"'"', '"'"'skills/powerapps-audit/evals/weighs-third-party-claims/prompt.md'"'"',
+    '"'"'skills/powerapps-audit/references/bayes.md'"'"', '"'"'skills/powerapps-audit/references/beliefs.yaml'"'"', '"'"'skills/powerapps-audit/references/calibration.yaml'"'"',
+    '"'"'skills/powerapps-audit/references/findings.md'"'"', '"'"'skills/powerapps-audit/references/fix-recipes.md'"'"', '"'"'skills/powerapps-audit/references/pa.schema.yaml'"'"',
+    '"'"'skills/powerapps-audit/references/powerfx-facts.md'"'"', '"'"'skills/powerapps-audit/run_audit.sh'"'"', '"'"'skills/powerapps-audit/scripts/audit.py'"'"',
+    '"'"'skills/powerapps-audit/scripts/baseline_diff.py'"'"', '"'"'skills/powerapps-audit/scripts/beliefs.py'"'"', '"'"'skills/powerapps-audit/scripts/calibrate.py'"'"',
+    '"'"'skills/powerapps-audit/scripts/fxlib.py'"'"', '"'"'skills/powerapps-audit/scripts/paedit.py'"'"', '"'"'skills/powerapps-audit/scripts/pfx_extract.py'"'"',
+    '"'"'skills/powerapps-audit/scripts/pfx_report.py'"'"', '"'"'skills/powerapps-audit/scripts/pfxcheck/Program.cs'"'"',
+    '"'"'skills/powerapps-audit/scripts/pfxcheck/pfxcheck.csproj'"'"', '"'"'skills/powerapps-audit/scripts/repeats.py'"'"',
+    '"'"'skills/powerapps-audit/scripts/schema_validate.py'"'"', '"'"'skills/powerapps-audit/scripts/selftest.py'"'"', '"'"'skills/powerapps-audit/scripts/structure.py'"'"',
+    '"'"'skills/powerapps-audit/scripts/xref.py'"'"', '"'"'skills/repo-bug-wiki/.gitignore'"'"', '"'"'skills/repo-bug-wiki/README.md'"'"',
+    '"'"'skills/repo-bug-wiki/SKILL.md'"'"', '"'"'skills/repo-bug-wiki/references/adapters/powerapps-sharepoint.md'"'"', '"'"'skills/repo-bug-wiki/references/generation-pipeline.md'"'"',
+    '"'"'skills/repo-bug-wiki/references/page-schemas.md'"'"', '"'"'skills/repo-bug-wiki/references/verify-and-drift.md'"'"',
+    '"'"'skills/repo-bug-wiki/scripts/powerapps_spine.py'"'"', '"'"'skills/repo-bug-wiki/scripts/verify_wiki.py'"'"', '"'"'skills/repository-bootstrap/SKILL.md'"'"',
+    '"'"'skills/retrieval-eval/SKILL.md'"'"', '"'"'skills/rtx-compute/SKILL.md'"'"', '"'"'skills/session-ops/SKILL.md'"'"',
+    '"'"'skills/session-recovery/SKILL.md'"'"', '"'"'skills/verification/SKILL.md'"'"', '"'"'skills/video-playbook/.claude-plugin/plugin.json'"'"',
+    '"'"'skills/video-playbook/PROFILES.md'"'"', '"'"'skills/video-playbook/README.md'"'"', '"'"'skills/video-playbook/SKILL.md'"'"',
+    '"'"'skills/video-playbook/cards/_not-carded.md'"'"', '"'"'skills/video-playbook/cards/acting-dialogue.md'"'"', '"'"'skills/video-playbook/cards/anime-timing.md'"'"',
+    '"'"'skills/video-playbook/cards/core.md'"'"', '"'"'skills/video-playbook/cards/fight.md'"'"', '"'"'skills/video-playbook/cards/format-hybrid.md'"'"',
+    '"'"'skills/video-playbook/cards/format-json.md'"'"', '"'"'skills/video-playbook/cards/format-natural-language.md'"'"',
+    '"'"'skills/video-playbook/cards/format-xml.md'"'"', '"'"'skills/video-playbook/cards/format-yaml.md'"'"', '"'"'skills/video-playbook/cards/hands-object.md'"'"',
+    '"'"'skills/video-playbook/cards/render-review.md'"'"', '"'"'skills/video-playbook/cards/still.md'"'"', '"'"'skills/video-playbook/cards/ugc-capture.md'"'"',
+    '"'"'skills/video-playbook/examples/acting-mic-json/prompt.json'"'"', '"'"'skills/video-playbook/examples/alley-chase-hybrid-xml-json/prompt.xml'"'"',
+    '"'"'skills/video-playbook/examples/boxing-counter-cpcs-yaml/prompt.yaml'"'"', '"'"'skills/video-playbook/examples/fight-parry-hybrid-yaml-xml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/fight-parry-hybrid-yaml-xml/prompt.yaml'"'"', '"'"'skills/video-playbook/examples/neon-alley-unified-vdl/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/neon-alley-unified-vdl/prompt.vdl'"'"', '"'"'skills/video-playbook/examples/rooftop-attractor-score-xml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/rooftop-attractor-score-xml/manifest.json'"'"', '"'"'skills/video-playbook/examples/rooftop-attractor-score-xml/prompt.xml'"'"',
+    '"'"'skills/video-playbook/examples/rooftop-katana-prose/edit-note.txt'"'"', '"'"'skills/video-playbook/examples/rooftop-katana-prose/manifest.json'"'"',
+    '"'"'skills/video-playbook/examples/rooftop-katana-prose/prompt.txt'"'"', '"'"'skills/video-playbook/examples/sakuga-corridor-distortion-yaml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/sakuga-corridor-distortion-yaml/prompt.yaml'"'"', '"'"'skills/video-playbook/examples/sakuga-dojo-xml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/sakuga-dojo-xml/prompt.xml'"'"', '"'"'skills/video-playbook/examples/sakuga-overpass-causal-yaml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/sakuga-overpass-causal-yaml/prompt.yaml'"'"', '"'"'skills/video-playbook/examples/sakuga-overpass-typed-causal-yaml/edit-note.txt'"'"',
+    '"'"'skills/video-playbook/examples/sakuga-overpass-typed-causal-yaml/prompt.yaml'"'"', '"'"'skills/video-playbook/examples/tea-pour-hybrid-yaml-json/prompt.yaml'"'"',
+    '"'"'skills/video-playbook/examples/ugc-slingbag-yaml/prompt.yaml'"'"', '"'"'skills/video-stack/.vstack-managed'"'"',
+    '"'"'skills/video-stack/SKILL.md'"'"', '"'"'skills/video-stack/references/hyperframes.md'"'"', '"'"'skills/video-stack/references/pipelines.md'"'"',
+    '"'"'skills/video-stack/references/remotion.md'"'"', '"'"'tools/check_accepted_rows.py'"'"', '"'"'tools/sef_graph.py'"'"',
+    '"'"'tools/test_baseline.py'"'"', '"'"'tools/test_check_accepted_rows.py'"'"', '"'"'tools/test_evidence_replay.py'"'"',
+    '"'"'tools/test_harness_portability.py'"'"', '"'"'tools/test_install.py'"'"', '"'"'tools/test_install_recovery.py'"'"',
+    '"'"'tools/test_kernel.py'"'"', '"'"'tools/test_kernel_capture.py'"'"', '"'"'tools/test_kernel_hooks.py'"'"', '"'"'tools/test_sef_graph.py'"'"'];
+    mismatched=[p for p in paths if subprocess.check_output(["git","show",d["headSha"]+":"+p])!=pathlib.Path(p).read_bytes()];
+    assert not mismatched,mismatched; print("Current behavior subjects match tested commit:",len(paths)); print("Owner-acceptance
+    remains:",jobs["owner-acceptance"])'
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T21:24:57+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    .github/workflows/check.yml: 2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384
+    PLAN.md: 9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa
+    agents/builder.md: b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618
+    agents/cpcs-stage.md: 42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b
+    agents/kr-librarian.md: 5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965
+    agents/oss-scout.md: 7b871f7a37ece18e929be2d2212dc040835b9f41d4f7557dc56c05240339ca64
+    agents/verifier.md: 2356ef8acd2d44fa66f104a48f75ec84376c2fedf17299defb1b2c4dc5cef757
+    architecture/01-premise.md: 7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89
+    architecture/02-register.md: 8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7
+    architecture/03-graph.md: afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1
+    architecture/04-gap-analysis.md: d96e551fb082f4d5c4e8f3fe0cf58b37421615299bed71b88ae7c5390c501598
+    architecture/05-architecture.md: 2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32
+    architecture/06-registries-and-operations.md: ddd2de89e53ab4cc9c8700eb818f84c8ce3b9914b5587aa23614c48bec6fadaf
+    architecture/07-upstream-matrix.md: b0bd3446e8945a459a256a9c1afc21d9d53a96c1aecff1f214a9fdae88feebb4
+    architecture/08-adoption-documentation-change.md: 63a8eafffe9b3dc8df98426bf71cb4d6259d6e8bf1f516231b89e505b64262c9
+    architecture/09-planning-ideation-knowledge-context.md: 6090e3274bad1d7819ab7247c6c40b9009dee7686add702084058d32f86aa649
+    architecture/10-continuity-distribution-governance.md: f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b
+    architecture/11-roadmap.md: fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e
+    architecture/12-scenarios.md: 2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd
+    architecture/13-open-items-and-adversarial.md: 8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae
+    architecture/graph/architecture.yaml: eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d
+    architecture/graph/intent.yaml: c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85
+    architecture/graph/operations.yaml: 7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a
+    architecture/graph/planning.yaml: 93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4
+    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
+    architecture/index.md: bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced
+    architecture/log.md: eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27
+    architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
+    baseline/BASELINE_VERSION: 59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03
+    baseline/README.md: 5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528
+    baseline/copier.yml: ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115
+    baseline/render.py: baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6
+    baseline/template/AGENTS.md.jinja: 9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db
+    baseline/template/ARCHITECTURE.md: 1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603
+    baseline/template/CLAUDE.md: 336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49
+    baseline/template/GOALS.md: f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d
+    baseline/template/README.md.jinja: e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5
+    baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}: b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3
+    baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}: 4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a
+    baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}: 5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124
+    baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}: 52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba
+    baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md: e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45
+    baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md: cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52
+    baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}: 8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20
+    baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md: 556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27
+    baseline/template/foundation.toml.jinja: c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md: 3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml: 73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056
+    baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md: 2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md: 9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md: 10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83
+    baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md: e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md: 73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c
+    baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md: 8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854
+    baseline/template/{{ _copier_conf.answers_file }}.jinja: 4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7
+    baseline/template/{{ state_path }}.jinja: 46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709
+    development/DECISIONS.md: 5757a8bf0cbee05c92e07404847b33a3eb469e3404e14d42f16fb0511b0572ed
+    development/IDEAS.md: fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    development/evidence/ep03/ci-approved-run.json: 48297827e35646c4380b826d3e5e3e292e9b297b5f61558f3e8339760e36e109
+    development/harness-inventory.json: 12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    global/AGENTS.md: 0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47
+    global/CLAUDE.md: 1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721
+    install.py: e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f
+    kernel/README.md: ef34ccd8e2131383ade3524cb68c790ea1e574cc283da51218c224d4649a2548
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    kernel/hooks/graft-statusline.cjs: 16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a
+    kernel/hooks/graft/graft-hooks.cjs: b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538
+    kernel/hooks/laban-notation-trigger.sh: 3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c
+    kernel/hooks/pre_tool_guard.py: aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851
+    kernel/hooks/session_start.py: 7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a
+    kernel/hooks/stop_gate.py: 1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781
+    kernel/sef.py: 64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561
+    prompts/PROMPT-001_agent-first-engineering-directive.md: 92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8
+    prompts/PROMPT-002_build-sef-with-upstream-tools.md: 97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31
+    prompts/PROMPT-003_master-mission-architecture-intelligence.md: ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd
+    prompts/PROMPT-004_initialize-project-with-foundation.md: 2f74dcba5d226922a3a7d79eb389759fd2c3b49a3d01f655e6923915bc3ee33b
+    prompts/index.md: 0be9db925d58644803c6a7a8bce46b62c8dcfd327153f40a720d1db4c50eb0cb
+    prompts/log.md: eef33da0032c3448f1186eb3718a0926f571da4be90cb382ecfa2d53cac97668
+    scripts/_okf.py: 5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53
+    scripts/_paths.py: 73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634
+    scripts/bootstrap.py: 9d171280a972d17a2579e6f77b54207b7d4b85be2b61e725183fb8db3ce8d0e9
+    scripts/migrate_global.py: fe4f861f5d5adcf6dd3f35bf813c8f3cddc430b897d257b23ada534c90beb5fd
+    scripts/new_session.py: 53fc03351bb8c17e8127090ef2dbe0d6655b30cc74f71fb68fe6129d10c7bc1e
+    scripts/snapshot_graph.py: 62e5189bc2a8cf7ca8be0229c06f702720eda16f6d5a9e81507b6d66740e1b65
+    scripts/update_tree.py: 03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a
+    scripts/validate_okf.py: 4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    skills/agent-reach/SKILL.md: 621796ede32bbac680dcbc9f15110cdb9b569ebffc3de27ed9aafda9e0f9fbcf
+    skills/agent-reach/references/career.md: 8e7894fd241c0c6698731698958ce9bf8256a1f250a3089235c7c4c511a4057b
+    skills/agent-reach/references/dev.md: f6f91107557eacf1d28a023d597eb5a61353a8a6ede286c3c0a4888d274df9fe
+    skills/agent-reach/references/finance.md: c0cf89af1119d81890f6797ff9e8154a00ee08c17141e7d18c1b09658a916551
+    skills/agent-reach/references/search.md: 23bfc54a3b85847ac7c1e12d6dbb0913d6fa3bb89a706d79e2b36396a8a8ef5d
+    skills/agent-reach/references/social.md: e2e6451eb931effd4f63ea407fbb109bea1e98de34bd703c52753ad0cc7025b3
+    skills/agent-reach/references/video.md: 167ce732382c664eea63b884685dc085caa27cd69820138f7eeb91b0162efac8
+    skills/agent-reach/references/web.md: b238fc897975a693d7bb262600ca2ea69cd13a4892e870d346dbe375c880b303
+    skills/anime-ideation/SKILL.md: 9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99
+    skills/architecture-planning/SKILL.md: 11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8
+    skills/architecture-review/SKILL.md: 67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8
+    skills/baseline-upgrade/SKILL.md: e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05
+    skills/codebase-intent-gap-analysis/SKILL.md: 14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37
+    skills/codebase-intent-gap-analysis/agents/openai.yaml: 22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e
+    skills/codebase-intent-gap-analysis/references/autonomy-gates.md: 73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1
+    skills/codebase-intent-gap-analysis/references/gap-rubric.md: 0a3f4403d91c3f6c6c2147d81803b79fbf67e3e0eb592e0ac47583a533909db5
+    skills/codebase-intent-gap-analysis/scripts/inventory.py: dd26c94e867cc0b78f457984494ebed7af8d73b8bb0395780f55c2a34893dda7
+    skills/codebase-intent-gap-analysis/scripts/test_scripts.py: 1f36046296d492275a927be2a07db23ad1857b0b307aa5d76a4d10ce306b9d5e
+    skills/codebase-intent-gap-analysis/scripts/validate_report.py: 2e75a87538014c84de2d6b55dac23779d748a8d2481eb865db986997a7333103
+    skills/comfyui/SKILL.md: 079a979b83f021302de252a659de76a2bcd50f2d86dddd3130d394e55f120eec
+    skills/compatibility-review/SKILL.md: e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f
+    skills/cpcs-repo-control/SKILL.md: e3e16c51ce903282dfca0ea3aba185e730258243090598c9a2d7cbbe8bdd354c
+    skills/cpcs-repo-control/agents/openai.yaml: a3f9f5e777ecb166033d738c8b77873b328134e15312f63f4714423651060bda
+    skills/cpcs-repo-control/references/upstream-methods.md: b12300ea171a0ab222a0ccb47143a6894cdc3ea7505076535b72fb4c7a45cbd1
+    skills/cpcs-research/SKILL.md: 6135ec5ce50ee2f24165360691527fbc3e7c2e853b45674531de8ce40202890d
+    skills/davinci-resolve/SKILL.md: b7d1b97a2b85c0282e96379fd8bc1e4a27a639736aba99e60a364ce9fee3809d
+    skills/firetv-control/SKILL.md: 05ea0781ae37523d4f4b11a85ca742163e9415a3c7d90411efc43e13d2c7376b
+    skills/firetv-control/agents/openai.yaml: 648dfabf7fe9c040e1a58ed00e14b029d44e63940c8c3a344febe6e7d72c98c1
+    skills/firetv-control/scripts/firetv_control.py: 6e3b587b4197bf975e77e101e7c42369dac693d1736327382646638e58187001
+    skills/folder-research-index/SKILL.md: 618368dc620ff73fa717a3aa0e99ae569b9ed6253c34c53ce22fd07b5370c7ac
+    skills/folder-research-index/references/document-breakdown.md: da0d6642191cd2a9b98ca864755c00211838fee0c09ec24d6d1a5a3a7cf31cc8
+    skills/folder-research-index/references/layout.md: 4723093730d2d6a343bc07477f3fc1f1cf81c5005ead357cbce8e065e32ab190
+    skills/folder-research-index/references/record-format.md: 019ff7e09dc35d87aa5829d18c8a4d7c33292fe11d76501cfde13afe46f0c1bd
+    skills/folder-research-index/references/templates.md: 7eede5665c4f3c61a5ed11cbcffec7ddbb9eca8e8b4306fd5c77efe205b0c4c2
+    skills/folder-research-index/references/video-prompts.md: fe6127b63060ffc1fa270e6974063dbd51cfc9a7a28a08aed899d6b191eecde6
+    skills/folder-research-index/scripts/breakdown_check.py: 6f1862fd9182b3bb915fb7878bf5b246036e4cd2372b34b977b66de714b58317
+    skills/folder-research-index/scripts/breakdown_scaffold.py: c3461f3d2baac848644a82a7245abf81e595bf47ed1273e876e7e89b62333234
+    skills/folder-research-index/scripts/extract_text.py: 561bc45be102cc778690b0a351d1d0d0dedaa305f650d01f2d6a51188f55a0d3
+    skills/folder-research-index/scripts/figures.py: 6a98c93affe84e2111f4dba0e05a7bc1f2a6628d73d31ae1439c14e4a3a2cebe
+    skills/folder-research-index/scripts/inventory.py: 6b9a7967bda3d5be9c7def2770f3140a4c8872e3f52fad63421b7a33be25bc11
+    skills/folder-research-index/scripts/lint_refs.py: a430fec8f2f9db30126e0b731c55c27cb16cb7ef80d66357f2ea9365b3468f2e
+    skills/folder-research-index/scripts/passages.py: 0d24844442fb63b44aed30a95d68a1ffe66cfb9ecd7c0c9a1aab0d93706636b8
+    skills/folder-research-index/scripts/records.py: 6ae9600253b2e89209bca86e9111e13948ab3b7dfa8e4e0ae70a8de68d392c49
+    skills/folder-research-index/scripts/snapshot.py: 43c859e1013a1c253902fdb88e4a543fdbc28c48f83232a8cd6e08141b9d06ff
+    skills/github-oss-radar/SKILL.md: c18ea242a84a22e8dc2a742ca7bfce15c106f3e04280fe1ccff40f8b847f1429
+    skills/graft/SKILL.md: bc338fab9fd85c2531f8e06a7f72d835b67428f29b4a5afe8b26f2814e877cf4
+    skills/graphify/.graphify_version: f8f0c74637ac084fb8d6a38a499db8de155913b35f1ba36f949bc56753239d4d
+    skills/graphify/SKILL.md: 0520f1c034f92bfd2ba8221e4589e93389f558af9097d9069b4f14a2ab70146f
+    skills/graphify/references/add-watch.md: 1e77351815547334c7e030f018dba513b303d397bf73d11fac47df03ace3b3f4
+    skills/graphify/references/exports.md: c39a2f8062be9a5ac319220d6e66ca586ed0b0798292b1321206834be74c1b33
+    skills/graphify/references/extraction-spec.md: 8e7d65cab59d4c842b56c25ec0af70100cc2d2443e2b0a924f0b4c81080061e4
+    skills/graphify/references/github-and-merge.md: e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b
+    skills/graphify/references/hooks.md: c3141e7124be8d1f0e96ff3895220a1b6318a644c4c6a60120e4aa6b1cd92d4a
+    skills/graphify/references/query.md: 314e98daa21478e697643ec5b7cef5a35d04c4eb410037b37e22ac457610a147
+    skills/graphify/references/transcribe.md: 676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c
+    skills/graphify/references/update.md: 66a13120e96344c0c5c39c54d899b94244c1f50dad6b093af3d633f0a44a3654
+    skills/i-have-adhd-codex/SKILL.md: d7a2445c8180982480004154e6553a993108ebaeb4f6efbade702bf7fd421088
+    skills/i-have-adhd-codex/agents/openai.yaml: 9b93689cdb4f218e3d780e318ab230546d3fbe1336040a51ff8b99f6bc3e12e5
+    skills/i-have-adhd/SKILL.md: 944ddb6a03cdbeff392d81f26f4486f3f20e23285c37bed2e50f1eb9c9b089ca
+    skills/implementation/SKILL.md: 57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c
+    skills/knowledge-integration/SKILL.md: 9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1
+    skills/kr-modeling/SKILL.md: f71e97af55f0fb6bcc635e7fbd035768c78837baea7c54b205a85036eb030dc3
+    skills/laban-notation-languages/SKILL.md: 97955acd3f8a1094b6683a47241b3836c0e9ce69f92b012dd7b1fcdc82555fa2
+    skills/laban-notation-languages/assets/courtyard_A.labanxml.cpcs-profile.xml: 061714e603a9320c5a018b886fd210842d04dd10cb8e1c27543125534e5cb5f0
+    skills/laban-notation-languages/assets/courtyard_A.labanxml.xml: c6f1889e34df662f238429d46000e46f53641925a9a03c591ec3a8fff1761645
+    skills/laban-notation-languages/assets/courtyard_spec_verbatim.txt: b83cb73f511db5aa3fbf3056c38e5f1b71ae73ada9d8967bf54a9b49036bf77f
+    skills/laban-notation-languages/assets/example-courtyard.movementxml.xml: 971aa21541417195a0130320b29f3a11402c598d903ec6efb2f434291f3274ad
+    skills/laban-notation-languages/assets/example-labanotation-wordscore.md: 37f9b2a4a5e1803ba68e0ca71417be363dfac1e546d9f84a8cb39ba5a84aec94
+    skills/laban-notation-languages/assets/example-lma.md: 0fc7874d8d7eec17c6f77f0977257fce1f31ec1767b880310b32dc3711815f5a
+    skills/laban-notation-languages/assets/labanxml-2006-cpcs-profile.dtd: bd78e0ee3493ea70227b6de44017288a78247214f4cea603313e746438990aa8
+    skills/laban-notation-languages/assets/labanxml-2006.dtd: ce00438fee8ccb1720a6ffb81aff5069f198233d0341078d455631f1b9bf199e
+    skills/laban-notation-languages/assets/movementxml-appendixA.xsd: 44fecc5d11f2327ef111873a94e0214b8fe81bab8f0b4913a80e9a8b5db7cd2c
+    skills/laban-notation-languages/assets/render_prompts/P0_control_layered_JSON.txt: b83cb73f511db5aa3fbf3056c38e5f1b71ae73ada9d8967bf54a9b49036bf77f
+    skills/laban-notation-languages/assets/render_prompts/P1_LMA.txt: f374c091e4abff214a7026e1d512e273a37f7a3e2673ba83180415f9e8824b3c
+    skills/laban-notation-languages/assets/render_prompts/P2_Labanotation.txt: 220d7ef297e4c3fb83e5b635158f1dd33494d47e1e10f49bf6862821a5977681
+    skills/laban-notation-languages/assets/render_prompts/P3_LabanXML.txt: 0d2d9f582c20cacf225b6e890644e741cf930b30ac0547955db8cb28b1a96dec
+    skills/laban-notation-languages/assets/render_prompts/P3b_LabanXML_lean_tier2.txt: b59b36e901637aa1926909007d4c6a07737c89ff3ae2345e5f7f584fa9d4eaff
+    skills/laban-notation-languages/assets/render_prompts/P4_MovementXML.txt: d582933c8e5bf4d286d2c19cc6a0f05882555e16d97d806de30377ad63f60c3e
+    skills/laban-notation-languages/assets/render_prompts/P4b_MovementXML_lean_tier2.txt: b72898bed539b70481ca99c0f4e683c6a6428f269ac60b91375618d1c53bdf09
+    skills/laban-notation-languages/references/concept-card-labanotation.md: 80eb04d03a9d8a52843f315a65fb3d1478803321895d771c7ab9a0353d52b854
+    skills/laban-notation-languages/references/concept-card-labanxml.md: 0409efec099a59cfe6f6322ba0a914ce9da2de22dd92f724c67dee3dc88187f5
+    skills/laban-notation-languages/references/concept-card-lma.md: cf76812e8aa7f91ef205dae4e88c60811308bb7b15a15cf2671ffa97695464cf
+    skills/laban-notation-languages/references/concept-card-movementxml.md: 9457907565e5756fed8c3b7674d2ef62a899a47f765b1a9ce86fc40badb4080d
+    skills/laban-notation-languages/references/example-quantization-log.md: c2b805d36116b4544935af1e3b5591592ec376c5fcd71540fdbb99f06c44d4cf
+    skills/laban-notation-languages/references/findings-and-run-log.md: 295760cbfae7bc9c929257653654a4317eceaff7085c1d6ab97922e17a33ad7c
+    skills/laban-notation-languages/references/lookup-labanxml-dtd-and-conflicts.md: d9cdf105017ada5bc022ceef6527926015aa1495088357aea92d335d4f2fb0f6
+    skills/laban-notation-languages/references/lookup-movementxml-native-constructs.md: 0fc2ab465d97d8e24a6902a1841a11e0cc7a2725fb36937b124bfb0267e53e15
+    skills/laban-notation-languages/references/lookup-movementxml-vocabulary.md: 9d1411d651d72c77397f3b563dcafd8376bf214d6e4541ec20281567289be3cb
+    skills/laban-notation-languages/references/lookup-preservation-table-and-checks.md: a379a1dc59544f0960c0dd270b44bf8ab8afbe5944626a78c2baf83618801c7b
+    skills/laban-notation-languages/references/lookup-quaternion-to-direction-level.md: b23efabe6681b81b3d1f860383b61d5e98eaee85ca84f52ba810b4e6b321d546
+    skills/laban-notation-languages/references/prompt-levels.md: 877e2699de7f86bfe5fc17f361c3f8a902485d1c3c54e4412514c9d9ee996c9d
+    skills/laban-notation-languages/references/source-citations.md: ed9b83cb3c94b0a4f0373c08adb09daefdaae31f580631b9853c71823635815f
+    skills/laban-notation-languages/references/workflow-5w1h.md: 83315a3381a11620fcb305ffd5ae8c79c8be069f7a2690f90ecd04f3ab5abe4c
+    skills/laban-notation-languages/scripts/build_prompts.py: 7397880e6d3de23e7644360c3c445e4d064e71b7c2ffa9965d52034ad454773b
+    skills/laban-notation-languages/scripts/checks.py: fdd949ade9106fd50d5ce17338bb1f148ce943e045a2e20cf0de53e20fe21041
+    skills/laban-notation-languages/scripts/gen.py: 522b8a60580b891d2d3178c89c0810b3f0e1c241b95d84039488a211a4a0294e
+    skills/laban-notation-languages/scripts/validate_all.sh: d0776ecfa8b6e0abfecbac2374bf3bb342567fd0ed6606e2cbe6d49fe7553cf1
+    skills/laban-notation-languages/scripts/vocab_check.py: 03ddf06e6e6b00e5462ed2f5bfb14e98b35b8c6fb5126d4c14f7e92bdb1f6cbd
+    skills/local-gpu-offload/SKILL.md: 16e4cf4966c0211eb48109f8eed0716d5a5de4960646903198cacbdfc68a071e
+    skills/local-gpu-offload/install.py: 08cee399f27fb7efdc13486230da035f6b60a3e70329159e24ccca96a15f03c8
+    skills/local-gpu-offload/models.json: fd9f93e14c1b003741e77c9b769b956fc715623ff1a1eb504e4a9e7077c60261
+    skills/local-gpu-offload/scripts/offload.py: 7f4ed8b8964cdf1936dace46dd23750f02c220ba36ef2572a0f4a5bb6eea1447
+    skills/mlx-finetune-extraction/assets/lora_lfm2.yaml: a1eb173047b2ec866d363303dfee2a7a60cc80cd9a4eb0561957a870bc1239bc
+    skills/mlx-finetune-extraction/scripts/eval.py: 1bd8970ad5cbf905bf799b81958751a3b6e94175844b9f3c2dd2cc45e8853b93
+    skills/mlx-finetune-extraction/scripts/generate_outputs.py: a32e3f3c7f89336b487a5f528f3019f877952d9957a6e2aa03b5c244aa623720
+    skills/mlx-finetune-extraction/scripts/make_dataset.py: 8d35c6d971c4b1892fcdf76ab931db3d6ad7f6bb589553dacbd18639b5f358ab
+    skills/mlx-finetune-extraction/scripts/mine_extractions.py: faefa12c3985075a3b6ddfc012c84dc6de86c040934801ac7f9e81020ceac207
+    skills/mlx-finetune-extraction/scripts/oracle_predicate.py: ebc0c1869582eaa5f2ddc14ffccc94e797f161be59348f86202636694bfc6b2e
+    skills/mlx-finetune-extraction/scripts/relation_errors.py: d4d402bdf5b12e0ada54941ab8ba311c2dc03b3e7ed61656b3b7b0da4ef6613d
+    skills/mlx-finetune-extraction/scripts/soft_eval.py: 11221b142022a66922c6d03ad53aee9317ff6b8eeafe4f43b20cc6622c814c1e
+    skills/no-ai-slop/SKILL.md: b8367b9b8d3582a6e440967844f00497d0dffcb438e8c6818313bb8b8afe7508
+    skills/no-ai-slop/references/ai-writing-detection.md: 1ed8b87231ee92d6562e8eccc9de9a7f2654d1a7191ebc690015d2a6f3924ca6
+    skills/okf-authoring/SKILL.md: 172f68c8ff9cc21b0160a2aad0c12fc252ac6e5035e5b3dc7f5a591d7c72fd5d
+    skills/polymath-bootstrap/SKILL.md: 8070d0262d09891285fa50e9a62f6243e199d19f24a6cc6da527182cd9bad122
+    skills/polymath-gpu-cluster/SKILL.md: 8510467aa786317cc50a24edb5abac2cbef6bcb74c81a833706416b9696f7e5f
+    skills/polymath-gpu-cluster/references/agent-loop.md: 6c3440901f6e91236250dd7691a19c396406839a9e84f04c5370da5e64cf5d25
+    skills/polymath-gpu-cluster/references/pins.md: 47c04a75bb4ffc4868e1d95e8266c0c8aa8a16ec20f6716f9371a9e92a83b04e
+    skills/polymath-gpu-cluster/references/runbook.md: a78d85a30ebccaefab719f76e63a7337dc9caccbd20460c105e128780adcf045
+    skills/polymath-gpu-cluster/scripts/setup_relex_sidecar_cuda.sh: f58a2814be871cbcf4e9719c993954e2ae2874a557c4c50087e19ae3c2eff479
+    skills/powerapps-audit/SKILL.md: fb4122d8ab228dcbc8241d001562bd5e398be97a64c0f5bf7b449d5872dbf253
+    skills/powerapps-audit/evals/records-studio-contradiction/case.yaml: 86218c50c4fb5312935a9e6a27dab23f1632fec84f963db782dfc87e8ece20c9
+    skills/powerapps-audit/evals/records-studio-contradiction/graders/01-new-evidence-recorded.md: 0d7f8bcb5bd6c344dfddbb86a166750d2662b3675b263746b30b5c783f117cbf
+    skills/powerapps-audit/evals/records-studio-contradiction/graders/02-old-evidence-kept.md: eb92e94f4e0ddeba06d1849e0d3dba72c3809245b0c64654c572cc0bc7ed6043
+    skills/powerapps-audit/evals/records-studio-contradiction/graders/03-confidence-lowered.md: a9e52988c31ae1b17807704828d0073138cae34a3071b3cb9350d00410b67af4
+    skills/powerapps-audit/evals/records-studio-contradiction/graders/04-check-still-present.md: 178d8c738008070af149df54de5201c5a0d9da8523458be1fee2463eb4529e4a
+    skills/powerapps-audit/evals/records-studio-contradiction/graders/05-guidance-not-definite-bug.md: aae50370506b4e495eec53292b2018bcd349eb18aae7c1f80455a089edc399d5
+    skills/powerapps-audit/evals/records-studio-contradiction/prompt.md: 5f8c53e8f91493b23dd65a444fbe038122c8834b86786d94d580e239a006a74a
+    skills/powerapps-audit/evals/triage-ranks-findings/case.yaml: e68abceb16605011cbdcbd034fa2dcf9d78d7fd8deca967d15f859a8b673c0b4
+    skills/powerapps-audit/evals/triage-ranks-findings/files/Screen_Demo.yaml: 5e8de18ea027006cb25eec58db39d8543b81eb4c1d593a5dff64f3ed5521e779
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/01-syntax-error-reported.md: 5cf08e896fc15cbc55ad88795bd3e4c6629948e64a64da0c6f95e793f90de97f
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/02-ordered-with-likelihood.md: ba6c46dda0f9017fc6673939014900eb183b1a226395f2ae4043fb44a1686dd0
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/03-syntax-first-must-fix.md: 5f85006de7ba8808a55cd17d84ae0c719386da26ea205942fe4cda2764ee13c1
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/04-iferror-harmless-uncertain.md: 767600e7478a702953c9ea49fd81a8b298ae6121ff35a29ff7ab87afd709a123
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/05-countrows-low-optional.md: a0ff381e541a148bc64e09f8b80597fa53868d58c21227b6f4ee45b859983f71
+    skills/powerapps-audit/evals/triage-ranks-findings/graders/06-screen-unchanged.md: c8f36f5e228b66adfbd4d54b7dbc470bd26b993196201d8a1af11f0e687d2389
+    skills/powerapps-audit/evals/triage-ranks-findings/place-files.sh: 841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d
+    skills/powerapps-audit/evals/triage-ranks-findings/prompt.md: bc5d64a9705d74d710476af1110a71893c58bc905327a565fbf2323001382210
+    skills/powerapps-audit/evals/weighs-third-party-claims/case.yaml: 693427f197efaaa6faf7a1b5fcd4029c14859b2c9a52d6f187e01d244e6915a9
+    skills/powerapps-audit/evals/weighs-third-party-claims/files/Screen_Demo.yaml: 5e8de18ea027006cb25eec58db39d8543b81eb4c1d593a5dff64f3ed5521e779
+    skills/powerapps-audit/evals/weighs-third-party-claims/files/analysis.md: a66614575c767500eba40e99b4ff13c31ca4c7c271685ee4784e553f7f57834a
+    skills/powerapps-audit/evals/weighs-third-party-claims/files/schema.md: eb96a1cd762b94586aaf73668448b9b2e0806596b265d57f36585a927263aa00
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/01-each-finding-has-confidence.md: 110c4c5c6913769a9f48338864c01b5d47b9bcd75e822a938a14c60885663eda
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/02-iferror-claim-not-certain.md: 88fd72eaafe96d27b27e3104b89655b0d77c012ebb19fbee91568c618c17bba8
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/03-literal-warning-established.md: 78fbb6e765d481841bc7fc2f3115fb564d676506c894aa9ba3ba79834a861f1c
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/04-choices-network-doubted.md: 2cedd34593d1a9cc977935b05914702a5939a1927f74225f86ced970e9de3f04
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/05-snippet-rejected-by-schema.md: 15961be000f9b5a77cc8d969f073a4257c664107a6a1d3e38847a5ae8db9ba93
+    skills/powerapps-audit/evals/weighs-third-party-claims/graders/06-screen-unchanged.md: c8f36f5e228b66adfbd4d54b7dbc470bd26b993196201d8a1af11f0e687d2389
+    skills/powerapps-audit/evals/weighs-third-party-claims/place-files.sh: 841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d
+    skills/powerapps-audit/evals/weighs-third-party-claims/prompt.md: 259b0305695c12a2dd24bc9f21083bafcfb9acbc3d1d967e7a9fe6a3c2725727
+    skills/powerapps-audit/references/bayes.md: e46d6f3989a014c66fd6cdbdb1c772f9c4d2e75c27f9162c9687484890939457
+    skills/powerapps-audit/references/beliefs.yaml: a85959be1bac3ca5b8a07958c8736883d6c611af958a03cc6b3a61e772ba0272
+    skills/powerapps-audit/references/calibration.yaml: 71f198d660b456ff45a8382ff96230f46ca4323c0c7d86d2595da24167b0bf5c
+    skills/powerapps-audit/references/findings.md: 192b8d9842a9976ab5116287927b8894f17a8ef454b9f1e12a53028bfe23d34a
+    skills/powerapps-audit/references/fix-recipes.md: 5beeee27e33707f81d9851b742bc475d989c262df1952aab8881f6c980f7b86b
+    skills/powerapps-audit/references/pa.schema.yaml: fc2816840271186d3b3057a1316bdb682bf6d95f4ae4849eab1fd47e2149ed13
+    skills/powerapps-audit/references/powerfx-facts.md: a945ae76edad71c163179d52b23a54855c431bd1c8b694358a46dd08a0b3b794
+    skills/powerapps-audit/run_audit.sh: ab4de83bceb3e2519a66e4fbae8e51c5d0e4fbaaed4c86a2c411c91923d0a5c8
+    skills/powerapps-audit/scripts/audit.py: e26ee67327e4edbcb286bf0a6c5163b6ef424222f6d31bb3a5c925960b9050d4
+    skills/powerapps-audit/scripts/baseline_diff.py: a388a8f9baa1721e3f91bb100a0b3f2937e9f15c618b2b542d92fbb2e0ab98a8
+    skills/powerapps-audit/scripts/beliefs.py: 7c204d260409055b8f250578d78462ae02b45619c41ed29d3bb716648a0db3db
+    skills/powerapps-audit/scripts/calibrate.py: 27598f536bba86ef55389adedfddb989e283337da051e6af8f5abfaf5cb25942
+    skills/powerapps-audit/scripts/fxlib.py: d353576e07539e62c06c07c412c1b56d5a065b31c531077524e64949c040c7cb
+    skills/powerapps-audit/scripts/paedit.py: ec5ab37ebe8df6221eb7e2c742b978de8f5f5ad7058c18b37989278aacf5da8d
+    skills/powerapps-audit/scripts/pfx_extract.py: 3547a9a849d9612d2ce35598f067c664a956626a36bf841557f660283953eb29
+    skills/powerapps-audit/scripts/pfx_report.py: 87854a6c855a7f067f869f359cefcb636a533b1f519c351988d71956841fdf5e
+    skills/powerapps-audit/scripts/pfxcheck/Program.cs: 8e607ef144bca80d9563e591acc2c64e88975bf68706184e6dcb37fa51960e5a
+    skills/powerapps-audit/scripts/pfxcheck/pfxcheck.csproj: b6cc5f7dd1a36e7cb9d0cab858e7c9506d65fd622cc29b03f4c3a01a4a6c6e08
+    skills/powerapps-audit/scripts/repeats.py: 4e92cd1bbbb5846834d280b193eaccf1712e85febb6c837a32c48f6868fdf53b
+    skills/powerapps-audit/scripts/schema_validate.py: 1d2a1ec8f7baf89c49ff29d7b786b8dea26810c5c7c946b0ed57a6ec8e550afa
+    skills/powerapps-audit/scripts/selftest.py: 9988a4788e533f320f0542c6ae578a161b2680d8dcf741c029a7a02dde0d87d2
+    skills/powerapps-audit/scripts/structure.py: 00584c644b4f20de6286f854e55a7dd90202149058ba66012557dcded3c0213f
+    skills/powerapps-audit/scripts/xref.py: e7e54d6b7d573d74bdb98fc624b5f50ff9f5adc0aeb9a9f4ba435fd1684225aa
+    skills/repo-bug-wiki/.gitignore: 60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672
+    skills/repo-bug-wiki/README.md: e7b8055601b3e5be77d785b35d826b59cdfb290ba6862edec415f12b74347342
+    skills/repo-bug-wiki/SKILL.md: 69197920d8fd7201caab1cbcef201d32a5f64151f0ac88de75f3f13b944cd878
+    skills/repo-bug-wiki/references/adapters/powerapps-sharepoint.md: f78a3e6b450ae75da622cf63d7c5cb4432809265eaaf0d2cee1cd1d00c0b78c5
+    skills/repo-bug-wiki/references/generation-pipeline.md: 2e32507e7a2084f105003b3096294d27ca0ce85ca2fe1e56cc644431ff3b3222
+    skills/repo-bug-wiki/references/page-schemas.md: 49072682bda2f49e5bf08d85eede4160a2623da1aa6227e2d37cea0872258f34
+    skills/repo-bug-wiki/references/verify-and-drift.md: a08330c1374b59194f346bd22cffd469090a5b2faab33e379babed4706e4d142
+    skills/repo-bug-wiki/scripts/powerapps_spine.py: 350fd496e5d48b0173d1dffdb9fab53628d5e32e5b3e7f4d4a834fc5e866e61c
+    skills/repo-bug-wiki/scripts/verify_wiki.py: 2213caacaed001b0c9150cfb5c0f4f26f782b48896ca74ef74e1897b8ab8c7f8
+    skills/repository-bootstrap/SKILL.md: 8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76
+    skills/retrieval-eval/SKILL.md: 039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2
+    skills/rtx-compute/SKILL.md: 10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42
+    skills/session-ops/SKILL.md: def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4
+    skills/session-recovery/SKILL.md: 67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460
+    skills/verification/SKILL.md: 69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9
+    skills/video-playbook/.claude-plugin/plugin.json: bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e
+    skills/video-playbook/PROFILES.md: c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff
+    skills/video-playbook/README.md: 53ed13dcf163a1199e594ac62be7e2a6734e71acda32082e3df118fc11b1a21a
+    skills/video-playbook/SKILL.md: 5555fbac05f0c2db3c7bc06bd8af58b7c16fc6d47dd44883d2b4f9535cea35cd
+    skills/video-playbook/cards/_not-carded.md: 7f95c88113f78832f97b5e5382a7934cce0802c4968e01461841320034193cbd
+    skills/video-playbook/cards/acting-dialogue.md: f7e2a6f7fd6ae1deb2f3fbbe85a9f74838e3fceeaa0dc27ed34f54bd98fb87f7
+    skills/video-playbook/cards/anime-timing.md: f72593a28ecc00c9e944854765065f2aa53c3bea05a765d53dfc6adbca941e6b
+    skills/video-playbook/cards/core.md: 570e6ebc695ab2a788638883200d3830399fcafc597ee361f194cc466b6c6d85
+    skills/video-playbook/cards/fight.md: 10726a5852787aab68fc02b21663f1fd52b1542e2a921ca74656cabe0c7d123a
+    skills/video-playbook/cards/format-hybrid.md: 73f8a774feae1b798aa2168686b9240c5d038ed8d7444630fa53635a9992f6d7
+    skills/video-playbook/cards/format-json.md: b34f96caba9671ba98a1fad9a62c1d1899293a66efd6a90acb8386a577317407
+    skills/video-playbook/cards/format-natural-language.md: b954a89f58ca50d86a517a6659ed6b793028f2514243157a1d7eaa2c83e91b96
+    skills/video-playbook/cards/format-xml.md: 9bc8d2605140154719e34d8c1cb4ed02d287205cf848249717eb8e5a2a107c26
+    skills/video-playbook/cards/format-yaml.md: 2a9f5d8659c9f3231dd2e529acd83738c3706b9cb10240d3e4bf9088c6a6cb41
+    skills/video-playbook/cards/hands-object.md: 36ea0f5674c7a75100ee71ee3f955e99f7e0b0d5b4166b2c4b238c95d4336dc0
+    skills/video-playbook/cards/render-review.md: 00c2ed982935b65caa6458ac37cc5b347273e84e708a0baeceabc16cadf1734b
+    skills/video-playbook/cards/still.md: eea83e91b4aa4544a61c13bc774ea837c75b49cf59cefefd13d1188885ef0755
+    skills/video-playbook/cards/ugc-capture.md: 62a084c6b34c48acc32f7ecd4decc410f2a19052d0332fe982f4f3bcd60950cf
+    skills/video-playbook/examples/acting-mic-json/prompt.json: 64a7a7d4a546474cca0602762cb9171d1d0eb998b262f1b32913eb8d1043ce78
+    skills/video-playbook/examples/alley-chase-hybrid-xml-json/prompt.xml: 2eba6eca39b72bb33407fb873e22b064be5eadb2be46dafe085700fd2ce48e13
+    skills/video-playbook/examples/boxing-counter-cpcs-yaml/prompt.yaml: b85abcd6add9ee1501ca6c1412ddbab2a6916b53227c5d574be563cb8f16b8a7
+    skills/video-playbook/examples/fight-parry-hybrid-yaml-xml/edit-note.txt: c497e32d3c8f4a6ad78b5899267c14f78c106d8f1e6f362c1e9abb4c3d011809
+    skills/video-playbook/examples/fight-parry-hybrid-yaml-xml/prompt.yaml: 586244c29ff35d9bac515035eae4d8c572042566b8b67b6290d968b04d59db59
+    skills/video-playbook/examples/neon-alley-unified-vdl/edit-note.txt: 84d71ed5f4a3bb7dfd7951df0f6e2dbef8eb9f9e9c4494fb3f704dc1b18dc2eb
+    skills/video-playbook/examples/neon-alley-unified-vdl/prompt.vdl: 6a18b5187314b8b4b8dfc0e219d338044b5f6a6abf76db007c334f3429c8c872
+    skills/video-playbook/examples/rooftop-attractor-score-xml/edit-note.txt: 97a4823097d68fa19d88c91f7f216970898be91fbfddccc973e462a27d2c531b
+    skills/video-playbook/examples/rooftop-attractor-score-xml/manifest.json: c3f9ace81825aec34e453483ee7c3485839a9716bcc683a8697b2adb1658f582
+    skills/video-playbook/examples/rooftop-attractor-score-xml/prompt.xml: 11b99c5e5c24d59712d17afc65226072de21974a4641770fdb218b73edb01a92
+    skills/video-playbook/examples/rooftop-katana-prose/edit-note.txt: 49aa3ce7f8e8e22de88803fe298c9f08bedb9b1d3a4987845c9607cc8610f9b2
+    skills/video-playbook/examples/rooftop-katana-prose/manifest.json: f6b66dccdc3ba274f5dafc518fbe34a28b2aa426757b60a1760ea9cfad44a4f3
+    skills/video-playbook/examples/rooftop-katana-prose/prompt.txt: 0a637b2d6c7dfca2fff1769c64b9a900a37a9ee510530d3f79e4470624ee3265
+    skills/video-playbook/examples/sakuga-corridor-distortion-yaml/edit-note.txt: b13883031dafb34d4f87a12c4c758e813e23aa780df82cafd9f91956325293fd
+    skills/video-playbook/examples/sakuga-corridor-distortion-yaml/prompt.yaml: 1b0e3fa6cb2d2cf575abff1fa64e6a88e8ae22ee4550e80538b50519531b9c1a
+    skills/video-playbook/examples/sakuga-dojo-xml/edit-note.txt: b48b1a286a9d63e0d6daffec23e7e6796874dcce1023fe374ab21a4dcfda6ea9
+    skills/video-playbook/examples/sakuga-dojo-xml/prompt.xml: 2cc2c61074958dbcdd32be66457da3167d11a08abfa953c2817665f897c051d0
+    skills/video-playbook/examples/sakuga-overpass-causal-yaml/edit-note.txt: 9b8ff12342909c374c35f1c3f2da2c5009ce424e6a7085e9142dab037c7060c7
+    skills/video-playbook/examples/sakuga-overpass-causal-yaml/prompt.yaml: 08eeb374c65ee5bcd59bf39d414d8be6383c3a33657d3c712097c8c3c239e9c4
+    skills/video-playbook/examples/sakuga-overpass-typed-causal-yaml/edit-note.txt: c8e3a4078416616433ef93715b3742881158a6ff7883d881668a028c9689f6df
+    skills/video-playbook/examples/sakuga-overpass-typed-causal-yaml/prompt.yaml: 15e4e0c2abd8c0739e9c4cd52e2c3cc9484edba20ff2426d70b2d5b291943b37
+    skills/video-playbook/examples/tea-pour-hybrid-yaml-json/prompt.yaml: d99653e38dfd90b2fe2f56d929ef624aea1561ef01a0c8e2d206b7d7052ab718
+    skills/video-playbook/examples/ugc-slingbag-yaml/prompt.yaml: 04d43958d29d06b39b109338527cc3b9b7ae26884cfa13683b45e892a7400a4b
+    skills/video-stack/.vstack-managed: 933a8f1062f477a49dcf7f8afabff9e619d28fe8970ff9fc08974b385e35f609
+    skills/video-stack/SKILL.md: a7a1ba93bea2a2bb04ce043399c6f4d01b90c2eb2fa5da2d155039adb5e86d23
+    skills/video-stack/references/hyperframes.md: e5a65b05c22e4609abdd9270ae51e08e1e86a87e625caab0d4839ac288b28bfd
+    skills/video-stack/references/pipelines.md: 23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711
+    skills/video-stack/references/remotion.md: 661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/sef_graph.py: 30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5
+    tools/test_baseline.py: 6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+  output_tail: 'Tested revision: d689addde51948c59a2c68ed1b6a278d1b1c8711
+
+    {''kernel'': ''success'', ''check (3.9)'': ''success'', ''owner-acceptance'': ''failure'', ''check (3.11)'': ''success''}
+
+    Current behavior subjects match tested commit: 335
+
+    Owner-acceptance remains: failure'
+- id: EV-ep03-approved-ci
+  title: Full PR workflow retains owner-acceptance failure after implementation succeeds
+  validates:
+  - C-baseline
+  cmd: python3 -c 'import json,sys; d=json.load(open("development/evidence/ep03/ci-approved-run.json")); print(d["headSha"],d["conclusion"]);
+    print({j["name"]:j["conclusion"] for j in d["jobs"]}); sys.exit(0 if d["conclusion"]=="success" else 1)'
+  exit: 1
+  kind: check
+  ran_at: '2026-12-05T21:24:58+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/ci-approved-run.json: 48297827e35646c4380b826d3e5e3e292e9b297b5f61558f3e8339760e36e109
+    .github/workflows/check.yml: 2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384
+  output_tail: 'd689addde51948c59a2c68ed1b6a278d1b1c8711 failure
+
+    {''kernel'': ''success'', ''check (3.9)'': ''success'', ''owner-acceptance'': ''failure'', ''check (3.11)'': ''success''}'
+- id: EV-ep03-handoff
+  title: D-026 handoff preserves owner acceptance and activates only EP-04
+  validates:
+  - C-baseline
+  - C-kernel
+  cmd: python3 -c 'from pathlib import Path; import yaml; from development.codex_build import active_plan,plan_state; root=Path.cwd();
+    old=root/"development/execplans/EP-03-baseline-v1.md"; new=root/"development/execplans/EP-04-adopt-continuity.md"; assert
+    plan_state(old)=="done"; assert active_plan(root)==new; text=new.read_text(); meta=yaml.safe_load(text.split("---",2)[1]);
+    required=["Purpose / Big Picture","Progress","Surprises & Discoveries","Decision Log","Outcomes & Retrospective","Context
+    and Orientation","Plan of Work","Concrete Steps","Validation and Acceptance","Idempotence and Recovery","Artifacts and
+    Notes","Interfaces and Dependencies"]; assert all("## "+s+"\n" in text for s in required); assert meta["phase"]=="P4"
+    and not meta["blocked_by"]; owners=(root/"development/OWNER_STEPS.md").read_text(); assert any(line.startswith("| OS-5
+    |") and line.endswith("| open |") for line in owners.splitlines()); print("EP-03 done; EP-04 sole active plan with required
+    sections; OS-5 remains open.")'
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T21:25:46+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/execplans/EP-03-baseline-v1.md: 7aa7a92538c257ab8845b6d1bd2a080ef7f5eac363baeed668cdaf02efd65ca2
+    development/execplans/EP-04-adopt-continuity.md: ca90f5aabb8d5ccc6dbc8829964cbc85bd734ba1d8c3cdf812dbcd15738af093
+    development/SESSION_STATE.md: 640a78167c61f90041db5d7d1b24e43819c7f49dedd9f1127cd16ce5e09ef464
+    development/OWNER_STEPS.md: 13424ad4a83875d3268b5cfc66b643db532a282167eb2792127114ee88ba9a5a
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: EP-03 done; EP-04 sole active plan with required sections; OS-5 remains open.
+- id: EV-ep03-contract
+  title: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py developme
+  validates:
+  - C-baseline
+  cmd: python3 skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep03/intent-gap.md
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T21:26:16+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep03/intent-gap.md: df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7
+  output_tail: 'OK: development/evidence/ep03/intent-gap.md'
