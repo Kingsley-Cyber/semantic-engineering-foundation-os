@@ -72,12 +72,12 @@ below follow one rule: **reuse per responsibility, connect through SEF contracts
 | Code Review Graph | code graph with impact and edge confidence (S6 first pick) | defer | no | tirth8205/code-review-graph, 33.0k, MIT | Bake-off against graft before adoption. |
 | OpenSpec | change proposals and spec deltas | defer | no | Fission-AI/OpenSpec, 76.4k, MIT | Tension with SEF intake; `OD-16`. |
 | graphify | knowledge graph over code, docs, media | defer | 0.9.104 | Graphify-Labs/graphify, 157k, Apache-2.0 (redirect) | Candidate for the knowledge view, not the code view. |
-| Beads | operational task state: ready queue, atomic claims, dependencies | defer | 1.3.0 | gastownhall/beads, 29.4k, MIT | Backed by Dolt, not SQLite. Every command S9 names exists in `bd` 1.3.0. Has Dolt auto-push (off with `--sandbox`) and `--readonly`. Trial in P4 (`OD-19`). |
+| Beads | operational task state: ready queue, atomic claims, dependencies | defer (accepted, D-009) | 1.3.0 | gastownhall/beads, 29.4k, MIT | Backed by Dolt, not SQLite. Every command S9 names exists in `bd` 1.3.0. Has Dolt auto-push (off with `--sandbox`) and `--readonly`. Trial in P4 (`OD-19`). |
 | Dolt | the SQL store behind Beads | defer | 2.3.5 | dolthub/dolt, 25.1k, Apache-2.0 | Comes with Beads only. |
-| OpenAI Symphony | orchestration spec (SPEC.md) | reference | no | openai/symphony, 28.3k, Apache-2.0 | Workflow loader, orchestrator, workspace manager, agent runner, reconciliation; `WORKFLOW.md` = YAML frontmatter + Markdown. Preview implementation. `OD-29`. |
-| GitHub Agentic Workflows | GitHub-native agent automation | defer | no | github/gh-aw, 5.8k, MIT | 21 published security advisories. `gh aw init` (S9) not in README. Needs a GitHub remote. |
-| QMD | Markdown search: FTS5, BM25, embeddings, MCP | defer | no | tobi/qmd, 31.9k, MIT | Index stays derived and rebuildable (`CQ-search-index-derived`). `OD-30`. |
-| CarryCtx, Tusk, Command Center | SQLite task state and agent loops | reference | no | 28, 1 and 11 stars | Tusk has no license (read only, never copy). Command Center fails the 90-day rule. CarryCtx's README has no MCP mention. |
+| OpenAI Symphony | orchestration spec (SPEC.md) | reference (accepted, D-014) | no | openai/symphony, 28.3k, Apache-2.0 | Workflow loader, orchestrator, workspace manager, agent runner, reconciliation; `WORKFLOW.md` = YAML frontmatter + Markdown. Preview implementation. `OD-29`. |
+| GitHub Agentic Workflows | GitHub-native agent automation | defer (accepted, D-014) | no | github/gh-aw, 5.8k, MIT | 21 published security advisories. `gh aw init` (S9) not in README. Needs a GitHub remote. |
+| QMD | Markdown search: FTS5, BM25, embeddings, MCP | defer (accepted, D-013) | no | tobi/qmd, 31.9k, MIT | Index stays derived and rebuildable (`CQ-search-index-derived`). `OD-30`. |
+| CarryCtx, Tusk, Command Center | SQLite task state and agent loops | reference (accepted, D-014) | no | 28, 1 and 11 stars | Tusk has no license (read only, never copy). Command Center fails the 90-day rule. CarryCtx's README has no MCP mention. |
 | sqlite-utils | SQLite utility | defer | no | simonw/sqlite-utils, 2.3k, Apache-2.0 | Only if `OD-12` moves to SQLite. |
 | Repomix | pack a repo for an external model | defer | 1.19.0 | yamadashy/repomix, 29.6k, MIT | Flag-only CLI; overlaps context packages. |
 | SQLite | graph storage when JSON is too large | defer | 3.51.0 | sqlite.org | `OD-12`. |

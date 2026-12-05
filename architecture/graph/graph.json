@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "b905c3eb60d6c9a22af05ca4dcb78d676b12760ea806b9eae2d8a8992146b56b",
+   "PLAN.md": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
-   "architecture/graph/intent.yaml": "51435f4fe9fd4fa4e785e86ead25426eee5de14d5a631a6fd8a3d09fde1a83df",
-   "architecture/graph/operations.yaml": "575fa8cae05ef7c8269cb03eb492e26b5f6e9306a547ae37024bf3589e7825de",
-   "architecture/graph/planning.yaml": "e4f24109b5a78687f344c011b24db927fd749fae0bf3c2658c1951009c0abee3",
+   "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
+   "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+   "architecture/graph/planning.yaml": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "b4fcfdc3e263ff8d6bad071471e93192ba434c31060a287363a54a05c7e76cd3",
-   "development/IDEAS.md": "8e5d84a97715db8394aea58d76ccc18719336ccc61d95276fe0e9784f607c859",
+   "development/DECISIONS.md": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6",
+   "development/IDEAS.md": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1086,
-   "edges": 1949
+   "nodes": 1119,
+   "edges": 2053
   }
  },
  "nodes": [
@@ -65,7 +65,7 @@
    "title": "The graph answers real questions",
    "status": "proposed",
    "origin": "extracted",
-   "proof": "SEF's own architecture graph answers 's questions (why does this component exist, which requirement does it fulfill, what changes if this contract changes, which documentation goes stale, which evidence supports completion, what remains unresolved) by query, each answer citing its sources."
+   "proof": "SEF's own architecture graph answers S7 §24's questions (why does this component exist, which requirement does it fulfill, what changes if this contract changes, which documentation goes stale, which evidence supports completion, what remains unresolved) by query, each answer citing its sources."
   },
   {
    "id": "A2",
@@ -89,7 +89,7 @@
    "title": "Knowledge extension",
    "status": "proposed",
    "origin": "extracted",
-   "proof": "A new concept added through the documented workflow is found and used in a later, unrelated task ( step 6, generalized)."
+   "proof": "A new concept added through the documented workflow is found and used in a later, unrelated task (S1 §9 step 6, generalized)."
   },
   {
    "id": "A5",
@@ -121,12 +121,12 @@
    "title": "Better than today before it becomes the default",
    "status": "proposed",
    "origin": "extracted",
-   "proof": "Before SEF-OS replaces the current setup, run the same tasks both ways and compare recovery after compaction, correctness, time and tokens. Promote only if nothing gets worse. Adapted from step 7 (\"Compare against the original working workflow before promoting\") and URCP release gate 9."
+   "proof": "Before SEF-OS replaces the current setup, run the same tasks both ways and compare recovery after compaction, correctness, time and tokens. Promote only if nothing gets worse. Adapted from S1 §9 step 7 (\"Compare against the original working workflow before promoting\") and URCP release gate 9."
   },
   {
    "id": "A9",
    "kind": "Acceptance",
-   "title": "Complete cycle ()",
+   "title": "Complete cycle (S5 §11)",
    "status": "proposed",
    "origin": "extracted",
    "proof": "New requirement → contract → architecture → code → graph update → verification, then a fresh session recovers the state correctly."
@@ -330,6 +330,14 @@
    "origin": "declared"
   },
   {
+   "id": "CQ-ci-check-and-tests",
+   "kind": "Consequence",
+   "class": "necessary",
+   "status": "proposed",
+   "title": "CI runs the graph check and the unit tests on every push; the OKF check joins once its validator is under git (P1)",
+   "origin": "declared"
+  },
+  {
    "id": "CQ-cli-completion",
    "kind": "Consequence",
    "class": "optional",
@@ -389,6 +397,14 @@
    "origin": "declared"
   },
   {
+   "id": "CQ-codex-sandbox-per-run",
+   "kind": "Consequence",
+   "class": "necessary",
+   "status": "proposed",
+   "title": "Unattended runs enforce the repo boundary with the sandbox (workspace-write), not with written rules",
+   "origin": "declared"
+  },
+  {
    "id": "CQ-evidence-rerun",
    "kind": "Consequence",
    "class": "necessary",
@@ -411,6 +427,14 @@
    "class": "necessary",
    "status": "proposed",
    "title": "Hand-edited evidence must be detectable (today nothing stops an edit to evidence.yaml)",
+   "origin": "declared"
+  },
+  {
+   "id": "CQ-execplan-per-phase",
+   "kind": "Consequence",
+   "class": "necessary",
+   "status": "proposed",
+   "title": "Each phase has an ExecPlan a fresh Codex run can follow from the repo alone (development/PLANS.md)",
    "origin": "declared"
   },
   {
@@ -531,6 +555,14 @@
    "origin": "declared"
   },
   {
+   "id": "CQ-owner-gates-in-runs",
+   "kind": "Consequence",
+   "class": "necessary",
+   "status": "proposed",
+   "title": "Steps that need the owner (writes outside the repo, owner-held decisions, owner-judged proofs) end the run with written instructions",
+   "origin": "declared"
+  },
+  {
    "id": "CQ-owner-text-curation",
    "kind": "Consequence",
    "class": "necessary",
@@ -570,6 +602,14 @@
    "status": "proposed",
    "covered_by": "PR-the-repo-is-the-system-of-record",
    "title": "A search index over Markdown is derived and rebuildable, never an authority",
+   "origin": "declared"
+  },
+  {
+   "id": "CQ-secret-scan-before-push",
+   "kind": "Consequence",
+   "class": "necessary",
+   "status": "proposed",
+   "title": "gitleaks scans history before every push; any finding stops the run",
    "origin": "declared"
   },
   {
@@ -746,6 +786,123 @@
    "statement": "Commit plan v0.5.0 and v0.6.0 locally (adds architecture/, tools/, S9, ideas I-063…I-072)."
   },
   {
+   "id": "D-009",
+   "kind": "Decision",
+   "title": "Settles OD-19: task tracking uses ExecPlans / OpenSpec tasks.md for one agent at a time.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-19: task tracking uses ExecPlans / OpenSpec tasks.md for one agent at a time. Beads is only an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (CQ-taskdb-no-autopush) and a written boundary between task state and repo records (CQ-taskdb-boundary)."
+  },
+  {
+   "id": "D-010",
+   "kind": "Decision",
+   "title": "Settles OD-27: accept the two proposed settlements.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-27: accept the two proposed settlements. Upstream tools are adopted per responsibility as optional modules (S1 vs S6); the kernel stays mechanics, and the graph is one generated file from authored records (S3 vs S5). The third tension stays with OD-16."
+  },
+  {
+   "id": "D-011",
+   "kind": "Decision",
+   "title": "Settles OD-28: SEF tools need Python 3.11+ through uv run (stdlib tomllib).",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-28: SEF tools need Python 3.11+ through uv run (stdlib tomllib). The prototype stays 3.9-compatible until P3."
+  },
+  {
+   "id": "D-012",
+   "kind": "Decision",
+   "title": "Settles OD-29: no unattended execution (agent runner, scheduler) in SEF now (NG-3).",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-29: no unattended execution (agent runner, scheduler) in SEF now (NG-3). If wanted after P6, it is an optional module that follows Symphony's SPEC.md, accepted only when killing and restarting it neither duplicates nor loses work (CQ-runner-restart-safe)."
+  },
+  {
+   "id": "D-013",
+   "kind": "Decision",
+   "title": "Settles OD-30: no Markdown search index until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a deriv…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-30: no Markdown search index until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index."
+  },
+  {
+   "id": "D-014",
+   "kind": "Decision",
+   "title": "S9 tool verdicts: Symphony is a reference (its spec), not a dependency.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "S9 tool verdicts: Symphony is a reference (its spec), not a dependency. Tusk, CarryCtx and Command Center are references only; Tusk has no license, so it is read for ideas and its code is never copied. gh-aw waits until a GitHub remote exists (OD-2) and its security advisories are reviewed. S9's repository layout is not adopted."
+  },
+  {
+   "id": "D-015",
+   "kind": "Decision",
+   "title": "Settles OD-31: Codex builds the plan in bounded runs, one ExecPlan per codex exec run, stopping on any failed gate (no unbounded loop, NG-3…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-31: Codex builds the plan in bounded runs, one ExecPlan per codex exec run, stopping on any failed gate (no unbounded loop, NG-3). Codex writes only inside this repo and its scratch folders; P1's real link step, P4 and P8 stop for the owner. Nothing of this ships in SEF (D-012 stands)."
+  },
+  {
+   "id": "D-016",
+   "kind": "Decision",
+   "title": "Settles OD-32 and OD-2: a private GitHub repo under the owner's account, created once on the owner's word.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-32 and OD-2: a private GitHub repo under the owner's account, created once on the owner's word. Codex commits each verified step on codex/<EP-id>, runs gitleaks, pushes, and opens one PR per ExecPlan; CI runs check and the tests; the owner merges."
+  },
+  {
+   "id": "D-017",
+   "kind": "Decision",
+   "title": "Settles OD-33: before a phase's run the owner decides the decisions that block it (P2: OD-7, OD-8; P3: OD-3, OD-4, OD-18; P5: OD-17; intake…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-33: before a phase's run the owner decides the decisions that block it (P2: OD-7, OD-8; P3: OD-3, OD-4, OD-18; P5: OD-17; intake: OD-16; all: OD-1). For any other open decision Codex uses the recommended pick as an assistant row and in the ExecPlan's Decision Log, and never writes accepted."
+  },
+  {
+   "id": "D-018",
+   "kind": "Decision",
+   "title": "Settles OD-34: every unattended run uses codex exec -C <repo> -s workspace-write -c sandbox_workspace_write.network_access=true.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-34: every unattended run uses codex exec -C <repo> -s workspace-write -c sandbox_workspace_write.network_access=true. The global Codex config stays as the owner set it."
+  },
+  {
+   "id": "D-019",
+   "kind": "Decision",
+   "title": "Settles OD-1, OD-3, OD-4, OD-7, OD-8, OD-16, OD-18 and OD-26 with the picks written in PLAN.md §11: CLI sef, short name SEF; one repo; foun…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-1, OD-3, OD-4, OD-7, OD-8, OD-16, OD-18 and OD-26 with the picks written in PLAN.md §11: CLI sef, short name SEF; one repo; foundation.toml; snapshot refs on, keep the last 20; Stop blocks after 3 changed files; OpenSpec changes/ plus SEF's impact step; Copier; check re-runs a sample of evidence records and fails on a different exit code."
+  },
+  {
+   "id": "D-020",
+   "kind": "Decision",
+   "title": "Settles OD-17: the P5 bake-off (graft vs Code Review Graph on one repo) decides the code-graph tool.",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Settles OD-17: the P5 bake-off (graft vs Code Review Graph on one repo) decides the code-graph tool. Codex keeps the winner, recorded with evidence in the ExecPlan and as an assistant row; the owner may override."
+  },
+  {
+   "id": "D-021",
+   "kind": "Decision",
+   "title": "Commit plan v0.7.0 to v0.9.0 locally, create the private GitHub repo semantic-engineering-foundation-os under the owner's account, and push…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Commit plan v0.7.0 to v0.9.0 locally, create the private GitHub repo semantic-engineering-foundation-os under the owner's account, and push main."
+  },
+  {
    "id": "EV-graph-check",
    "kind": "Evidence",
    "title": "Graph and generated views match the authored records",
@@ -754,18 +911,18 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "116922bac2418a45a702a508dce4a7355a133ed4a8acdb1584afa0c07135febd",
+    "tools/sef_graph.py": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/graph/intent.yaml": "51435f4fe9fd4fa4e785e86ead25426eee5de14d5a631a6fd8a3d09fde1a83df",
+    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
-    "architecture/graph/operations.yaml": "575fa8cae05ef7c8269cb03eb492e26b5f6e9306a547ae37024bf3589e7825de",
-    "architecture/graph/planning.yaml": "e4f24109b5a78687f344c011b24db927fd749fae0bf3c2658c1951009c0abee3",
+    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/planning.yaml": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "b905c3eb60d6c9a22af05ca4dcb78d676b12760ea806b9eae2d8a8992146b56b",
-    "development/DECISIONS.md": "b4fcfdc3e263ff8d6bad071471e93192ba434c31060a287363a54a05c7e76cd3",
-    "development/IDEAS.md": "8e5d84a97715db8394aea58d76ccc18719336ccc61d95276fe0e9784f607c859"
+    "PLAN.md": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d",
+    "development/DECISIONS.md": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6",
+    "development/IDEAS.md": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20"
    },
-   "ran_at": "2026-12-05T04:43:25+00:00",
+   "ran_at": "2026-12-05T05:05:09+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -780,22 +937,22 @@
    "exit": 0,
    "subjects": {
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
-    "architecture/log.md": "330ebe0e900370c2a5b4ee0030994feb687e98cb9e694f25cfa2bafb248b70db",
+    "architecture/log.md": "cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e",
     "architecture/01-premise.md": "7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89",
-    "architecture/02-register.md": "f5ae8c1ce18baf832b592c57de785a80623960aa6b3ff4a9cf79cae760979337",
+    "architecture/02-register.md": "8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7",
     "architecture/03-graph.md": "afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1",
     "architecture/04-gap-analysis.md": "d96e551fb082f4d5c4e8f3fe0cf58b37421615299bed71b88ae7c5390c501598",
-    "architecture/05-architecture.md": "5650a19c43e31b410d82f8d247122d9bdd9d979ad5b56bdeaa77973b0f4d7e20",
+    "architecture/05-architecture.md": "2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32",
     "architecture/06-registries-and-operations.md": "ddd2de89e53ab4cc9c8700eb818f84c8ce3b9914b5587aa23614c48bec6fadaf",
-    "architecture/07-upstream-matrix.md": "ca0182ed616a8571cae27424f8f9ac62b38cf6d16284072149524024d0a6b760",
+    "architecture/07-upstream-matrix.md": "b0bd3446e8945a459a256a9c1afc21d9d53a96c1aecff1f214a9fdae88feebb4",
     "architecture/08-adoption-documentation-change.md": "63a8eafffe9b3dc8df98426bf71cb4d6259d6e8bf1f516231b89e505b64262c9",
-    "architecture/09-planning-ideation-knowledge-context.md": "8b743fcf1ba658084e46098af8a1aaa57a41a3b6fe5e0f4450f4622942ac9c4b",
+    "architecture/09-planning-ideation-knowledge-context.md": "6090e3274bad1d7819ab7247c6c40b9009dee7686add702084058d32f86aa649",
     "architecture/10-continuity-distribution-governance.md": "f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b",
-    "architecture/11-roadmap.md": "ded6d4404d88ace5ee732a4329e5a3c975d5da36ae5e6450045e7121e3aaf79d",
+    "architecture/11-roadmap.md": "fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e",
     "architecture/12-scenarios.md": "2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd",
-    "architecture/13-open-items-and-adversarial.md": "95313cf6a9410ac6e2445d5a6b9db305358cf8276720d2cbde42775e2d71fa11"
+    "architecture/13-open-items-and-adversarial.md": "2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36"
    },
-   "ran_at": "2026-12-05T04:43:23+00:00",
+   "ran_at": "2026-12-05T05:05:07+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -830,11 +987,11 @@
    "cmd": "python3 -m unittest tools.test_sef_graph",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "116922bac2418a45a702a508dce4a7355a133ed4a8acdb1584afa0c07135febd",
-    "tools/test_sef_graph.py": "61b53dc7f035431b198440becbf9079abac7c2b3425e7cd73c9a6089f707ace0",
+    "tools/sef_graph.py": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
-   "ran_at": "2026-12-05T03:35:00+00:00",
+   "ran_at": "2026-12-05T04:49:20+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -846,7 +1003,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "6af652ccc73ba9738c1ea3fa2432812575285a5c5752849bc388f7734fc25d1b"
+   "sha256": "6680b7148a2cfbbadca4ea8cf4a917a92b6a95ea75786129627ee04c92d4acfb"
   },
   {
    "id": "F:CLAUDE.md",
@@ -864,7 +1021,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "b905c3eb60d6c9a22af05ca4dcb78d676b12760ea806b9eae2d8a8992146b56b"
+   "sha256": "d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d"
   },
   {
    "id": "F:README.md",
@@ -891,7 +1048,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/02-register.md",
-   "sha256": "f5ae8c1ce18baf832b592c57de785a80623960aa6b3ff4a9cf79cae760979337"
+   "sha256": "8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7"
   },
   {
    "id": "F:architecture/03-graph.md",
@@ -918,7 +1075,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/05-architecture.md",
-   "sha256": "5650a19c43e31b410d82f8d247122d9bdd9d979ad5b56bdeaa77973b0f4d7e20"
+   "sha256": "2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32"
   },
   {
    "id": "F:architecture/06-registries-and-operations.md",
@@ -936,7 +1093,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/07-upstream-matrix.md",
-   "sha256": "ca0182ed616a8571cae27424f8f9ac62b38cf6d16284072149524024d0a6b760"
+   "sha256": "b0bd3446e8945a459a256a9c1afc21d9d53a96c1aecff1f214a9fdae88feebb4"
   },
   {
    "id": "F:architecture/08-adoption-documentation-change.md",
@@ -954,7 +1111,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/09-planning-ideation-knowledge-context.md",
-   "sha256": "8b743fcf1ba658084e46098af8a1aaa57a41a3b6fe5e0f4450f4622942ac9c4b"
+   "sha256": "6090e3274bad1d7819ab7247c6c40b9009dee7686add702084058d32f86aa649"
   },
   {
    "id": "F:architecture/10-continuity-distribution-governance.md",
@@ -972,7 +1129,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/11-roadmap.md",
-   "sha256": "ded6d4404d88ace5ee732a4329e5a3c975d5da36ae5e6450045e7121e3aaf79d"
+   "sha256": "fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e"
   },
   {
    "id": "F:architecture/12-scenarios.md",
@@ -990,7 +1147,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/13-open-items-and-adversarial.md",
-   "sha256": "95313cf6a9410ac6e2445d5a6b9db305358cf8276720d2cbde42775e2d71fa11"
+   "sha256": "2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36"
   },
   {
    "id": "F:architecture/graph/architecture.yaml",
@@ -1008,7 +1165,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "692d072a717fe3a929e4294e6587bc5c5cd0f65d399da8e40464d7473953c414"
+   "sha256": "27db04cb190695ab8b6a618bd29f32a2cd7b8c8e9f1e1b8508ab624498b56992"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1017,7 +1174,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/intent.yaml",
-   "sha256": "51435f4fe9fd4fa4e785e86ead25426eee5de14d5a631a6fd8a3d09fde1a83df"
+   "sha256": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85"
   },
   {
    "id": "F:architecture/graph/operations.yaml",
@@ -1026,7 +1183,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "575fa8cae05ef7c8269cb03eb492e26b5f6e9306a547ae37024bf3589e7825de"
+   "sha256": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -1035,7 +1192,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/planning.yaml",
-   "sha256": "e4f24109b5a78687f344c011b24db927fd749fae0bf3c2658c1951009c0abee3"
+   "sha256": "e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873"
   },
   {
    "id": "F:architecture/graph/vocabulary.yaml",
@@ -1062,7 +1219,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/log.md",
-   "sha256": "330ebe0e900370c2a5b4ee0030994feb687e98cb9e694f25cfa2bafb248b70db"
+   "sha256": "cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e"
   },
   {
    "id": "F:architecture/register/register.yaml",
@@ -1074,13 +1231,22 @@
    "sha256": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721"
   },
   {
+   "id": "F:development/CODEX_BUILD.md",
+   "kind": "Doc",
+   "title": "development/CODEX_BUILD.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/CODEX_BUILD.md",
+   "sha256": "c7d653e2f4e88d9be66c3e2910a2eb990b569163b52f804919681da184841fcc"
+  },
+  {
    "id": "F:development/DECISIONS.md",
    "kind": "Doc",
    "title": "development/DECISIONS.md",
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "b4fcfdc3e263ff8d6bad071471e93192ba434c31060a287363a54a05c7e76cd3"
+   "sha256": "cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -1089,7 +1255,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "8e5d84a97715db8394aea58d76ccc18719336ccc61d95276fe0e9784f607c859"
+   "sha256": "91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20"
+  },
+  {
+   "id": "F:development/PLANS.md",
+   "kind": "Doc",
+   "title": "development/PLANS.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/PLANS.md",
+   "sha256": "9768ba6a9ace187e6bb8b7c4968be02d0f708bcb5310ab81d4873f0aa13ddf59"
   },
   {
    "id": "F:development/SESSION_STATE.md",
@@ -1098,7 +1273,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "5aefb8c9bfa6b137f41d24ed56aceb1ae1064329882ceaac21fbebf8d2365a3a"
+   "sha256": "81248b599e0b90d046474351c9371ab9254e5eff4d836ce721082f922e0dae42"
+  },
+  {
+   "id": "F:development/execplans/EP-00-prove-the-loop.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-00-prove-the-loop.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-00-prove-the-loop.md",
+   "sha256": "a2325b76c1ef54e685fb2e9616c10adbcf653179954c9535035f8d221d4eb770"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -1260,7 +1444,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "sha256": "116922bac2418a45a702a508dce4a7355a133ed4a8acdb1584afa0c07135febd"
+   "sha256": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378"
   },
   {
    "id": "F:tools/test_sef_graph.py",
@@ -1269,7 +1453,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "sha256": "61b53dc7f035431b198440becbf9079abac7c2b3425e7cd73c9a6089f707ace0"
+   "sha256": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
   },
   {
    "id": "G1",
@@ -2000,6 +2184,24 @@
    "plan": "§5.7 (reference / defer)"
   },
   {
+   "id": "I-073",
+   "kind": "Idea",
+   "title": "\"hey we are building the plan locally so codex can build it e2e autonomous and commit on github for me\" The plan is the…",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "critical correction",
+   "plan": "§9.1, OD-31…OD-34, `development/CODEX_BUILD.md`"
+  },
+  {
+   "id": "I-074",
+   "kind": "Idea",
+   "title": "\"i want codex astra 6 to finish building this today.\" Codex, on the owner's configured model (gpt-6-astra), should fini…",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§9.1, `development/execplans/EP-00-prove-the-loop.md`"
+  },
+  {
    "id": "K-adapter-output",
    "kind": "Contract",
    "title": "Adapter output",
@@ -2104,7 +2306,7 @@
    "title": "Not a product runtime.",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "Not a product runtime. A project's own intelligence (for example the language directing core) stays in that project."
+   "statement": "Not a product runtime. A project's own intelligence (for example the language directing core) stays in that project. S1"
   },
   {
    "id": "NG-2",
@@ -2112,15 +2314,15 @@
    "title": "No giant AGENTS.md.",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "No giant AGENTS.md. OpenAI reported a massive one became counterproductive."
+   "statement": "No giant AGENTS.md. OpenAI reported a massive one became counterproductive. S1"
   },
   {
    "id": "NG-3",
    "kind": "NonGoal",
-   "title": "No multi-agent orchestration framework now ( rates it 4/10) and no unbounded continuation loop ( rates a Ralp…",
+   "title": "No multi-agent orchestration framework now (S1 rates it 4/10) and no unbounded continuation loop (S1 rates a …",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "No multi-agent orchestration framework now ( rates it 4/10) and no unbounded continuation loop ( rates a Ralph-style loop 3/10)."
+   "statement": "No multi-agent orchestration framework now (S1 rates it 4/10) and no unbounded continuation loop (S1 rates a Ralph-style loop 3/10)."
   },
   {
    "id": "NG-4",
@@ -2128,7 +2330,7 @@
    "title": "No fixed taxonomy for all projects.",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "No fixed taxonomy for all projects. OKF gives the format; each project gives its vocabulary."
+   "statement": "No fixed taxonomy for all projects. OKF gives the format; each project gives its vocabulary. S4"
   },
   {
    "id": "NG-5",
@@ -2136,7 +2338,7 @@
    "title": "No forced stack.",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "No forced stack. Adopted projects keep their own application language, domain model and dependency stack; they adopt only the modules they need."
+   "statement": "No forced stack. Adopted projects keep their own application language, domain model and dependency stack; they adopt only the modules they need. S7 §19"
   },
   {
    "id": "NG-6",
@@ -2144,16 +2346,17 @@
    "title": "No infrastructure layer without a named operational problem.",
    "status": "proposed",
    "origin": "extracted",
-   "statement": "No infrastructure layer without a named operational problem."
+   "statement": "No infrastructure layer without a named operational problem. S1S4"
   },
   {
    "id": "OD-1",
    "kind": "OpenDecision",
    "title": "Slug, short name, CLI",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "slug semantic-engineering-foundation-os; short name SEF (as uses it); CLI sef; full name stays per D-001; one recovery command named sef resume",
-   "alternatives": "short name SEF-OS; keep sef preflight"
+   "pick": "Decided (D-019). slug semantic-engineering-foundation-os; short name SEF (as S5 uses it); CLI sef; full name stays per D-001; one recovery command named sef resume",
+   "alternatives": "short name SEF-OS; keep sef preflight",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-10",
@@ -2179,7 +2382,7 @@
    "title": "Graph storage",
    "status": "open",
    "origin": "extracted",
-   "pick": "one generated graph.json now (about 1,000 nodes compile in about a second); SQLite with typed nodes and adjacency records () when one file is too large (pick changed in P0b)",
+   "pick": "one generated graph.json now (about 1,000 nodes compile in about a second); SQLite with typed nodes and adjacency records (S5) when one file is too large (pick changed in P0b)",
    "alternatives": "graph database (deferred)"
   },
   {
@@ -2198,7 +2401,7 @@
    "status": "open",
    "origin": "extracted",
    "pick": "YAML records validated against architecture/graph/vocabulary.yaml, the single schema authority; a JSON Schema is generated from it only if another tool needs one; the continuity kernel itself reads only the manifest (pick changed in P0b)",
-   "alternatives": "YAML or JSON with a hand-maintained JSON Schema ()"
+   "alternatives": "YAML or JSON with a hand-maintained JSON Schema (S5)"
   },
   {
    "id": "OD-15",
@@ -2207,52 +2410,57 @@
    "status": "open",
    "origin": "extracted",
    "pick": "after continuity is adopted (P4 before P5)",
-   "alternatives": "graph first, as suggests"
+   "alternatives": "graph first, as S5 §11 suggests"
   },
   {
    "id": "OD-16",
    "kind": "OpenDecision",
    "title": "Change system in project repos",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "OpenSpec changes/ + SEF impact step; IDEAS.md stays the inbox of this plan repo",
-   "alternatives": "SEF's own IDEAS.md format everywhere"
+   "pick": "Decided (D-019). OpenSpec changes/ + SEF impact step; IDEAS.md stays the inbox of this plan repo",
+   "alternatives": "SEF's own IDEAS.md format everywhere",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-17",
    "kind": "OpenDecision",
    "title": "Code graph tool",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph ( pick); keep one",
-   "alternatives": "install both"
+   "pick": "Decided (D-020). bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph (S6 pick); keep one",
+   "alternatives": "install both",
+   "decided_by": "D-020"
   },
   {
    "id": "OD-18",
    "kind": "OpenDecision",
    "title": "Template and upgrade engine",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "Copier",
-   "alternatives": "own copy + diff logic in sef"
+   "pick": "Decided (D-019). Copier",
+   "alternatives": "own copy + diff logic in sef",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-19",
    "kind": "OpenDecision",
    "title": "Task tracking",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "ExecPlans / OpenSpec tasks.md for one agent at a time; Beads as an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (CQ-taskdb-no-autopush) and a written boundary between task state and repo records (CQ-taskdb-boundary). recommends Beads first; CarryCtx only if SQLite becomes mandatory",
-   "alternatives": "Beads in the baseline from the start ()"
+   "pick": "Decided (D-009). ExecPlans / OpenSpec tasks.md for one agent at a time; Beads as an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (CQ-taskdb-no-autopush) and a written boundary between task state and repo records (CQ-taskdb-boundary). S9 recommends Beads first; CarryCtx only if SQLite becomes mandatory",
+   "alternatives": "Beads in the baseline from the start (S9)",
+   "decided_by": "D-009"
   },
   {
    "id": "OD-2",
    "kind": "OpenDecision",
    "title": "GitHub visibility",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "private; created only on owner's word",
-   "alternatives": "—"
+   "pick": "Decided (D-016). private; created only on owner's word",
+   "alternatives": "—",
+   "decided_by": "D-016"
   },
   {
    "id": "OD-20",
@@ -2312,64 +2520,111 @@
    "id": "OD-26",
    "kind": "OpenDecision",
    "title": "Evidence integrity",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "check re-runs a sample of evidence records and fails on a different exit code; git history shows hand edits",
-   "alternatives": "sign each record; trust the convention"
+   "pick": "Decided (D-019). check re-runs a sample of evidence records and fails on a different exit code; git history shows hand edits",
+   "alternatives": "sign each record; trust the convention",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-27",
    "kind": "OpenDecision",
    "title": "Settle two source tensions",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "accept the proposed settlements: adopt upstream tools per responsibility as optional modules (S1 vs S6); keep the kernel to mechanics with the graph as one generated file (S3 vs S5). The third tension stays with OD-16",
-   "alternatives": "settle each differently"
+   "pick": "Decided (D-010). accept the proposed settlements: adopt upstream tools per responsibility as optional modules (S1 vs S6); keep the kernel to mechanics with the graph as one generated file (S3 vs S5). The third tension stays with OD-16",
+   "alternatives": "settle each differently",
+   "decided_by": "D-010"
   },
   {
    "id": "OD-28",
    "kind": "OpenDecision",
    "title": "Minimum Python for SEF tools",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "Python 3.11+ through uv run (needed for stdlib tomllib, see OD-4); the prototype stays 3.9-compatible until P3",
-   "alternatives": "support 3.9 and use YAML for the manifest"
+   "pick": "Decided (D-011). Python 3.11+ through uv run (needed for stdlib tomllib, see OD-4); the prototype stays 3.9-compatible until P3",
+   "alternatives": "support 3.9 and use YAML for the manifest",
+   "decided_by": "D-011"
   },
   {
    "id": "OD-29",
    "kind": "OpenDecision",
    "title": "Unattended execution (agent runner, scheduler)",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "not in SEF now (NG-3). If wanted after P6, an optional module that follows Symphony's SPEC.md (workspace manager, agent runner, reconciliation) over the chosen task tracker, accepted only when killing and restarting it neither duplicates nor loses work (CQ-runner-restart-safe)",
-   "alternatives": "adopt a runner now, as 's phases 3–6 suggest"
+   "pick": "Decided (D-012). not in SEF now (NG-3). If wanted after P6, an optional module that follows Symphony's SPEC.md (workspace manager, agent runner, reconciliation) over the chosen task tracker, accepted only when killing and restarting it neither duplicates nor loses work (CQ-runner-restart-safe)",
+   "alternatives": "adopt a runner now, as S9's phases 3–6 suggest",
+   "decided_by": "D-012"
   },
   {
    "id": "OD-3",
    "kind": "OpenDecision",
    "title": "One repo or two",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "one repo (kernel + library + baseline/); separate template repo only if the GitHub button is wanted",
-   "alternatives": "OS repo + template repo"
+   "pick": "Decided (D-019). one repo (kernel + library + baseline/); separate template repo only if the GitHub button is wanted",
+   "alternatives": "OS repo + template repo",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-30",
    "kind": "OpenDecision",
    "title": "Markdown search index",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "none until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index",
-   "alternatives": "QMD from the start; embeddings first"
+   "pick": "Decided (D-013). none until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index",
+   "alternatives": "QMD from the start; embeddings first",
+   "decided_by": "D-013"
+  },
+  {
+   "id": "OD-31",
+   "kind": "OpenDecision",
+   "title": "Autonomous build by Codex: scope",
+   "status": "superseded",
+   "origin": "extracted",
+   "pick": "Decided (D-015). bounded runs: one ExecPlan per codex exec run, stopping on any failed gate (no unbounded loop, NG-3); Codex writes only inside this repo and its scratch folders; P1's real link step, P4 and P8 stop for the owner; nothing of this ships in SEF (D-012 stands)",
+   "alternatives": "one unattended run through every phase, other repos included",
+   "decided_by": "D-015"
+  },
+  {
+   "id": "OD-32",
+   "kind": "OpenDecision",
+   "title": "GitHub delivery",
+   "status": "superseded",
+   "origin": "extracted",
+   "pick": "Decided (D-016). private repo under the owner's account (OD-2), created once on the owner's word; Codex commits each verified step on codex/<EP-id>, runs gitleaks, pushes, and opens one PR per ExecPlan; CI runs check and the tests; the owner merges",
+   "alternatives": "Codex pushes to main after local checks; auto-merge when CI passes",
+   "decided_by": "D-016"
+  },
+  {
+   "id": "OD-33",
+   "kind": "OpenDecision",
+   "title": "Open decisions during runs",
+   "status": "superseded",
+   "origin": "extracted",
+   "pick": "Decided (D-017). before a phase's run, the owner decides the decisions that block it (P2: OD-7, OD-8; P3: OD-3, OD-4, OD-18; P5: OD-17; intake: OD-16; all: OD-1); for any other, Codex uses the recommended pick as an assistant row and in the ExecPlan's Decision Log, and never writes accepted",
+   "alternatives": "stop at every open decision; let Codex pick everything",
+   "decided_by": "D-017"
+  },
+  {
+   "id": "OD-34",
+   "kind": "OpenDecision",
+   "title": "Sandbox for unattended runs",
+   "status": "superseded",
+   "origin": "extracted",
+   "pick": "Decided (D-018). per run: codex exec -C <repo> -s workspace-write -c sandbox_workspace_write.network_access=true; the global config (approval_policy = \"never\", danger-full-access) stays as the owner set it",
+   "alternatives": "run under the global full-access config",
+   "decided_by": "D-018"
   },
   {
    "id": "OD-4",
    "kind": "OpenDecision",
    "title": "Project manifest format",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "foundation.toml (Python stdlib tomllib, no dependency)",
-   "alternatives": "YAML as in (needs PyYAML)"
+   "pick": "Decided (D-019). foundation.toml (Python stdlib tomllib, no dependency)",
+   "alternatives": "YAML as in S4 (needs PyYAML)",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-5",
@@ -2377,8 +2632,8 @@
    "title": "Project dev folder",
    "status": "open",
    "origin": "extracted",
-   "pick": "development/ ()",
-   "alternatives": "docs/harness/ ()"
+   "pick": "development/ (S4)",
+   "alternatives": "docs/harness/ (S3)"
   },
   {
    "id": "OD-6",
@@ -2393,19 +2648,21 @@
    "id": "OD-7",
    "kind": "OpenDecision",
    "title": "Snapshot refs",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "on, keep last 20",
-   "alternatives": "off by default"
+   "pick": "Decided (D-019). on, keep last 20",
+   "alternatives": "off by default",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-8",
    "kind": "OpenDecision",
    "title": "Stop threshold",
-   "status": "open",
+   "status": "superseded",
    "origin": "extracted",
-   "pick": "3 files changed since last state write",
-   "alternatives": "other number; time-based"
+   "pick": "Decided (D-019). 3 files changed since last state write",
+   "alternatives": "other number; time-based",
+   "decided_by": "D-019"
   },
   {
    "id": "OD-9",
@@ -2413,7 +2670,7 @@
    "title": "OKF version",
    "status": "open",
    "origin": "extracted",
-   "pick": "keep owner's OKF v0.3; record differences from the public OKF spec cited in before changing",
+   "pick": "keep owner's OKF v0.3; record differences from the public OKF spec cited in S4 before changing",
    "alternatives": "adopt the public spec"
   },
   {
@@ -4942,7 +5199,7 @@
    "title": "Architecture package",
    "status": "proposed",
    "origin": "extracted",
-   "work": "Work through 's 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs.",
+   "work": "Work through S7's 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs.",
    "done_when": "A14 passes; every deliverable is either written or listed as a gap with a reason. Written 2026-12-04 (v0.5.0); awaiting owner review."
   },
   {
@@ -4979,7 +5236,7 @@
    "status": "proposed",
    "origin": "extracted",
    "work": "language (role map, no renames) + one more repo. Comes before the graph because compaction loss hurts now.",
-   "done_when": "Another LLM resumes active work in language without this conversation ( step 4)."
+   "done_when": "Another LLM resumes active work in language without this conversation (S1 §9 step 4)."
   },
   {
    "id": "P5",
@@ -4987,7 +5244,7 @@
    "title": "Graph v0",
    "status": "proposed",
    "origin": "extracted",
-   "work": "Read the research; bake-off of graft vs Code Review Graph on one repo, keep one (OD-17); survey the rest (codegraph, graphify, URCP context, SCIP, Tree-sitter, Aider's repo-map design). One SQLite index with intent, architecture, code (Python), planning and evidence views; edge status on every edge; context builder; overview, explain, relationships, consumers, impact, resume, gaps.",
+   "work": "Read the S5 research; bake-off of graft vs Code Review Graph on one repo, keep one (OD-17); survey the rest (codegraph, graphify, URCP context, SCIP, Tree-sitter, Aider's repo-map design). One SQLite index with intent, architecture, code (Python), planning and evidence views; edge status on every edge; context builder; overview, explain, relationships, consumers, impact, resume, gaps.",
    "done_when": "On a real Python repo: sef impact on a schema change lists the consumers that grep / graft confirm, and lists none for an unrelated change (contrast); the context package stays within its budget; A11 comparison run."
   },
   {
@@ -4996,7 +5253,7 @@
    "title": "Complete cycle",
    "status": "proposed",
    "origin": "extracted",
-   "work": ": new requirement → semantic contract → architecture → code → graph update → verification → fresh-session recovery. Then a new requirement arrives mid-implementation, entered with sef change propose (OpenSpec + SEF impact step).",
+   "work": "S5 §11: new requirement → semantic contract → architecture → code → graph update → verification → fresh-session recovery. Then a new requirement arrives mid-implementation, entered with sef change propose (OpenSpec + SEF impact step).",
    "done_when": "A9 and A10 pass with evidence files."
   },
   {
@@ -5213,254 +5470,263 @@
   {
    "id": "PY:tools/sef_graph.py::Graph",
    "kind": "Function",
-   "title": "Graph (tools/sef_graph.py:115)",
+   "title": "Graph (tools/sef_graph.py:121)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 115
+   "line": 121
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.__init__",
    "kind": "Function",
-   "title": "Graph.__init__ (tools/sef_graph.py:116)",
+   "title": "Graph.__init__ (tools/sef_graph.py:122)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 116
+   "line": 122
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._apply_settlements",
+   "kind": "Function",
+   "title": "Graph._apply_settlements (tools/sef_graph.py:217)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 217
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._check_integrations",
    "kind": "Function",
-   "title": "Graph._check_integrations (tools/sef_graph.py:455)",
+   "title": "Graph._check_integrations (tools/sef_graph.py:481)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 455
+   "line": 481
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._index",
    "kind": "Function",
-   "title": "Graph._index (tools/sef_graph.py:553)",
+   "title": "Graph._index (tools/sef_graph.py:579)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 553
+   "line": 579
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._iter_files",
    "kind": "Function",
-   "title": "Graph._iter_files (tools/sef_graph.py:307)",
+   "title": "Graph._iter_files (tools/sef_graph.py:333)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 307
+   "line": 333
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_authored",
    "kind": "Function",
-   "title": "Graph._load_authored (tools/sef_graph.py:288)",
+   "title": "Graph._load_authored (tools/sef_graph.py:314)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 288
+   "line": 314
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_evidence",
    "kind": "Function",
-   "title": "Graph._load_evidence (tools/sef_graph.py:476)",
+   "title": "Graph._load_evidence (tools/sef_graph.py:502)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 476
+   "line": 502
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_files",
    "kind": "Function",
-   "title": "Graph._load_files (tools/sef_graph.py:318)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 318
-  },
-  {
-   "id": "PY:tools/sef_graph.py::Graph._load_inventories",
-   "kind": "Function",
-   "title": "Graph._load_inventories (tools/sef_graph.py:440)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 440
-  },
-  {
-   "id": "PY:tools/sef_graph.py::Graph._load_ledgers",
-   "kind": "Function",
-   "title": "Graph._load_ledgers (tools/sef_graph.py:210)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 210
-  },
-  {
-   "id": "PY:tools/sef_graph.py::Graph._load_plan",
-   "kind": "Function",
-   "title": "Graph._load_plan (tools/sef_graph.py:166)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 166
-  },
-  {
-   "id": "PY:tools/sef_graph.py::Graph._load_prompts",
-   "kind": "Function",
-   "title": "Graph._load_prompts (tools/sef_graph.py:257)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 257
-  },
-  {
-   "id": "PY:tools/sef_graph.py::Graph._load_python",
-   "kind": "Function",
-   "title": "Graph._load_python (tools/sef_graph.py:344)",
+   "title": "Graph._load_files (tools/sef_graph.py:344)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
    "line": 344
   },
   {
-   "id": "PY:tools/sef_graph.py::Graph._load_register",
+   "id": "PY:tools/sef_graph.py::Graph._load_inventories",
    "kind": "Function",
-   "title": "Graph._load_register (tools/sef_graph.py:269)",
+   "title": "Graph._load_inventories (tools/sef_graph.py:466)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 269
+   "line": 466
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._load_ledgers",
+   "kind": "Function",
+   "title": "Graph._load_ledgers (tools/sef_graph.py:233)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 233
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._load_plan",
+   "kind": "Function",
+   "title": "Graph._load_plan (tools/sef_graph.py:173)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 173
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._load_prompts",
+   "kind": "Function",
+   "title": "Graph._load_prompts (tools/sef_graph.py:283)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 283
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._load_python",
+   "kind": "Function",
+   "title": "Graph._load_python (tools/sef_graph.py:370)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 370
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._load_register",
+   "kind": "Function",
+   "title": "Graph._load_register (tools/sef_graph.py:295)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 295
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_sources",
    "kind": "Function",
-   "title": "Graph._load_sources (tools/sef_graph.py:236)",
+   "title": "Graph._load_sources (tools/sef_graph.py:262)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 236
+   "line": 262
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._validate",
    "kind": "Function",
-   "title": "Graph._validate (tools/sef_graph.py:499)",
+   "title": "Graph._validate (tools/sef_graph.py:525)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 499
+   "line": 525
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.add_edge",
    "kind": "Function",
-   "title": "Graph.add_edge (tools/sef_graph.py:139)",
+   "title": "Graph.add_edge (tools/sef_graph.py:145)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 139
+   "line": 145
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.add_node",
    "kind": "Function",
-   "title": "Graph.add_node (tools/sef_graph.py:127)",
+   "title": "Graph.add_node (tools/sef_graph.py:133)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 127
+   "line": 133
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.context",
    "kind": "Function",
-   "title": "Graph.context (tools/sef_graph.py:637)",
+   "title": "Graph.context (tools/sef_graph.py:663)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 637
+   "line": 663
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.gaps",
    "kind": "Function",
-   "title": "Graph.gaps (tools/sef_graph.py:689)",
+   "title": "Graph.gaps (tools/sef_graph.py:715)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 689
+   "line": 715
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.impact",
    "kind": "Function",
-   "title": "Graph.impact (tools/sef_graph.py:610)",
+   "title": "Graph.impact (tools/sef_graph.py:636)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 610
+   "line": 636
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.label",
    "kind": "Function",
-   "title": "Graph.label (tools/sef_graph.py:571)",
+   "title": "Graph.label (tools/sef_graph.py:597)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 571
+   "line": 597
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.ladder",
    "kind": "Function",
-   "title": "Graph.ladder (tools/sef_graph.py:667)",
+   "title": "Graph.ladder (tools/sef_graph.py:693)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 667
+   "line": 693
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.load",
    "kind": "Function",
-   "title": "Graph.load (tools/sef_graph.py:149)",
+   "title": "Graph.load (tools/sef_graph.py:155)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 149
+   "line": 155
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.parse_help",
    "kind": "Function",
-   "title": "Graph.parse_help (tools/sef_graph.py:414)",
+   "title": "Graph.parse_help (tools/sef_graph.py:440)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 414
+   "line": 440
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.to_json",
    "kind": "Function",
-   "title": "Graph.to_json (tools/sef_graph.py:562)",
+   "title": "Graph.to_json (tools/sef_graph.py:588)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 562
+   "line": 588
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.track",
    "kind": "Function",
-   "title": "Graph.track (tools/sef_graph.py:144)",
+   "title": "Graph.track (tools/sef_graph.py:150)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 144
+   "line": 150
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.why",
    "kind": "Function",
-   "title": "Graph.why (tools/sef_graph.py:575)",
+   "title": "Graph.why (tools/sef_graph.py:601)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 575
+   "line": 601
   },
   {
    "id": "PY:tools/sef_graph.py::clean",
@@ -5474,92 +5740,92 @@
   {
    "id": "PY:tools/sef_graph.py::clip",
    "kind": "Function",
-   "title": "clip (tools/sef_graph.py:945)",
+   "title": "clip (tools/sef_graph.py:971)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 945
+   "line": 971
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_check",
    "kind": "Function",
-   "title": "cmd_check (tools/sef_graph.py:1047)",
+   "title": "cmd_check (tools/sef_graph.py:1073)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1047
+   "line": 1073
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_compile",
    "kind": "Function",
-   "title": "cmd_compile (tools/sef_graph.py:1028)",
+   "title": "cmd_compile (tools/sef_graph.py:1054)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1028
+   "line": 1054
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_context",
    "kind": "Function",
-   "title": "cmd_context (tools/sef_graph.py:1159)",
+   "title": "cmd_context (tools/sef_graph.py:1185)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1159
+   "line": 1185
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_evidence_run",
    "kind": "Function",
-   "title": "cmd_evidence_run (tools/sef_graph.py:1195)",
+   "title": "cmd_evidence_run (tools/sef_graph.py:1221)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1195
+   "line": 1221
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_gaps",
    "kind": "Function",
-   "title": "cmd_gaps (tools/sef_graph.py:1168)",
+   "title": "cmd_gaps (tools/sef_graph.py:1194)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1168
+   "line": 1194
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_impact",
    "kind": "Function",
-   "title": "cmd_impact (tools/sef_graph.py:1150)",
+   "title": "cmd_impact (tools/sef_graph.py:1176)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1150
+   "line": 1176
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_ladder",
    "kind": "Function",
-   "title": "cmd_ladder (tools/sef_graph.py:1182)",
+   "title": "cmd_ladder (tools/sef_graph.py:1208)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1182
+   "line": 1208
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_show",
    "kind": "Function",
-   "title": "cmd_show (tools/sef_graph.py:1132)",
+   "title": "cmd_show (tools/sef_graph.py:1158)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1132
+   "line": 1158
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_why",
    "kind": "Function",
-   "title": "cmd_why (tools/sef_graph.py:1141)",
+   "title": "cmd_why (tools/sef_graph.py:1167)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1141
+   "line": 1167
   },
   {
    "id": "PY:tools/sef_graph.py::first_sentence",
@@ -5573,38 +5839,38 @@
   {
    "id": "PY:tools/sef_graph.py::frontmatter",
    "kind": "Function",
-   "title": "frontmatter (tools/sef_graph.py:773)",
+   "title": "frontmatter (tools/sef_graph.py:799)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 773
+   "line": 799
   },
   {
    "id": "PY:tools/sef_graph.py::generate",
    "kind": "Function",
-   "title": "generate (tools/sef_graph.py:795)",
+   "title": "generate (tools/sef_graph.py:821)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 795
+   "line": 821
   },
   {
    "id": "PY:tools/sef_graph.py::load",
    "kind": "Function",
-   "title": "load (tools/sef_graph.py:1018)",
+   "title": "load (tools/sef_graph.py:1044)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1018
+   "line": 1044
   },
   {
    "id": "PY:tools/sef_graph.py::main",
    "kind": "Function",
-   "title": "main (tools/sef_graph.py:1222)",
+   "title": "main (tools/sef_graph.py:1248)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1222
+   "line": 1248
   },
   {
    "id": "PY:tools/sef_graph.py::md_sections",
@@ -5627,20 +5893,20 @@
   {
    "id": "PY:tools/sef_graph.py::mermaid",
    "kind": "Function",
-   "title": "mermaid (tools/sef_graph.py:756)",
+   "title": "mermaid (tools/sef_graph.py:782)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 756
+   "line": 782
   },
   {
    "id": "PY:tools/sef_graph.py::need",
    "kind": "Function",
-   "title": "need (tools/sef_graph.py:1069)",
+   "title": "need (tools/sef_graph.py:1095)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1069
+   "line": 1095
   },
   {
    "id": "PY:tools/sef_graph.py::norm_ws",
@@ -5654,56 +5920,65 @@
   {
    "id": "PY:tools/sef_graph.py::of_kind",
    "kind": "Function",
-   "title": "of_kind (tools/sef_graph.py:791)",
+   "title": "of_kind (tools/sef_graph.py:817)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 791
+   "line": 817
   },
   {
    "id": "PY:tools/sef_graph.py::query_view",
    "kind": "Function",
-   "title": "query_view (tools/sef_graph.py:950)",
+   "title": "query_view (tools/sef_graph.py:976)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 950
+   "line": 976
   },
   {
    "id": "PY:tools/sef_graph.py::render_context",
    "kind": "Function",
-   "title": "render_context (tools/sef_graph.py:1111)",
+   "title": "render_context (tools/sef_graph.py:1137)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1111
+   "line": 1137
   },
   {
    "id": "PY:tools/sef_graph.py::render_impact",
    "kind": "Function",
-   "title": "render_impact (tools/sef_graph.py:1099)",
+   "title": "render_impact (tools/sef_graph.py:1125)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1099
+   "line": 1125
   },
   {
    "id": "PY:tools/sef_graph.py::render_show",
    "kind": "Function",
-   "title": "render_show (tools/sef_graph.py:1077)",
+   "title": "render_show (tools/sef_graph.py:1103)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1077
+   "line": 1103
   },
   {
    "id": "PY:tools/sef_graph.py::render_why",
    "kind": "Function",
-   "title": "render_why (tools/sef_graph.py:1087)",
+   "title": "render_why (tools/sef_graph.py:1113)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1087
+   "line": 1113
+  },
+  {
+   "id": "PY:tools/sef_graph.py::settled_ids",
+   "kind": "Function",
+   "title": "settled_ids (tools/sef_graph.py:114)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 114
   },
   {
    "id": "PY:tools/sef_graph.py::sha256_file",
@@ -5744,11 +6019,11 @@
   {
    "id": "PY:tools/sef_graph.py::table",
    "kind": "Function",
-   "title": "table (tools/sef_graph.py:784)",
+   "title": "table (tools/sef_graph.py:810)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 784
+   "line": 810
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests",
@@ -5771,11 +6046,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.run_evidence",
    "kind": "Function",
-   "title": "GraphTests.run_evidence (tools/test_sef_graph.py:169)",
+   "title": "GraphTests.run_evidence (tools/test_sef_graph.py:200)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 169
+   "line": 200
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.setUp",
@@ -5794,6 +6069,15 @@
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
    "line": 57
+  },
+  {
+   "id": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_decision_settles_open_decision",
+   "kind": "Function",
+   "title": "GraphTests.test_accepted_decision_settles_open_decision (tools/test_sef_graph.py:168)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_sef_graph.py",
+   "line": 168
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_without_owner_decision_fails",
@@ -5852,20 +6136,20 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_evidence_goes_stale_when_subject_changes",
    "kind": "Function",
-   "title": "GraphTests.test_evidence_goes_stale_when_subject_changes (tools/test_sef_graph.py:176)",
+   "title": "GraphTests.test_evidence_goes_stale_when_subject_changes (tools/test_sef_graph.py:207)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 176
+   "line": 207
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_help_parser",
    "kind": "Function",
-   "title": "GraphTests.test_help_parser (tools/test_sef_graph.py:216)",
+   "title": "GraphTests.test_help_parser (tools/test_sef_graph.py:247)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 216
+   "line": 247
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_impact_follows_requires_not_complements",
@@ -5888,11 +6172,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_integrated_operation_missing_from_inventory",
    "kind": "Function",
-   "title": "GraphTests.test_integrated_operation_missing_from_inventory (tools/test_sef_graph.py:220)",
+   "title": "GraphTests.test_integrated_operation_missing_from_inventory (tools/test_sef_graph.py:251)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 220
+   "line": 251
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_invalid_endpoint_kind_fails",
@@ -5906,20 +6190,20 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_ladder_is_non_compensatory",
    "kind": "Function",
-   "title": "GraphTests.test_ladder_is_non_compensatory (tools/test_sef_graph.py:186)",
+   "title": "GraphTests.test_ladder_is_non_compensatory (tools/test_sef_graph.py:217)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 186
+   "line": 217
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_method_tags_and_calls_are_extracted",
    "kind": "Function",
-   "title": "GraphTests.test_method_tags_and_calls_are_extracted (tools/test_sef_graph.py:194)",
+   "title": "GraphTests.test_method_tags_and_calls_are_extracted (tools/test_sef_graph.py:225)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 194
+   "line": 225
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_missing_required_field_fails",
@@ -5942,11 +6226,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_real_repo_compiles_without_errors",
    "kind": "Function",
-   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:238)",
+   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:269)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 238
+   "line": 269
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_source_body_tamper_fails",
@@ -11137,12 +11421,30 @@
    "origin": "declared"
   },
   {
+   "id": "RK-agent-self-acceptance",
+   "kind": "Risk",
+   "severity": "high",
+   "status": "proposed",
+   "title": "An agent writes an accepted decision row itself; the compiler cannot tell who wrote a row",
+   "mitigation": "OD-32: the owner merges each PR, and the diff shows any new accepted row; CI can flag them for review.",
+   "origin": "declared"
+  },
+  {
    "id": "RK-agents-ignore",
    "kind": "Risk",
    "severity": "high",
    "status": "proposed",
    "title": "Most important assumption: agents read and follow the records and context packages",
    "mitigation": "Measure it (A8, A11) before SEF becomes default; hooks inject the minimum; if wrong, records still serve the owner and reviewers.",
+   "origin": "declared"
+  },
+  {
+   "id": "RK-autonomous-drift",
+   "kind": "Risk",
+   "severity": "medium",
+   "status": "proposed",
+   "title": "Long unattended runs drift from the owner's intent while every check passes",
+   "mitigation": "OD-31: bounded runs, one PR per ExecPlan, owner review; an adversarial pass per phase.",
    "origin": "declared"
   },
   {
@@ -11179,6 +11481,15 @@
    "status": "proposed",
    "title": "Forked sessions hold approvals and state the main session does not see",
    "mitigation": "Record approvals with session id; reconcile on return (CQ-intake-cross-session-approval).",
+   "origin": "declared"
+  },
+  {
+   "id": "RK-full-access-unattended",
+   "kind": "Risk",
+   "severity": "high",
+   "status": "proposed",
+   "title": "The global Codex config (approval never, danger-full-access) lets an unattended run write anywhere on the machine",
+   "mitigation": "OD-34: per-run workspace-write; the global config is the owner's and is not changed.",
    "origin": "declared"
   },
   {
@@ -11389,7 +11700,8 @@
    "id": "T-beads",
    "kind": "Tool",
    "title": "Beads (bd)",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-009",
    "verdict": "defer",
    "installed": "1.3.0",
    "upstream": "gastownhall/beads, 29.4k, MIT, 2026-12-04",
@@ -11402,7 +11714,8 @@
    "id": "T-carryctx",
    "kind": "Tool",
    "title": "CarryCtx",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-014",
    "verdict": "reference",
    "installed": "no",
    "upstream": "Xuepoo/carryctx, 28 stars, MIT, 2026-11-26",
@@ -11466,7 +11779,8 @@
    "id": "T-commandcenter",
    "kind": "Tool",
    "title": "Command Center",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-014",
    "verdict": "reference",
    "installed": "no",
    "upstream": "cgeene/commandcenter, 11 stars, MIT, last push 2026-07-30",
@@ -11505,7 +11819,8 @@
    "id": "T-gh-aw",
    "kind": "Tool",
    "title": "GitHub Agentic Workflows (gh-aw)",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-014",
    "verdict": "defer",
    "installed": "no",
    "upstream": "github/gh-aw, 5.8k, MIT, 2026-12-05",
@@ -11759,7 +12074,8 @@
    "id": "T-qmd",
    "kind": "Tool",
    "title": "QMD",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-013",
    "verdict": "defer",
    "installed": "no",
    "upstream": "tobi/qmd, 31.9k, MIT, 2026-11-20",
@@ -11847,7 +12163,8 @@
    "id": "T-symphony",
    "kind": "Tool",
    "title": "OpenAI Symphony",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-014",
    "verdict": "reference",
    "installed": "no",
    "upstream": "openai/symphony, 28.3k, Apache-2.0, 2026-09-15",
@@ -11872,7 +12189,8 @@
    "id": "T-tusk",
    "kind": "Tool",
    "title": "Tusk",
-   "status": "proposed",
+   "status": "accepted",
+   "accepted_by": "D-014",
    "verdict": "reference",
    "installed": "no",
    "upstream": "gioe/tusk, 1 star, no license, 2026-10-11",
@@ -13451,6 +13769,377 @@
    "origin": "declared"
   },
   {
+   "s": "D-009",
+   "t": "C-intake",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-009",
+   "t": "OD-19",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-010",
+   "t": "PR-simplicity",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-010",
+   "t": "REQ-minimal-justified-tooling",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-010",
+   "t": "OD-27",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-011",
+   "t": "C-baseline",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-011",
+   "t": "K-foundation",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-011",
+   "t": "OD-28",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-012",
+   "t": "C-kernel",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-012",
+   "t": "NG-3",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-012",
+   "t": "CQ-runner-restart-safe",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-012",
+   "t": "OD-29",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-013",
+   "t": "C-query",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-013",
+   "t": "OD-30",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-015",
+   "t": "NG-3",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "P1",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "P4",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "P8",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "CQ-execplan-per-phase",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "CQ-owner-gates-in-runs",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "CQ-runner-restart-safe",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-015",
+   "t": "OD-31",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-016",
+   "t": "C-baseline",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-016",
+   "t": "OD-2",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-016",
+   "t": "CQ-ci-check-and-tests",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-016",
+   "t": "CQ-secret-scan-before-push",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-016",
+   "t": "OD-2",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-016",
+   "t": "OD-32",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-017",
+   "t": "RG-decisions",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-017",
+   "t": "OD-33",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-018",
+   "t": "OD-31",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-018",
+   "t": "CQ-codex-sandbox-per-run",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-018",
+   "t": "OD-34",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "C-baseline",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-baseline",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-cli",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-evidence",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-intake",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-kernel",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "C-kernel",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "K-evidence",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "K-foundation",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "CQ-toml-python",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-1",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-16",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-18",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-26",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-3",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-4",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-7",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-019",
+   "t": "OD-8",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
+   "s": "D-020",
+   "t": "C-adapters",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "generated"
+  },
+  {
+   "s": "D-020",
+   "t": "OD-17",
+   "type": "supersedes",
+   "status": "proposed",
+   "origin": "extracted"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -13802,6 +14491,20 @@
   },
   {
    "s": "F:PLAN.md",
+   "t": "F:development/CODEX_BUILD.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
+   "t": "F:development/DECISIONS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
    "t": "F:development/DECISIONS.md",
    "type": "references",
    "status": "implemented",
@@ -13817,6 +14520,20 @@
   {
    "s": "F:PLAN.md",
    "t": "F:development/IDEAS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
+   "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
+   "t": "F:development/PLANS.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -15209,6 +15926,27 @@
   },
   {
    "s": "F:architecture/11-roadmap.md",
+   "t": "CQ-execplan-per-phase",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/11-roadmap.md",
+   "t": "CQ-owner-gates-in-runs",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/11-roadmap.md",
+   "t": "OD-31",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/11-roadmap.md",
    "t": "P0",
    "type": "documents",
    "status": "proposed",
@@ -15356,6 +16094,20 @@
   },
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "CQ-ci-check-and-tests",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "CQ-codex-sandbox-per-run",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "CQ-evidence-subjects",
    "type": "documents",
    "status": "proposed",
@@ -15370,7 +16122,28 @@
   },
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "CQ-execplan-per-phase",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "CQ-owner-gates-in-runs",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "CQ-runner-restart-safe",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "CQ-secret-scan-before-push",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
@@ -15398,7 +16171,49 @@
   },
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "OD-31",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "OD-32",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "OD-33",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "OD-34",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "RK-agent-self-acceptance",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "RK-agents-ignore",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "RK-autonomous-drift",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
@@ -15427,6 +16242,13 @@
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "RK-fork-divergence",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "RK-full-access-unattended",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
@@ -15700,6 +16522,48 @@
   {
    "s": "F:architecture/index.md",
    "t": "F:architecture/13-open-items-and-adversarial.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:AGENTS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/DECISIONS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/PLANS.md",
+   "t": "F:development/CODEX_BUILD.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -16433,6 +17297,20 @@
    "origin": "extracted"
   },
   {
+   "s": "I-073",
+   "t": "OD-31",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "I-073",
+   "t": "OD-32",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "OD-1",
    "t": "C-cli",
    "type": "affects",
@@ -16632,6 +17510,97 @@
    "s": "OD-30",
    "t": "C-query",
    "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "NG-3",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "P1",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "P4",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "P8",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "CQ-execplan-per-phase",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "CQ-owner-gates-in-runs",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-31",
+   "t": "CQ-runner-restart-safe",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-32",
+   "t": "OD-2",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-32",
+   "t": "CQ-ci-check-and-tests",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-32",
+   "t": "CQ-secret-scan-before-push",
+   "type": "implies",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-33",
+   "t": "RG-decisions",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-34",
+   "t": "OD-31",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "OD-34",
+   "t": "CQ-codex-sandbox-per-run",
+   "type": "implies",
    "status": "proposed",
    "origin": "declared"
   },
@@ -18526,6 +19495,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/sef_graph.py::Graph._apply_settlements",
+   "t": "PY:tools/sef_graph.py::Graph.add_edge",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::Graph._apply_settlements",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/sef_graph.py::Graph._check_integrations",
    "t": "C-opreg",
    "type": "implements",
@@ -18752,6 +19735,13 @@
   {
    "s": "PY:tools/sef_graph.py::Graph._load_ledgers",
    "t": "PY:tools/sef_graph.py::md_tables",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::Graph._load_ledgers",
+   "t": "PY:tools/sef_graph.py::settled_ids",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -19012,6 +20002,13 @@
    "s": "PY:tools/sef_graph.py::Graph.ladder",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::Graph.load",
+   "t": "PY:tools/sef_graph.py::Graph._apply_settlements",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -19856,6 +20853,13 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/sef_graph.py::settled_ids",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/sef_graph.py::sha256_file",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
@@ -19934,6 +20938,27 @@
   },
   {
    "s": "PY:tools/test_sef_graph.py::GraphTests.tearDown",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_decision_settles_open_decision",
+   "t": "PY:tools/test_sef_graph.py::GraphTests.load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_decision_settles_open_decision",
+   "t": "PY:tools/test_sef_graph.py::make_fixture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_decision_settles_open_decision",
    "t": "F:tools/test_sef_graph.py",
    "type": "part_of",
    "status": "implemented",
@@ -20456,8 +21481,8 @@
    "type": "contradicts",
    "status": "proposed",
    "origin": "declared",
-   "note": "Tension: S1 avoids big third-party frameworks; S6 adopts four upstream tools at once. Resolved in PLAN §5.7: per-responsibility, optional modules.",
-   "resolved_by": "REQ-minimal-justified-tooling"
+   "note": "Tension: S1 avoids big third-party frameworks; S6 adopts four upstream tools at once. Resolved in PLAN §5.7: per-responsibility, optional modules. Settlement REQ-minimal-justified-tooling accepted by the owner in D-010 (OD-27).",
+   "resolved_by": "D-010"
   },
   {
    "s": "R-S1-22",
@@ -20852,8 +21877,8 @@
    "type": "contradicts",
    "status": "proposed",
    "origin": "declared",
-   "note": "Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records.",
-   "resolved_by": "PR-simplicity"
+   "note": "Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records (PR-simplicity). Accepted by the owner in D-010 (OD-27).",
+   "resolved_by": "D-010"
   },
   {
    "s": "R-S3-14",
@@ -21768,8 +22793,8 @@
    "type": "contradicts",
    "status": "proposed",
    "origin": "declared",
-   "note": "S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. OD-16 decides.",
-   "resolved_by": "OD-16"
+   "note": "S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. Settled by the owner in D-019 (OD-16): OpenSpec changes/ plus the SEF impact step.",
+   "resolved_by": "D-019"
   },
   {
    "s": "R-S6-19",
@@ -22583,8 +23608,8 @@
    "type": "contradicts",
    "status": "proposed",
    "origin": "declared",
-   "note": "S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one.",
-   "resolved_by": "OD-29"
+   "note": "S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one. Settled by the owner in D-012 (OD-29): no runner in SEF now.",
+   "resolved_by": "D-012"
   },
   {
    "s": "R-S9-02",
@@ -25142,6 +26167,13 @@
    "origin": "declared"
   },
   {
+   "s": "RK-agent-self-acceptance",
+   "t": "RG-decisions",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "RK-agents-ignore",
    "t": "C-kernel",
    "type": "affects",
@@ -25151,6 +26183,13 @@
   {
    "s": "RK-agents-ignore",
    "t": "C-skills",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "RK-autonomous-drift",
+   "t": "OD-31",
    "type": "affects",
    "status": "proposed",
    "origin": "declared"
@@ -25193,6 +26232,13 @@
   {
    "s": "RK-fork-divergence",
    "t": "C-kernel",
+   "type": "affects",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "RK-full-access-unattended",
+   "t": "OD-34",
    "type": "affects",
    "status": "proposed",
    "origin": "declared"

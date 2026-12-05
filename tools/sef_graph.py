@@ -52,7 +52,7 @@ def slug(s: str) -> str:
 
 def clean(s: str) -> str:
     s = re.sub(r"\*\*|`", "", s)
-    s = re.sub(r"\[(S\d+)\](\s*§[\d.]+)?", "", s)
+    s = re.sub(r"\[(S\d+)\]", r"\1", s)  # keep the citation as plain text; deleting it broke sentences
     return norm_ws(s)
 
 
@@ -111,6 +111,12 @@ def source_ids(text: str) -> List[str]:
     return sorted(set(re.findall(r"\bS(\d+)\b", text)), key=int)
 
 
+def settled_ids(text: str) -> List[str]:
+    """Open decisions a decision row closes, written as 'Settles OD-19' or 'Settles OD-1, OD-2'."""
+    m = re.search(r"\bSettles (OD-\d+(?:\s*(?:,|and)\s*OD-\d+)*)", text, re.I)
+    return re.findall(r"OD-\d+", m.group(1)) if m else []
+
+
 # ----------------------------------------------------------------------------- graph
 class Graph:
     def __init__(self, root: Path):
@@ -157,6 +163,7 @@ class Graph:
         self._load_files()
         self._load_inventories()
         self._load_evidence()
+        self._apply_settlements()
         self.track((GRAPH / "vocabulary.yaml").as_posix())
         self._validate()
         self._index()
@@ -207,6 +214,22 @@ class Graph:
                                "origin": "extracted", "pick": clean(row[2]),
                                "alternatives": clean(row[3]) if len(row) > 3 else ""}, where)
 
+    def _apply_settlements(self) -> None:
+        """An accepted decision that supersedes an open decision closes it. The question is kept for history
+        (status superseded, decided_by), and the decision inherits its affects and implies edges, so `impact`
+        and consequence discovery keep working from the answer."""
+        for e in list(self.edges):
+            d, od = self.nodes.get(e["s"], {}), self.nodes.get(e["t"], {})
+            if e["type"] != "supersedes" or d.get("kind") != "Decision" or od.get("kind") != "OpenDecision":
+                continue  # a dangling endpoint is reported by _validate
+            if d.get("status") != "accepted":
+                continue
+            od["status"], od["decided_by"] = "superseded", e["s"]
+            for x in [x for x in self.edges if x["s"] == e["t"] and x["type"] in ("affects", "implies")]:
+                attrs = {k: v for k, v in x.items() if k not in ("s", "t", "type", "status", "origin", "_file")}
+                self.add_edge(e["s"], x["t"], x["type"], f"{x['_file']} (inherited from {e['t']})",
+                              status=x["status"], origin="generated", **attrs)
+
     def _load_ledgers(self) -> None:
         d = self.root / "development/DECISIONS.md"
         if d.is_file():
@@ -220,6 +243,9 @@ class Graph:
                                        "statement": clean(r[3])}, "development/DECISIONS.md")
                         for s in source_ids(r[4]):
                             self.add_edge(r[0], f"S{s}", "derives_from", "development/DECISIONS.md", origin="extracted")
+                        if st == "accepted":  # only an owner decision closes an open question
+                            for od in settled_ids(r[3]):
+                                self.add_edge(r[0], od, "supersedes", "development/DECISIONS.md", origin="extracted")
         i = self.root / "development/IDEAS.md"
         if i.is_file():
             self.track("development/IDEAS.md")
@@ -725,7 +751,7 @@ class Graph:
             elif k == "Claim" and n["claim_kind"] == "requirement" and n["status"] != "rejected":
                 if not any(e["type"] == "derives_from" and N[e["s"]]["kind"] == "Requirement" for e in inn):
                     g["source requirement claim not consolidated into a requirement"].append(nid)
-            elif k == "OpenDecision":
+            elif k == "OpenDecision" and n["status"] == "open":
                 blocked = [e["t"] for e in out if e["type"] == "affects"]
                 if blocked:
                     g["open decision affecting design"].append(f"{nid} → {', '.join(blocked)}")

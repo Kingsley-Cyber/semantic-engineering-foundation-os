@@ -1,6 +1,6 @@
 # Session state
 
-Updated 2026-12-04 (plan v0.6.0, committed locally together with v0.5.0, D-008). Phases **P0 — Plan** and
+Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
 checkpoint a fresh session reads first after `AGENTS.md`.
 
@@ -8,10 +8,15 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 
 - Project name accepted: Semantic Engineering Foundation OS (D-001).
 - Document every idea in this repo's plan; more ideas are coming (D-002).
+- Decided after the S9 report (owner: "I APPRVOE your recommnedations"): OD-19 (D-009), OD-27 (D-010),
+  OD-28 (D-011), OD-29 (D-012), OD-30 (D-013), S9 tool verdicts (D-014). OD-26 held back (see Open decisions).
 - Authorized: writing planning files in this repo.
 - Authorized: local commits of plan v0.1.0 (D-005), v0.2.0 (D-006), v0.3.0 + v0.4.0 together (D-007), and v0.5.0 + v0.6.0 together (D-008).
-- Not authorized yet: further commits, creating the GitHub repo, pushing, moving or changing anything in
-  `~/.claude`, `~/.codex` or other repos (P1 and later need the owner's go).
+- Authorized: the Codex build contract (D-015…D-018). Codex commits on `codex/` branches, pushes them and opens
+  PRs; the owner merges. Decided picks for every phase-blocking decision (D-019, D-020). Commit v0.7.0–v0.9.0,
+  private GitHub repo, push `main` (D-021).
+- Not authorized: pushing to `main` after D-021, writing `accepted` rows, or changing anything in `~/.claude`,
+  `~/.codex` or other repos (P1's link step, P4 and P8 stop for the owner).
 
 ## Done (with evidence)
 
@@ -51,6 +56,21 @@ checkpoint a fresh session reads first after `AGENTS.md`.
   help. Corrections to S9: Tusk has no license and 1 star; `gh aw init` is not in gh-aw's README; CarryCtx's
   README has no MCP; gh-aw has 21 security advisories; Beads has a Dolt auto-push. OD-19 refined; OD-29
   (unattended execution, tension with NG-3) and OD-30 (Markdown search) added; ideas I-065…I-072.
+- **v0.7.0 (uncommitted):** decisions D-009…D-014 recorded; PLAN §11 rows marked **Decided**; Tool nodes
+  `accepted_by`; tensions point at D-010 / D-012. Compiler: an accepted row that says "Settles OD-n" marks
+  OD-n `superseded` and inherits its `affects`/`implies` edges (`test_accepted_decision_settles_open_decision`);
+  `clean()` keeps citations like [S9] as text (it deleted them and broke sentences). 24 tests.
+  `gaps`: 25 open decisions (was 30), 1 contradiction awaiting the owner (was 4, now only OD-16).
+- **v0.8.0 (uncommitted):** owner input I-073, "codex can build it e2e autonomous and commit on github for me".
+  `development/CODEX_BUILD.md` (9 blockers, proposed run contract, phase autonomy, EP-00 smoke test) and
+  `development/PLANS.md` (ExecPlan rules in the openai-cookbook format) written; PLAN §9.1; OD-31…OD-34.
+  Checked: Codex CLI 0.157.1 (`exec`, `-s workspace-write`, goals/hooks/worktrees enabled); `workspace-write`
+  limits edits to the working folder and network is a separate switch (Codex source); `gh` has repo and workflow
+  scopes; `gitleaks` found no leaks in history or the working tree; the global Codex config is
+  `approval_policy = "never"` + `danger-full-access`. No remote, no CI yet.
+- **v0.9.0:** owner accepted the Codex build contract (D-015…D-018), the phase-blocking picks and OD-26 (D-019, D-020),
+  and the private repo with first push (D-021). All four source tensions settled; 15 decisions open, none blocking.
+  AGENTS.md rewritten to the contract. EP-00 (prove the loop) written and active. I-074: finish the build today.
 - Local-model coverage check of S7 against the package: 80 leads; confirmed ones fixed; false ones
   (files not in its input) dropped. Adversarial pass (S7 §25) in `architecture/13-open-items-and-adversarial.md`.
 
@@ -68,20 +88,22 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 
 ## Open decisions
 
-`PLAN.md` §11, OD-1 to OD-30, each with a recommended pick. P0b changed the picks of OD-12, OD-14, OD-20,
-OD-22, OD-23 to match what was built. Most urgent: OD-16, OD-17, OD-7, OD-8, OD-26, OD-27, OD-28, OD-29. Evidence gap E-1 (§13): the conversation
-behind S7 is not in `sources/`.
+`PLAN.md` §11, OD-1 to OD-34: 19 decided (D-009…D-020), 15 open, none blocking a phase. Codex handles the open ones
+with their recommended picks as `assistant` rows (D-017). Evidence gap E-1 (§13): the conversation behind S7 is not
+in `sources/`.
 
 ## Next action
 
-1. Owner reviews `architecture/` (start at `architecture/index.md`) and the open decisions above.
-2. When the owner says go for building, start **P1**: move skills, agents, hooks, scripts and global
-   instructions under git here, with `install.py` linking them back.
+1. Codex runs `development/execplans/EP-00-prove-the-loop.md` with the command in `development/CODEX_BUILD.md`.
+2. The driver runs the restart test (EP-00, Validation) on the first EP-01 run.
+3. Then one run per ExecPlan: EP-01 (P1, in-repo part), P2, P3, P5, P6, P7. The owner merges each PR and does
+   P1's link step, P4 and P8. P9 needs real use over time.
 
 Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
 run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.
 
 ## Stop conditions
 
-Stop and ask before: creating or pushing to a GitHub repo, committing, changing `~/.claude` or
-`~/.codex`, or writing into any other repository.
+Codex build runs stop as listed in `development/CODEX_BUILD.md`. Any session stops and asks before: pushing to
+`main`, writing an `accepted` row, changing `~/.claude` or `~/.codex`, writing into another repository, or making
+anything public.

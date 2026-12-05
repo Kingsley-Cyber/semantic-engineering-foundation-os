@@ -28,3 +28,10 @@ updated: "2026-12-04"
   silently skipped). Ladder levels of C-adapters, C-docs and C-opreg rose to `implemented` as a result.
 - 2026-12-04 — S9 added (compose an agent control plane): 42 register claims, 8 repos checked upstream,
   9 Tool nodes, OD-29 and OD-30, tension S9 vs NG-3; documents 02, 07, 09, 11 and 13 updated.
+- 2026-12-04 — v0.5.0 + v0.6.0 committed (D-008, `03df01c`). Owner approved the S9 recommendations:
+  OD-19, OD-27, OD-28, OD-29, OD-30 decided (D-009…D-013), S9 tool verdicts accepted (D-014); OD-26 held back.
+  Compiler: accepted "Settles OD-n" rows supersede the question; three of four contradictions settled.
+- 2026-12-04 — Owner input I-073 (Codex builds the plan unattended, commits to GitHub): `development/CODEX_BUILD.md`
+  and `development/PLANS.md` written; OD-31…OD-34, 5 consequences and 3 risks added; documents 11 and 13 updated.
+- 2026-12-04 — Owner accepted the Codex build contract (D-015…D-018), the phase-blocking picks and OD-26 (D-019,
+  D-020), and the private repo (D-021). All source tensions settled; 15 decisions open, none blocking a phase.

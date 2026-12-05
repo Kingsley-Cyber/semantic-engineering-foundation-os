@@ -64,6 +64,15 @@ nodes:
   - {id: RK-small-upstreams, kind: Risk, severity: low, status: proposed, title: "Several S9 candidates have tiny adoption (Tusk 1 star, Command Center 11, CarryCtx 28)", mitigation: "Reference only; never a dependency without a bake-off and a license check."}
   - {id: RK-python-env, kind: Risk, severity: low, status: proposed, title: "System Python differs across machines (3.9 here)", mitigation: "uv run with a pinned Python; prototype kept 3.9-compatible."}
 
+  - {id: CQ-execplan-per-phase, kind: Consequence, class: necessary, status: proposed, title: "Each phase has an ExecPlan a fresh Codex run can follow from the repo alone (development/PLANS.md)"}
+  - {id: CQ-ci-check-and-tests, kind: Consequence, class: necessary, status: proposed, title: "CI runs the graph check and the unit tests on every push; the OKF check joins once its validator is under git (P1)"}
+  - {id: CQ-secret-scan-before-push, kind: Consequence, class: necessary, status: proposed, title: "gitleaks scans history before every push; any finding stops the run"}
+  - {id: CQ-codex-sandbox-per-run, kind: Consequence, class: necessary, status: proposed, title: "Unattended runs enforce the repo boundary with the sandbox (workspace-write), not with written rules"}
+  - {id: CQ-owner-gates-in-runs, kind: Consequence, class: necessary, status: proposed, title: "Steps that need the owner (writes outside the repo, owner-held decisions, owner-judged proofs) end the run with written instructions"}
+  - {id: RK-full-access-unattended, kind: Risk, severity: high, status: proposed, title: "The global Codex config (approval never, danger-full-access) lets an unattended run write anywhere on the machine", mitigation: "OD-34: per-run workspace-write; the global config is the owner's and is not changed."}
+  - {id: RK-agent-self-acceptance, kind: Risk, severity: high, status: proposed, title: "An agent writes an accepted decision row itself; the compiler cannot tell who wrote a row", mitigation: "OD-32: the owner merges each PR, and the diff shows any new accepted row; CI can flag them for review."}
+  - {id: RK-autonomous-drift, kind: Risk, severity: medium, status: proposed, title: "Long unattended runs drift from the owner's intent while every check passes", mitigation: "OD-31: bounded runs, one PR per ExecPlan, owner review; an adversarial pass per phase."}
+
 edges:
   # phase dependencies (deliverable 21)
   - [P0b, requires, P0]
@@ -196,3 +205,22 @@ edges:
   - [RK-e1-missing-source, affects, C-records]
   - [RK-plan-size, affects, C-records]
   - [RK-python-env, affects, C-baseline]
+  # I-073: Codex builds the plan end to end (OD-31…OD-34)
+  - [I-073, affects, OD-31]
+  - [I-073, affects, OD-32]
+  - [OD-31, affects, P1]
+  - [OD-31, affects, P4]
+  - [OD-31, affects, P8]
+  - [OD-31, affects, NG-3]
+  - [OD-31, implies, CQ-execplan-per-phase]
+  - [OD-31, implies, CQ-runner-restart-safe]
+  - [OD-31, implies, CQ-owner-gates-in-runs]
+  - [OD-32, affects, OD-2]
+  - [OD-32, implies, CQ-ci-check-and-tests]
+  - [OD-32, implies, CQ-secret-scan-before-push]
+  - [OD-33, affects, RG-decisions]
+  - [OD-34, affects, OD-31]
+  - [OD-34, implies, CQ-codex-sandbox-per-run]
+  - [RK-full-access-unattended, affects, OD-34]
+  - [RK-agent-self-acceptance, affects, RG-decisions]
+  - [RK-autonomous-drift, affects, OD-31]

@@ -165,6 +165,37 @@ class GraphTests(unittest.TestCase):
         g = sef_graph.Graph(self.tmp).load()
         self.assertTrue(any("resolved_by 'D-999' does not exist" in e for e in g.errors))
 
+    def test_accepted_decision_settles_open_decision(self):
+        """Only an accepted D-### row that says 'Settles OD-n' closes OD-n; the decision inherits its affects edges."""
+        rows = {"accepted": ("| D-1 | 2026-12-04 | accepted | Settles OD-1: keep it small. | Owner: \"yes\" | — |", "superseded"),
+                "assistant": ("| D-1 | 2026-12-04 | assistant | Settles OD-1: keep it small. | — | — |", "open")}
+        for status, (row, expect) in rows.items():
+            shutil.rmtree(self.tmp, ignore_errors=True)
+            self.tmp.mkdir()
+            make_fixture(self.tmp, arch_extra={"edges": [["OD-1", "affects", "C-a"]]})
+            plan = self.tmp / "PLAN.md"
+            plan.write_text(plan.read_text() + "\n## 11. Open decisions\n\n| ID | Question | Pick | Alternatives |\n|---|---|---|---|\n"
+                            "| OD-1 | Size | small | big |\n")
+            (self.tmp / "development").mkdir()
+            (self.tmp / "development/DECISIONS.md").write_text(
+                "# Decisions\n\n| ID | Date | Status | Decision | Owner words | Notes |\n|---|---|---|---|---|---|\n" + row + "\n")
+            g = sef_graph.Graph(self.tmp).load()
+            self.assertEqual(g.errors, [], status)
+            self.assertEqual(g.nodes["OD-1"]["status"], expect, status)
+            open_gap = g.gaps().get("open decision affecting design", [])
+            inherited = [e for e in g.edges if e["s"] == "D-1" and e["type"] == "affects" and e["t"] == "C-a"]
+            if expect == "superseded":
+                self.assertEqual(g.nodes["OD-1"]["decided_by"], "D-1")
+                self.assertEqual(open_gap, [])
+                self.assertEqual(len(inherited), 1)
+                self.assertEqual(inherited[0]["origin"], "generated")
+            else:
+                self.assertTrue(any(x.startswith("OD-1") for x in open_gap))
+                self.assertEqual(inherited, [])
+        self.assertEqual(sef_graph.settled_ids("Settles OD-27 and OD-3, OD-4."), ["OD-27", "OD-3", "OD-4"])
+        self.assertEqual(sef_graph.settled_ids("Mentions OD-5 only."), [])
+        self.assertEqual(sef_graph.clean("as [S9]'s phases; ([S3] §4 rates it)"), "as S9's phases; (S3 §4 rates it)")
+
     # --- evidence and the completion ladder
     def run_evidence(self, validates):
         make_fixture(self.tmp)

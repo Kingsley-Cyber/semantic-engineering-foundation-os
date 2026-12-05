@@ -98,14 +98,14 @@ one.
 
 ## Tensions between sources
 
-Four contradictions remain, each with a proposed settlement that waits for the owner:
+Four contradictions were found. The owner settled three (D-010, D-012); one waits for `OD-16`:
 
 | Tension | Proposed settlement | State |
 |---|---|---|
-| S1 avoids adopting a large third-party framework; S6 adopts four upstream tools at once. [^S1] [^S6] | Adopt per responsibility, as optional modules (`REQ-minimal-justified-tooling`). | proposed |
+| S1 avoids adopting a large third-party framework; S6 adopts four upstream tools at once. [^S1] [^S6] | Adopt per responsibility, as optional modules (`REQ-minimal-justified-tooling`). | accepted (D-010) |
 | S6 says a self-built plan revision is unnecessary (OpenSpec has it); S5 wants an SEF change inbox. | `OD-16` decides. | open |
-| S3 keeps the kernel to simple mechanics; S5 envisions a graph-assisted engineering OS. | Kernel stays mechanics; the graph is one generated file from authored records (`PR-simplicity`). | proposed |
-| S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out an orchestration framework now. [^S9] | `OD-29` decides; recommended: not in SEF now, an optional module after P6 at most. | open |
+| S3 keeps the kernel to simple mechanics; S5 envisions a graph-assisted engineering OS. | Kernel stays mechanics; the graph is one generated file from authored records (`PR-simplicity`). | accepted (D-010) |
+| S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out an orchestration framework now. [^S9] | Not in SEF now; an optional module after P6 at most (`OD-29`). | accepted (D-012) |
 
 `gaps` lists them under "contradiction with a proposed settlement, awaiting owner decision". A
 contradiction leaves that list only when an accepted decision settles it.
@@ -113,7 +113,7 @@ contradiction leaves that list only when an accepted decision settles it.
 ## Decisions and ideas
 
 - `development/DECISIONS.md` is the decision register. Only rows with status `accepted` are owner
-  decisions (D-001, D-002, D-005, D-006, D-007, D-008). Rows marked `assistant` are working choices.
+  decisions (D-001, D-002, D-005…D-014). Rows marked `assistant` are working choices.
 - `development/IDEAS.md` is the change register until `OD-16` picks a change-record format. Every
   owner input gets an `I-###` row with the owner's words.
 - `prompts/` indexes prompts that steer the work. A prompt has no authority by itself.

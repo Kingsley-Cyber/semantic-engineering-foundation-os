@@ -19,7 +19,7 @@ sources:
     title: "Master mission"
     url: ../sources/2026-12-04_S7_master-mission-architecture-intelligence.md
 x-deliverables: [D21]
-x-documents: [P0, P0b, P1, P2, P3, P4, P5, P6, P7, P8, P9]
+x-documents: [P0, P0b, P1, P2, P3, P4, P5, P6, P7, P8, P9, OD-31, CQ-execplan-per-phase, CQ-owner-gates-in-runs]
 ---
 
 # Implementation sequence
@@ -35,10 +35,10 @@ and lists what each phase proves. [^S7] §23 asks for a concrete, dependency-awa
 | P0 Plan | — | — | — | done; ideas keep arriving |
 | P0b Architecture package | P0 | — | A14 | this package |
 | P1 Harness under git | P0 | — | — | everything later installs from one versioned home |
-| P2 Kernel v0 | P1 | `OD-7` snapshot refs, `OD-8` stop threshold | A2, A7 | compaction loss is the most costly failure today |
-| P3 Baseline v1.0.0 | P2 | `OD-18` template engine, `OD-4` manifest format | A3 | a baseline without a working kernel would ship an empty promise |
-| P4 Adopt continuity | P2 | `OD-19` (optional Beads trial) | A1, A8 | proves the kernel on a real repo before the graph is built out |
-| P5 Graph v0 | P4, P0b | `OD-17` code-graph tool | A11, A13 | the graph must earn its place against plain file reading |
+| P2 Kernel v0 | P1 | — (`OD-7`, `OD-8` decided, D-019) | A2, A7 | compaction loss is the most costly failure today |
+| P3 Baseline v1.0.0 | P2 | — (`OD-18`, `OD-4` decided, D-019) | A3 | a baseline without a working kernel would ship an empty promise |
+| P4 Adopt continuity | P2 | — (`OD-19` decided, D-009: optional Beads trial, auto-push off) | A1, A8 | proves the kernel on a real repo before the graph is built out |
+| P5 Graph v0 | P4, P0b | — (`OD-17`: bake-off decides, D-020) | A11, A13 | the graph must earn its place against plain file reading |
 | P6 Complete cycle | P5, P3 | — | A9, A10 | one full cycle proves more than many schemas [^S5] |
 | P7 Knowledge seed | P3 | — | A4 | needs the baseline's knowledge module |
 | P8 Audit and upgrade | P3, P4 | — | A5, A6 | needs a baseline version and an adopted repo |
@@ -55,6 +55,14 @@ continuity, the problem the owner feels every day, is fixed first.
 | Graph storage is one JSON file, not SQLite, until size demands it (`OD-12`). | About 1,000 nodes compile in about a second. |
 | Ideas and decisions were **not** moved into new record files (P0b's original wording, `OD-22`). The compiler extracts them from the existing Markdown tables instead. | No second copy to keep in sync; the tables stay the authority. |
 | New necessary work found while building: hook scoping, near-duplicate intake, withdrawn changes, fork approvals, evidence tamper detection, per-tool help parsing. | Observed this session; each is a `CQ-*` node. |
+
+## Who builds: Codex, unattended (I-073; accepted: D-015…D-018)
+
+The owner wants Codex to build this plan end to end and commit to GitHub. `development/CODEX_BUILD.md`
+turns each phase into ExecPlan runs (`development/PLANS.md`). P2, P3 and P5–P7 can run without the owner
+once their blocking decisions are made. P1's link step, P4 and P8 write outside this repo, and P9 needs
+real use over time, so those stop for the owner (`OD-31`). The first run is the EP-00 smoke test: CI, a
+pushed branch, a PR and a kill-and-restart check.
 
 ## Milestone rule
 

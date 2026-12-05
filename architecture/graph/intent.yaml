@@ -1148,15 +1148,15 @@ edges:
   - contradicts
   - R-S6-13
   - {note: 'Tension: S1 avoids big third-party frameworks; S6 adopts four upstream tools at once. Resolved in PLAN §5.7: per-responsibility, optional
-      modules.', resolved_by: REQ-minimal-justified-tooling}
+      modules. Settlement REQ-minimal-justified-tooling accepted by the owner in D-010 (OD-27).', resolved_by: D-010}
 - - R-S6-19
   - contradicts
   - R-S5-30
-  - {note: 'S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. OD-16 decides.', resolved_by: OD-16}
+  - {note: 'S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. Settled by the owner in D-019 (OD-16): OpenSpec changes/ plus the SEF impact step.', resolved_by: D-019}
 - - R-S3-14
   - contradicts
   - R-S5-38
-  - {note: 'Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records.', resolved_by: PR-simplicity}
+  - {note: 'Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records (PR-simplicity). Accepted by the owner in D-010 (OD-27).', resolved_by: D-010}
 - - R-S5-40
   - supersedes
   - R-S4-10
@@ -1218,4 +1218,4 @@ edges:
 - - R-S9-02
   - contradicts
   - NG-3
-  - {note: 'S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one.', resolved_by: OD-29}
+  - {note: 'S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one. Settled by the owner in D-012 (OD-29): no runner in SEF now.', resolved_by: D-012}

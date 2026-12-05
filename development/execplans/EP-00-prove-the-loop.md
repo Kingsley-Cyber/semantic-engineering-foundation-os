@@ -1,0 +1,151 @@
+---
+id: EP-00
+phase: P0
+objective: "Prove the Codex build loop: branch, one commit per verified step, CI, PR, an owner-only acceptance guard, restart safety"
+state: active
+requirements: [REQ-evidence-verified-completion]
+authority: [D-015, D-016, D-017, D-018, D-021]
+blocked_by: []
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph
+  - gitleaks git --no-banner --redact .
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "Create branch codex/EP-00 from main"
+---
+
+# EP-00: Prove the Codex build loop
+
+This ExecPlan is a living document. The sections Progress, Surprises & Discoveries, Decision Log, and
+Outcomes & Retrospective must be kept up to date as work proceeds. The rules are in
+`development/PLANS.md`; the run contract is in `development/CODEX_BUILD.md`.
+
+## Purpose / Big Picture
+
+After this plan, every later ExecPlan can run unattended. Commits, pushes, pull requests and CI will be
+proven to work from inside a Codex run under `workspace-write`. A pull request that adds an `accepted`
+decision row will be flagged for the owner, and a killed run will be known to restart cleanly. SEF's design
+does not change.
+
+## Progress
+
+- [ ] Create branch `codex/EP-00` from `main`.
+- [ ] Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
+- [ ] Add `tools/check_accepted_rows.py` and its tests (see Interfaces), run the tests, and record evidence.
+- [ ] Add `.github/workflows/check.yml` (see Concrete Steps).
+- [ ] Run every command in `verification_required`; record evidence with `python3 tools/sef_graph.py evidence run`.
+- [ ] Push `codex/EP-00` and open the PR "EP-00: prove the Codex build loop" against `main`.
+- [ ] Watch CI until it passes, at most 15 minutes, and note the result under Artifacts and Notes.
+- [ ] Write Outcomes & Retrospective, then write `development/execplans/EP-01-harness-under-git.md` (P1, in-repo
+      part only) with `state: active`, and set this plan to `state: done`.
+
+## Surprises & Discoveries
+
+None yet.
+
+## Decision Log
+
+- Decision: the restart test is run by the driver (whoever starts `codex exec`), not by Codex.
+  Rationale: a Codex run cannot kill its own process and then observe the restart.
+  Date/Author: 2026-12-04, Claude (assistant).
+- Decision: the acceptance guard flags a PR and fails its check, but it is not made a required check.
+  Rationale: only the owner accepts. When the owner adds an `accepted` row on purpose, they merge anyway.
+  Date/Author: 2026-12-04, Claude (assistant).
+
+## Outcomes & Retrospective
+
+Not started.
+
+## Context and Orientation
+
+This repository is the plan and the prototype for Semantic Engineering Foundation OS (SEF). Start with
+`AGENTS.md`, then `development/SESSION_STATE.md`.
+
+The only code is `tools/sef_graph.py`, a compiler and query tool over the authored records, tested by
+`tools/test_sef_graph.py` with stdlib `unittest`. Its only dependency is PyYAML. On the owner's Mac the
+system Python is 3.9.6 with PyYAML 6.0.3. D-011 moves SEF tools to Python 3.11+ from P3, so CI runs both.
+
+`python3 tools/sef_graph.py check` fails on invalid records, stale generated files or stale evidence.
+`compile` regenerates `architecture/graph/graph.json`, `architecture/views/` and `architecture/registries/`;
+never edit those by hand. The OKF validator lives outside the repo (`~/.claude/scripts/validate_okf.py`)
+until P1, so CI does not run it yet.
+
+Decision rows live in `development/DECISIONS.md` as a Markdown table:
+`| D-### | date | status | decision | owner words | notes |`. Only the owner writes `accepted`
+(RK-agent-self-acceptance).
+
+## Plan of Work
+
+First, ignore files that should never be committed. Next, write a small guard script, with tests, that
+compares `development/DECISIONS.md` between two git revisions and lists added rows whose status is
+`accepted`. Then add one GitHub Actions workflow with two jobs:
+- `check` runs the graph check and the unit tests on Python 3.9 and 3.11;
+- `owner-acceptance` runs only on pull requests and calls the guard with the PR's base and head.
+
+Then push the branch, open the PR and watch CI. End by handing over to EP-01.
+
+## Concrete Steps
+
+Run all commands from the repository root.
+
+    git switch -c codex/EP-00 main          # or `git switch codex/EP-00` if it exists
+    python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+    python3 tools/sef_graph.py compile && python3 tools/sef_graph.py check
+
+`.github/workflows/check.yml`:
+- triggers: `push` on any branch, and `pull_request`;
+- job `check`: matrix `python-version: ["3.9", "3.11"]`; steps `actions/checkout@v4`,
+  `actions/setup-python@v5`, `pip install pyyaml`, `python tools/sef_graph.py check`,
+  `python -m unittest tools.test_sef_graph tools.test_check_accepted_rows`;
+- job `owner-acceptance` (pull requests only): `actions/checkout@v4` with `fetch-depth: 0`, then
+  `python tools/check_accepted_rows.py --base origin/${{ github.base_ref }} --head HEAD`.
+
+Push and open the PR:
+
+    gitleaks git --no-banner --redact .
+    git push -u origin codex/EP-00
+    gh pr create --base main --head codex/EP-00 --title "EP-00: prove the Codex build loop" --body-file <summary>
+    gh pr checks --watch
+
+If `git push` or `gh` cannot authenticate inside the sandbox, record the error under Surprises & Discoveries
+and stop with the branch committed locally. The driver then pushes from outside the sandbox.
+
+## Validation and Acceptance
+
+- CI passes on the PR for Python 3.9 and 3.11.
+- The guard's tests include planted cases that must be caught:
+  - an added `accepted` row is reported, and the script exits 1;
+  - an added `assistant` row is not reported;
+  - an existing `accepted` row whose notes change is not reported;
+  - a file with no table exits 0.
+- Restart test, run by the driver: start a run on EP-01, kill it with `timeout` after its first commit, and run
+  it again. `git log` must show no duplicate step commit, and Progress must resume at the first unchecked item.
+- `python3 tools/sef_graph.py check` reports 0 errors and 0 stale evidence on the branch.
+
+## Idempotence and Recovery
+
+Every step can be repeated:
+- `git switch` reuses the branch;
+- files are rewritten to the same content;
+- `git push` of the same commits changes nothing;
+- `gh pr create` is skipped when `gh pr view codex/EP-00` finds the PR.
+
+A killed run resumes from the last commit and the first unchecked Progress item.
+
+## Artifacts and Notes
+
+None yet. Record the PR URL, the CI result per Python version, and the evidence IDs here.
+
+## Interfaces and Dependencies
+
+`tools/check_accepted_rows.py --base <rev> --head <rev> [--path development/DECISIONS.md]`:
+- reads the file at both revisions with `git show <rev>:<path>`;
+- parses table rows that start with `| D-`;
+- prints each row added at `head` whose third cell is `accepted`;
+- exits 1 if there are any, else 0;
+- uses the stdlib only;
+- has a `sef-implements: C-records` tag in its docstring.
+
+Its tests in `tools/test_check_accepted_rows.py` use temporary git repositories.
+
+The workflow uses GitHub-hosted `ubuntu-latest`, `actions/checkout@v4` and `actions/setup-python@v5`.

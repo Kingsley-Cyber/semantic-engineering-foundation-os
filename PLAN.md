@@ -2,7 +2,7 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.6.0
+plan_version: 0.9.0
 updated: 2026-12-04
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
@@ -317,7 +317,8 @@ Status vocabulary (closed): `PLANNED`, `IN_PROGRESS`, `IMPLEMENTED`, `VERIFIED`,
 
 **Execution plan (ExecPlan)** [S1] §6, self-contained so a fresh agent can follow it with only the
 repo: `phase`, `objective`, `requirements`, `authority`, `state` (completed / active / blocked),
-`decisions`, `next_action`, `verification.required`, `stop_conditions`.
+`decisions`, `next_action`, `verification.required`, `stop_conditions`. The rules for this repo's own ExecPlans are in
+[development/PLANS.md](development/PLANS.md) (accepted, D-015).
 
 **Session state** follows the `language/AUTO_COMPACT.md` contract, generalized: owner task and
 authorized actions; authority pointers; invariants; decisions with their rationale and source;
@@ -616,6 +617,9 @@ phase-5 acceptance test, "killing and restarting the runner does not duplicate w
 `CQ-runner-restart-safe` for any future runner. [S9] says it ran none of these tools; neither has
 this plan, beyond `bd --help`.
 
+**Owner decision (v0.7.0).** The verdicts in this table are accepted (D-014; Beads D-009, QMD D-013),
+and OD-29 is decided as recommended (D-012). sqlite-utils and Dolt keep their verdicts as proposals.
+
 ### 5.8 Prompt index (proposed, [S8])
 
 **Why.** The owner steers agents with long pasted prompts: [S1]'s "Agent-First Engineering
@@ -864,6 +868,24 @@ loops (3/10) and one massive implementation prompt (2/10).
 | **P8** Audit + upgrade | Registry, weekly `sef audit --all`, `baseline-upgrade` skill. | Bump baseline to 1.1.0; the upgrade reaches an adopted repo; local overrides survive. |
 | **P9** Observed view + learning | Execution view from structured logs or traces; `sef flow`, `sef drift`; FAILURES → lessons → checks. | A12 passes; one real recurring failure becomes a check that later catches it. |
 
+
+### 9.1 Execution by Codex (I-073; accepted: D-015…D-018)
+
+The owner's aim: "we are building the plan locally so codex can build it e2e autonomous and commit on
+github for me". This plan is the spec and Codex is the builder. The contract is in
+[development/CODEX_BUILD.md](development/CODEX_BUILD.md), and the ExecPlan rules are in
+[development/PLANS.md](development/PLANS.md). In short:
+- Codex runs one ExecPlan per `codex exec` run, inside this repo, under `workspace-write`.
+- It commits each verified step on a `codex/` branch, scans for secrets, pushes, and opens a PR per ExecPlan.
+- It stops at any failed gate, any write outside the repo, or any decision the owner holds.
+
+Nine blockers stand between today's plan and an unattended run. The largest: every phase stops for the owner
+by rule; 9 of the open decisions block phases; no ExecPlans exist; P1, P4 and P8 write outside this repo;
+and the global Codex config gives full access with no approvals. This builds SEF and ships nothing into it:
+D-012 and NG-3 still hold for SEF itself. Decisions: OD-31…OD-34, accepted as D-015…D-018. The phase-blocking decisions are settled by
+D-019 and D-020, so P2, P3 and P5 can run without waiting for the owner. The owner wants the build finished
+today (I-074); P1's link step, P4, P8 and P9 still need the owner or real time.
+
 ---
 
 ## 10. Acceptance criteria for SEF-OS itself
@@ -894,16 +916,20 @@ proven complete cycle "would prove more than creating fifty schemas and twenty s
 
 ## 11. Open decisions (recommended pick first)
 
+A row whose pick starts with **Decided (D-###)** was settled by the owner in
+[development/DECISIONS.md](development/DECISIONS.md); it stays here for history, and the compiler marks it
+`superseded`.
+
 | ID | Question | Pick | Alternatives |
 |---|---|---|---|
-| OD-1 | Slug, short name, CLI | slug `semantic-engineering-foundation-os`; short name **SEF** (as [S5] uses it); CLI `sef`; full name stays per D-001; one recovery command named `sef resume` | short name SEF-OS; keep `sef preflight` |
-| OD-2 | GitHub visibility | private; created only on owner's word | — |
-| OD-3 | One repo or two | one repo (kernel + library + `baseline/`); separate template repo only if the GitHub button is wanted | OS repo + template repo |
-| OD-4 | Project manifest format | `foundation.toml` (Python stdlib `tomllib`, no dependency) | YAML as in [S4] (needs PyYAML) |
+| OD-1 | Slug, short name, CLI | **Decided (D-019).** slug `semantic-engineering-foundation-os`; short name **SEF** (as [S5] uses it); CLI `sef`; full name stays per D-001; one recovery command named `sef resume` | short name SEF-OS; keep `sef preflight` |
+| OD-2 | GitHub visibility | **Decided (D-016).** private; created only on owner's word | — |
+| OD-3 | One repo or two | **Decided (D-019).** one repo (kernel + library + `baseline/`); separate template repo only if the GitHub button is wanted | OS repo + template repo |
+| OD-4 | Project manifest format | **Decided (D-019).** `foundation.toml` (Python stdlib `tomllib`, no dependency) | YAML as in [S4] (needs PyYAML) |
 | OD-5 | Project dev folder | `development/` ([S4]) | `docs/harness/` ([S3]) |
 | OD-6 | Install method | symlinks | copies |
-| OD-7 | Snapshot refs | on, keep last 20 | off by default |
-| OD-8 | `Stop` threshold | 3 files changed since last state write | other number; time-based |
+| OD-7 | Snapshot refs | **Decided (D-019).** on, keep last 20 | off by default |
+| OD-8 | `Stop` threshold | **Decided (D-019).** 3 files changed since last state write | other number; time-based |
 | OD-9 | OKF version | keep owner's OKF v0.3; record differences from the public OKF spec cited in [S4] before changing | adopt the public spec |
 | OD-10 | Local path of this repo | `~/Documents/semantic-engineering-foundation-os` (`assumed`) | — |
 | OD-11 | Skills for Codex | `.agents/skills/` holds files; `.claude/skills` links to it | two copies |
@@ -911,21 +937,25 @@ proven complete cycle "would prove more than creating fifty schemas and twenty s
 | OD-13 | Code extraction | reuse graft / codegraph output first; add Tree-sitter or SCIP adapters only for gaps | build an own extractor |
 | OD-14 | Contract format | YAML records validated against `architecture/graph/vocabulary.yaml`, the single schema authority; a JSON Schema is generated from it only if another tool needs one; the continuity kernel itself reads only the manifest (pick changed in P0b) | YAML or JSON with a hand-maintained JSON Schema ([S5]) |
 | OD-15 | Order of graph work | after continuity is adopted (P4 before P5) | graph first, as [S5] §11 suggests |
-| OD-16 | Change system in project repos | OpenSpec `changes/` + SEF impact step; `IDEAS.md` stays the inbox of this plan repo | SEF's own `IDEAS.md` format everywhere |
-| OD-17 | Code graph tool | bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph ([S6] pick); keep one | install both |
-| OD-18 | Template and upgrade engine | Copier | own copy + diff logic in `sef` |
-| OD-19 | Task tracking | ExecPlans / OpenSpec `tasks.md` for one agent at a time; Beads as an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (`CQ-taskdb-no-autopush`) and a written boundary between task state and repo records (`CQ-taskdb-boundary`). [S9] recommends Beads first; CarryCtx only if SQLite becomes mandatory | Beads in the baseline from the start ([S9]) |
+| OD-16 | Change system in project repos | **Decided (D-019).** OpenSpec `changes/` + SEF impact step; `IDEAS.md` stays the inbox of this plan repo | SEF's own `IDEAS.md` format everywhere |
+| OD-17 | Code graph tool | **Decided (D-020).** bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph ([S6] pick); keep one | install both |
+| OD-18 | Template and upgrade engine | **Decided (D-019).** Copier | own copy + diff logic in `sef` |
+| OD-19 | Task tracking | **Decided (D-009).** ExecPlans / OpenSpec `tasks.md` for one agent at a time; Beads as an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (`CQ-taskdb-no-autopush`) and a written boundary between task state and repo records (`CQ-taskdb-boundary`). [S9] recommends Beads first; CarryCtx only if SQLite becomes mandatory | Beads in the baseline from the start ([S9]) |
 | OD-20 | Semantic modeling | the YAML vocabulary first; LinkML later only if it replaces the vocabulary as the single source (pick changed in P0b) | LinkML from the start |
 | OD-21 | Optional modules | Import Linter, pre-commit, Structurizr, Repomix chosen per project | in every baseline |
 | OD-22 | Record format | keep `IDEAS.md`, `DECISIONS.md` and the plan's tables hand-written as the authority; the compiler extracts them into the graph, so there is no second copy; prompts stay OKF records (pick changed in P0b) | move them into OKF records and generate the tables |
 | OD-23 | Graph source and format | authored YAML under `architecture/graph/` (intent, architecture, operations, planning) plus existing Markdown tables and `x-documents` frontmatter; `architecture/graph/graph.json` and Mermaid views compiled from them by `tools/sef_graph.py` (pick changed in P0b) | nodes and edges as OKF record frontmatter; LinkML model |
 | OD-24 | TTL for external facts | 30 days (stars, versions, upstream docs claims) | 7 days; none |
 | OD-25 | Timestamp format | ISO 8601 with UTC offset; date-only allowed in human logs | UTC only |
-| OD-26 | Evidence integrity | `check` re-runs a sample of evidence records and fails on a different exit code; git history shows hand edits | sign each record; trust the convention |
-| OD-27 | Settle two source tensions | accept the proposed settlements: adopt upstream tools per responsibility as optional modules (S1 vs S6); keep the kernel to mechanics with the graph as one generated file (S3 vs S5). The third tension stays with OD-16 | settle each differently |
-| OD-28 | Minimum Python for SEF tools | Python 3.11+ through `uv run` (needed for stdlib `tomllib`, see OD-4); the prototype stays 3.9-compatible until P3 | support 3.9 and use YAML for the manifest |
-| OD-29 | Unattended execution (agent runner, scheduler) | not in SEF now (NG-3). If wanted after P6, an optional module that follows Symphony's SPEC.md (workspace manager, agent runner, reconciliation) over the chosen task tracker, accepted only when killing and restarting it neither duplicates nor loses work (`CQ-runner-restart-safe`) | adopt a runner now, as [S9]'s phases 3–6 suggest |
-| OD-30 | Markdown search index | none until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index | QMD from the start; embeddings first |
+| OD-26 | Evidence integrity | **Decided (D-019).** `check` re-runs a sample of evidence records and fails on a different exit code; git history shows hand edits | sign each record; trust the convention |
+| OD-27 | Settle two source tensions | **Decided (D-010).** accept the proposed settlements: adopt upstream tools per responsibility as optional modules (S1 vs S6); keep the kernel to mechanics with the graph as one generated file (S3 vs S5). The third tension stays with OD-16 | settle each differently |
+| OD-28 | Minimum Python for SEF tools | **Decided (D-011).** Python 3.11+ through `uv run` (needed for stdlib `tomllib`, see OD-4); the prototype stays 3.9-compatible until P3 | support 3.9 and use YAML for the manifest |
+| OD-29 | Unattended execution (agent runner, scheduler) | **Decided (D-012).** not in SEF now (NG-3). If wanted after P6, an optional module that follows Symphony's SPEC.md (workspace manager, agent runner, reconciliation) over the chosen task tracker, accepted only when killing and restarting it neither duplicates nor loses work (`CQ-runner-restart-safe`) | adopt a runner now, as [S9]'s phases 3–6 suggest |
+| OD-30 | Markdown search index | **Decided (D-013).** none until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index | QMD from the start; embeddings first |
+| OD-31 | Autonomous build by Codex: scope | **Decided (D-015).** bounded runs: one ExecPlan per `codex exec` run, stopping on any failed gate (no unbounded loop, NG-3); Codex writes only inside this repo and its scratch folders; P1's real link step, P4 and P8 stop for the owner; nothing of this ships in SEF (D-012 stands) | one unattended run through every phase, other repos included |
+| OD-32 | GitHub delivery | **Decided (D-016).** private repo under the owner's account (OD-2), created once on the owner's word; Codex commits each verified step on `codex/<EP-id>`, runs `gitleaks`, pushes, and opens one PR per ExecPlan; CI runs `check` and the tests; the owner merges | Codex pushes to `main` after local checks; auto-merge when CI passes |
+| OD-33 | Open decisions during runs | **Decided (D-017).** before a phase's run, the owner decides the decisions that block it (P2: OD-7, OD-8; P3: OD-3, OD-4, OD-18; P5: OD-17; intake: OD-16; all: OD-1); for any other, Codex uses the recommended pick as an `assistant` row and in the ExecPlan's Decision Log, and never writes `accepted` | stop at every open decision; let Codex pick everything |
+| OD-34 | Sandbox for unattended runs | **Decided (D-018).** per run: `codex exec -C <repo> -s workspace-write -c sandbox_workspace_write.network_access=true`; the global config (`approval_policy = "never"`, `danger-full-access`) stays as the owner set it | run under the global full-access config |
 
 ---
 
@@ -1036,6 +1066,8 @@ All 24 are written as drafts in [architecture/](architecture/index.md), an OKF b
 8. *Evidence can be hand-edited* (`OD-26`), and covers only the subjects listed when it ran.
 9. *The extractor silently ignored tags on class methods*; fixed, with a test.
 10. *Three source tensions* have proposed settlements awaiting the owner (`OD-16`, `OD-27`).
+    Update v0.7.0: the owner settled two of them (D-010) and the S9 vs NG-3 tension (D-012);
+    `OD-16` holds the last.
 11. *The most important assumption* is that agents read and follow the records. It is unmeasured;
     A8 and A11 gate adoption.
 
@@ -1057,3 +1089,6 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.4.0 | 2026-12-04 | Added [S7] and [S8]: §5.8 prompt index, §5.9 context planning, §5.10 how dates are used, §5.11 OKF records with generated tables, §5.12 consequence discovery with worked examples (CLI, pulling, prompt index), §13 architecture package work program and evidence gap E-1, phase P0b, A14, OD-22…OD-25, two principles. `prompts/` bundle started. Coverage pass against S7 added six rules (owner corrections win, intent not rewritten to fit code, separate relationship domains, compact views, read all sources, no forced stack). | I-043…I-062 |
 | 0.5.0 | 2026-12-04 | P0b written: `architecture/` OKF bundle with the 24 [S7] deliverables (documents 01–13, index, log); register of 304 claims with code-checked quotes; vocabulary 0.1.0; authored intent, architecture, operations and planning records; `tools/sef_graph.py` (compile, check, show, why, impact, context, gaps, ladder, evidence run) with 23 tests; generated views incl. the [S7] §24 queries; inventories for 8 tools; evidence recorded by `evidence run`. §13 status table and findings replaced the gap table. OD-26…OD-28 added. Recommended picks of OD-12, OD-14, OD-20, OD-22, OD-23 changed to match what was built (JSON graph file; vocabulary as the only schema; Markdown tables stay authoritative and are extracted, not moved). §5 points to the package. | I-063, I-064 |
 | 0.6.0 | 2026-12-04 | Added [S9] (compose an agent control plane from existing repos): source captured; 42 register claims (quotes checked by code; 1 malformed item dropped, 1 rejected, 2 relabelled); 8 repos checked with `gh api`, READMEs, Symphony's SPEC.md and `bd` 1.3.0; §5.7 table of verdicts; OD-19 pick refined (Beads trial in P4, auto-push off); OD-29 unattended execution and OD-30 Markdown search added; tension S9 vs NG-3 recorded. | I-065…I-072 |
+| 0.7.0 | 2026-12-04 | Owner approved the recommendations after the S9 report: OD-19, OD-27, OD-28, OD-29, OD-30 decided as picked (D-009…D-013); S9 tool verdicts accepted (D-014). OD-26 held back: the report's one-line summary of it did not match its §11 pick. Compiler: an accepted decision row that says "Settles OD-n" marks OD-n `superseded` and inherits its `affects` and `implies` edges; citations like [S9] are kept as text in titles. v0.5.0 + v0.6.0 committed (D-008). | D-008…D-014 |
+| 0.8.0 | 2026-12-04 | Owner input I-073: Codex is to build the plan end to end, unattended, and commit to GitHub. Added §9.1, `development/CODEX_BUILD.md` (9 blockers, proposed run contract, phase autonomy, EP-00 smoke test) and `development/PLANS.md` (ExecPlan rules, cookbook format); OD-31…OD-34. Checked: Codex CLI 0.157.1 flags and features, `workspace-write` and network behaviour in Codex's source, `gh` scopes, `gitleaks` over history (no leaks). | I-073 |
+| 0.9.0 | 2026-12-04 | Owner accepted the Codex build contract (D-015…D-018) and the picks for every phase-blocking decision plus OD-26 (D-019, D-020); all four source tensions are settled. Commit, private repo and first push authorized (D-021). AGENTS.md and SESSION_STATE rewritten to the contract; EP-00 (prove the loop) written; I-074: finish the build today. | D-015…D-021, I-074 |

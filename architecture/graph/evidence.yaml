@@ -1,37 +1,5 @@
 x-about: Observed evidence. Written only by tools/sef_graph.py evidence run, never by hand.
 evidence:
-- id: EV-unit-tests
-  title: Compiler, query, evidence and inventory unit tests (stdlib unittest)
-  validates:
-  - C-compiler
-  - C-query
-  - C-evidence
-  - C-adapters
-  - C-opreg
-  - K-record
-  - K-vocabulary
-  - K-evidence
-  cmd: python3 -m unittest tools.test_sef_graph
-  exit: 0
-  kind: test
-  ran_at: '2026-12-05T03:35:00+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    tools/sef_graph.py: 116922bac2418a45a702a508dce4a7355a133ed4a8acdb1584afa0c07135febd
-    tools/test_sef_graph.py: 61b53dc7f035431b198440becbf9079abac7c2b3425e7cd73c9a6089f707ace0
-    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
-  output_tail: 'EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
-
-    EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
-
-    .......................
-
-    ----------------------------------------------------------------------
-
-    Ran 23 tests in 1.826s
-
-
-    OK'
 - id: EV-okf-prompts
   title: OKF v0.3 validation of the prompts bundle
   validates:
@@ -55,6 +23,38 @@ evidence:
     Errors: 0  Warnings: 0  Stubs: 0
 
     Result: PASS'
+- id: EV-unit-tests
+  title: Compiler, query, evidence and inventory unit tests (stdlib unittest)
+  validates:
+  - C-compiler
+  - C-query
+  - C-evidence
+  - C-adapters
+  - C-opreg
+  - K-record
+  - K-vocabulary
+  - K-evidence
+  cmd: python3 -m unittest tools.test_sef_graph
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T04:49:20+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
+  output_tail: 'EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    ........................
+
+    ----------------------------------------------------------------------
+
+    Ran 24 tests in 1.964s
+
+
+    OK'
 - id: EV-okf-architecture
   title: OKF v0.3 validation of the architecture bundle
   validates:
@@ -62,24 +62,24 @@ evidence:
   cmd: python3 /Users/king/.claude/scripts/validate_okf.py architecture
   exit: 0
   kind: check
-  ran_at: '2026-12-05T04:43:23+00:00'
+  ran_at: '2026-12-05T05:05:07+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
     architecture/index.md: bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced
-    architecture/log.md: 330ebe0e900370c2a5b4ee0030994feb687e98cb9e694f25cfa2bafb248b70db
+    architecture/log.md: cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e
     architecture/01-premise.md: 7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89
-    architecture/02-register.md: f5ae8c1ce18baf832b592c57de785a80623960aa6b3ff4a9cf79cae760979337
+    architecture/02-register.md: 8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7
     architecture/03-graph.md: afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1
     architecture/04-gap-analysis.md: d96e551fb082f4d5c4e8f3fe0cf58b37421615299bed71b88ae7c5390c501598
-    architecture/05-architecture.md: 5650a19c43e31b410d82f8d247122d9bdd9d979ad5b56bdeaa77973b0f4d7e20
+    architecture/05-architecture.md: 2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32
     architecture/06-registries-and-operations.md: ddd2de89e53ab4cc9c8700eb818f84c8ce3b9914b5587aa23614c48bec6fadaf
-    architecture/07-upstream-matrix.md: ca0182ed616a8571cae27424f8f9ac62b38cf6d16284072149524024d0a6b760
+    architecture/07-upstream-matrix.md: b0bd3446e8945a459a256a9c1afc21d9d53a96c1aecff1f214a9fdae88feebb4
     architecture/08-adoption-documentation-change.md: 63a8eafffe9b3dc8df98426bf71cb4d6259d6e8bf1f516231b89e505b64262c9
-    architecture/09-planning-ideation-knowledge-context.md: 8b743fcf1ba658084e46098af8a1aaa57a41a3b6fe5e0f4450f4622942ac9c4b
+    architecture/09-planning-ideation-knowledge-context.md: 6090e3274bad1d7819ab7247c6c40b9009dee7686add702084058d32f86aa649
     architecture/10-continuity-distribution-governance.md: f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b
-    architecture/11-roadmap.md: ded6d4404d88ace5ee732a4329e5a3c975d5da36ae5e6450045e7121e3aaf79d
+    architecture/11-roadmap.md: fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e
     architecture/12-scenarios.md: 2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd
-    architecture/13-open-items-and-adversarial.md: 95313cf6a9410ac6e2445d5a6b9db305358cf8276720d2cbde42775e2d71fa11
+    architecture/13-open-items-and-adversarial.md: 2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36
   output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
 
     Files checked: 31
@@ -97,17 +97,17 @@ evidence:
   cmd: python3 tools/sef_graph.py check
   exit: 0
   kind: check
-  ran_at: '2026-12-05T04:43:25+00:00'
+  ran_at: '2026-12-05T05:05:09+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
-    tools/sef_graph.py: 116922bac2418a45a702a508dce4a7355a133ed4a8acdb1584afa0c07135febd
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
     architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
-    architecture/graph/intent.yaml: 51435f4fe9fd4fa4e785e86ead25426eee5de14d5a631a6fd8a3d09fde1a83df
+    architecture/graph/intent.yaml: c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85
     architecture/graph/architecture.yaml: eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d
-    architecture/graph/operations.yaml: 575fa8cae05ef7c8269cb03eb492e26b5f6e9306a547ae37024bf3589e7825de
-    architecture/graph/planning.yaml: e4f24109b5a78687f344c011b24db927fd749fae0bf3c2658c1951009c0abee3
+    architecture/graph/operations.yaml: 7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a
+    architecture/graph/planning.yaml: e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873
     architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
-    PLAN.md: b905c3eb60d6c9a22af05ca4dcb78d676b12760ea806b9eae2d8a8992146b56b
-    development/DECISIONS.md: b4fcfdc3e263ff8d6bad071471e93192ba434c31060a287363a54a05c7e76cd3
-    development/IDEAS.md: 8e5d84a97715db8394aea58d76ccc18719336ccc61d95276fe0e9784f607c859
+    PLAN.md: d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d
+    development/DECISIONS.md: cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6
+    development/IDEAS.md: 91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20
   output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 1 stale evidence records.'

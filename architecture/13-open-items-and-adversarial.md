@@ -19,7 +19,7 @@ sources:
     title: "Compose an agent control plane (external proposal)"
     url: ../sources/2026-12-04_S9_compose-agent-control-plane-proposal.md
 x-deliverables: [D24]
-x-documents: [RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe]
+x-documents: [RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs]
 ---
 
 # Open items and adversarial pass
@@ -30,20 +30,17 @@ consequences, unverified integrations and source tensions.
 
 ## Unresolved decisions
 
-`PLAN.md` §11 holds 30 open decisions with a recommended pick each. The ones that block the next
-phases:
+`PLAN.md` §11 holds 34 decisions with a recommended pick each. The owner decided 19 (D-009…D-020); 15 are
+open and none of them blocks a phase:
 
 | ID | Question | Blocks |
 |---|---|---|
-| `OD-7`, `OD-8` | Snapshot refs; Stop-hook threshold | P2 kernel |
-| `OD-4`, `OD-28` | Manifest format; minimum Python for SEF tools (TOML needs 3.11+, this Mac has 3.9.6) | P3 baseline |
-| `OD-18` | Template and upgrade engine (Copier recommended) | P3 |
-| `OD-17` | One code-graph tool (graft vs Code Review Graph; codegraph also installed) | P5 |
-| `OD-16` | Change records: SEF's own or OpenSpec | intake in project repos |
-| `OD-26` | Evidence integrity: how hand edits to `evidence.yaml` are caught | trust in the ladder |
-| `OD-27` | Accept the proposed settlements of two source tensions | design scope |
-| `OD-29` | Unattended execution: S9 wants it; non-goal NG-3 rules it out now [^S9] | scope of SEF |
-| `OD-19` | Task tracking: Beads trial for parallel agents (auto-push off) | P4 |
+| — | Every phase-blocking decision is settled: `OD-1`, `OD-3`, `OD-4`, `OD-7`, `OD-8`, `OD-16`, `OD-18`, `OD-26` (D-019); `OD-17` by bake-off (D-020); `OD-2`, `OD-31`…`OD-34` (D-015…D-018) | nothing |
+
+Decided by the owner after the S9 report: `OD-27` (both tension settlements accepted, D-010), `OD-29`
+(no unattended execution in SEF now; an optional module after P6 at most, D-012) [^S9], `OD-19` (Beads only
+as an optional P4 trial with auto-push off, D-009), `OD-28` (D-011) and `OD-30` (D-013). `OD-26` was held back once (the
+report's one-line summary of it was wrong) and then accepted with its real pick (D-019).
 
 P0b changed the recommended picks of `OD-12`, `OD-14`, `OD-20`, `OD-22` and `OD-23` to match what
 was built (one JSON graph file; the vocabulary as the only schema; Markdown tables stay the
@@ -65,9 +62,12 @@ authority and are extracted, not moved). The plan's change log records each chan
 | `RK-fork-divergence` | medium | Forked sessions hold approvals the main session does not see (observed). | Record approvals with session; reconcile on return. |
 | `RK-e1-missing-source` | medium | S7 cites conversation turns not in `sources/`. | Owner exports them; until then marked source-missing. |
 | `RK-plan-size` | low | `PLAN.md` is about 11,000 words. | This package carries the design; context packages load slices. |
-| `RK-orchestration-creep` | medium | Adding unattended execution turns SEF into the framework NG-3 rules out. | `OD-29`; an optional module after P6 at most, with a restart test. |
+| `RK-orchestration-creep` | medium | Adding unattended execution turns SEF into the framework NG-3 rules out. D-012 (`OD-29`): an optional module after P6 at most, with a restart test. |
 | `RK-small-upstreams` | low | Several S9 candidates have tiny adoption (1, 11, 28 stars). | Reference only; never a dependency without a bake-off and license check. |
 | `RK-python-env` | low | System Python differs across machines. | `uv run` with a pinned Python. |
+| `RK-full-access-unattended` | high | The global Codex config (approval `never`, `danger-full-access`) lets an unattended run write anywhere. | `OD-34`: per-run `workspace-write`. |
+| `RK-agent-self-acceptance` | high | An agent writes an `accepted` decision row itself; the compiler cannot tell who wrote it. | `OD-32`: the owner merges each PR; new `accepted` rows show in the diff. |
+| `RK-autonomous-drift` | medium | Long unattended runs drift from intent while every check passes. | `OD-31`: bounded runs, one PR per ExecPlan, adversarial pass per phase. |
 
 ## Assumptions (provenance: assumed)
 

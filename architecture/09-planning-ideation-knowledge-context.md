@@ -118,7 +118,7 @@ a run list ([^S8] asked for the prompt index). Three cases from these sessions s
 | Worktrees | `git worktree add` (integrated operation) for experiments and parallel agents; reconciliation happens at merge, after review. |
 | Versioned plans | The plan carries `plan_version`; each approved revision bumps it and adds a change-log line; git keeps every version. |
 | Change inboxes | `IDEAS.md` here; `K-change` records in projects (`OD-16`). |
-| Task state for parallel agents | ExecPlans for one agent; Beads (ready queue, atomic claims) as an optional adapter when several agents work at once (`OD-19`). Task state says who does what next; intent, decisions and evidence stay in records (`CQ-taskdb-boundary`). [^S9] |
+| Task state for parallel agents | ExecPlans for one agent; Beads (ready queue, atomic claims) as an optional adapter when several agents work at once (decided, D-009; trial in P4, auto-push off). Task state says who does what next; intent, decisions and evidence stay in records (`CQ-taskdb-boundary`). [^S9] |
 | Notifications | The plan version is part of session state. At each checkpoint and at SessionStart, the kernel compares the recorded version with the current one and injects the change-log lines in between. No pasted master prompt is needed. |
 | Safe reconciliation boundaries | A checkpoint: after a slice's evidence is recorded and before the next slice starts. |
 
@@ -206,7 +206,7 @@ first choice for a different question:
 | Lexical search (`rg`) | exact names, error strings, one known symbol | meaning, synonyms | always available; agents use it directly |
 | Code indexing (graft, codegraph) | callers, callees, blast radius in code | intent, documents | one tool after `OD-17`, through `C-adapters` |
 | Graph traversal | why, impact across intent, contracts, docs and evidence | facts never recorded | `why`, `impact`, `context` |
-| Keyword and semantic search over Markdown (QMD: BM25, embeddings) | finding knowledge by words or meaning | exact structure, provenance | not built; QMD with BM25 first if P7's retrieval evaluation shows a need (`OD-30`); the index is derived and rebuildable [^S9] |
+| Keyword and semantic search over Markdown (QMD: BM25, embeddings) | finding knowledge by words or meaning | exact structure, provenance | not built; decided (D-013): QMD with BM25 first if P7's retrieval evaluation shows a need (`OD-30`); the index is derived and rebuildable [^S9] |
 | Compact repository maps (Aider-style) | first orientation in an unknown repo | depth | reference design only |
 | A full source excerpt or document | when the compact view is not enough | size | every context package lists the deeper files |
 

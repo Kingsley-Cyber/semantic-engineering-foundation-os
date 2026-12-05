@@ -1,6 +1,7 @@
 # AGENTS.md — Semantic Engineering Foundation OS
 
-Status: planning repo (phases P0 and P0b). The architecture package and a graph prototype exist; nothing is installed or enforced.
+Status: the plan is complete enough to build. Codex builds it through ExecPlans under the accepted build contract
+(D-015…D-018). The architecture package and a graph prototype exist; nothing is installed or enforced yet.
 
 ## Read in this order
 
@@ -12,6 +13,8 @@ Status: planning repo (phases P0 and P0b). The architecture package and a graph 
 6. `prompts/index.md` — prompts that steer the work (OKF bundle; validate with `validate_okf.py prompts`).
 7. `architecture/index.md` — the S7 architecture package: design, graph, views, open items (OKF bundle).
 8. `tools/sef_graph.py` — run `check` before and `compile` after editing anything under `architecture/graph/`, `PLAN.md` tables, `DECISIONS.md` or `IDEAS.md`.
+9. `development/CODEX_BUILD.md` — the build contract (accepted). `development/PLANS.md` — ExecPlan rules.
+10. `development/execplans/` — the active ExecPlan is the work of the current run.
 
 ## Rules
 
@@ -23,4 +26,11 @@ Status: planning repo (phases P0 and P0b). The architecture package and a graph 
 - Never edit `architecture/graph/graph.json`, `architecture/views/` or `architecture/registries/`: they are generated.
   Evidence enters only through `python3 tools/sef_graph.py evidence run`; never edit `evidence.yaml` by hand.
 - A document that explains graph nodes lists them in `x-documents` frontmatter.
-- No commits, GitHub repo creation, pushes, or changes outside this repo without the owner's word.
+- **In a Codex build run** (`development/CODEX_BUILD.md`, D-015…D-018): commit each verified step on a
+  `codex/<EP-id>` branch, run `gitleaks git` before pushing, push only that branch, and open one PR per
+  ExecPlan. Never push to `main`, force-push, delete branches, change repo visibility, or write an
+  `accepted` row: only the owner accepts.
+- Outside a build run: no commits or pushes without the owner's word.
+- No writes outside this repo and its scratch folders (`~/.claude`, `~/.codex`, other repositories) without the
+  owner's word. P1's link step, P4 and P8 stop for the owner.
+- Never weaken, skip or rewrite a test, threshold or check to pass. Stop after two failed attempts at a step.

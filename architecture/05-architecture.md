@@ -85,7 +85,7 @@ code that implements them and the documents to review ([queries view](views/quer
 | YAML for authored graph records, Markdown tables where they already exist | No duplicate copies; the plan's tables stay the authority for goals, phases and decisions. | `OD-22`, `OD-23`. |
 | Vocabulary as the only schema | One authority; a JSON Schema can be generated from it later. | LinkML only if it replaces the vocabulary (`OD-20`). |
 | stdlib `unittest`, PyYAML as the only dependency | Runs with no install beyond PyYAML; PEP 723 header for `uv run`. | pytest later if needed. |
-| Python 3.9-compatible prototype | System Python here is 3.9.6. | `uv run` with a pinned Python (`CQ-toml-python`). |
+| Python 3.9-compatible prototype | System Python here is 3.9.6. | Decided (D-011): Python 3.11+ through `uv run` from P3 (`CQ-toml-python`). |
 
 ## Deliverable 22: repository organization
 

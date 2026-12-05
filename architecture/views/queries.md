@@ -108,7 +108,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 If K-vocabulary — Vocabulary file [Contract, proposed] changes, 52 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
-    [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:149) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
+    [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
   consumer affected:
     [1] C-adapters — Extraction adapters [Component, proposed]   via C-adapters --consumes--> K-vocabulary
     [1] C-compiler — Graph compiler and validator [Component, proposed]   via C-compiler --consumes--> K-vocabulary
@@ -136,19 +136,19 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 52 nodes are a
     [2] EV-graph-check — Graph and generated views match the authored records [Evidence, recorded]   via EV-graph-check --validates--> C-compiler
   implementation affected:
     [2] F:tools/sef_graph.py — tools/sef_graph.py [Code, implemented]   via F:tools/sef_graph.py --implements--> C-compiler
-    [2] PY:tools/sef_graph.py::Graph._load_files — Graph._load_files (tools/sef_graph.py:318) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_files --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::Graph._load_inventories — Graph._load_inventories (tools/sef_graph.py:440) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_inventories --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::Graph._load_python — Graph._load_python (tools/sef_graph.py:344) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_python --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::Graph.parse_help — Graph.parse_help (tools/sef_graph.py:414) [Function, implemented]   via PY:tools/sef_graph.py::Graph.parse_help --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::cmd_check — cmd_check (tools/sef_graph.py:1047) [Function, implemented]   via PY:tools/sef_graph.py::cmd_check --implements--> C-compiler
-    [2] PY:tools/sef_graph.py::cmd_compile — cmd_compile (tools/sef_graph.py:1028) [Function, implemented]   via PY:tools/sef_graph.py::cmd_compile --implements--> C-compiler
-    [2] PY:tools/sef_graph.py::cmd_context — cmd_context (tools/sef_graph.py:1159) [Function, implemented]   via PY:tools/sef_graph.py::cmd_context --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_gaps — cmd_gaps (tools/sef_graph.py:1168) [Function, implemented]   via PY:tools/sef_graph.py::cmd_gaps --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_impact — cmd_impact (tools/sef_graph.py:1150) [Function, implemented]   via PY:tools/sef_graph.py::cmd_impact --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_ladder — cmd_ladder (tools/sef_graph.py:1182) [Function, implemented]   via PY:tools/sef_graph.py::cmd_ladder --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_show — cmd_show (tools/sef_graph.py:1132) [Function, implemented]   via PY:tools/sef_graph.py::cmd_show --implements--> C-query
-    [2] PY:tools/sef_graph.py::cmd_why — cmd_why (tools/sef_graph.py:1141) [Function, implemented]   via PY:tools/sef_graph.py::cmd_why --implements--> C-query
-    [3] PY:tools/sef_graph.py::Graph._check_integrations — Graph._check_integrations (tools/sef_graph.py:455) [Function, implemented]   via PY:tools/sef_graph.py::Graph._check_integrations --implements--> C-opreg
+    [2] PY:tools/sef_graph.py::Graph._load_files — Graph._load_files (tools/sef_graph.py:344) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_files --implements--> C-adapters
+    [2] PY:tools/sef_graph.py::Graph._load_inventories — Graph._load_inventories (tools/sef_graph.py:466) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_inventories --implements--> C-adapters
+    [2] PY:tools/sef_graph.py::Graph._load_python — Graph._load_python (tools/sef_graph.py:370) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_python --implements--> C-adapters
+    [2] PY:tools/sef_graph.py::Graph.parse_help — Graph.parse_help (tools/sef_graph.py:440) [Function, implemented]   via PY:tools/sef_graph.py::Graph.parse_help --implements--> C-adapters
+    [2] PY:tools/sef_graph.py::cmd_check — cmd_check (tools/sef_graph.py:1073) [Function, implemented]   via PY:tools/sef_graph.py::cmd_check --implements--> C-compiler
+    [2] PY:tools/sef_graph.py::cmd_compile — cmd_compile (tools/sef_graph.py:1054) [Function, implemented]   via PY:tools/sef_graph.py::cmd_compile --implements--> C-compiler
+    [2] PY:tools/sef_graph.py::cmd_context — cmd_context (tools/sef_graph.py:1185) [Function, implemented]   via PY:tools/sef_graph.py::cmd_context --implements--> C-query
+    [2] PY:tools/sef_graph.py::cmd_gaps — cmd_gaps (tools/sef_graph.py:1194) [Function, implemented]   via PY:tools/sef_graph.py::cmd_gaps --implements--> C-query
+    [2] PY:tools/sef_graph.py::cmd_impact — cmd_impact (tools/sef_graph.py:1176) [Function, implemented]   via PY:tools/sef_graph.py::cmd_impact --implements--> C-query
+    [2] PY:tools/sef_graph.py::cmd_ladder — cmd_ladder (tools/sef_graph.py:1208) [Function, implemented]   via PY:tools/sef_graph.py::cmd_ladder --implements--> C-query
+    [2] PY:tools/sef_graph.py::cmd_show — cmd_show (tools/sef_graph.py:1158) [Function, implemented]   via PY:tools/sef_graph.py::cmd_show --implements--> C-query
+    [2] PY:tools/sef_graph.py::cmd_why — cmd_why (tools/sef_graph.py:1167) [Function, implemented]   via PY:tools/sef_graph.py::cmd_why --implements--> C-query
+    [3] PY:tools/sef_graph.py::Graph._check_integrations — Graph._check_integrations (tools/sef_graph.py:481) [Function, implemented]   via PY:tools/sef_graph.py::Graph._check_integrations --implements--> C-opreg
   observation stale:
 … 17 more lines (run the command for all)
 ```
@@ -183,9 +183,11 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - requires: C-query — Query and context engine [Component, proposed]
 - requires: C-records — Record store [Component, proposed]
 - constrains (inverse): D-002 — This repo's plan is where the ideas are documented; more ideas will follow. [Decision, accepted]
+- affects (inverse): D-009 — Settles OD-19: task tracking uses ExecPlans / OpenSpec tasks.md for one agent at a time. [Decision, accepted]
+- affects (inverse): D-019 — Settles OD-1, OD-3, OD-4, OD-7, OD-8, OD-16, OD-18 and OD-26 with the picks written in PLA [Decision, accepted]
 - consumes: K-graph — Compiled graph format [Contract, proposed]
-- affects (inverse): OD-16 — Change system in project repos [OpenDecision, open]
-- affects (inverse): OD-19 — Task tracking [OpenDecision, open]
+- affects (inverse): OD-16 — Change system in project repos [OpenDecision, superseded]
+- affects (inverse): OD-19 — Task tracking [OpenDecision, superseded]
 - fulfills: REQ-change-correction-stop — Halt work on critical corrections [Requirement, proposed]
 - fulfills: REQ-continuous-ideation-intake — Continuous ideation without disruption [Requirement, proposed]
 - fulfills: REQ-plan-revision-propagation — Propagating approved plan revisions [Requirement, proposed]
@@ -194,8 +196,6 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - implies: CQ-intake-cross-session-approval — Approvals given in a forked session are recorded with that session and carried back (obser [Consequence, proposed]
 - implies: CQ-intake-near-duplicate — Detect re-sent inputs that differ only in whitespace (observed: S7 re-sent with one extra  [Consequence, proposed]
 - implies: CQ-intake-notify — Running agents learn of an approved plan revision at their next checkpoint [Consequence, proposed]
-- implies: CQ-intake-withdrawn — A 'withdrawn / sent to the wrong place' change kind (observed this session) [Consequence, proposed]
-- documents (inverse): F:architecture/05-architecture.md — architecture/05-architecture.md [Doc, implemented]
 
 ## Why it exists (top of chain)
 - C-intake --fulfills--> REQ-change-correction-stop
@@ -214,7 +214,7 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 - architecture/graph/planning.yaml
 - development/DECISIONS.md
 
-[16 items, ~674 tokens]
+[16 items, ~686 tokens]
 ```
 
 ## Q9. Which evidence supports its completion?
@@ -262,9 +262,8 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 7  e.g. K-adapter-output
-contradiction with a proposed settlement, awaiting owner decision: 4  e.g. R-S1-22 ↔ R-S6-13 (→ REQ-minimal-justified-tooling, proposed)
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
-necessary consequence with no owner yet: 17  e.g. CQ-cli-test-per-command
-open decision affecting design: 30  e.g. OD-1 → C-cli
-open risk: 15  e.g. RK-agents-ignore (high)
+necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
+open decision affecting design: 15  e.g. OD-10 → C-baseline
+open risk: 18  e.g. RK-agent-self-acceptance (high)
 ```

@@ -56,9 +56,9 @@ flowchart LR
 
 | From | Relation | To | Note |
 |---|---|---|---|
-| R-S1-22 | contradicts | R-S6-13 | Tension: S1 avoids big third-party frameworks; S6 adopts four upstream tools at once. Resolved in PLAN §5.7: per-responsibility, optional modules. |
-| R-S6-19 | contradicts | R-S5-30 | S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. OD-16 decides. |
-| R-S3-14 | contradicts | R-S5-38 | Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records. |
+| R-S1-22 | contradicts | R-S6-13 | Tension: S1 avoids big third-party frameworks; S6 adopts four upstream tools at once. Resolved in PLAN §5.7: per-responsibility, optional modules. Settlement REQ-minimal-justified-tooling accepted by the owner in D-010 (OD-27). |
+| R-S6-19 | contradicts | R-S5-30 | S6: no self-built plan revision (OpenSpec has it); S5: SEF change inbox with graph analysis. Settled by the owner in D-019 (OD-16): OpenSpec changes/ plus the SEF impact step. |
+| R-S3-14 | contradicts | R-S5-38 | Scope tension: S3 kernel stays mechanics-only; S5 envisions a graph-assisted engineering OS. Main complexity risk. Proposed settlement: kernel stays mechanics; the graph is one generated file from authored records (PR-simplicity). Accepted by the owner in D-010 (OD-27). |
 | R-S5-40 | supersedes | R-S4-10 | Packaging as 'agent-ready-foundation' replaced by SEF as its own project (name per D-001). |
 | R-S3-11 | refines | R-S2-10 | Owner's 'callable from GitHub' made concrete as one private repo as source of truth. |
 | R-S3-01 | refines | R-S2-06 | Owner's root cause narrowed to state never written before compaction or re-read after. |
@@ -73,4 +73,4 @@ flowchart LR
 | R-S7-22 | refines | R-S3-26 | S3's Codex hook parity came from binary strings; S7 requires verification before reliance. |
 | R-S7-37 | refines | R-S5-21 | A graph is not always better than a concise excerpt. |
 | R-S7-19 | refines | R-S6-36 | Commands confirmed as illustrative, not an interface. |
-| R-S9-02 | contradicts | NG-3 | S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one. |
+| R-S9-02 | contradicts | NG-3 | S9 asks for autonomous scheduling; PLAN non-goal NG-3 rules out a multi-agent orchestration framework now. S9 itself says compose, do not build one. Settled by the owner in D-012 (OD-29): no runner in SEF now. |

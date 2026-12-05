@@ -50,12 +50,12 @@ flowchart TB
 |---|---|---|---|---|
 | P0 | Plan | — | — | — |
 | P0b | Architecture package | A14 | P0 | — |
-| P1 | Harness under git | — | P0 | — |
+| P1 | Harness under git | — | P0 | OD-31, D-015 |
 | P2 | Kernel v0 | A2, A7 | P1, OD-7, OD-8 | — |
 | P3 | Baseline v1.0.0 | A3 | P2, OD-18, OD-4 | — |
-| P4 | Adopt continuity | A1, A8 | P2 | — |
+| P4 | Adopt continuity | A1, A8 | P2 | OD-31, D-015 |
 | P5 | Graph v0 | A11, A13 | P4, P0b, OD-17 | OD-15 |
 | P6 | Complete cycle | A9, A10 | P5, P3 | — |
 | P7 | Knowledge seed | A4 | P3 | — |
-| P8 | Audit + upgrade | A5, A6 | P3, P4 | — |
+| P8 | Audit + upgrade | A5, A6 | P3, P4 | OD-31, D-015 |
 | P9 | Observed view + learning | A12 | P6 | — |

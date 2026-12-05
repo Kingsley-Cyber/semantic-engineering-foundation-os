@@ -1,0 +1,54 @@
+# ExecPlans in this repo
+
+**Status: accepted** (D-015). An ExecPlan is a living, self-contained plan that a fresh Codex run can
+follow with only this repository. The format is OpenAI's: "Using PLANS.md for multi-hour problem solving",
+`articles/codex_exec_plans.md` in `openai/openai-cookbook` (MIT). Read that article for the full guidance.
+This file states only what this repo adds. How runs use ExecPlans is in [CODEX_BUILD.md](CODEX_BUILD.md).
+
+## Where
+
+`development/execplans/EP-<nn>-<slug>.md`, one per phase or slice of a phase. `EP-00` is the smoke test.
+Exactly one ExecPlan has `state: active`.
+
+## Required sections (from the cookbook)
+
+Purpose / Big Picture · Progress · Surprises & Discoveries · Decision Log · Outcomes & Retrospective ·
+Context and Orientation · Plan of Work · Concrete Steps · Validation and Acceptance · Idempotence and
+Recovery · Artifacts and Notes · Interfaces and Dependencies.
+
+Progress is the only checklist. Each item carries a UTC time when it is checked.
+
+## Frontmatter this repo adds
+
+These are the ExecPlan fields from `PLAN.md` §5.3. The IDs are graph IDs, so `python3 tools/sef_graph.py why <id>` works on them.
+
+```yaml
+---
+id: EP-02
+phase: P2
+objective: "Kernel v0: preflight, init, checkpoint, check, snapshot, and hooks for both hosts"
+state: active            # draft | active | blocked | done
+requirements: [REQ-durable-state-on-disk]
+authority: [D-011]       # accepted decisions this plan relies on
+blocked_by: []           # open decisions the owner must answer first (OD-33)
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph
+stop_conditions: [see CODEX_BUILD.md]
+next_action: "the next unchecked Progress item, in one line"
+---
+```
+
+## Rules
+
+1. **Self-contained.** No step depends on chat history.
+2. **One verified step, one commit.** The Progress line goes in the same commit, so a killed run restarts
+   cleanly (`CQ-runner-restart-safe`).
+3. **Proof by command.** Evidence is written only by `python3 tools/sef_graph.py evidence run`. A phase is
+   done when its acceptance evidence is fresh, not when its Progress list is full.
+4. **Decisions.** An open decision that blocks a step follows `OD-33`. Codex writes only `assistant` rows in
+   `DECISIONS.md` and lists them in the Decision Log; it never writes `accepted`.
+5. **No gaming.** A test, threshold or check is never weakened, skipped or rewritten to pass. Record the
+   failure under Surprises & Discoveries, and stop after two failed attempts at the same step.
+6. **Scope.** Writes stay inside this repo and its scratch folders. Steps outside it are written as
+   instructions for the owner and stop the run.
