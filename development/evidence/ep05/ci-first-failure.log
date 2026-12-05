@@ -1,0 +1,15 @@
+check (3.11)	Run python tools/sef_graph.py check	﻿2026-12-05T22:35:45.0189831Z ##[group]Run python tools/sef_graph.py check
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0190153Z ^[[36;1mpython tools/sef_graph.py check^[[0m
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0229868Z shell: /usr/bin/bash -e {0}
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0230099Z env:
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0230333Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0230690Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0231046Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0231386Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0231703Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0232022Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:45.0232310Z ##[endgroup]
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:47.6150991Z STALE architecture/registries/components.md is not what compile would write
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:47.6151945Z REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:47.6152881Z FAIL: 0 errors, 0 warnings, 1 stale generated files, 43 stale evidence records.
+check (3.11)	Run python tools/sef_graph.py check	2026-12-05T22:35:47.6279338Z ##[error]Process completed with exit code 1.

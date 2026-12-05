@@ -1,22 +1,36 @@
 # Session state
 
-EP-05 is blocked on A11 runtime startup. Public Graph v0 and all local gates pass.
-Implementation 8492b00 is pushed on `codex/EP-05`; draft PR #6 is open.
+EP-05 is blocked on A11 runtime startup. Its implementation and evidence are delivered in draft PR #6.
 PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
-The first commit omitted the generated components registry; publish it and inspect the new revision CI.
-One CRG 2.4.0 adapter publishes `.sef/local/graph.sqlite`; existing continuity behavior stays authoritative.
-Five public CLI tests pass. Real URCP proof matches four schema importers and excludes them from the unrelated change.
-Context is deterministic at 47,327 bytes within its measured 48,560-byte budget.
-Rebuilding reproduces index rows. Changed schema support becomes stale; context refuses stale inputs.
-A11 is blocked: local model startup returns HTTP 500; fresh Codex cannot initialize its app-server client.
-The actual frozen schema/plain task returned exit 1, no answer and no token usage.
-Do not claim A11 success, mark EP-05 done, or activate P6 from this implementation checkpoint.
-All gates pass: 48 prototype tests, 22 kernel checks, five graph tests, both OKF bundles and secret scanning.
-EV-ep05-unified proves public indexing joins authored views with the CRG code adapter.
-Current action: publish the generated registry and inspect delivered-revision CI.
-Blocked acceptance action: run the frozen A11 comparison from a permitted host using OS-9.
-P6 stays draft. A11 failure is an execution gap, not deferred owner acceptance.
-All earlier owner outcomes remain open. No live repository, host configuration or existing test changed.
+Branch: `codex/EP-05`. Do not start P6 or another launcher while this acceptance remains unproven.
+
+## Proven implementation
+
+One CRG 2.4.0 adapter publishes `.sef/local/graph.sqlite`; existing continuity mappings remain authoritative.
+Real captured URCP proves four schema importers, unrelated-change exclusion, reproducible rows and stale-source rejection.
+The deterministic context uses 47,327 bytes within its measured 48,560-byte budget.
+Local gates pass: 48 prototype tests, 22 kernel checks, five graph tests, both OKF bundles and secret scans.
+EV-ep05-unified proves the public index joins authored views and the CRG code adapter.
+No original test, live repository, host configuration, Git hook or protected launcher changed.
+
+## Delivery evidence
+
+The first push omitted the generated components registry; its failure log remains in development/evidence/ep05/.
+cb7de2a publishes it and passes every implementation job on push 47577914662 and PR 47577920131.
+EV-ep05-implementation-ci confirms 380 implementation/proof subjects match that tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This final checkpoint changes planning/evidence only; inspect its own CI in PR #6.
+Historical evidence whose subjects changed remains visibly stale. Fresh EP-05 records cover the implementation.
+
+## Open acceptance and next action
+
+Local model startup returns HTTP 500. An alternate ornith model also fails before generation.
+The frozen schema/plain Codex task exits 1 before app-server initialization: Operation not permitted.
+No planning answer or token usage exists. The remaining task/mode executions remain unrun.
+This is an execution gap, not owner review. EP-05 is not done; graph use stays optional.
+Next action: run the frozen comparison from a permitted host using OS-9, then review actual correctness and read/token receipts.
+The exact prompt, source snapshot, failed receipt and retry driver are under development/evidence/ep05/.
+EP-06 is prepared as draft. All earlier owner outcomes remain open as previously recorded.
 
 ## Earlier session record
 

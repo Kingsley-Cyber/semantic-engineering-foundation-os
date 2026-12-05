@@ -75,9 +75,11 @@ verified: false
 | EV-ep05-a11-blocked | python3 -c 'import json,sys; r=json.load(open('"'"'development/evidence/ep05/a11-attempt.json'"'"')); print(r['"'"'reason'"'"']); print(r['"'"'runs'"'"'][0]['"'"'stderr'"'"']); sys.exit(r['"'"'runs'"'"'][0]['"'"'exit'"'"'])' | 1 | fresh | A11 | 2026-12-05T22:34:34+00:00 |
 | EV-ep05-bakeoff | python3 development/evidence/ep05/verify_bakeoff.py | 0 | fresh | C-adapters | 2026-12-05T22:16:15+00:00 |
 | EV-ep05-graph-cli | /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli | 0 | fresh | C-query, C-adapters | 2026-12-05T22:31:57+00:00 |
+| EV-ep05-implementation-ci | python3 -c 'import json,subprocess from pathlib import Path here=Path("development/evidence/ep05") expected={"check (3.9)","check (3.11)","kernel","graph"} shas=set() for name in ("ci-push.json","ci-pr.json"):  r=json.loads((here/name).read_text());shas.add(r["headSha"])  jobs={j["name"]:j for j in r["jobs"]}  assert r["status"]=="completed"  for job in expected:assert jobs[job]["conclusion"]=="success",(name,job) assert len(shas)==1 sha=shas.pop() subjects=json.loads((here/"ci-subjects.json").read_text()) for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name print(f"PASS: all four implementation jobs on push and PR; {len(subjects)} subjects match {sha}") ' | 0 | fresh | C-query, C-adapters, C-compiler | 2026-12-05T22:39:30+00:00 |
 | EV-ep05-kernel | env UV_CACHE_DIR=/tmp/sef-ep05-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay | 0 | fresh | C-kernel | 2026-12-05T22:33:35+00:00 |
 | EV-ep05-okf-architecture | python3 scripts/validate_okf.py architecture | 0 | fresh | C-docs | 2026-12-05T22:33:39+00:00 |
 | EV-ep05-okf-prompts | python3 scripts/validate_okf.py prompts | 0 | fresh | C-docs | 2026-12-05T22:33:37+00:00 |
+| EV-ep05-owner-acceptance | python3 -c 'import json,sys; r=json.load(open('"'"'development/evidence/ep05/ci-pr.json'"'"')); j=next(j for j in r['"'"'jobs'"'"'] if j['"'"'name'"'"']=='"'"'owner-acceptance'"'"'); print(j['"'"'name'"'"'],j['"'"'conclusion'"'"']); sys.exit(0 if j['"'"'conclusion'"'"']=='"'"'success'"'"' else 1)' | 1 | fresh | C-evidence | 2026-12-05T22:39:33+00:00 |
 | EV-ep05-prototype | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay | 0 | fresh | C-compiler, C-evidence | 2026-12-05T22:32:54+00:00 |
 | EV-ep05-public | /tmp/sef-ep05/crg-env/bin/python development/evidence/ep05/verify_public.py --output /tmp/sef-ep05/public-evidence-proof.json | 0 | fresh | C-query, C-adapters, REQ-bounded-graph-context | 2026-12-05T22:32:08+00:00 |
 | EV-ep05-unified | /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys base=[sys.executable,"sef"] def run(*args):  p=subprocess.run(base+list(args),capture_output=True,text=True);p.check_returncode();return json.loads(p.stdout) built=run("index") view=run("overview") assert {"intent","architecture","code","planning","evidence"} <= set(view["views"]) node=run("explain","C-query") assert node["node"]["kind"]=="Component" links=run("relationships","F:kernel/graph.py") assert any(e["type"]=="implements" and e["t"]=="C-query" for e in links["relationships"]) assert all(e["source"] and e["source_hash"] for e in links["relationships"]) print(json.dumps({"index":built,"views":view["views"],"query_component":node["node"]["id"],"public_adapter_implements_query":True})) ' | 0 | fresh | C-query, C-compiler, C-adapters | 2026-12-05T22:34:31+00:00 |
@@ -96,16 +98,16 @@ verified: false
 
 | Component | Title | Level | authored | implemented | integrated | verified | compatible | accepted |
 |---|---|---|---|---|---|---|---|---|
-| C-adapters | Extraction adapters | implemented | yes | yes | no | yes | no | no |
+| C-adapters | Extraction adapters | implemented | yes | yes | no | yes | yes | no |
 | C-baseline | Baseline and distribution | implemented | yes | yes | no | yes | no | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
+| C-compiler | Graph compiler and validator | compatible | yes | yes | yes | yes | yes | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |
 | C-kernel | Continuity kernel | implemented | yes | yes | no | yes | no | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | no | no | no |
-| C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
+| C-query | Query and context engine | compatible | yes | yes | yes | yes | yes | no |
 | C-records | Record store | implemented | yes | yes | no | yes | no | no |
 | C-skills | Skills library | authored | yes | no | no | no | no | no |
 | C-vocab | Semantic vocabulary | authored | yes | no | no | no | no | no |

@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 91 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 92 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -147,10 +147,10 @@ base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-impleme
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
     [2] EV-ep05-bakeoff — python3 development/evidence/ep05/verify_bakeoff.py [Evidence, recorded]   via EV-ep05-bakeoff --validates--> C-adapters
     [2] EV-ep05-graph-cli — /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli [Evidence, recorded]   via EV-ep05-graph-cli --validates--> C-query
+    [2] EV-ep05-implementation-ci — Recorded CI implementation jobs and current source equality [Evidence, recorded]   via EV-ep05-implementation-ci --validates--> C-compiler
     [2] EV-ep05-prototype — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep05-prototype --validates--> C-compiler
     [2] EV-ep05-public — /tmp/sef-ep05/crg-env/bin/python development/evidence/ep05/verify_public.py --ou [Evidence, recorded]   via EV-ep05-public --validates--> C-query
-    [2] EV-ep05-unified — /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys
-… 62 more lines (run the command for all)
+… 63 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -227,8 +227,8 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 `python3 tools/sef_graph.py ladder C-compiler`
 
 ```text
-C-compiler ladder level: verified
-  authored=Y implemented=Y integrated=Y verified=Y compatible=n accepted=n
+C-compiler ladder level: compatible
+  authored=Y implemented=Y integrated=Y verified=Y compatible=Y accepted=n
   EV-ep00-ci: exit=0 STALE  cmd: python3 -c 'import json, subprocess
 run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True))
 print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]}))
@@ -256,6 +256,22 @@ links=run("relationships","F:kernel/graph.py")
 assert any(e["type"]=="implements" and e["t"]=="C-query" for e in links["relationships"])
 assert all(e["source"] and e["source_hash"] for e in links["relationships"])
 print(json.dumps({"index":built,"views":view["views"],"query_component":node["node"]["id"],"public_adapter_implements_query":True}))
+'
+  EV-ep05-implementation-ci: exit=0 fresh  cmd: python3 -c 'import json,subprocess
+from pathlib import Path
+here=Path("development/evidence/ep05")
+expected={"check (3.9)","check (3.11)","kernel","graph"}
+shas=set()
+for name in ("ci-push.json","ci-pr.json"):
+ r=json.loads((here/name).read_text());shas.add(r["headSha"])
+ jobs={j["name"]:j for j in r["jobs"]}
+ assert r["status"]=="completed"
+ for job in expected:assert jobs[job]["conclusion"]=="success",(name,job)
+assert len(shas)==1
+sha=shas.pop()
+subjects=json.loads((here/"ci-subjects.json").read_text())
+for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name
+print(f"PASS: all four implementation jobs on push and PR; {len(subjects)} subjects match {sha}")
 '
 ```
 
@@ -293,7 +309,7 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 14  e.g. EV-ep01-owner-acceptance
+failing evidence: 15  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline

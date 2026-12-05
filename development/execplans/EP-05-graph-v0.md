@@ -37,11 +37,12 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 - [ ] Finish A11 after runtime recovery. Real URCP impact, contrast, bounded context, freshness and reproducibility pass.
 - [x] 2026-12-05T22:34:55+00:00: All local gates pass: 48 prototype, 22 kernel, five graph tests, both OKF bundles and secret scan.
 - [x] 2026-12-05T22:36:59+00:00: Pushed implementation 8492b00 and opened draft PR #6.
-- [ ] Inspect delivered-revision CI after publishing the omitted generated component registry. P6 remains draft.
+- [x] 2026-12-05T22:40:13+00:00: cb7de2a passes all implementation CI jobs on push 47577914662 and PR 47577920131.
+- [x] 2026-12-05T22:40:13+00:00: Preserve OS-9 and blocked A11; leave EP-06 draft. Final evidence checkpoint changes no implementation.
 
 ## Surprises & Discoveries
 
-The first implementation commit omitted the regenerated components registry. Publish that compiler output before final CI acceptance.
+The first implementation commit omitted the regenerated components registry. cb7de2a publishes that compiler output; both implementation CI runs then pass.
 
 The public proof finds four schema importers; its unrelated query excludes every schema importer.
 The measured context uses 47,327 of 48,560 bytes, including JSON metadata and the terminating newline.
@@ -70,6 +71,11 @@ Apply D-028 to environment failures and record each judgment. Preserve assertion
 
 CRG powers the public SQLite path. Real URCP schema impact agrees with direct source inspection and graft.
 A11 remains blocked before planning starts. No correctness, token-saving or adoption-value claim is justified.
+Draft PR #6 delivers the implementation and evidence. All local gates and implementation CI pass.
+EV-ep05-implementation-ci compares 380 implementation/proof subjects with tested cb7de2a.
+The owner-acceptance job fails on inherited accepted rows. OS-1 retains review and merging.
+EP-05 stays blocked, with only its A11 execution/comparison gap open. EP-06 remains draft.
+The final checkpoint changes planning/evidence only. Inspect its own CI through PR #6.
 
 ## Context and Orientation
 
