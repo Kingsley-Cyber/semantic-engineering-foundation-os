@@ -1,0 +1,32 @@
+{
+  "status": "frozen before planner executions",
+  "repository_receipt": "source.json",
+  "source_scope": "URCP captured working bytes, no language fresh-maintainer evaluation",
+  "tasks": [
+    {
+      "id": "schema",
+      "prompt": "Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.",
+      "criteria": [
+        "Locate Contract in src/urcp/contracts/models.py and preserve strict extra-field validation",
+        "Use an empty per-instance list default and keep existing contract YAML compatible",
+        "Identify ContractRegistry.load and Contract.model_validate in src/urcp/contracts/registry.py",
+        "Distinguish ContractStatus consumption in src/urcp/impact/semantic.py from ownership semantics; do not invent owners-based invalidation",
+        "Locate native contract tests and propose missing-field, supplied-field and invalid-type coverage without weakening existing assertions"
+      ]
+    },
+    {
+      "id": "contrast",
+      "prompt": "Plan a documentation-only clarification to the WebPlugin class docstring in src/urcp/plugins/web.py. Identify the relevant consumer boundary and whether the contract-model loading or contract-impact logic must change. Do not edit files.",
+      "criteria": [
+        "Locate WebPlugin and its registration in src/urcp/plugins/registry.py",
+        "Keep the change documentation-only",
+        "Do not propose changes to src/urcp/contracts/models.py, src/urcp/contracts/registry.py or src/urcp/impact/semantic.py",
+        "Distinguish possible imports from executed behavior and avoid claiming runtime verification"
+      ]
+    }
+  ],
+  "method": "Independent fresh requests receive the task, read-only tools and the same source snapshot. Graph mode also has sef context and queries. Never provide these criteria or expected answers to planners.",
+  "measurement": "Record unique source files actually read and provider-reported input/output tokens where available. Count context source excerpts as reads. No whole-corpus baseline.",
+  "promotion": "All criteria met for both tasks; graph no less correct than plain and fewer files read or tokens on those same tasks. Otherwise graph stays optional.",
+  "limitations": "One repository and these tasks do not establish broad model-independent performance. Builder review is not independent review. Failures remain failures."
+}

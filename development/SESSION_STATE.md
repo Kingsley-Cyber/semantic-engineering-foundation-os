@@ -1,5 +1,17 @@
 # Session state
 
+EP-05 is active on `codex/EP-05`, created from e612788.
+Baseline: 48 prototype tests, 22 kernel checks, both OKF bundles and graph validation pass.
+Captured 160 URCP working files without changing the live repository.
+CRG 2.4.0 and graft 0.18.0 expose the same four schema-module importers.
+D-031 selects CRG because it resolves module paths; graft symbol callers misses production model validation.
+Research, source identities, bake-off and frozen A11 criteria: `development/evidence/ep05/`.
+GPU startup failed for both configured models; no generated output or A11 proof exists.
+Next action: implement the admitted public SQLite path, provenance, bounded context and real impact proof.
+All earlier owner outcomes remain open as previously recorded.
+
+## Earlier session record
+
 EP-04 is done under D-026. EP-05 is the sole active plan, 2026-12-05.
 Current branch: `codex/EP-04`. The next bounded run creates `codex/EP-05` from current HEAD.
 Do not start another launcher or execute P5 within this EP-04 run.

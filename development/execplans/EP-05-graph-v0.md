@@ -31,8 +31,8 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 
 ## Progress
 
-- [ ] Read primary S5 research, survey reuse options and map current production paths.
-- [ ] Compare graft and Code Review Graph on the same captured real Python repository; record the selected provider.
+- [x] 2026-12-05T22:16:15+00:00: Read primary S5 research, survey reuse options and map current production paths.
+- [x] 2026-12-05T22:16:15+00:00: Compare graft and CRG on captured URCP; select CRG 2.4.0 under D-031.
 - [ ] Implement the missing public graph path, one SQLite index, provenance and bounded context.
 - [ ] Prove real schema-consumer impact, unrelated-change contrast, freshness and the A11 comparison.
 - [ ] Run gates, record evidence, deliver one PR and prepare the P6 ExecPlan.
@@ -45,6 +45,9 @@ Language forbids another fresh-maintainer evaluation without an explicit owner e
 Do not spend that evaluation authorization on this graph phase or assume that it was granted.
 
 ## Decision Log
+
+D-031 selects CRG from the same-source comparison. D-032 records the failed GPU startup and direct-reading fallback.
+The admitted index slice and frozen A11 criteria are in development/evidence/ep05/.
 
 D-020 authorizes an evidence-based assistant choice between graft and Code Review Graph.
 Record the winner in development/DECISIONS.md as assistant; never write an accepted row.

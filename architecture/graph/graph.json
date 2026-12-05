@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "ac0c5aea826747efd280de7acf7f8f3359210caa899be88a28ed6fd3fc49f2ca",
+   "development/DECISIONS.md": "740843856825519856cd078e5bd787f9f83c18f39d66ad8d2c9d28fe91309858",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1992,
-   "edges": 6120
+   "nodes": 2003,
+   "edges": 6124
   }
  },
  "nodes": [
@@ -3425,8 +3425,11 @@
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1"
    },
    "ran_at": "2026-12-05T22:07:07+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-05-graph-v0.md",
+    "development/SESSION_STATE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -3806,8 +3809,10 @@
     "development/adoption/ep04/ci-pr.json": "6b7fbba788dc83b9233dbbc8f125233fdfe0bc1235d7dfc7f1438dcadff49bce"
    },
    "ran_at": "2026-12-05T22:05:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -3954,6 +3959,7 @@
    "ran_at": "2026-12-05T22:05:47+00:00",
    "fresh": false,
    "stale_subjects": [
+    "development/DECISIONS.md",
     "development/adoption/ep04/ci-owner-acceptance.log"
    ],
    "evidence_kind": "check"
@@ -3973,8 +3979,10 @@
     "development/adoption/ep04/ci-owner-acceptance.log": "f87591479bb3c55c0fae952be672237bdeae50e6bc24990114f7008976271c92"
    },
    "ran_at": "2026-12-05T22:06:05+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -4299,8 +4307,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T22:02:26+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4419,6 +4429,22 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep05-bakeoff",
+   "kind": "Evidence",
+   "title": "python3 development/evidence/ep05/verify_bakeoff.py",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep05/verify_bakeoff.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep05/verify_bakeoff.py": "74fa3827ca4540cad3074950791cf0831d6085cd4821675ca9f31f30ea3cd958"
+   },
+   "ran_at": "2026-12-05T22:16:15+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
   },
   {
    "id": "EV-graph-check",
@@ -5636,7 +5662,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "1d157373afa814f397711f73eae7b35b639a920416b38b491240c918ba3a3171"
+   "sha256": "700b4a128261d39f8d12ff804a226fab08ddcc66f55c5465d3edd9f3bac080e6"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -5870,7 +5896,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "ac0c5aea826747efd280de7acf7f8f3359210caa899be88a28ed6fd3fc49f2ca"
+   "sha256": "740843856825519856cd078e5bd787f9f83c18f39d66ad8d2c9d28fe91309858"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -5906,7 +5932,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "08191560219f99ed05553184a11e38c2853f4e2f5c0553137956f1431e6ce1ff"
+   "sha256": "49f10997157f2e3f6aa1960b27e8c17f90218491c65787d5b495219463b702fa"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -6269,6 +6295,78 @@
    "sha256": "5dcbeac6002349f5ca6ae8d79d42603273911a48b352f3eb1d8edd2448b32aab"
   },
   {
+   "id": "F:development/evidence/ep05/a11-criteria.json",
+   "kind": "Data",
+   "title": "development/evidence/ep05/a11-criteria.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/a11-criteria.json",
+   "sha256": "27bd2b779082258ae321aafff9ab0d9562352064783c8fedb923555efb2525aa"
+  },
+  {
+   "id": "F:development/evidence/ep05/bakeoff.json",
+   "kind": "Data",
+   "title": "development/evidence/ep05/bakeoff.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/bakeoff.json",
+   "sha256": "6a3e4aa803be9822819bcaa4fe192bd0771163fcd7ce14d7f9170623b6a8f58b"
+  },
+  {
+   "id": "F:development/evidence/ep05/capture.py",
+   "kind": "Code",
+   "title": "development/evidence/ep05/capture.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/capture.py",
+   "sha256": "3cb6950b089ed1a7fb503c2141e88256104975607fd59685bf0f90f17437591c"
+  },
+  {
+   "id": "F:development/evidence/ep05/intent-gap.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep05/intent-gap.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/intent-gap.md",
+   "sha256": "20f65468636f322a4852fbacdfaced4f06294d2da64e18819263d37c45315533"
+  },
+  {
+   "id": "F:development/evidence/ep05/research.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep05/research.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/research.md",
+   "sha256": "bae318ddd6821596f0edecda531609f7eeec64d28ea5753fb6f021fc2452f162"
+  },
+  {
+   "id": "F:development/evidence/ep05/source.json",
+   "kind": "Data",
+   "title": "development/evidence/ep05/source.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/source.json",
+   "sha256": "d812e39ec09e291739eeaaced23a6260da2ff4e85c07ce7c7e8354fa309bbb02"
+  },
+  {
+   "id": "F:development/evidence/ep05/upstreams.json",
+   "kind": "Data",
+   "title": "development/evidence/ep05/upstreams.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/upstreams.json",
+   "sha256": "9bead844769ae4d5df41902a7df6a57d55ba822ad589a16948b18568533154b7"
+  },
+  {
+   "id": "F:development/evidence/ep05/verify_bakeoff.py",
+   "kind": "Code",
+   "title": "development/evidence/ep05/verify_bakeoff.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/verify_bakeoff.py",
+   "sha256": "74fa3827ca4540cad3074950791cf0831d6085cd4821675ca9f31f30ea3cd958"
+  },
+  {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
    "kind": "Doc",
    "title": "development/execplans/EP-00-prove-the-loop.md",
@@ -6320,7 +6418,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-05-graph-v0.md",
-   "sha256": "4b06ceb1d2533e57ae14eb8184b79f7a8c8fe924f13471ed592e8c6db9978843"
+   "sha256": "fac1d7626e91ee785aac49d153ac84128770c33edcc50eb97c9fe0f84496063f"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -12790,6 +12888,24 @@
    "origin": "extracted",
    "path": "development/codex_build.py",
    "line": 66
+  },
+  {
+   "id": "PY:development/evidence/ep05/capture.py::capture",
+   "kind": "Function",
+   "title": "capture (development/evidence/ep05/capture.py:9)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/capture.py",
+   "line": 9
+  },
+  {
+   "id": "PY:development/evidence/ep05/verify_bakeoff.py::main",
+   "kind": "Function",
+   "title": "main (development/evidence/ep05/verify_bakeoff.py:7)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep05/verify_bakeoff.py",
+   "line": 7
   },
   {
    "id": "PY:development/test_codex_build.py::LauncherTests",
@@ -41312,6 +41428,20 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep05-bakeoff",
+   "t": "F:development/evidence/ep05/verify_bakeoff.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep05-bakeoff",
+   "t": "C-adapters",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -52521,6 +52651,20 @@
   {
    "s": "PY:development/codex_build.py::security_state",
    "t": "F:development/codex_build.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep05/capture.py::capture",
+   "t": "F:development/evidence/ep05/capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep05/verify_bakeoff.py::main",
+   "t": "F:development/evidence/ep05/verify_bakeoff.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

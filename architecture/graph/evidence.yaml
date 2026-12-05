@@ -4987,3 +4987,15 @@ evidence:
     development/OWNER_STEPS.md: f20e514105fa34824676acdca94c51480e228f1b009fa63a76c77cdc009e5781
     development/adoption/ep04/OWNER_PROCEDURE.md: 03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1
   output_tail: EP-04 done under D-026; EP-05 sole active; OS-6/7/8 preserved; live recovery remains unproven.
+- id: EV-ep05-bakeoff
+  title: python3 development/evidence/ep05/verify_bakeoff.py
+  validates:
+  - C-adapters
+  cmd: python3 development/evidence/ep05/verify_bakeoff.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T22:16:15+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep05/verify_bakeoff.py: 74fa3827ca4540cad3074950791cf0831d6085cd4821675ca9f31f30ea3cd958
+  output_tail: 'PASS: 160 source hashes; 4 schema importers agree; unrelated contrast excludes them'
