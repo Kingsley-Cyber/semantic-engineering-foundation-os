@@ -1,0 +1,4 @@
+Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.
+
+The repository snapshot is /private/tmp/sef-ep05/public-urcp. Use read-only commands against that snapshot only. Do not edit files or run its application. Inspect the governing instructions as needed. Use fresh exploration, cite inspected paths, and report uncertainty. Do not inspect evaluation files, prior planner results, or other repositories. Record which source files you read. Return a plan with its source citations.
+Use plain file listing, search and reading. Do not use graph indexes or graph tools.

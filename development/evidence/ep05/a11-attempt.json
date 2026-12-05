@@ -1,0 +1,37 @@
+{
+  "status": "BLOCKED",
+  "at": "2026-12-05T22:27:35.771783+00:00",
+  "criteria_sha256": "27bd2b779082258ae321aafff9ab0d9562352064783c8fedb923555efb2525aa",
+  "source_receipt_sha256": "d812e39ec09e291739eeaaced23a6260da2ff4e85c07ce7c7e8354fa309bbb02",
+  "model": "gpt-6-astra",
+  "budget_bytes": 48560,
+  "runs": [
+    {
+      "task": "schema",
+      "mode": "plain",
+      "argv": [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--ignore-user-config",
+        "-C",
+        "/private/tmp/sef-ep05/a11-attempt/schema-plain",
+        "--skip-git-repo-check",
+        "-s",
+        "read-only",
+        "-m",
+        "gpt-6-astra",
+        "--json",
+        "-"
+      ],
+      "exit": 1,
+      "seconds": 0.3115783749963157,
+      "usage": [],
+      "answer_present": false,
+      "events_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)\nError: failed to initialize in-process app-server client: Operation not permitted (os error 1)\n"
+    }
+  ],
+  "review": "Pending. Audit command receipts for actual source reads and apply the frozen criteria to final answers.",
+  "reason": "Fresh planner did not produce a task answer. Remaining task/mode executions are unrun."
+}

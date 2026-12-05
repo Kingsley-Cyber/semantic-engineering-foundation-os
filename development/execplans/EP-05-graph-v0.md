@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-05 from current HEAD; read S5 research and inspect actual graph paths before the provider bake-off"
+next_action: "Finish delivery gates; preserve the A11 runtime blocker and do not activate P6 without its comparison"
 x-documents: [C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context]
 ---
 
@@ -33,11 +33,18 @@ The graph stays optional unless A11 shows equal planning correctness with fewer 
 
 - [x] 2026-12-05T22:16:15+00:00: Read primary S5 research, survey reuse options and map current production paths.
 - [x] 2026-12-05T22:16:15+00:00: Compare graft and CRG on captured URCP; select CRG 2.4.0 under D-031.
-- [ ] Implement the missing public graph path, one SQLite index, provenance and bounded context.
-- [ ] Prove real schema-consumer impact, unrelated-change contrast, freshness and the A11 comparison.
-- [ ] Run gates, record evidence, deliver one PR and prepare the P6 ExecPlan.
+- [x] 2026-12-05T22:29:13+00:00: Public SQLite index, pinned CRG adapter, provenance, freshness and bounded context pass five public tests.
+- [ ] Finish A11 after runtime recovery. Real URCP impact, contrast, bounded context, freshness and reproducibility pass.
+- [x] 2026-12-05T22:34:55+00:00: All local gates pass: 48 prototype, 22 kernel, five graph tests, both OKF bundles and secret scan.
+- [ ] Deliver the private PR and inspect its exact revision CI. P6 exists as a draft.
 
 ## Surprises & Discoveries
+
+The public proof finds four schema importers; its unrelated query excludes every schema importer.
+The measured context uses 47,327 of 48,560 bytes, including JSON metadata and the terminating newline.
+Local model startup still returns HTTP 500. An alternate ornith model returns the same failure.
+Fresh Codex cannot initialize its in-process app-server client: Operation not permitted.
+The A11 task produced no answer or usage receipt. The other task/mode executions remain unrun.
 
 EP-04's live adoption and fresh-language recovery remain owner actions, not completed observations.
 URCP's native suite has environment failures recorded under OS-6 and compared without changing assertions.
@@ -46,6 +53,7 @@ Do not spend that evaluation authorization on this graph phase or assume that it
 
 ## Decision Log
 
+D-033 preserves the failed A11 runtime attempts and leaves that acceptance gap open.
 D-031 selects CRG from the same-source comparison. D-032 records the failed GPU startup and direct-reading fallback.
 The admitted index slice and frozen A11 criteria are in development/evidence/ep05/.
 
@@ -57,7 +65,8 @@ Apply D-028 to environment failures and record each judgment. Preserve assertion
 
 ## Outcomes & Retrospective
 
-Not executed. No provider winner, graph integration or A11 outcome is claimed by this handoff.
+CRG powers the public SQLite path. Real URCP schema impact agrees with direct source inspection and graft.
+A11 remains blocked before planning starts. No correctness, token-saving or adoption-value claim is justified.
 
 ## Context and Orientation
 
@@ -150,6 +159,11 @@ Use D-028's alternate approach after repeated failures; stop only when required 
 Queue genuine owner-only actions with exact commands and undo under D-026; continue independent work.
 
 ## Artifacts and Notes
+
+Public integration: public-proof.json and verify_public.py. Unified authored/code index: EV-ep05-unified.
+A11 startup failure: a11-attempt.json, its exact prompt, source snapshot and EV-ep05-a11-blocked.
+run_a11.py preserves fresh process outputs and stops on failure; successful outputs still require frozen-criteria review.
+OS-9 identifies the permitted-host retry. EP-06 remains draft until this plan can finish its comparison.
 
 Create only artifacts that prove this phase: source identities, research notes, bake-off receipts, integration and A11 evidence.
 Keep secrets and unrelated private source data outside Git history. Do not edit generated graph files by hand.

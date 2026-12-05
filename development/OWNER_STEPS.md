@@ -19,7 +19,33 @@ file yourself. Mark a row `done` only when the owner's result is on disk or in t
 | OS-7 | P4 | Review and apply the language and URCP continuity patches. | Follow `development/adoption/ep04/OWNER_PROCEDURE.md`, Apply and verify. Every command includes the exact live path. | Both source guards and structural checks pass; resume preserves each existing authority and next-action boundary; checkpoint preserves working bytes. | Follow the guarded `adoption.py undo` commands in that procedure; retain unrelated work and local snapshots. | open |
 | OS-8 | P4 | Grant an explicit extension before a fourth language recovery evaluation; then judge actual fresh-session recovery. | Follow `development/adoption/ep04/OWNER_PROCEDURE.md`, Fresh-language recovery. Run from a normal terminal after OS-7; the prompt is `recovery-prompt.txt`. | Preserve actual host output and changed-file evidence. Judge permitted resumed work against current language authority, D069 and unresolved C01-C15 gates. A summary alone does not close this step. | Exit the host. Reverse only reviewed domain changes; the adoption undo must preserve unrelated work. | open |
 
-## P2 isolated Claude acceptance
+## P5 A11 runtime recovery
+
+OS-9 records an environment repair, not owner acceptance of missing A11 results.
+EP-05 remains blocked until comparable fresh planning executions complete.
+
+| # | Phase | Step | Commands | Verify | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-9 | P5 | Run the frozen A11 comparison from a permitted host. Local model startup fails with HTTP 500; nested Codex initialization fails with Operation not permitted. | Follow the P5 procedure below from a normal terminal. | All task/mode runs produce answers and usage/tool receipts; apply a11-criteria.json without supplying it to planners. | Remove only the new scratch evaluation output after preserving receipts. Leave live repositories and host configuration unchanged. | open; EP-05 execution blocker |
+
+The captured URCP project is `/tmp/sef-ep05/public-urcp`. Its source hashes are in `development/evidence/ep05/a11-snapshot.json`.
+The attempted task and exact initialization failure are preserved beside that manifest.
+Run from this checkout in a normal terminal:
+
+```sh
+uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python sef index --repo /tmp/sef-ep05/public-urcp
+uv run --python 3.11 python development/evidence/ep05/run_a11.py --repo /tmp/sef-ep05/public-urcp --budget-bytes 48560 --output /tmp/sef-ep05-a11-retry
+```
+
+The 48,560-byte budget comes from public-proof.json's measured required output, direct-consumer contents and relationship output.
+Use a new output directory for each attempt; preserve failed receipts.
+If the captured project is gone, recapture and check every source hash before rerunning. Do not silently change the evaluation revision.
+After execution, inspect actual tool events and count unique source files read, including context excerpts.
+Compare provider token usage and apply every frozen criterion to both tasks. Keep builder review labelled as builder review.
+Mark the graph's A11 value unproven if the runtime fails or the receipts cannot establish comparable reads and correctness.
+The runner completing does not itself prove A11. Reopen EP-05 only after the runtime can execute the frozen tasks.
+
+## P2 isolated Claude acceptance procedure
 
 The existing scratch directory is `/tmp/sef-ep02/live/claude`. Use it while it remains available.
 From this checkout, regenerate registration with:

@@ -1,5 +1,20 @@
 # Session state
 
+EP-05 is active on `codex/EP-05`. Public Graph v0 and all local gates pass; private PR delivery is next.
+One CRG 2.4.0 adapter publishes `.sef/local/graph.sqlite`; existing continuity behavior stays authoritative.
+Five public CLI tests pass. Real URCP proof matches four schema importers and excludes them from the unrelated change.
+Context is deterministic at 47,327 bytes within its measured 48,560-byte budget.
+Rebuilding reproduces index rows. Changed schema support becomes stale; context refuses stale inputs.
+A11 is blocked: local model startup returns HTTP 500; fresh Codex cannot initialize its app-server client.
+The actual frozen schema/plain task returned exit 1, no answer and no token usage.
+Do not claim A11 success, mark EP-05 done, or activate P6 from this implementation checkpoint.
+All gates pass: 48 prototype tests, 22 kernel checks, five graph tests, both OKF bundles and secret scanning.
+EV-ep05-unified proves public indexing joins authored views with the CRG code adapter.
+Next action: commit, push the private EP-05 branch, and inspect delivered-revision CI.
+All earlier owner outcomes remain open. No live repository, host configuration or existing test changed.
+
+## Earlier session record
+
 EP-05 is active on `codex/EP-05`, created from e612788.
 Baseline: 48 prototype tests, 22 kernel checks, both OKF bundles and graph validation pass.
 Captured 160 URCP working files without changing the live repository.
