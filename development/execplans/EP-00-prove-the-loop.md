@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create branch codex/EP-00 from main (.git is writable since D-022)"
+next_action: "Add .gitignore for run output"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -29,7 +29,7 @@ does not change.
 
 ## Progress
 
-- [ ] Create branch `codex/EP-00` from `main`.
+- [x] (2026-12-05 05:20 UTC) Create branch `codex/EP-00` from current `HEAD` (`main`, `db3c452`).
 - [ ] Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
 - [ ] Add `tools/check_accepted_rows.py` and its tests (see Interfaces), run the tests, and record evidence.
 - [ ] Add `.github/workflows/check.yml` (see Concrete Steps).
@@ -63,11 +63,9 @@ does not change.
 
 ## Outcomes & Retrospective
 
-Execution blocked at branch creation on 2026-12-05. The baseline graph check and all 24 existing tests
-pass, but no Progress item is complete. No implementation, commit, push, PR or CI run was performed.
-This plan remains active so the next run resumes here. The driver must provide write access to this
-repository's `.git` directory before the required branch and per-step commits can run. EP-01 and its
-driver-run restart test remain pending.
+Execution resumed under D-022 with writable `.git`. Branch creation passed. The guard, CI, PR and
+launcher-run restart proof remain unproven. Baseline: graph check clean; 31 existing tests pass
+(24 graph tests and 7 launcher tests).
 
 ## Context and Orientation
 
@@ -172,3 +170,8 @@ results exist for this run. The checkpoint edits remain uncommitted because `.gi
 Its tests in `tools/test_check_accepted_rows.py` use temporary git repositories.
 
 The workflow uses GitHub-hosted `ubuntu-latest`, `actions/checkout@v4` and `actions/setup-python@v5`.
+
+Resume checkpoint (2026-12-05 05:20 UTC): clean starting revision `db3c45226d2f90b988441d7f26977319d94e34ea`;
+`git switch -c codex/EP-00` passed. The private GitHub repository was confirmed through its metadata.
+Remote `main` lacks the already owner-approved D-022 row carried by `db3c452`; the guard must flag it
+when comparing this branch to `origin/main`. No acceptance-row exception is authorized.

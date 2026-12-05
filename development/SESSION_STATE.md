@@ -1,12 +1,10 @@
 # Session state
 
-EP-00 execution checkpoint, 2026-12-05 05:08 UTC: **blocked at branch creation**. This session makes
-`.git` read-only and provides no approval escalation. `git switch -c codex/EP-00 main` exited 128 with
-`Unable to create .../.git/index.lock: Operation not permitted`. HEAD remains on `main` at
-`0d0b1e3942fd95b1e6bcc587725e1b3686edd221`. Baseline graph check passed with 0 errors and 0 stale
-evidence; all 24 existing tests passed. No implementation, commit, push, PR or CI run occurred. EP-00
-remains active with all Progress items unchecked. Only the blocker checkpoint and any compiler-generated
-updates are left uncommitted. Resume EP-00 when the driver supplies write access to this repo's `.git`.
+EP-00 checkpoint, 2026-12-05 05:20 UTC: branch `codex/EP-00` created from current `HEAD` (`db3c452`).
+D-022 resolved the previous Git permission blocker. Baseline graph check: 0 errors and 0 stale evidence;
+all 31 existing tests pass. Next: add run-output ignores, acceptance guard and CI, then push the private PR.
+Remote `main` lacks owner-approved D-022, so the acceptance guard is expected to flag that inherited row.
+The real restart proof remains assigned to the launcher at EP-01.
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
