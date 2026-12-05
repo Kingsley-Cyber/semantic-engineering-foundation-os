@@ -155,3 +155,23 @@ evidence:
     development/DECISIONS.md: a9b4d5c1dd9a0e00ced4c6e0ed4bf30506ccfded075837c04a884bc58c3104dc
     development/IDEAS.md: 56bcecfbc5a0f2cf111a7db9fedea1ed1db0a256a9eec5cffd13308171758195
   output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 1 stale evidence records.'
+- id: EV-owner-acceptance
+  title: 'Owner acceptance guard: real Git revision integration tests'
+  validates:
+  - C-records
+  cmd: python3 -m unittest tools.test_check_accepted_rows
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T05:22:35+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: '......
+
+    ----------------------------------------------------------------------
+
+    Ran 6 tests in 1.026s
+
+
+    OK'

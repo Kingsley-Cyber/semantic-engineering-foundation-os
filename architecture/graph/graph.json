@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1151,
-   "edges": 2118
+   "nodes": 1168,
+   "edges": 2152
   }
  },
  "nodes": [
@@ -1005,6 +1005,23 @@
    "evidence_kind": "check"
   },
   {
+   "id": "EV-owner-acceptance",
+   "kind": "Evidence",
+   "title": "Owner acceptance guard: real Git revision integration tests",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_check_accepted_rows",
+   "exit": 0,
+   "subjects": {
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
+   },
+   "ran_at": "2026-12-05T05:22:35+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-unit-tests",
    "kind": "Evidence",
    "title": "Compiler, query, evidence and inventory unit tests (stdlib unittest)",
@@ -1191,7 +1208,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "5790d328000b85238e20d7509a3d92b0fd52536e9e8b842675eb3edbfe2445a8"
+   "sha256": "1f3c6783ea1d987367378c02ecdf54ace6f91bed0c8b36ba922336e78094acf4"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -1299,7 +1316,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "9059daf7c79596f7de8966325c48db8c33e5ca7e4c1c17dbea79fd4b27468997"
+   "sha256": "6f739b83123d3970862406ceda26d04556aa7f0e66af98ff84dafff425af3a52"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1317,7 +1334,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "658a79e649903233d87ba501b4f795783cfcc96a2015c6aa917ed283d1affe75"
+   "sha256": "eb988de8fcfaf5a15f51a6f877da8a414293bd049650e7d4d9edd5340b0c8731"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -1482,6 +1499,15 @@
    "sha256": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   {
+   "id": "F:tools/check_accepted_rows.py",
+   "kind": "Code",
+   "title": "tools/check_accepted_rows.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/check_accepted_rows.py",
+   "sha256": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
+  },
+  {
    "id": "F:tools/sef_graph.py",
    "kind": "Code",
    "title": "tools/sef_graph.py",
@@ -1489,6 +1515,15 @@
    "origin": "extracted",
    "path": "tools/sef_graph.py",
    "sha256": "6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378"
+  },
+  {
+   "id": "F:tools/test_check_accepted_rows.py",
+   "kind": "Code",
+   "title": "tools/test_check_accepted_rows.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "sha256": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
   },
   {
    "id": "F:tools/test_sef_graph.py",
@@ -5755,6 +5790,33 @@
    "line": 50
   },
   {
+   "id": "PY:tools/check_accepted_rows.py::accepted_rows",
+   "kind": "Function",
+   "title": "accepted_rows (tools/check_accepted_rows.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/check_accepted_rows.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/check_accepted_rows.py::main",
+   "kind": "Function",
+   "title": "main (tools/check_accepted_rows.py:29)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/check_accepted_rows.py",
+   "line": 29
+  },
+  {
+   "id": "PY:tools/check_accepted_rows.py::read_revision",
+   "kind": "Function",
+   "title": "read_revision (tools/check_accepted_rows.py:22)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/check_accepted_rows.py",
+   "line": 22
+  },
+  {
    "id": "PY:tools/sef_graph.py::Graph",
    "kind": "Function",
    "title": "Graph (tools/sef_graph.py:121)",
@@ -6311,6 +6373,105 @@
    "origin": "extracted",
    "path": "tools/sef_graph.py",
    "line": 810
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests (tools/test_check_accepted_rows.py:16)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 16
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.commit_text (tools/test_check_accepted_rows.py:29)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 29
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.git",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.git (tools/test_check_accepted_rows.py:23)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 23
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.run_guard (tools/test_check_accepted_rows.py:37)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 37
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.setUp",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.setUp (tools/test_check_accepted_rows.py:17)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 17
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_accepted_row_is_reported",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_added_accepted_row_is_reported (tools/test_check_accepted_rows.py:43)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 43
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_assistant_row_is_not_reported",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_added_assistant_row_is_not_reported (tools/test_check_accepted_rows.py:50)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 50
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_assistant_changed_to_accepted_is_reported",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_assistant_changed_to_accepted_is_reported (tools/test_check_accepted_rows.py:71)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 71
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_existing_accepted_notes_change_is_not_reported",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_existing_accepted_notes_change_is_not_reported (tools/test_check_accepted_rows.py:57)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 57
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_file_without_table_exits_zero_and_custom_path_works",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_file_without_table_exits_zero_and_custom_path_works (tools/test_check_accepted_rows.py:64)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 64
+  },
+  {
+   "id": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success",
+   "kind": "Function",
+   "title": "CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success (tools/test_check_accepted_rows.py:79)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_check_accepted_rows.py",
+   "line": 79
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests",
@@ -14723,6 +14884,27 @@
    "origin": "observed"
   },
   {
+   "s": "EV-owner-acceptance",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-owner-acceptance",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-owner-acceptance",
+   "t": "C-records",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-unit-tests",
    "t": "F:architecture/graph/vocabulary.yaml",
    "type": "observes",
@@ -17022,6 +17204,13 @@
    "s": "F:sources/INDEX.md",
    "t": "F:sources/2026-12-04_S9_compose-agent-control-plane-proposal.md",
    "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:tools/check_accepted_rows.py",
+   "t": "C-records",
+   "type": "implements",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -20225,6 +20414,41 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/check_accepted_rows.py::accepted_rows",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/check_accepted_rows.py::main",
+   "t": "PY:tools/check_accepted_rows.py::accepted_rows",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/check_accepted_rows.py::main",
+   "t": "PY:tools/check_accepted_rows.py::read_revision",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/check_accepted_rows.py::main",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/check_accepted_rows.py::read_revision",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/sef_graph.py::Graph",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
@@ -21634,6 +21858,181 @@
   {
    "s": "PY:tools/sef_graph.py::table",
    "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.git",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.setUp",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.setUp",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_accepted_row_is_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_accepted_row_is_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_accepted_row_is_reported",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_assistant_row_is_not_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_assistant_row_is_not_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_added_assistant_row_is_not_reported",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_assistant_changed_to_accepted_is_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_assistant_changed_to_accepted_is_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_assistant_changed_to_accepted_is_reported",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_existing_accepted_notes_change_is_not_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_existing_accepted_notes_change_is_not_reported",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_existing_accepted_notes_change_is_not_reported",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_file_without_table_exits_zero_and_custom_path_works",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_file_without_table_exits_zero_and_custom_path_works",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_file_without_table_exits_zero_and_custom_path_works",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.commit_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success",
+   "t": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.run_guard",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success",
+   "t": "F:tools/test_check_accepted_rows.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

@@ -22,6 +22,7 @@ verified: false
 | EV-launcher-tests | python3 -m unittest development.test_codex_build | 0 | fresh | D-022, RK-git-write-escalation | 2026-12-05T05:18:12+00:00 |
 | EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:18:12+00:00 |
 | EV-okf-prompts | python3 /Users/king/.claude/scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T03:35:36+00:00 |
+| EV-owner-acceptance | python3 -m unittest tools.test_check_accepted_rows | 0 | fresh | C-records | 2026-12-05T05:22:35+00:00 |
 | EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T04:49:20+00:00 |
 
 ## Completion ladder (non-compensatory: the level is the last rung before the first missing one)
@@ -38,6 +39,6 @@ verified: false
 | C-kernel | Continuity kernel | authored | yes | no | no | no | no | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | yes | no | no |
 | C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
-| C-records | Record store | authored | yes | no | no | no | no | no |
+| C-records | Record store | implemented | yes | yes | no | yes | no | no |
 | C-skills | Skills library | authored | yes | no | no | no | no | no |
 | C-vocab | Semantic vocabulary | authored | yes | no | no | no | no | no |

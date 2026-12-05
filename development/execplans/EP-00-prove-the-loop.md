@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Implement and verify the owner-acceptance guard"
+next_action: "Add the specified GitHub Actions workflow"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -31,7 +31,7 @@ does not change.
 
 - [x] (2026-12-05 05:20 UTC) Create branch `codex/EP-00` from current `HEAD` (`main`, `db3c452`).
 - [x] (2026-12-05 05:20 UTC) Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
-- [ ] Add `tools/check_accepted_rows.py` and its tests (see Interfaces), run the tests, and record evidence.
+- [x] (2026-12-05 05:22 UTC) Add `tools/check_accepted_rows.py` and its tests; all 6 pass, recorded as `EV-owner-acceptance`.
 - [ ] Add `.github/workflows/check.yml` (see Concrete Steps).
 - [ ] Run every command in `verification_required`; record evidence with `python3 tools/sef_graph.py evidence run`.
 - [ ] Push `codex/EP-00` and open the PR "EP-00: prove the Codex build loop" against `main`.
@@ -49,6 +49,11 @@ does not change.
   that permission boundary.
 
 ## Decision Log
+
+- Decision: compare accepted decision IDs, so existing notes edits pass and an assistant-to-accepted
+  transition is flagged. Rationale: new acceptance requires the owner. Date/Author: 2026-12-05, Codex (assistant).
+- Decision: use `git push origin codex/EP-00` without `-u`. Rationale: D-022 forbids git config changes;
+  setting an upstream would write branch config. Date/Author: 2026-12-05, Codex (assistant).
 
 - Decision: `.git` is writable in build runs, and the launcher `development/codex_build.py` starts runs, pushes when
   a run cannot, and runs the restart test (D-022, after this plan's first run was blocked by the read-only `.git`).
@@ -175,3 +180,7 @@ Resume checkpoint (2026-12-05 05:20 UTC): clean starting revision `db3c45226d2f9
 `git switch -c codex/EP-00` passed. The private GitHub repository was confirmed through its metadata.
 Remote `main` lacks the already owner-approved D-022 row carried by `db3c452`; the guard must flag it
 when comparing this branch to `origin/main`. No acceptance-row exception is authorized.
+
+Guard proof: `python3 -m unittest tools.test_check_accepted_rows` passes 6 tests over real temporary Git
+repositories, including every mandated planted case, status promotion and an invalid revision. The local
+model draft used CSV instead of the Markdown contract and was rejected before tests were added.
