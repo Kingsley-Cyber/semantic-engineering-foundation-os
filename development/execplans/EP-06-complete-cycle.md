@@ -15,7 +15,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Deliver mechanical proof, then recover from a permitted runtime before closing A9"
+next_action: "Run frozen recovery from a permitted runtime, review the actual answer, and close A9 only if it passes"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
@@ -36,7 +36,7 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 - [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
 - [x] 2026-12-05T23:13:36Z: Authored mechanical cycle passes; source snapshots, proposal impact, native checks and checkpoint preserved.
 - [ ] Fresh recovery remains blocked: two Codex startup failures and a local GPU alternative produced no answer.
-- [ ] Finish delivery gates and inspect implementation CI on the EP-06 PR.
+- [x] 2026-12-05T23:24:09.224216+00:00: Delivered draft PR #7. d1ca3d5 passes all implementation jobs on push 47581945673 and PR 47581965596. Owner-acceptance remains failed.
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
@@ -65,7 +65,9 @@ D-037 preserves the runtime blocker. Missing recovery is not an owner-review sub
 The authored cycle proves mechanical A10 reconciliation and preservation. A9 lacks an actual fresh answer.
 All native and public checks pass; 52 files and one alias match working and checkpoint bytes.
 Codex failed before app-server startup twice. The local GPU alternative failed before generation.
-Delivery proceeds with this gap explicit. P7 remains draft until A9 has actual recovery evidence.
+Draft PR #7 delivers the verified mechanics and preserved failures. P7 remains draft until A9 has actual recovery evidence.
+EV-ep06-implementation-ci matches 435 implementation/proof subjects to tested commit d1ca3d5.
+The separate owner-acceptance job fails on inherited accepted decisions; OS-1 retains review and merging.
 
 ## Context and Orientation
 

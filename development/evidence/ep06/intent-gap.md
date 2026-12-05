@@ -67,3 +67,8 @@ The new proposal and directory-alias checks pass with real providers. No origina
 The authored native suite passes before and after reconciliation; OpenSpec validate passes.
 Public default and extended totals are 375 and 400; invalid fee exits 2.
 Audit: 52 source files and one directory link match both working bytes and the checkpoint commit.
+
+Delivery: draft PR #7. d1ca3d5 passes implementation CI on push 47581945673 and PR 47581965596.
+EV-ep06-implementation-ci matches 435 implementation/proof subjects to that tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions; its raw log remains beside this report.
+P7 stays draft. OS-10 requires an actual fresh answer; OS-11 retains owner review.

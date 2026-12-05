@@ -1,14 +1,33 @@
 # Session state
 
-EP-06 remains active for delivery on `codex/EP-06`; its fresh recovery is blocked.
-The public proposal adapter and authored mechanical A9/A10 chain pass.
-The cycle preserves 52 source files and one directory link in matching working and checkpoint bytes.
-Plan revision 2 preserves revision 1, original native tests and unrelated diagnostic work.
-Two fresh Codex attempts fail before app-server startup; the local GPU alternative returns HTTP 500.
-No fresh answer exists. D-037 retains A9 as unproven; OS-10 records the exact permitted-host procedure.
-P7 is prepared as draft only. Do not activate it, run a language evaluation or start another launcher.
-Next action: finish gates, record evidence, push the EP-06 draft PR and inspect implementation CI.
-All earlier owner outcomes remain open. OS-11 retains separate A9/A10 owner review.
+EP-06 is blocked on fresh recovery. Its mechanics and evidence are delivered in draft PR #7.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 .
+Branch: `codex/EP-06`. P7 is prepared as draft only; do not activate it or start another launcher.
+
+## Proven implementation and delivery
+
+The public OpenSpec proposal adapter preserves source bytes, prior plans and existing graph impact.
+The real baseline now indexes internal directory aliases while rejecting file links and external paths.
+The authored cycle proves mechanical A10 reconciliation. All 52 source files and one alias match working and checkpoint bytes.
+Plan revision 2 retains revision 1, unrelated health work and the original native tests unchanged.
+Local gates pass: 48 prototype, 22 kernel and seven graph/proposal checks, both OKF bundles and secret scans.
+All 13 original test files match the pre-EP-06 commit byte-for-byte.
+Commit d1ca3d5 passes every implementation job on push 47581945673 and PR 47581965596.
+EV-ep06-implementation-ci confirms 435 implementation/proof subjects match that tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This handoff changes delivery evidence and planning state only; its own CI appears in PR #7.
+Historical stale evidence remains visible. Fresh final EP-06 records cover the delivered behavior.
+
+## Open contract gap and next action
+
+Two fresh Codex sessions fail before app-server initialization: Operation not permitted, exit 1.
+The local GPU alternative returns HTTP 500, exit 2. No answer or model usage exists.
+A9 fresh recovery remains unproven under D-037. This is an execution gap, not owner review.
+Next action: run the frozen recover.py procedure from a permitted runtime and review the actual answer against recovery-criteria.md.
+OS-10 contains exact commands; OS-11 retains separate owner review of A9/A10.
+Do not provide the recovery criteria or builder verdict to the fresh session.
+Keep the source snapshots and failed receipts under development/evidence/ep06 unchanged.
+All earlier owner outcomes remain open. No language evaluation, live adoption, host configuration or protected launcher changed.
 
 ## Earlier session record
 
