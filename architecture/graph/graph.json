@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1786,
-   "edges": 3976
+   "nodes": 1812,
+   "edges": 4036
   }
  },
  "nodes": [
@@ -1405,6 +1405,24 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-ep02-recovery",
+   "kind": "Evidence",
+   "title": "env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 python -m unittest ",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 python -m unittest tools.test_kernel",
+   "exit": 0,
+   "subjects": {
+    "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
+    "kernel/sef.py": "7198b6f559ac5a48cf5e9d365d083dc1da3924102dcd2cb91f72f5fb65e02dea",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
+   },
+   "ran_at": "2026-12-05T08:42:15+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-graph-check",
    "kind": "Evidence",
    "title": "Graph and generated views match the authored records",
@@ -2608,7 +2626,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "92ad7ad97d49556dff589f7d6b464c04a62ade5cdde97562d95a287a8ec8bcf4"
+   "sha256": "d46de9fd6dbb19497c58ad9d6d4137129453f1e0b66c5ba407353a79059dbaae"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -2725,7 +2743,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "ba12cc8d7a3b1c269fe44f670a36f9960c088f50272210a86446032fd3004fe4"
+   "sha256": "247669cad3bb72bdc8a3c088935b56d96efd03b9306c51a6651cbf7f88e02777"
   },
   {
    "id": "F:development/codex_build.py",
@@ -2761,7 +2779,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-02-kernel-v0.md",
-   "sha256": "72e568e256cdb955b9f3f9946aaa8626bd40068a83392f4cf457839ec22c7d80"
+   "sha256": "9579376a3534baa668e276f05991488b87ad3a6af64da27cd6643ace1fb8a86c"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -2834,6 +2852,15 @@
    "origin": "extracted",
    "path": "kernel/hooks/stop_gate.py",
    "sha256": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781"
+  },
+  {
+   "id": "F:kernel/sef.py",
+   "kind": "Code",
+   "title": "kernel/sef.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "sha256": "7198b6f559ac5a48cf5e9d365d083dc1da3924102dcd2cb91f72f5fb65e02dea"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -4805,6 +4832,15 @@
    "origin": "extracted",
    "path": "tools/test_install_recovery.py",
    "sha256": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46"
+  },
+  {
+   "id": "F:tools/test_kernel.py",
+   "kind": "Code",
+   "title": "tools/test_kernel.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "sha256": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
   },
   {
    "id": "F:tools/test_sef_graph.py",
@@ -9377,6 +9413,114 @@
    "line": 113
   },
   {
+   "id": "PY:kernel/sef.py::KernelError",
+   "kind": "Function",
+   "title": "KernelError (kernel/sef.py:33)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 33
+  },
+  {
+   "id": "PY:kernel/sef.py::changed_paths",
+   "kind": "Function",
+   "title": "changed_paths (kernel/sef.py:156)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 156
+  },
+  {
+   "id": "PY:kernel/sef.py::existing_systems",
+   "kind": "Function",
+   "title": "existing_systems (kernel/sef.py:91)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 91
+  },
+  {
+   "id": "PY:kernel/sef.py::git",
+   "kind": "Function",
+   "title": "git (kernel/sef.py:49)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 49
+  },
+  {
+   "id": "PY:kernel/sef.py::init",
+   "kind": "Function",
+   "title": "init (kernel/sef.py:105)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 105
+  },
+  {
+   "id": "PY:kernel/sef.py::load_manifest",
+   "kind": "Function",
+   "title": "load_manifest (kernel/sef.py:57)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 57
+  },
+  {
+   "id": "PY:kernel/sef.py::main",
+   "kind": "Function",
+   "title": "main (kernel/sef.py:184)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 184
+  },
+  {
+   "id": "PY:kernel/sef.py::project_path",
+   "kind": "Function",
+   "title": "project_path (kernel/sef.py:37)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 37
+  },
+  {
+   "id": "PY:kernel/sef.py::resume",
+   "kind": "Function",
+   "title": "resume (kernel/sef.py:170)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 170
+  },
+  {
+   "id": "PY:kernel/sef.py::role_paths",
+   "kind": "Function",
+   "title": "role_paths (kernel/sef.py:76)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 76
+  },
+  {
+   "id": "PY:kernel/sef.py::sections",
+   "kind": "Function",
+   "title": "sections (kernel/sef.py:81)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 81
+  },
+  {
+   "id": "PY:kernel/sef.py::state_text",
+   "kind": "Function",
+   "title": "state_text (kernel/sef.py:149)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 149
+  },
+  {
    "id": "PY:scripts/_okf.py::Issue",
    "kind": "Function",
    "title": "Issue (scripts/_okf.py:378)",
@@ -13236,6 +13380,105 @@
    "origin": "extracted",
    "path": "tools/test_install_recovery.py",
    "line": 46
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI",
+   "kind": "Function",
+   "title": "KernelCLI (tools/test_kernel.py:12)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 12
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "kind": "Function",
+   "title": "KernelCLI.cli (tools/test_kernel.py:19)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 19
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.setUp",
+   "kind": "Function",
+   "title": "KernelCLI.setUp (tools/test_kernel.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_conflicts_require_explicit_mapping",
+   "kind": "Function",
+   "title": "KernelCLI.test_conflicts_require_explicit_mapping (tools/test_kernel.py:59)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 59
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_control_is_preserved",
+   "kind": "Function",
+   "title": "KernelCLI.test_control_is_preserved (tools/test_kernel.py:75)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 75
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_default_recovery_and_alias",
+   "kind": "Function",
+   "title": "KernelCLI.test_default_recovery_and_alias (tools/test_kernel.py:34)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 34
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_escape_and_symlink_rejected",
+   "kind": "Function",
+   "title": "KernelCLI.test_escape_and_symlink_rejected (tools/test_kernel.py:69)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 69
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_missing_action_is_failure",
+   "kind": "Function",
+   "title": "KernelCLI.test_missing_action_is_failure (tools/test_kernel.py:92)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 92
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_polymath_and_cpcs_keep_existing_state",
+   "kind": "Function",
+   "title": "KernelCLI.test_polymath_and_cpcs_keep_existing_state (tools/test_kernel.py:84)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 84
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.test_repeat_preserves_existing_content",
+   "kind": "Function",
+   "title": "KernelCLI.test_repeat_preserves_existing_content (tools/test_kernel.py:44)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 44
+  },
+  {
+   "id": "PY:tools/test_kernel.py::KernelCLI.write",
+   "kind": "Function",
+   "title": "KernelCLI.write (tools/test_kernel.py:28)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel.py",
+   "line": 28
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests",
@@ -23496,6 +23739,27 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep02-recovery",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-recovery",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-recovery",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -30811,6 +31075,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:kernel/sef.py",
+   "t": "C-kernel",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
    "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
    "type": "references",
@@ -34957,6 +35228,237 @@
   {
    "s": "PY:kernel/hooks/stop_gate.py::main",
    "t": "F:kernel/hooks/stop_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::KernelError",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::changed_paths",
+   "t": "PY:kernel/sef.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::changed_paths",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::existing_systems",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::git",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::git",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::init",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::init",
+   "t": "PY:kernel/sef.py::existing_systems",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::init",
+   "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::init",
+   "t": "PY:kernel/sef.py::project_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::init",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::load_manifest",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::load_manifest",
+   "t": "PY:kernel/sef.py::project_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::load_manifest",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::init",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::resume",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::project_path",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::project_path",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::changed_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::existing_systems",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::role_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::sections",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "PY:kernel/sef.py::state_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::resume",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::role_paths",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::sections",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::state_text",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::state_text",
+   "t": "PY:kernel/sef.py::project_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::state_text",
+   "t": "F:kernel/sef.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -41565,6 +42067,167 @@
   {
    "s": "PY:tools/test_install_recovery.py::JournalRecoveryTests.test_removal_resumes_after_backup_directory_was_removed",
    "t": "F:tools/test_install_recovery.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.setUp",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_conflicts_require_explicit_mapping",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_conflicts_require_explicit_mapping",
+   "t": "PY:tools/test_kernel.py::KernelCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_conflicts_require_explicit_mapping",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_control_is_preserved",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_control_is_preserved",
+   "t": "PY:tools/test_kernel.py::KernelCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_control_is_preserved",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_default_recovery_and_alias",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_default_recovery_and_alias",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_escape_and_symlink_rejected",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_escape_and_symlink_rejected",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_missing_action_is_failure",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_missing_action_is_failure",
+   "t": "PY:tools/test_kernel.py::KernelCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_missing_action_is_failure",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_polymath_and_cpcs_keep_existing_state",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_polymath_and_cpcs_keep_existing_state",
+   "t": "PY:tools/test_kernel.py::KernelCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_polymath_and_cpcs_keep_existing_state",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_repeat_preserves_existing_content",
+   "t": "PY:tools/test_kernel.py::KernelCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_repeat_preserves_existing_content",
+   "t": "PY:tools/test_kernel.py::KernelCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.test_repeat_preserves_existing_content",
+   "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel.py::KernelCLI.write",
+   "t": "F:tools/test_kernel.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

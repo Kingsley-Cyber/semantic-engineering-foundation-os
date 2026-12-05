@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Implement manifest roles, safe initialization and CLI recovery; prove the scratch recovery path"
+next_action: "Implement structural checks, capture and restorable snapshots; close D-019 evidence replay"
 x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 ---
 
@@ -39,7 +39,7 @@ Host sessions used for acceptance are consumers of the kernel, not part of its i
 
 
 - [x] 2026-12-05T08:37:53+00:00: Created `codex/EP-02` from `206cc7e`; recorded baseline and observed host interfaces.
-- [ ] Implement manifest roles, safe initialization and CLI recovery; prove the first complete scratch recovery path.
+- [x] 2026-12-05T08:42:14.662042+00:00: Implemented manifest roles, safe initialization and CLI recovery; seven public CLI checks pass.
 - [ ] Implement structural checking, durable capture and snapshot restoration; verify preservation and failure behavior.
 - [ ] Connect both hosts through thin adapters; prove stale-state gating, compaction recovery and fresh-session recovery.
 - [ ] Record evidence, retain and extend CI, deliver the PR, queue owner-only observations and activate EP-03.
@@ -273,3 +273,7 @@ D-019 replay remains an implementation gap; the checking slice must close it wit
 Contract: implement every listed CLI and hook behavior, then exercise scratch-host recovery and deliver one PR.
 Acceptance includes real compaction and fresh-session observations; direct JSON tests cannot replace those observations.
 Only genuine owner-only boundaries may remain queued under D-026.
+
+CLI slice evidence: `EV-ep02-recovery` exercises actual subprocesses and scratch files.
+Initialization preserves existing state, detects competing files, and retains existing journals and control systems.
+The local-model test draft contained ineffective assertions and wrong paths; none entered the test suite.

@@ -1585,3 +1585,24 @@ evidence:
 
 
     OK'
+- id: EV-ep02-recovery
+  title: 'env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 python -m unittest '
+  validates:
+  - C-kernel
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 python -m unittest tools.test_kernel
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:42:15+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/sef.py: 7198b6f559ac5a48cf5e9d365d083dc1da3924102dcd2cb91f72f5fb65e02dea
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+  output_tail: '.......
+
+    ----------------------------------------------------------------------
+
+    Ran 7 tests in 0.800s
+
+
+    OK'
