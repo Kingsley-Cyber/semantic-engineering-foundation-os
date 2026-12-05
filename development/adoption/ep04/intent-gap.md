@@ -3,7 +3,7 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-04-adopt-continuity.md
-**Revision:** codex/EP-04; delivery checkpoint pending
+**Revision:** 8537b2f9b8ea24045681d644513214e5b6a22804; final continuity handoff follows
 **Audited at:** 2026-12-05
 
 ## Intent Contract
@@ -39,7 +39,7 @@ URCP requires Python 3.12. The corrected instructions use that interpreter; lang
 | REQ-002 | Reversible mapped adoption | Public apply, check, resume, checkpoint, rejection and undo | entrypoint: adoption.py and sef; wiring: change/load_manifest/resume/checkpoint; outcome: mapped original state, exact snapshots, unchanged HEAD/index/branches and byte-identical reversal; verification:PASS in both proof receipts | WORKING | Deterministic continuity | REQ-001 | None for captured revision | Public command records in *-proof.json |
 | REQ-003 | Useful fresh-language recovery and live adoption | Actual permitted work resumed without this conversation | Current language state explicitly requires an owner evaluation extension; OS-7 and OS-8 contain exact live procedures and undo | BLOCKED | Full P4 live outcome remains unproven | Owner extension and live application under D-026 | Owner executes OWNER_PROCEDURE.md and reviews actual outputs | Recovery transcript plus changed-work evidence |
 | REQ-004 | Optional Beads boundary trial | Isolated lifecycle, disabled auto-push and stated authority | entrypoint: bd --sandbox; wiring: embedded Dolt task storage; outcome: seftrial-hfo open/in_progress/closed with auto-push false and no remote; verification:PASS in beads-trial.json and EV-ep04-beads-closed | WORKING | Prevent competing task authority | D-009 | None for authored lifecycle scope | bd config show and bd show; BEADS_BOUNDARY.md |
-| REQ-005 | Delivered implementation | Private PR and passing implementation CI for delivered behavior | PR #5 exists; final delivery gates and tested revision pending | PARTIAL | Reviewable delivery | REQ-001, REQ-002, REQ-004 | Run final gates, commit, push and inspect CI | gh run view plus subject-byte comparison |
+| REQ-005 | Delivered implementation | Private PR and passing implementation CI for delivered behavior | entrypoint: GitHub Check workflow; wiring: push and PR jobs; outcome: all implementation jobs pass on 8537b2f and 363 subjects match; verification:PASS in EV-ep04-implementation-ci | WORKING | Reviewable delivery | REQ-001, REQ-002, REQ-004 | None for implementation delivery; owner review remains OS-1 | ci-push.json, ci-pr.json and subject-byte comparison |
 
 ## Directory Contract
 
@@ -51,8 +51,8 @@ No additional task database, workflow, mutable canon, graph engine or host hook 
 
 ## Remediation Order
 
-Deliver the verified in-repo package and observe its implementation CI.
-Activate EP-05 only after this delivery. D-026 permits that handoff while the explicit live gaps remain open.
+The in-repo package is delivered in PR #5 with passing implementation CI.
+EP-05 is now active under D-026 while the explicit live gaps remain open.
 The owner applies patches through source guards, grants the language evaluation extension and judges actual recovery.
 Rollback reverses only unchanged patch targets, preserving unrelated work and local snapshots.
 
@@ -79,7 +79,9 @@ This proves task persistence and the documented boundary, not parallel-agent ben
 
 SEF pre-implementation gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
 Final local gates also pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
-Delivery CI remains pending.
+Push 47574709201 and PR 47574712851 pass all implementation jobs for 8537b2f.
+EV-ep04-implementation-ci compares 363 current behavior/proof subjects with that tested commit.
+The separate owner-acceptance job fails; EV-ep04-owner-acceptance-final preserves exit 1 and OS-1 retains review.
 
 ## Residual Unknowns
 

@@ -1,62 +1,41 @@
 # Session state
 
-EP-04 scratch adoption is verified under D-028 on 2026-12-05. Branch: `codex/EP-04`.
+EP-04 is done under D-026. EP-05 is the sole active plan, 2026-12-05.
+Current branch: `codex/EP-04`. The next bounded run creates `codex/EP-05` from current HEAD.
+Do not start another launcher or execute P5 within this EP-04 run.
 
-## Current contract and evidence
+## Current delivery and proof
 
-Deliver reversible language and URCP adoption, preserve existing authority, trial Beads, and prepare the P5 handoff.
-Both patches pass source guards, public apply/check/resume/checkpoint, snapshot preservation, drift rejection and exact reversal.
-Language's final shared-verifier comparison passes 24 native executions before and after.
-URCP retains 194 passes and three identical failures under D-028. No original test or assertion changed.
-D-030 fixes URCP's interpreter selection to Python 3.12. Its rejected Python 3.11 attempt remains recorded.
-The Beads canary completed open/claim/close with auto-push false and no remote. It proves no parallel-agent benefit.
-Both live source inventories still match. No live adoption or new language recovery evaluation occurred.
-OS-7 and OS-8 retain exact owner commands, undo, the evaluation extension and actual live recovery judgment.
+PR #5: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/5 .
+Both real repositories have reviewed source-hash guards and reversible adoption patches.
+Public apply/check/resume/checkpoint, drift rejection, snapshot preservation and exact reversal pass in scratch.
+Language passes 24 unchanged native executions before and after adoption.
+URCP retains 194 passes and the same three failures with identical reasons under D-028.
+D-030 corrects only verifier interpreter selection and URCP instructions to Python 3.12. Every assertion remains unchanged.
+Both live source inventories still match. No live adoption or fourth language recovery evaluation occurred.
+Beads completed an authored open/claim/close trial with auto-push false and no remote. Parallel-agent value remains unproven.
+
+All local gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
+Candidate `8537b2f` passes every implementation job on push 47574709201 and PR 47574712851.
+EV-ep04-implementation-ci confirms all 363 behavior and proof subjects match the tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merge.
+The final handoff changes planning state and evidence; inspect its own CI in PR #5.
+No original test, protected launcher, live Git configuration or live Git hook changed.
+
+## Open owner outcomes
+
+OS-7 retains live apply, verification and guarded undo in development/adoption/ep04/OWNER_PROCEDURE.md.
+OS-8 requires an explicit owner extension before another language recovery evaluation, then actual recovery judgment.
+Live adoption and useful fresh-language recovery remain unproven; intent-gap.md retains that BLOCKED outcome.
+OS-6 retains URCP's missing Beads state, protected mise trust and installed-provider expectation failures.
+OS-2, OS-3 and OS-5 also remain open. Earlier host authentication and sandbox failures are not successful acceptance.
 
 ## Next action
 
-Both final native comparisons and all SEF implementation gates pass.
-Next: commit gate evidence, push codex/EP-04 and inspect PR #5 delivery CI.
-Then mark EP-04 done under D-026 and activate the drafted EP-05 without executing it in this run.
-Do not start another launcher or change the protected launcher, Git configuration or hooks.
-
-## Historical blocked checkpoint
-
-
-EP-04 is blocked at an original URCP baseline test conflict, 2026-12-05T21:38:23Z.
-Current branch: `codex/EP-04`, created from e18a151. No adoption patch has been applied.
-Do not start another launcher, activate EP-05, or change tests to bypass this stop.
-
-## Current contract and evidence
-
-Prepare reversible adoption patches for language and another existing repository, then prove scratch recovery and delivery.
-URCP was selected from PLAN section 8. Both working copies include the actual uncommitted source bytes.
-`development/adoption/ep04/` holds source manifests, full native outputs, draft patches and guarded apply tooling.
-The SEF baseline passed: 48 prototype checks, 22 kernel checks, both OKF bundles and gitleaks.
-Language's original suite passed 24 executions. Its source has no HEAD and 488 untracked files.
-URCP's original suite returned 194 passes and three failures, before adoption changes.
-
-## Blocked action
-
-Scratch adoption cannot be declared verified against the original URCP baseline.
-`test_status_json_reports_provider_states` asserts graft is UNAVAILABLE; the installed provider reports AVAILABLE.
-The test-integrity instruction requires a stop when passing needs a changed test or a disallowed shortcut.
-Do not hide the installed tool, change expected output, or mark the test skipped.
-The owner must resolve how to treat this pre-existing environment assumption before implementation resumes.
-The other baseline failures are missing source .beads state and sandbox-restricted mise trust storage.
-The suite modified its scratch checkpoint. Preserve that result; the live checkpoint remains byte-identical.
-
-## Resume boundary
-
-Read EP-04 and `development/adoption/ep04/intent-gap.md` before resuming.
-Retain the failed baseline receipts. Do not rerun unchanged failures just to obtain a different result.
-After owner resolution, prepare a fresh URCP scratch copy from the recorded source hashes.
-Then prove patch application, drift rejection, structural checks, resume, checkpoint and reversal.
-Complete the optional isolated Beads trial and exact owner procedures before marking this phase done.
-Language also needs an explicit extension before a fourth fresh-maintainer evaluation.
-Its D069 owner decision removed thirteen lead groups; preserve that correction during recovery.
-Both live repositories passed source-hash preservation checks after native validation.
-Original tests, live source files, protected Git configuration, hooks and launcher remain unchanged.
+Read development/execplans/EP-05-graph-v0.md and create its branch from current HEAD.
+Begin P5 with the S5 research, current runtime map and same-repository graft versus Code Review Graph comparison.
+Preserve the real schema-consumer contrast, bounded context and A11 planning comparison in that plan.
+Keep owner outcomes explicit. D-026 permits the next in-repo phase; it does not prove live adoption.
 
 ## Earlier session record
 

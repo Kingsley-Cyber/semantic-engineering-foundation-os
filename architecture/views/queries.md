@@ -105,7 +105,7 @@ OP-int-graft-check: set=integrated tool=T-graft version=0.18.0 upstream=check  [
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 76 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 78 nodes are affected (depth 3):
   caller affected:
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -140,6 +140,8 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 76 nodes are a
     [2] EV-ep00-graph-check — EP-00 graph validation [Evidence, recorded]   via EV-ep00-graph-check --validates--> C-compiler
     [2] EV-ep00-unit-tests — EP-00 graph and acceptance guard tests [Evidence, recorded]   via EV-ep00-unit-tests --validates--> C-compiler
     [2] EV-ep02-regression — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep02-regression --validates--> C-compiler
+    [2] EV-ep04-implementation-ci — python3 -c 'import json,pathlib,subprocess
+base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-implementation-ci --validates--> C-adapters
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
     [2] EV-graph-check — python3 tools/sef_graph.py check [Evidence, recorded]   via EV-graph-check --validates--> C-compiler
     [3] EV-ep04-prompts-final — python3 scripts/validate_okf.py prompts [Evidence, recorded]   via EV-ep04-prompts-final --validates--> C-docs
@@ -148,9 +150,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 76 nodes are a
     [2] PY:tools/sef_graph.py::Graph._load_files — Graph._load_files (tools/sef_graph.py:344) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_files --implements--> C-adapters
     [2] PY:tools/sef_graph.py::Graph._load_inventories — Graph._load_inventories (tools/sef_graph.py:466) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_inventories --implements--> C-adapters
     [2] PY:tools/sef_graph.py::Graph._load_python — Graph._load_python (tools/sef_graph.py:370) [Function, implemented]   via PY:tools/sef_graph.py::Graph._load_python --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::Graph.parse_help — Graph.parse_help (tools/sef_graph.py:440) [Function, implemented]   via PY:tools/sef_graph.py::Graph.parse_help --implements--> C-adapters
-    [2] PY:tools/sef_graph.py::cmd_check — cmd_check (tools/sef_graph.py:1108) [Function, implemented]   via PY:tools/sef_graph.py::cmd_check --implements--> C-compiler
-… 43 more lines (run the command for all)
+… 48 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -276,10 +276,10 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 
 ```text
 contract with no validation: 8  e.g. K-adapter-output
-failing evidence: 11  e.g. EV-ep01-owner-acceptance
+failing evidence: 13  e.g. EV-ep01-owner-acceptance
 integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 32  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 33  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```

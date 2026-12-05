@@ -2,7 +2,7 @@
 id: EP-04
 phase: P4
 objective: "Prepare continuity adoption for language and another existing repository, preserving their authority and active work"
-state: active
+state: done
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-009, D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-024, D-026, D-027, D-028]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Under D-028 case 2: continue scratch adoption; prove each scratch copy gives the same test results before and after its adoption patch; URCP baseline failures are OS-6"
+next_action: "EP-04 is delivered under D-026; the next bounded run executes EP-05; OS-7 and OS-8 retain live acceptance"
 x-documents: [C-kernel, C-adapters, K-foundation, K-session-state, W-adopt]
 ---
 
@@ -41,8 +41,8 @@ Only the owner applies those patches to live repositories and judges live recove
 - [x] 2026-12-05T21:59:33Z: Recorded the explicit evaluation-extension boundary and exact OS-7/OS-8 procedures; live recovery remains unproven.
 - [x] 2026-12-05T22:01:13Z: Recorded both adoption proofs and Beads receipts; OS-7/OS-8 contain exact live commands and undo.
 - [x] 2026-12-05T22:03:39Z: Final gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
-- [ ] Push the verified package and inspect delivered-revision CI.
-- [ ] Mark EP-04 done under D-026; write EP-05 for P5 and mark only EP-05 active.
+- [x] 2026-12-05T22:06:48Z: Pushed 8537b2f; push and PR implementation jobs pass; 363 delivery subjects match the tested commit.
+- [x] 2026-12-05T22:06:48Z: Marked EP-04 done under D-026; EP-05 is the sole active plan for the next bounded run.
 
 ## Surprises & Discoveries
 
@@ -130,7 +130,11 @@ Beads completed an authored task lifecycle with auto-push disabled and no remote
 OS-7 preserves live apply; OS-8 preserves the explicit language evaluation extension and actual recovery judgment.
 No fourth language evaluation was performed. A useful fresh-session recovery outcome remains unproven.
 The live source hashes still match. All original tests and assertions remain unchanged.
-All local implementation gates pass. Delivery CI and the EP-05 activation remain pending.
+All local implementation gates pass. PR #5 delivers commit 8537b2f with passing push and PR implementation jobs.
+EV-ep04-implementation-ci confirms all 363 delivery subjects match that tested revision.
+The separate owner-acceptance job fails on inherited accepted decisions; OS-1 retains owner review and merge.
+EP-04 is done under D-026. EP-05 is active but was not executed in this run.
+The final handoff changes continuity state and evidence; its own CI remains visible in PR #5.
 
 ## Context and Orientation
 

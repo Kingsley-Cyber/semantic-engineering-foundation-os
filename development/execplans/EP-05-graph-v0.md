@@ -2,7 +2,7 @@
 id: EP-05
 phase: P5
 objective: "Build and measure Graph v0 on a real Python repository, using one selected code-graph provider"
-state: draft
+state: active
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-bounded-graph-context, REQ-evidence-verified-completion, REQ-minimal-justified-tooling]
 authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
 blocked_by: []
