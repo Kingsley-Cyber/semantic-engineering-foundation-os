@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1785,
-   "edges": 3965
+   "nodes": 1786,
+   "edges": 3976
   }
  },
  "nodes": [
@@ -1355,8 +1355,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T08:31:52+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-02-kernel-v0.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1376,6 +1378,31 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep02-baseline",
+   "kind": "Evidence",
+   "title": "EP-02 inherited baseline: original suite",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
+   },
+   "ran_at": "2026-12-05T08:38:36+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
   },
   {
    "id": "EV-graph-check",
@@ -2581,7 +2608,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "ca48a998cce76b9b1323dc9b9e0eaacfd7e020683b4db36a44ab5d23ad75018a"
+   "sha256": "92ad7ad97d49556dff589f7d6b464c04a62ade5cdde97562d95a287a8ec8bcf4"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -2698,7 +2725,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "cd932e386fddd9e51a96cfc275e21ad1aac1770a93dcff0f0561d25f2025b6b4"
+   "sha256": "ba12cc8d7a3b1c269fe44f670a36f9960c088f50272210a86446032fd3004fe4"
   },
   {
    "id": "F:development/codex_build.py",
@@ -2734,7 +2761,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-02-kernel-v0.md",
-   "sha256": "5c71fa107ca0ae6265d3a447cf5843af628d31f349dfe9711a465567801fe0c1"
+   "sha256": "72e568e256cdb955b9f3f9946aaa8626bd40068a83392f4cf457839ec22c7d80"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -23387,6 +23414,83 @@
   {
    "s": "EV-ep01-owner-acceptance",
    "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-baseline",
+   "t": "C-kernel",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"

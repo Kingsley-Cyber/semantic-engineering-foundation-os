@@ -1,5 +1,23 @@
 # Session state
 
+EP-02 is active on `codex/EP-02`, created from `206cc7e` on 2026-12-05.
+The baseline and host interfaces are inspected. CLI implementation is next.
+
+Contract: execute EP-02 completely, including real scratch-host acceptance and GitHub delivery.
+D-026 queues genuine owner-only actions without waiving the in-repo work or proof.
+Original tests are immutable. No live home, Git configuration, hook, or launcher may change.
+
+Baseline: original tests pass; graph check reports zero errors, warnings and stale generated files.
+One historical evidence record remains stale. The owner-acceptance CI flag is inherited.
+Host interfaces: Codex 0.157.1 and Claude Code 2.1.310; documented hook parity remains unproven at runtime.
+Python 3.11.15 works with `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache`.
+The graph checker lacks the D-019 replay check; close that gap during structural checking.
+
+Next: implement manifest role mapping, safe init and resume through root `sef` and `kernel/sef.py`.
+Stop after two failed attempts at one step. Preserve OS-1 and OS-2.
+
+## Previous handoff
+
 EP-01 is done under D-026; EP-02 is the sole active plan, 2026-12-05.
 Handoff commit `0af5d17` is pushed on `codex/EP-01`; this checkpoint records its CI results.
 The inherited owner decision supersedes the previous stop at P1 live installation.

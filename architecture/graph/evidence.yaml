@@ -1536,3 +1536,52 @@ evidence:
     tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
   output_tail: 'PASS: EP-01 done; EP-02 sole active plan with all required sections; OS-2 open; inherited decisions and original
     tests preserved.'
+- id: EV-ep02-baseline
+  title: 'EP-02 inherited baseline: original suite'
+  validates:
+  - C-kernel
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install
+    tools.test_install_recovery tools.test_harness_portability
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:38:36+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    install.py: e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+  output_tail: ':07Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+
+    {"at": "2026-12-05T08:38:12Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "ba32ccfaa", "head_after":
+    "7065ed490", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T08:38:17Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "a226d0e08", "head_after":
+    "66bcaaf60", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T08:38:22Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "4b01a702b", "head_after":
+    "004287e9a", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T08:38:33Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "004287e9a", "head_after":
+    "6cfd58e74", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T08:38:33Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    "done", "EP-01-x.md": "done"}}
+
+    ...............................................
+
+    ----------------------------------------------------------------------
+
+    Ran 47 tests in 43.373s
+
+
+    OK'

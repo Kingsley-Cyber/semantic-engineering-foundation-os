@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-02 from current HEAD; inspect host hook contracts and role detection before implementing the CLI slice"
+next_action: "Implement manifest roles, safe initialization and CLI recovery; prove the scratch recovery path"
 x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 ---
 
@@ -38,7 +38,7 @@ Host sessions used for acceptance are consumers of the kernel, not part of its i
 ## Progress
 
 
-- [ ] Create `codex/EP-02` from the current HEAD and record the baseline and observed host interfaces.
+- [x] 2026-12-05T08:37:53+00:00: Created `codex/EP-02` from `206cc7e`; recorded baseline and observed host interfaces.
 - [ ] Implement manifest roles, safe initialization and CLI recovery; prove the first complete scratch recovery path.
 - [ ] Implement structural checking, durable capture and snapshot restoration; verify preservation and failure behavior.
 - [ ] Connect both hosts through thin adapters; prove stale-state gating, compaction recovery and fresh-session recovery.
@@ -253,3 +253,23 @@ Host binaries are acceptance dependencies; they are not kernel runtime dependenc
 Preserve EP-01's inventory and copied validator behavior. Record any necessary new installation exposure without touching live homes.
 
 Revision 2026-12-05: authored for the D-026 handoff from EP-01. Runtime work and real-host proofs remain unexecuted.
+
+## Interface inspection, 2026-12-05
+
+Codex CLI 0.157.1 and Claude Code 2.1.310 are installed. Their help lists isolated execution options.
+Codex reads `$CODEX_HOME/hooks.json`; Claude accepts `--settings` and `--setting-sources`.
+Existing live registrations were inspected by event name only. No credentials or live configuration changed.
+Official contracts: https://learn.chatgpt.com/docs/hooks and https://code.claude.com/docs/en/hooks .
+Both use stdin JSON with `cwd`, `hook_event_name`, `session_id` and `transcript_path`.
+SessionStart returns `hookSpecificOutput.additionalContext`; Stop returns `decision: block` with `reason`.
+Both expose `stop_hook_active`. Codex documents SessionStart `source: compact` after compaction.
+These are documented interfaces, not real-host acceptance evidence.
+
+The default uv cache is outside the writable roots. `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache` resolves Python 3.11.15.
+Graph baseline: zero errors, warnings or stale generated files; one inherited stale evidence record.
+The inherited tests pass. The existing graph check does not replay evidence commands.
+D-019 replay remains an implementation gap; the checking slice must close it without changing existing tests.
+
+Contract: implement every listed CLI and hook behavior, then exercise scratch-host recovery and deliver one PR.
+Acceptance includes real compaction and fresh-session observations; direct JSON tests cannot replace those observations.
+Only genuine owner-only boundaries may remain queued under D-026.
