@@ -75,6 +75,9 @@ Five new tests pass for full generation, optional modules, preservation, explici
 The original kernel suite fails the duplicate-key conflict and initial state freshness check described above.
 Both-host P3 acceptance, completed OpenSpec change exercise and delivered-revision success remain unproven.
 EP-04 is not activated because the in-repo compatibility contract remains unmet.
+Draft implementation `ff8a80a` is pushed in PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
+Graph, architecture OKF and report validation pass. Working-tree and history secret scans pass.
+The two failing kernel tests remain recorded; successful delivery is not claimed from the draft PR.
 
 ## Context and Orientation
 

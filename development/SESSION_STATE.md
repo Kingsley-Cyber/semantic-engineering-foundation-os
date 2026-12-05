@@ -1,6 +1,10 @@
 # Session state
 
 EP-03 is blocked on `codex/EP-03`, created from 811d4a5, 2026-12-05.
+Draft PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
+Draft implementation commit: `ff8a80a`. The branch is pushed; no merge or complete P3 acceptance is claimed.
+Gitleaks passed for the working tree and all 30 commits before this delivery.
+Push CI run `47503754670` was in progress at the delivery checkpoint.
 Do not start EP-04 or another launcher. Resolve the test contract before resuming implementation.
 The user's current immutable-test rule requires stopping when original tests conflict with the requested behavior.
 Full default initialization maps traceability; an original capture test appends the same key and creates invalid TOML.

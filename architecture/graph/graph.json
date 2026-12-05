@@ -3856,7 +3856,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "86fcb90959eb76d4fb7d49313f12b21b6069b55761aaef6c49b827604a635a26"
+   "sha256": "075aff429e87a093ef085a553c918eacb76157405d6927a069834aeb0ba6fdd5"
   },
   {
    "id": "F:development/codex_build.py",
@@ -3937,7 +3937,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-03-baseline-v1.md",
-   "sha256": "48c865088127e72271b69617b24dee298d111b6fe23c9131c707817142fff193"
+   "sha256": "3ca0b331b53cca905186483541db1286eb42305798261d95eaeef4895708c5bc"
   },
   {
    "id": "F:development/harness-inventory.json",
