@@ -1,20 +1,31 @@
 # Session state
 
-EP-02 is active on `codex/EP-02`, created from `206cc7e` on 2026-12-05.
-Seventeen deterministic kernel checks pass. Codex live recovery, Stop-once and compaction pass; Claude model acceptance needs OS-3 login.
+EP-02 is done under D-026. EP-03 is the sole active plan, 2026-12-05.
+The next bounded run creates `codex/EP-03` from the current HEAD and executes the baseline plan.
 
-Contract: execute EP-02 completely, including real scratch-host acceptance and GitHub delivery.
-D-026 queues genuine owner-only actions without waiving the in-repo work or proof.
-Original tests are immutable. No live home, Git configuration, hook, or launcher may change.
+## Current delivery
 
-Baseline: original tests pass; graph check reports zero errors, warnings and stale generated files.
-Historical evidence remains stale when superseded subjects changed. The owner-acceptance CI flag is inherited.
-Host interfaces: Codex 0.157.1 recovery scenarios pass; Claude Code 2.1.310 needs isolated login for model acceptance.
-Python 3.11.15 works with `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache`.
-D-019 replay now runs explicitly registered unittest evidence and fails on changed exits.
+PR #3: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/3 .
+The kernel exposes init, resume/preflight, structural check, checkpoint, snapshot and host registration.
+All 47 original tests and seventeen kernel/replay checks pass. Both OKF bundles and secret scanning pass.
+Codex live sessions prove Stop-once, compaction re-anchoring, and fresh recovery without PreCompact.
+Claude startup, prompt and end hooks ran; two model attempts required login and returned HTTP 401.
+OS-3 retains Claude Stop, compaction and fresh-session acceptance. Windows behavior remains untested.
 
-Next: refresh final evidence, deliver the EP-02 PR, observe CI, and activate EP-03 under D-026.
-Stop after two failed attempts at one step. Preserve OS-1 and OS-2.
+Candidate `eb520cc` passed all implementation jobs on push and PR: runs `47501873529` and `47501959030`.
+`EV-ep02-ci` compares tested source bytes against the current behavior subjects.
+The inherited owner-acceptance job fails on earlier owner decisions; its recorded exit remains 1.
+The final handoff only changes planning state and evidence. Its own CI is visible in PR #3.
+Historical evidence whose subjects changed remains visibly stale; fresh final records cover the delivered implementation.
+
+## Next action and boundaries
+
+Read `development/execplans/EP-03-baseline-v1.md`; create `codex/EP-03` from current HEAD.
+Inspect baseline contracts and pin exercised Copier/OpenSpec interfaces before implementing the template.
+Preserve OS-1, OS-2 and OS-3. Owner observations do not block in-repo work under D-026.
+Original tests are immutable. Stop after two failed attempts at the same step.
+No live home, Git configuration, Git hook or protected launcher changed during EP-02.
+Do not start another launcher. The existing launcher owns the next bounded run.
 
 ## Previous handoff
 
@@ -148,8 +159,8 @@ in `sources/`.
 
 ## Next action
 
-The active run delivers `development/execplans/EP-02-kernel-v0.md` on the existing `codex/EP-02` branch.
-After CI, activate the drafted EP-03 and leave execution to the next bounded launcher run.
+The next bounded run executes `development/execplans/EP-03-baseline-v1.md`.
+Create `codex/EP-03` from current HEAD and follow its first unchecked Progress item.
 The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
 OS-2 remains open for live P1 acceptance; it does not block the build.
 

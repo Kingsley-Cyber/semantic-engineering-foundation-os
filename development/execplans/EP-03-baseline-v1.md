@@ -2,7 +2,7 @@
 id: EP-03
 phase: P3
 objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
-state: draft
+state: active
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []

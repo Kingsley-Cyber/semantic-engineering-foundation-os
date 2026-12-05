@@ -2,7 +2,7 @@
 id: EP-02
 phase: P2
 objective: "Recover repository work across compaction and fresh sessions through a deterministic continuity kernel on both hosts"
-state: active
+state: done
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []
@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Refresh final evidence, deliver the PR, observe CI and activate EP-03"
+next_action: "EP-03 is active; OS-3 preserves Claude owner acceptance"
 x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 ---
 
@@ -42,7 +42,7 @@ Host sessions used for acceptance are consumers of the kernel, not part of its i
 - [x] 2026-12-05T08:42:14.662042+00:00: Implemented manifest roles, safe initialization and CLI recovery; seven public CLI checks pass.
 - [x] 2026-12-05T08:46:17.230393+00:00: Structural checks, capture and snapshots pass thirteen CLI/Git checks; replay detects changed exits.
 - [x] 2026-12-05T08:56:02.902462+00:00: Connected both hosts; seventeen deterministic checks pass. Codex live scenarios pass; OS-3 preserves Claude authentication-bound acceptance.
-- [ ] Record evidence, retain and extend CI, deliver the PR, queue owner-only observations and activate EP-03.
+- [x] 2026-12-05T09:03:23.303391+00:00: Delivered PR #3; push and PR implementation jobs pass. Preserved OS-3 and activated EP-03 under D-026.
 
 ## Surprises & Discoveries
 
@@ -78,7 +78,7 @@ A missing implementation or unexecuted test is not an owner step.
 
 The continuity CLI and host adapters are implemented. The original 47 tests and 17 kernel checks pass.
 Codex live Stop, compaction and fresh-session recovery pass. Claude live model acceptance remains open under OS-3.
-Both OKF bundles pass. The private branch awaits delivery CI; EP-03 remains draft until the handoff.
+Both OKF bundles pass. PR #3 is delivered. Push and PR implementation jobs pass; EP-03 is active under D-026.
 Earlier slice evidence remains historical when later implementation changes invalidate its subjects.
 The final kernel and regression records cover the delivered implementation. Windows remains untested.
 
@@ -321,3 +321,10 @@ Claude launches and recovery commands are recorded under OS-3 in OWNER_STEPS.md.
 Final local validation: `EV-ep02-regression` records 47 passing original tests and 287 hashed subjects.
 `EV-ep02-kernel` records seventeen passing kernel/replay tests. Both OKF bundles and gitleaks pass.
 The local model supplied review leads; targeted inspection found no new contract gap. It is not independent execution proof.
+
+Delivery: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/3 .
+Candidate `eb520cc` passed all implementation jobs in runs `47501873529` and `47501959030`.
+The PR owner-acceptance job fails on inherited owner decisions; `EV-ep02-owner-acceptance` retains exit 1.
+`EV-ep02-ci` compares the tested revision against every recorded behavior subject.
+This handoff changes state and evidence only; final-head CI remains observable in PR #3.
+EP-02 is done under D-026. Claude model acceptance remains unproven in OS-3; it is not relabeled passing.
