@@ -14,7 +14,7 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1168,
+   "nodes": 1169,
    "edges": 2152
   }
  },
@@ -1040,6 +1040,15 @@
    "evidence_kind": "test"
   },
   {
+   "id": "F:.github/workflows/check.yml",
+   "kind": "Data",
+   "title": ".github/workflows/check.yml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": ".github/workflows/check.yml",
+   "sha256": "5bb23343ce79a21a2f457fc46e6d685beac8408b74895b4afe63a439380c7085"
+  },
+  {
    "id": "F:AGENTS.md",
    "kind": "Doc",
    "title": "AGENTS.md",
@@ -1316,7 +1325,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "6f739b83123d3970862406ceda26d04556aa7f0e66af98ff84dafff425af3a52"
+   "sha256": "7fa7bc29b0ae7c3b5bc5eb17e169563b7961d6cbba45fcab10b67d31a2605474"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1334,7 +1343,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "eb988de8fcfaf5a15f51a6f877da8a414293bd049650e7d4d9edd5340b0c8731"
+   "sha256": "620ea58c557c7a756c1241ec749c050363d0608e24012cfe45c1c7330acca61a"
   },
   {
    "id": "F:development/test_codex_build.py",

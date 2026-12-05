@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Add the specified GitHub Actions workflow"
+next_action: "Run and record required verification, then push the PR"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -32,7 +32,7 @@ does not change.
 - [x] (2026-12-05 05:20 UTC) Create branch `codex/EP-00` from current `HEAD` (`main`, `db3c452`).
 - [x] (2026-12-05 05:20 UTC) Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
 - [x] (2026-12-05 05:22 UTC) Add `tools/check_accepted_rows.py` and its tests; all 6 pass, recorded as `EV-owner-acceptance`.
-- [ ] Add `.github/workflows/check.yml` (see Concrete Steps).
+- [x] (2026-12-05 05:23 UTC) Add `.github/workflows/check.yml`; YAML parses and the configured triggers, Python matrix and PR-only guard match the contract. Remote execution remains pending.
 - [ ] Run every command in `verification_required`; record evidence with `python3 tools/sef_graph.py evidence run`.
 - [ ] Push `codex/EP-00` and open the PR "EP-00: prove the Codex build loop" against `main`.
 - [ ] Watch CI until it passes, at most 15 minutes, and note the result under Artifacts and Notes.
@@ -184,3 +184,6 @@ when comparing this branch to `origin/main`. No acceptance-row exception is auth
 Guard proof: `python3 -m unittest tools.test_check_accepted_rows` passes 6 tests over real temporary Git
 repositories, including every mandated planted case, status promotion and an invalid revision. The local
 model draft used CSV instead of the Markdown contract and was rejected before tests were added.
+
+CI wiring includes the 7 existing launcher tests alongside graph and guard tests, because D-022 added
+the launcher before this run. The base branch is passed through an environment variable to the shell.
