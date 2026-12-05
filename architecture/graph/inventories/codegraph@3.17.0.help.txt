@@ -1,0 +1,59 @@
+Usage: codegraph [options] [command]
+
+Local code dependency graph tool
+
+Options:
+  -V, --version                             output the version number
+  -v, --verbose                             Enable verbose/debug output
+  --engine <engine>                         Parser engine: native, wasm, or auto (default: auto) (default: "auto")
+  --user-config [path]                      Apply global user config for this run (optional custom path)
+  --no-user-config                          Skip global user config for this run
+  -h, --help                                display help for command
+
+Commands:
+  ast [options] [pattern]                   Search stored AST nodes (new, string, regex, throw, await) by pattern
+  audit|explain [options] <target>          Composite report: explain + impact + health metrics per function (alias: explain)
+  batch [options] <command> [targets...]    Run a query against multiple targets in one call. Output is always JSON.
+  Valid commands: fn-impact, context, explain, where, query, impact, deps, exports, flow, dataflow, complexity
+  branch-compare [options] <base> <target>  Compare code structure between two branches/refs
+  brief [options] <file>                    Token-efficient file summary: symbols with roles, caller counts, risk tier
+  build [options] [dir]                     Parse repo and build graph in .codegraph/graph.db
+  cfg [options] <name>                      Show control flow graph for a function
+  check [options] [ref]                     CI gate: run manifesto rules (no args), diff predicates (with ref/--staged), or both (--rules)
+  children [options] <name>                 List parameters, properties, and constants of a symbol
+  co-change [options] [file]                Analyze git history for files that change together. Use --analyze to scan, or query existing data.
+  communities [options]                     Detect natural module boundaries using Leiden community detection
+  complexity [options] [target]             Show per-function complexity metrics (cognitive, cyclomatic, nesting depth, MI)
+  config [options]                          Show or manage codegraph configuration (project + user-level global config)
+  context [options] <name>                  Full context for a function: source, deps, callers, tests, signature
+  cycles [options]                          Detect circular dependencies in the codebase
+  dataflow [options] <name>                 Show data flow for a function: parameters, return consumers, mutations
+  deps [options] <file>                     Show what this file imports and what imports it
+  diff-impact [options] [ref]               Show impact of git changes (unstaged, staged, or vs a ref)
+  embed [options] [dir]                     Build semantic embeddings for all functions/methods/classes (requires prior `build`)
+  export [options]                          Export dependency graph as DOT, Mermaid, JSON, GraphML, GraphSON, or Neo4j CSV
+  exports [options] <file>                  Show exported symbols with per-symbol consumers (who calls each export)
+  flow [options] [name]                     Trace execution flow forward from an entry point (route, command, event) through callees to leaves
+  fn-impact [options] <name>                Function-level impact: what functions break if this one changes
+  impact [options] <file>                   Show what depends on this file (transitive)
+  implementations [options] <name>          List all concrete types implementing a given interface or trait
+  info [options]                            Show codegraph engine info and diagnostics
+  interfaces [options] <name>               List all interfaces and traits that a class or struct implements
+  map [options]                             High-level module overview with most-connected nodes
+  mcp [options]                             Start MCP (Model Context Protocol) server for AI assistant integration
+  models                                    List available embedding models
+  owners [options] [target]                 Show CODEOWNERS mapping for files and functions
+  path [options] <from> <to>                Find shortest path between two symbols (or files with --file)
+  plot [options]                            Generate an interactive HTML dependency graph viewer
+  query [options] <name>                    Function-level dependency chain or shortest path between symbols
+  registry                                  Manage the multi-repo project registry
+  roles [options]                           Show node role classification: entry, core, utility, adapter, dead (dead-leaf, dead-entry, dead-ffi, dead-unresolved), leaf
+  search [options] <query>                  Semantic search: find functions by natural language description
+  sequence [options] <name>                 Generate a Mermaid sequence diagram from call graph edges (participants = files)
+  snapshot                                  Save and restore graph database snapshots
+  stats [options]                           Show graph health overview: nodes, edges, languages, cycles, hotspots, embeddings
+  structure [options] [dir]                 Show project directory structure with hierarchy, cohesion scores, and per-file metrics
+  triage [options]                          Ranked audit queue by composite risk score (connectivity + complexity + churn + role)
+  watch [options] [dir]                     Watch project for file changes and incrementally update the graph
+  where [options] [name]                    Find where a symbol is defined and used (minimal, fast lookup)
+  help [command]                            display help for command

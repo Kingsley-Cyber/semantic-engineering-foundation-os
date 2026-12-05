@@ -2,9 +2,9 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.4.0
+plan_version: 0.6.0
 updated: 2026-12-04
-sources: [S1, S2, S3, S4, S5, S6, S7, S8]
+sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
@@ -14,7 +14,7 @@ sources: [S1, S2, S3, S4, S5, S6, S7, S8]
 > proposal until the owner accepts it. More ideas are coming; they enter through
 > [development/IDEAS.md](development/IDEAS.md) (see §12).
 
-**How to read claims.** Each claim names its source (`[S1]`–`[S8]`, see [sources/INDEX.md](sources/INDEX.md)).
+**How to read claims.** Each claim names its source (`[S1]`–`[S9]`, see [sources/INDEX.md](sources/INDEX.md)).
 Provenance: `explicit` = said by the owner or read directly from a file or command output;
 `inferred` = concluded from evidence; `assumed` = taken as true without evidence. Status is separate:
 `accepted` (owner decided), `proposed`, `open`.
@@ -144,6 +144,10 @@ are procedures, not repository architecture. Neither alone is the OS.
 ---
 
 ## 5. Architecture (proposed)
+
+> **Design detail moved to [architecture/](architecture/index.md) in v0.5.0 (P0b).** That package holds the
+> component and contract specification, the graph and its vocabulary, registries, operations, scenarios and
+> open items. This section keeps the overview. Where the two differ, the package is newer; both are `proposed`.
 
 ```
             ┌─────────────────────── SEF-OS repo (private, GitHub) ───────────────────────┐
@@ -589,6 +593,29 @@ graft hooks. Never let an installer overwrite governance instructions. [S6] §7
 reliable is explicit semantic contracts, pinned plan revisions, real verification and a durable
 recovery path. [S6] closing note
 
+**Composing an agent control plane ([S9], checked 2026-12-04).** [S9] proposes assembling a
+"repository-native agent control plane" from existing repos instead of building an orchestration
+framework. That agrees with this section's rule. What was checked (`gh api`, READMEs, Symphony's
+SPEC.md, the installed `bd` 1.3.0) and what follows:
+
+| Repo | [S9] role | Checked | SEF verdict |
+|---|---|---|---|
+| Beads | task state (first pick) | 29.4k, MIT. Backed by **Dolt**, not SQLite. `bd` 1.3.0 has every command [S9] names. Has Dolt auto-push (off with `--sandbox`) and `--readonly`. | defer: optional adapter, trial in P4 (OD-19) |
+| OpenAI Symphony | orchestration spec | 28.3k, Apache-2.0. SPEC.md defines workflow loader, orchestrator, workspace manager, agent runner, reconciliation; `WORKFLOW.md` = YAML frontmatter + Markdown. README: preview, demonstrated with Linear. | reference for OD-29 |
+| GitHub Agentic Workflows | GitHub automation | 5.8k, MIT, **21 published security advisories**. README shows install and `compile`; `gh aw init` not in README. | defer: needs a GitHub remote (OD-2) |
+| QMD | Markdown search | 31.9k, MIT. FTS5, BM25, embeddings, MCP, and the three commands [S9] shows: all in README. | defer to P7 (OD-30) |
+| CarryCtx | SQLite state | 28 stars, MIT. README has no MCP mention ([S9] lists MCP). | reference |
+| Tusk | integrated loop | **1 star, no license** (all rights reserved). | reference only; never copy code |
+| Command Center | workers, scheduling | 11 stars, MIT, last push 2026-07-30 (fails the 90-day rule). | reference |
+| sqlite-utils | SQLite utility | 2.3k, Apache-2.0. | defer (only if OD-12 moves to SQLite) |
+
+Where [S9] and this plan differ: [S9] wants autonomous scheduling and unattended execution
+(phases 3–6); NG-3 rules out an orchestration framework now, so that is OD-29. [S9]'s repository
+layout (`WORKFLOW.md`, `.beads/`, `ops/`, `docs/`) is not adopted; §5.3's layout stays. Its
+phase-5 acceptance test, "killing and restarting the runner does not duplicate work", is kept as
+`CQ-runner-restart-safe` for any future runner. [S9] says it ran none of these tools; neither has
+this plan, beyond `bd --help`.
+
 ### 5.8 Prompt index (proposed, [S8])
 
 **Why.** The owner steers agents with long pasted prompts: [S1]'s "Agent-First Engineering
@@ -826,7 +853,7 @@ loops (3/10) and one massive implementation prompt (2/10).
 | Phase | Work | Done when (evidence) |
 |---|---|---|
 | **P0** Plan | This repo: plan, verbatim sources, ideas log, decisions, state. | Owner has reviewed; ideas keep arriving through `IDEAS.md`. **In progress.** |
-| **P0b** Architecture package | Work through [S7]'s 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs. | A14 passes; every deliverable is either written or listed as a gap with a reason. |
+| **P0b** Architecture package | Work through [S7]'s 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs. | A14 passes; every deliverable is either written or listed as a gap with a reason. **Written 2026-12-04 (v0.5.0); awaiting owner review.** |
 | **P1** Harness under git | Move skills, agents, hooks, scripts and global instructions into this repo; `install.py` links them back. | New Claude Code and Codex sessions start normally; `git log` tracks harness changes; uninstall restores the old layout. |
 | **P2** Kernel v0 | `sef` (preflight, init, checkpoint, check, snapshot) + hooks for both hosts. | On a scratch repo: (a) 3+ edits → `Stop` blocks once; (b) forced compaction → `SessionStart` restores the next action; (c) a fresh session with no chat names the correct next action; (d) the same in Codex. |
 | **P3** Baseline v1.0.0 | `baseline/` as a Copier template (OD-18), `foundation.toml`, governance templates, universal skills v0 in Agent Skills format; OpenSpec in the baseline if OD-16 is accepted. Pin every validated tool version. | A new repo initialized from Claude Code and from Codex with "Initialize this project using my foundation"; `sef check` passes; a fresh agent explains the repo correctly. |
@@ -880,20 +907,25 @@ proven complete cycle "would prove more than creating fifty schemas and twenty s
 | OD-9 | OKF version | keep owner's OKF v0.3; record differences from the public OKF spec cited in [S4] before changing | adopt the public spec |
 | OD-10 | Local path of this repo | `~/Documents/semantic-engineering-foundation-os` (`assumed`) | — |
 | OD-11 | Skills for Codex | `.agents/skills/` holds files; `.claude/skills` links to it | two copies |
-| OD-12 | Graph storage | SQLite with typed nodes and adjacency records ([S5]) | graph database (deferred) |
+| OD-12 | Graph storage | one generated `graph.json` now (about 1,000 nodes compile in about a second); SQLite with typed nodes and adjacency records ([S5]) when one file is too large (pick changed in P0b) | graph database (deferred) |
 | OD-13 | Code extraction | reuse graft / codegraph output first; add Tree-sitter or SCIP adapters only for gaps | build an own extractor |
-| OD-14 | Contract format | YAML or JSON with a declared JSON Schema ([S5]); the continuity kernel itself reads only the TOML manifest | one format everywhere |
+| OD-14 | Contract format | YAML records validated against `architecture/graph/vocabulary.yaml`, the single schema authority; a JSON Schema is generated from it only if another tool needs one; the continuity kernel itself reads only the manifest (pick changed in P0b) | YAML or JSON with a hand-maintained JSON Schema ([S5]) |
 | OD-15 | Order of graph work | after continuity is adopted (P4 before P5) | graph first, as [S5] §11 suggests |
 | OD-16 | Change system in project repos | OpenSpec `changes/` + SEF impact step; `IDEAS.md` stays the inbox of this plan repo | SEF's own `IDEAS.md` format everywhere |
 | OD-17 | Code graph tool | bake-off on one repo: graft (installed, already in hooks) vs Code Review Graph ([S6] pick); keep one | install both |
 | OD-18 | Template and upgrade engine | Copier | own copy + diff logic in `sef` |
-| OD-19 | Task tracking | ExecPlans / OpenSpec `tasks.md`; Beads only as an optional adapter | Beads in the baseline |
-| OD-20 | Semantic modeling | YAML + JSON Schema first; LinkML later, as the single source, if needed | LinkML from the start |
+| OD-19 | Task tracking | ExecPlans / OpenSpec `tasks.md` for one agent at a time; Beads as an optional adapter once several agents work in parallel, trialled in P4 with Dolt auto-push off (`CQ-taskdb-no-autopush`) and a written boundary between task state and repo records (`CQ-taskdb-boundary`). [S9] recommends Beads first; CarryCtx only if SQLite becomes mandatory | Beads in the baseline from the start ([S9]) |
+| OD-20 | Semantic modeling | the YAML vocabulary first; LinkML later only if it replaces the vocabulary as the single source (pick changed in P0b) | LinkML from the start |
 | OD-21 | Optional modules | Import Linter, pre-commit, Structurizr, Repomix chosen per project | in every baseline |
-| OD-22 | Record format | ideas, decisions, prompts and requirements as OKF records; `IDEAS.md` / `DECISIONS.md` become generated tables (P0b) | keep hand-written tables |
-| OD-23 | Graph source and format | nodes and edges authored as OKF record frontmatter; `architecture/graph.json` compiled from them, plus generated Mermaid views | hand-written graph file; LinkML model |
+| OD-22 | Record format | keep `IDEAS.md`, `DECISIONS.md` and the plan's tables hand-written as the authority; the compiler extracts them into the graph, so there is no second copy; prompts stay OKF records (pick changed in P0b) | move them into OKF records and generate the tables |
+| OD-23 | Graph source and format | authored YAML under `architecture/graph/` (intent, architecture, operations, planning) plus existing Markdown tables and `x-documents` frontmatter; `architecture/graph/graph.json` and Mermaid views compiled from them by `tools/sef_graph.py` (pick changed in P0b) | nodes and edges as OKF record frontmatter; LinkML model |
 | OD-24 | TTL for external facts | 30 days (stars, versions, upstream docs claims) | 7 days; none |
 | OD-25 | Timestamp format | ISO 8601 with UTC offset; date-only allowed in human logs | UTC only |
+| OD-26 | Evidence integrity | `check` re-runs a sample of evidence records and fails on a different exit code; git history shows hand edits | sign each record; trust the convention |
+| OD-27 | Settle two source tensions | accept the proposed settlements: adopt upstream tools per responsibility as optional modules (S1 vs S6); keep the kernel to mechanics with the graph as one generated file (S3 vs S5). The third tension stays with OD-16 | settle each differently |
+| OD-28 | Minimum Python for SEF tools | Python 3.11+ through `uv run` (needed for stdlib `tomllib`, see OD-4); the prototype stays 3.9-compatible until P3 | support 3.9 and use YAML for the manifest |
+| OD-29 | Unattended execution (agent runner, scheduler) | not in SEF now (NG-3). If wanted after P6, an optional module that follows Symphony's SPEC.md (workspace manager, agent runner, reconciliation) over the chosen task tracker, accepted only when killing and restarting it neither duplicates nor loses work (`CQ-runner-restart-safe`) | adopt a runner now, as [S9]'s phases 3–6 suggest |
+| OD-30 | Markdown search index | none until P7's retrieval evaluation shows a need; then QMD with keyword (BM25) search first, as a derived, rebuildable index | QMD from the start; embeddings first |
 
 ---
 
@@ -951,37 +983,61 @@ valuable from earlier ones. [S7] §4, §24
   non-compensatory.
 - Scenarios A–I and a final adversarial pass.
 
-**Deliverables against the current plan**
+**Deliverables: status after P0b (v0.5.0)**
 
-| # | Deliverable | Now | Where | Main gap |
-|---|---|---|---|---|
-| 1 | Premise and project narrative | partial | §0–§2 | the owner's lifecycle story |
-| 2 | Consolidated knowledge and decision register | partial | `sources/`, ideas, decisions | evidence gap E-1 below |
-| 3 | Canonical Architecture Intelligence Graph | none | — | everything |
-| 4 | Graph schema and vocabulary | partial | §5.5 edge statuses | relationship semantics |
-| 5 | Graph visualization views | none | — | generated views |
-| 6 | Architectural gap analysis | partial | §1, coverage passes | §5.12 applied to every decision |
-| 7 | Refined architecture specification | partial | §5 | consolidation after 3–6 |
-| 8 | Registry architecture | none | §5.11 principle only | which registries, which sources |
-| 9 | Command and operation architecture | partial | §5.1, §5.5, §5.7, §5.12 | registry entries, sync |
-| 10 | Upstream tool integration matrix | partial | §5.7 (17 repos checked) | tools listed in [S7] not yet checked |
-| 11 | Reverse-engineering architecture | none | adapters in §5.1 | everything |
-| 12 | Documentation architecture | none | — | everything |
-| 13 | Change capture and documentation sync | none | — | everything |
-| 14 | Architectural code-planning workflow | partial | §5.5 | planning levels |
-| 15 | Ideation and change reconciliation | partial | §5.6 | eight kinds, six responses, notification |
-| 16 | Knowledge-engineering lifecycle | partial | §5.2 | dimensions, views, promotion |
-| 17 | Graph-assisted context delivery | partial | §5.5, §5.9 | comparison of retrieval methods |
-| 18 | Continuity and autonomy contracts | partial | §5.1, §5.3 | written contract |
-| 19 | Cross-platform distribution | partial | §5.4 | locking, cancellation, rollback |
-| 20 | Review and completion governance | partial | §10 | completion ladder |
-| 21 | Implementation sequence | partial | §9 | dependency graph of phases |
-| 22 | Repository organization | partial | §5.3 | SEF repo itself |
-| 23 | Scenarios A–I | none | — | all nine |
-| 24 | Unresolved decisions, risks, gaps | partial | §11, session state | risk register |
+All 24 are written as drafts in [architecture/](architecture/index.md), an OKF bundle that passes
+`validate_okf.py`. "Written" is the first rung only: nothing here is accepted until the owner says so.
 
-**Order** (each step uses the previous): 2 → 4 → 3 → 6 → 7, 8, 9 → 10 → 11–18 → 19–22 → 23 → 24,
-then the adversarial pass.
+| # | Deliverable | Where | Still open |
+|---|---|---|---|
+| 1 | Premise and narrative | `architecture/01-premise.md` | — |
+| 2 | Knowledge and decision register | `architecture/02-register.md`, `register/register.yaml` (304 claims, quotes checked) | evidence gap E-1 |
+| 3 | Architecture Intelligence Graph | `architecture/graph/graph.json` (generated, about 1,000 nodes) | code-graph adapter (`OD-17`) |
+| 4 | Schema and vocabulary | `architecture/graph/vocabulary.yaml`, `03-graph.md` | vocabulary migration path |
+| 5 | Views | `architecture/views/` (10 generated views incl. the [S7] §24 queries) | — |
+| 6 | Gap analysis | `architecture/04-gap-analysis.md` | — |
+| 7 | Architecture specification | `architecture/05-architecture.md` | — |
+| 8 | Registry architecture | `architecture/06-registries-and-operations.md` | — |
+| 9 | Command and operation architecture | `architecture/06-registries-and-operations.md` | Copier and OpenSpec syntax unverified |
+| 10 | Upstream matrix | `architecture/07-upstream-matrix.md` | `OD-17` bake-off |
+| 11 | Reverse engineering | `architecture/08-adoption-documentation-change.md` | steps 1, 3, 4, 6 not automated |
+| 12 | Documentation architecture | same | — |
+| 13 | Change capture and doc sync | same | diff mode, capture record |
+| 14 | Code-planning workflow | `architecture/09-planning-ideation-knowledge-context.md` | — |
+| 15 | Ideation and reconciliation | same | `OD-16`; notification needs P2 |
+| 16 | Knowledge lifecycle | same | dimension fields unused until P7 |
+| 17 | Context delivery | same | role-specific packages |
+| 18 | Continuity and autonomy contracts | `architecture/10-continuity-distribution-governance.md` | hooks are P2 |
+| 19 | Cross-platform distribution | same | Linux and Windows untested |
+| 20 | Review and completion governance | same | `OD-26` evidence integrity |
+| 21 | Implementation sequence | `architecture/11-roadmap.md` | — |
+| 22 | Repository organization | `architecture/05-architecture.md` | `OD-3` |
+| 23 | Scenarios A–I | `architecture/12-scenarios.md` | A, E, I are design only |
+| 24 | Open decisions, risks, gaps | `architecture/13-open-items-and-adversarial.md` | — |
+
+**Findings from P0b** (each is a node in the graph; `python3 tools/sef_graph.py gaps` lists them):
+
+1. *Relation semantics change answers.* Without per-relation rules, `why` borrowed a dependent's
+   reasons and one vocabulary change flagged dozens of unrelated consequences. Fixed with
+   `reverse_leaf` and `origin_only`; both have regression tests.
+2. *Upstream commands must be read, not remembered.* Gitleaks 8.30.1 has no `detect` command. A
+   generic `--help` parser found 0–3 commands for tools that list 18–47; parsing is per format.
+3. *Tools carry side effects.* graft has a `telemetry` command, its `init` writes hooks into agent
+   configs, it is 12 minor versions behind, and its hook injected another repository's results into
+   this session.
+4. *Three code-graph tools are already installed* (graft, codegraph, graphify) and S6 proposed a
+   fourth. `OD-17` must pick one.
+5. *Python 3.9.6 on this Mac* has no `tomllib`; a TOML manifest needs 3.11+ (`OD-4`, new `OD-28`).
+6. *Local-model extraction over-splits and editorializes owner text* (S2's 104 words became 22
+   claims; one editorial claim). Quotes are checked by code and owner items curated by hand.
+7. *Session events the design had missed*: an approval given in a forked session, a prompt sent
+   to the wrong project and withdrawn, a re-send differing by one blank line. Each became a
+   consequence (`CQ-intake-*`).
+8. *Evidence can be hand-edited* (`OD-26`), and covers only the subjects listed when it ran.
+9. *The extractor silently ignored tags on class methods*; fixed, with a test.
+10. *Three source tensions* have proposed settlements awaiting the owner (`OD-16`, `OD-27`).
+11. *The most important assumption* is that agents read and follow the records. It is unmeasured;
+    A8 and A11 gate adoption.
 
 **Evidence gap E-1.** [S7] cites commands (`sef adopt`, `sef doctor`, `sef understand`,
 `sef idea`, `sef review`, `sef status`, `sef capture`, `sef docs sync`) and tools (uv, Ruff,
@@ -999,3 +1055,5 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.2.0 | 2026-12-04 | Added [S5]: Architecture Intelligence Graph (§5.5), change management (§5.6), goals G8–G10, [S5] subsystem map, roadmap P4–P9 reordered, acceptance A9–A12, OD-12–OD-15, OD-1 short name SEF. §5.1 renamed continuity kernel. Coverage pass against S5 added the "working cycles, not artifact count" note to §10. | I-020…I-031 |
 | 0.3.0 | 2026-12-04 | Added [S6]: §5.7 upstream reuse (candidates checked with `gh api`, SEF-owned layer, one schema authority, `sef init` / `change propose` / `resume`), OpenSpec under §5.6, Copier under §5.4, Agent Skills format, three principles, A13, OD-16…OD-21, P3/P5/P6 updated. Install commands recorded, not run. Coverage pass against S6 added Code Review Graph's accuracy limits and the no-guarantee note. | I-032…I-042 |
 | 0.4.0 | 2026-12-04 | Added [S7] and [S8]: §5.8 prompt index, §5.9 context planning, §5.10 how dates are used, §5.11 OKF records with generated tables, §5.12 consequence discovery with worked examples (CLI, pulling, prompt index), §13 architecture package work program and evidence gap E-1, phase P0b, A14, OD-22…OD-25, two principles. `prompts/` bundle started. Coverage pass against S7 added six rules (owner corrections win, intent not rewritten to fit code, separate relationship domains, compact views, read all sources, no forced stack). | I-043…I-062 |
+| 0.5.0 | 2026-12-04 | P0b written: `architecture/` OKF bundle with the 24 [S7] deliverables (documents 01–13, index, log); register of 304 claims with code-checked quotes; vocabulary 0.1.0; authored intent, architecture, operations and planning records; `tools/sef_graph.py` (compile, check, show, why, impact, context, gaps, ladder, evidence run) with 23 tests; generated views incl. the [S7] §24 queries; inventories for 8 tools; evidence recorded by `evidence run`. §13 status table and findings replaced the gap table. OD-26…OD-28 added. Recommended picks of OD-12, OD-14, OD-20, OD-22, OD-23 changed to match what was built (JSON graph file; vocabulary as the only schema; Markdown tables stay authoritative and are extracted, not moved). §5 points to the package. | I-063, I-064 |
+| 0.6.0 | 2026-12-04 | Added [S9] (compose an agent control plane from existing repos): source captured; 42 register claims (quotes checked by code; 1 malformed item dropped, 1 rejected, 2 relabelled); 8 repos checked with `gh api`, READMEs, Symphony's SPEC.md and `bd` 1.3.0; §5.7 table of verdicts; OD-19 pick refined (Beads trial in P4, auto-push off); OD-29 unattended execution and OD-30 Markdown search added; tension S9 vs NG-3 recorded. | I-065…I-072 |

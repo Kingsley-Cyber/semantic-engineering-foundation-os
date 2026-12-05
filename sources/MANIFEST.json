@@ -54,5 +54,12 @@
     "kind": "owner-statement",
     "chars": 245,
     "body_sha256": "6655c74ccc63b27eac2279d67da019e446b9901a0030e4f65090af0e25e9565d"
+  },
+  {
+    "id": "S9",
+    "file": "2026-12-04_S9_compose-agent-control-plane-proposal.md",
+    "kind": "external-proposal",
+    "chars": 13513,
+    "body_sha256": "a6e6aaa8910d5d9336c0d280f9c7a7bd624fa63feb0c48f4a057e540db4d546a"
   }
 ]

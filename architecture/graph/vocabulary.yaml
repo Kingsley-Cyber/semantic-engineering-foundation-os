@@ -1,0 +1,114 @@
+# SEF semantic vocabulary: the single schema authority for the Architecture Intelligence Graph.
+# Deliverable 4 (machine-readable). tools/sef_graph.py enforces it; architecture/views/vocabulary.md
+# is generated from it. Status: proposed. Sources: S5 (edge reliability), S7 sections 5-7, PLAN.md section 3.
+version: "0.1.0"
+
+statuses:
+  accepted: "The owner decided (only through a D-### decision with status accepted)."
+  proposed: "Written by an assistant or forwarded proposal; not yet accepted."
+  open: "A question waiting for a decision."
+  rejected: "Considered and turned down; kept for history."
+  superseded: "Replaced by a newer node (see supersedes edges)."
+  implemented: "Exists as working code or files in this repo (operations and code only)."
+  recorded: "Evidence produced by running a command (tools/sef_graph.py evidence run); pass or fail is its exit code."
+
+origins:   # how a node or edge came to be; also its authority rank, highest first
+  extracted: {rank: 1, about: "Read by code from an authored file, a tool's output or the repo (deterministic)."}
+  observed:  {rank: 2, about: "Recorded from running something (evidence, logs)."}
+  declared:  {rank: 3, about: "Written by a person or an assistant in an authored record."}
+  generated: {rank: 4, about: "Computed from other nodes by code."}
+  inferred:  {rank: 5, about: "Proposed by a language model; never authoritative on its own."}
+
+authorities:
+  owner: "The project owner's own words or decisions."
+  owner-forwarded: "Text the owner pasted from another assistant; a proposal, not a decision."
+  assistant: "Written by Claude or another assistant in this repo."
+  code: "Produced by a deterministic program."
+  model: "Produced by a local or remote language model."
+
+views:   # S7 section 5: logical views over one graph, not separate stores
+  intent: "Owner vision, goals, requirements, constraints, non-goals, decisions."
+  semantic: "Node kinds, relationship types, contracts, invariants (this file + contracts)."
+  architecture: "Components, ownership, interfaces, data flows, responsibilities."
+  knowledge: "Sources, claims, prompts, concepts, conflicts."
+  code: "Files and symbols extracted from the repo."
+  execution: "Intended and observed operation sequences (operations, workflows, evidence)."
+  planning: "Phases, acceptance criteria, open decisions, risks."
+  change-impact: "Computed by traversal over impact rules below; no stored edges of its own."
+  evidence: "Evidence records and the completion ladder."
+  documentation: "Docs and what they document."
+  tool-operation: "Tools, operations, the five operation sets."
+
+node_kinds:
+  # kind: {view, required fields beyond id/kind/title/status, about}
+  Goal:          {view: intent, required: [], about: "A goal from PLAN.md section 2 (extracted from its table)."}
+  Requirement:   {view: intent, required: [statement], about: "A canonical requirement consolidated from register claims."}
+  Decision:      {view: intent, required: [], about: "A row of development/DECISIONS.md (extracted)."}
+  OpenDecision:  {view: planning, required: [], about: "A row of PLAN.md section 11 (extracted)."}
+  Principle:     {view: intent, required: [], about: "A row of PLAN.md section 3 (extracted)."}
+  NonGoal:       {view: intent, required: [], about: "Something SEF deliberately does not do."}
+  Idea:          {view: intent, required: [], about: "A row of development/IDEAS.md (extracted)."}
+  Source:        {view: knowledge, required: [], about: "A verbatim input in sources/ (extracted from MANIFEST.json)."}
+  Claim:         {view: knowledge, required: [statement, quote, source], about: "A register item; its quote is checked against its source."}
+  Prompt:        {view: knowledge, required: [], about: "A prompts/ record (extracted from frontmatter)."}
+  Concept:       {view: knowledge, required: [statement], about: "A knowledge unit the system reasons with."}
+  Component:     {view: architecture, required: [responsibility], about: "A logical responsibility owner; not necessarily a code module."}
+  Contract:      {view: semantic, required: [governs], about: "A structural, semantic, operation or interface contract."}
+  Registry:      {view: architecture, required: [source_of_truth], about: "A registry and where its truth comes from (authored or generated)."}
+  Operation:     {view: tool-operation, required: [purpose, set, mutates], about: "A command or programmatic operation."}
+  Tool:          {view: tool-operation, required: [role, verdict], about: "An upstream or local tool and SEF's verdict on it."}
+  Workflow:      {view: execution, required: [], about: "A multi-step procedure, usually taught by a skill."}
+  Phase:         {view: planning, required: [], about: "A roadmap phase from PLAN.md section 9 (extracted)."}
+  Acceptance:    {view: planning, required: [], about: "An acceptance criterion from PLAN.md section 10 (extracted)."}
+  Risk:          {view: planning, required: [severity], about: "Something that can go wrong, with a mitigation."}
+  Consequence:   {view: planning, required: [class], about: "A responsibility implied by a decision (S7 section 8)."}
+  Evidence:      {view: evidence, required: [cmd, exit, subjects], about: "The recorded result of running a command against hashed subjects."}
+  Doc:           {view: documentation, required: [], about: "A Markdown file (extracted)."}
+  Data:          {view: code, required: [], about: "A YAML, JSON or TOML file (extracted)."}
+  Code:          {view: code, required: [], about: "A source-code module (extracted)."}
+  Function:      {view: code, required: [], about: "A function or class in a module (extracted with ast)."}
+
+# Edge semantics. Reading: "<from> <type> <to>".
+#   impact: how a change propagates. target_to_source = when <to> changes, <from> is affected;
+#           source_to_target = when <from> changes, <to> is affected; weak = target_to_source, one hop only;
+#           origin_only = source_to_target, but only from the node that changed (not from nodes it affected);
+#           flag = both ends need review; none = no propagation.
+#   why:    which direction answers "why does X exist?" from X. forward = follow X --type--> Y;
+#           reverse = follow Y --type--> X; *_leaf = shown as a reason but not expanded further
+#           (a dependent's own reasons do not justify X); none = not an explanation.
+#   context: priority when assembling context (3 high, 2 medium, 1 low, 0 never).
+#   domain: knowledge, software, operation, intent, planning, evidence or any. Same-named relations in
+#           different domains are not merged (S7 section 6).
+edge_types:
+  requires:     {domain: any, from: [Component, Operation, Workflow, Phase, Contract, Requirement, Tool, Acceptance], to: [Component, Contract, Tool, Phase, Operation, Requirement, OpenDecision, Decision, Workflow], transitive: true, impact: target_to_source, why: reverse_leaf, context: 3, about: "From cannot work or finish without To."}
+  implements:   {domain: software, from: [Code, Function, Component, Operation, Tool, Workflow], to: [Component, Contract, Operation, Requirement, Workflow], transitive: false, impact: target_to_source, why: forward, context: 3, about: "From realizes the responsibility or contract To."}
+  fulfills:     {domain: intent, from: [Component, Operation, Workflow, Contract, Requirement, Phase, Registry], to: [Requirement, Goal, Acceptance], transitive: false, impact: target_to_source, why: forward, context: 3, about: "From exists to satisfy To."}
+  consumes:     {domain: software, from: [Component, Operation, Workflow, Code, Function, Tool, Registry], to: [Contract, Component, Data, Registry, Operation, Tool, Doc], transitive: false, impact: target_to_source, why: reverse_leaf, context: 3, about: "From reads or depends on the output or shape of To."}
+  produces:     {domain: software, from: [Component, Operation, Workflow, Tool, Code], to: [Data, Doc, Registry, Contract, Evidence], transitive: false, impact: source_to_target, why: reverse_leaf, context: 2, about: "From creates or regenerates To."}
+  constrains:   {domain: intent, from: [Principle, Decision, Contract, Requirement, NonGoal, OpenDecision], to: ["*"], transitive: false, impact: source_to_target, why: none, context: 3, about: "From limits how To may be built or used."}
+  complements:  {domain: any, from: ["*"], to: ["*"], transitive: false, impact: none, why: none, context: 1, symmetric: true, about: "Useful together; never a dependency (S7: complements must not become requires)."}
+  enables:      {domain: any, from: ["*"], to: ["*"], transitive: false, impact: source_to_target, why: forward_leaf, context: 2, about: "From makes To possible but To may exist without it."}
+  extends:      {domain: any, from: ["*"], to: ["*"], transitive: false, impact: target_to_source, why: forward, context: 2, about: "From adds to To without changing it."}
+  refines:      {domain: any, from: [Requirement, Goal, Decision, Claim, Idea, Contract, Doc, Concept], to: [Requirement, Goal, Decision, Claim, Idea, Contract, Doc, Concept], transitive: true, impact: target_to_source, why: forward, context: 2, about: "From narrows, corrects or details To."}
+  validates:    {domain: evidence, from: [Evidence, Acceptance, Operation, Workflow, Code], to: ["*"], transitive: false, impact: target_to_source, why: forward, context: 2, about: "From checks To; a change to To invalidates From."}
+  contradicts:  {domain: any, from: ["*"], to: ["*"], transitive: false, impact: flag, why: none, context: 2, symmetric: true, about: "Both cannot hold as written; needs a decision."}
+  supersedes:   {domain: any, from: ["*"], to: ["*"], transitive: true, impact: none, why: none, context: 1, about: "From replaces To; To is kept for history."}
+  derives_from: {domain: any, from: ["*"], to: [Source, Claim, Decision, Idea, Requirement, Goal, Prompt, Data, Doc, Principle], transitive: true, impact: target_to_source, why: forward, context: 2, about: "From was built from To (provenance)."}
+  references:   {domain: any, from: ["*"], to: ["*"], transitive: false, impact: weak, why: none, context: 1, about: "From mentions or links to To."}
+  owns:         {domain: architecture, from: [Component], to: [Contract, Operation, Registry, Data, Doc, Code, Workflow, Tool], transitive: false, impact: target_to_source, why: none, context: 2, about: "From is accountable for To; changes to To notify From."}
+  documents:    {domain: documentation, from: [Doc], to: ["*"], transitive: false, impact: target_to_source, why: forward, context: 2, about: "From explains To; a change to To may make From stale."}
+  observes:     {domain: evidence, from: [Evidence, Tool, Operation, Component], to: ["*"], transitive: false, impact: target_to_source, why: forward, context: 1, about: "From records the runtime behavior of To."}
+  affects:      {domain: planning, from: [OpenDecision, Risk, Idea, Decision, Consequence], to: ["*"], transitive: false, impact: source_to_target, why: none, context: 3, about: "A change in From changes To (used for open decisions and risks)."}
+  implies:      {domain: planning, from: [Decision, Requirement, Component, Tool, Contract, OpenDecision, Operation, Principle], to: [Consequence, Requirement, Component, Contract, Operation, Registry], transitive: false, impact: origin_only, why: reverse, context: 2, about: "Architectural consequence: choosing From creates the responsibility To (attr class)."}
+  part_of:      {domain: any, from: ["*"], to: ["*"], transitive: true, impact: source_to_target, why: forward, context: 1, about: "From is contained in To."}
+  calls:        {domain: software, from: [Function, Code], to: [Function, Code], transitive: false, impact: target_to_source, why: none, context: 2, about: "Extracted call or import between code symbols."}
+
+consequence_classes: [necessary, optional, speculative, unnecessary]
+operation_sets:   # S7 section 9: keep the five sets apart
+  upstream-inventory: "Listed in the integrated tool's own interface (extracted from --help); not supported by SEF."
+  integrated: "Upstream operation SEF calls and supports at a pinned version."
+  public: "Exposed through SEF's own interface."
+  internal: "Used inside SEF only."
+  experimental: "Present but unsupported."
+tool_verdicts: [adopt, integrate, adapt, reference, replace, defer, existing]
+completion_ladder: [authored, implemented, integrated, verified, compatible, accepted]

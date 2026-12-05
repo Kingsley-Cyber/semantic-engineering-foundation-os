@@ -5,7 +5,8 @@ disk so sessions and compaction cannot erase it, makes every repository self-des
 versioned library of skills and OKF knowledge, gives new projects a baseline they can upgrade, and
 builds an Architecture Intelligence Graph so agents plan changes against real relationships.
 
-**Status: planning (P0).** Nothing is built yet. Start with [PLAN.md](PLAN.md).
+**Status: planning (P0 + P0b).** The architecture package and a graph prototype exist; nothing is installed or
+enforced yet. Start with [PLAN.md](PLAN.md), then [architecture/index.md](architecture/index.md).
 
 | File | Purpose |
 |---|---|
@@ -14,8 +15,10 @@ builds an Architecture Intelligence Graph so agents plan changes against real re
 | [development/SESSION_STATE.md](development/SESSION_STATE.md) | Current state and next action |
 | [development/IDEAS.md](development/IDEAS.md) | Ideas log, `I-###` |
 | [development/DECISIONS.md](development/DECISIONS.md) | Decisions, `D-###` |
-| [sources/INDEX.md](sources/INDEX.md) | Verbatim inputs `S1`–`S8` with hashes |
+| [sources/INDEX.md](sources/INDEX.md) | Verbatim inputs `S1`–`S9` with hashes |
 | [prompts/index.md](prompts/index.md) | Prompt index, `PROMPT-###` (OKF bundle) |
+| [architecture/index.md](architecture/index.md) | Architecture package: the 24 S7 deliverables, graph, views (OKF bundle) |
+| [tools/sef_graph.py](tools/sef_graph.py) | Graph compiler and queries (`compile`, `check`, `why`, `impact`, `context`, `gaps`, `ladder`, `evidence run`) |
 
 ## Tree
 
@@ -25,6 +28,14 @@ semantic-engineering-foundation-os/
 ├── CLAUDE.md
 ├── PLAN.md
 ├── README.md
+├── architecture/
+│   ├── index.md, log.md
+│   ├── 01-premise.md … 13-open-items-and-adversarial.md
+│   ├── graph/          vocabulary.yaml, intent/architecture/operations/planning.yaml,
+│   │                   evidence.yaml, inventories/, graph.json (generated)
+│   ├── register/       register.yaml
+│   ├── views/          generated views (incl. queries.md)
+│   └── registries/     generated registries
 ├── development/
 │   ├── DECISIONS.md
 │   ├── IDEAS.md
@@ -33,8 +44,18 @@ semantic-engineering-foundation-os/
 │   ├── index.md
 │   ├── log.md
 │   └── PROMPT-001 … PROMPT-004
-└── sources/
+├── sources/
     ├── INDEX.md
     ├── MANIFEST.json
-    └── 2026-12-04_S1 … S8 source files
+    └── 2026-12-04_S1 … S9 source files
+└── tools/
+    ├── sef_graph.py
+    └── test_sef_graph.py
+```
+
+## Check
+
+```bash
+python3 tools/sef_graph.py check
+python3 -m unittest tools.test_sef_graph
 ```

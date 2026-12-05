@@ -1,0 +1,2183 @@
+x-about: 'Consolidated register, deliverable 2. Items extracted per source by qwen4-35b-a3b (local, 2026-12-04); every quote
+  located in its source by code and re-checked by tools/sef_graph.py check. Provenance: inferred (model statement) over explicit
+  (quote).'
+items:
+- id: R-S1-01
+  source: S1
+  speaker: external
+  kind: concern
+  statement: The missing foundation is a development harness that preserves continuity across context loss, new sessions,
+    model changes, and incorrect implementations.
+  quote: The missing piece is not another cinematic intelligence concept. It is the **development harness**
+- id: R-S1-02
+  source: S1
+  speaker: external
+  kind: principle
+  statement: Large agent instruction files can backfire; repository-local knowledge should become the authoritative record.
+  quote: '- A massive `AGENTS.md` became counterproductive. - Repository-local knowledge needed to become the system of record.'
+- id: R-S1-03
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Execution plans must remain available independently of any particular conversation.
+  quote: Execution plans needed to persist independently of conversations.
+- id: R-S1-04
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Architectural boundaries need mechanisms that mechanically enforce them.
+  quote: Architectural boundaries needed mechanical enforcement.
+- id: R-S1-05
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Agents must be able to inspect real execution evidence rather than relying on assertions.
+  quote: Agents needed access to actual execution evidence.
+- id: R-S1-06
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Repeated failures should drive improvements to the development environment itself.
+  quote: Repeated failures needed to produce improvements to the development environment itself.
+- id: R-S1-07
+  source: S1
+  speaker: external
+  kind: distinction
+  statement: Development agents need technical understanding of how the repository operates.
+  quote: The development agent needs to understand how the repository works technically.
+- id: R-S1-08
+  source: S1
+  speaker: external
+  kind: distinction
+  statement: The directing LLM needs creative and operational understanding of the repository.
+  quote: The directing LLM needs to understand how the repository works creatively and operationally.
+- id: R-S1-09
+  source: S1
+  speaker: external
+  kind: distinction
+  statement: The development harness and cinematic intelligence harness must not share context by default.
+  quote: '**They should not receive the same context by default.**'
+- id: R-S1-10
+  source: S1
+  speaker: external
+  kind: concern
+  statement: Loading development context into generation can recreate slow prompting by forcing the writer to understand the
+    whole software project.
+  quote: Otherwise, you risk recreating the eight-minute generation problem by making the writer understand the entire software
+    project before producing a cinematic prompt.
+- id: R-S1-11
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Every accepted architectural requirement needs traceability to implementations, contracts, dependencies, evidence,
+    and status.
+  quote: Establish requirement-to-implementation traceability connecting each accepted architectural requirement to its implementing
+    components, operational contracts, dependencies, verification evidence and current status.
+- id: R-S1-12
+  source: S1
+  speaker: external
+  kind: principle
+  statement: Architecture must be traceable forward from intent to implementation and backward from implementation to intent.
+  quote: Architecture should be traceable forward from intent to implementation and backward from implementation to intent.
+- id: R-S1-13
+  source: S1
+  speaker: external
+  kind: refinement
+  statement: Compaction may preserve conversational context but should not preserve architectural authority.
+  quote: It should not be responsible for preserving architectural authority.
+- id: R-S1-14
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: A new agent should be able to work without another agent's private reasoning or conversation history.
+  quote: A new agent should not need the previous agent's private reasoning or conversation history.
+- id: R-S1-15
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Durable state must preserve decisions, rationale, assumptions, implementation status, evidence, and unresolved
+    problems.
+  quote: It needs the decisions, rationale, assumptions, implementation state, evidence and unresolved problems.
+- id: R-S1-16
+  source: S1
+  speaker: external
+  kind: recommendation
+  statement: Use self-contained ExecPlans that allow a fresh agent to continue from the repository and plan alone.
+  quote: OpenAI's published ExecPlan guidance specifically recommends living execution plans that a new agent can follow using
+    the current repository and plan, without previous session knowledge.
+- id: R-S1-17
+  source: S1
+  speaker: external
+  kind: concern
+  statement: Uninterrupted autonomous execution is dangerous when the agent is pursuing an incorrect architecture.
+  quote: An agent that continuously executes the wrong architecture is worse than one that occasionally stops.
+- id: R-S1-18
+  source: S1
+  speaker: external
+  kind: recommendation
+  statement: Use a repository-local engineering harness with durable plans and native Codex.
+  quote: My recommendation is to proceed now, using native Codex and a repository-local development harness.
+- id: R-S1-19
+  source: S1
+  speaker: external
+  kind: recommendation
+  statement: Explicitly consider authorized Git checkpoints in the new repository as cross-session recovery points.
+  quote: I would authorize Git checkpoints in the new repository explicitly if you are comfortable doing so.
+- id: R-S1-20
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Small, descriptive local commits can serve as recovery points across development sessions.
+  quote: Small, descriptive local commits can provide recovery points across sessions.
+- id: R-S1-21
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Checkpointing should not require pushing to GitHub, and the original repository remains protected from modification.
+  quote: That does not require permission to push to GitHub, and our existing restriction on modifying the original repository
+    should remain intact.
+- id: R-S1-22
+  source: S1
+  speaker: external
+  kind: recommendation
+  statement: Avoid adopting an enormous third-party agent framework for this project.
+  quote: I would not fork an enormous third-party agent framework for this project.
+- id: R-S1-23
+  source: S1
+  speaker: external
+  kind: tool
+  statement: Codex Goals are relevant for persistent objectives but operate only within a thread.
+  quote: Codex Goals are particularly relevant, but they are **thread-scoped**.
+- id: R-S1-24
+  source: S1
+  speaker: external
+  kind: refinement
+  statement: Thread-scoped Goals cannot replace repository-local authority that survives a completely new session.
+  quote: They are not a substitute for repository-local project authority that survives a completely new session.
+- id: R-S1-25
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Prove fresh-session development recovery by introducing a new LLM without the current conversation.
+  quote: Start another LLM without this conversation and determine whether it can correctly resume the active implementation.
+- id: R-S1-26
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Prove fresh-session creative operation using an unfamiliar brief and observing the LLM's independent options.
+  quote: Give the directing LLM an unfamiliar cinematic brief and determine whether it independently understands its creative
+    and technical options.
+- id: R-S1-27
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Demonstrate knowledge extension by admitting, publishing, and observing influence from a new technique.
+  quote: Add a new technique through the documented maintenance workflow, publish it, and demonstrate that it emerges in an
+    appropriate new cinematic request.
+- id: R-S1-28
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Compare the new runtime against the original working workflow before promoting it.
+  quote: Compare against the original working workflow before promoting the new runtime.
+- id: R-S1-29
+  source: S1
+  speaker: external
+  kind: decision
+  statement: Existing governance documents remain governing contracts for the repository.
+  quote: Preserve the existing GOALS.md, ACCEPTANCE_CRITERIA.md, REWARD_HACKING_CONTRACT.md, CHECKLIST.md and AUTO_COMPACT.md
+    as governing contracts.
+- id: R-S1-30
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Reconcile governing contracts against the actual checkout instead of creating rival versions.
+  quote: Reconcile them with the actual checkout rather than creating competing versions.
+- id: R-S1-31
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: A capable fresh LLM must be able to resume authorized work without relying on prior private reasoning.
+  quote: A fresh capable LLM must be able to resume authorized work without relying on this conversation or another model's
+    private reasoning.
+- id: R-S1-32
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: At meaningful boundaries, record decisions, changes, results, failures, evidence freshness, approvals, and next
+    actions.
+  quote: At every meaningful implementation boundary, record decisions, actual changes, observed results, unresolved failures,
+    evidence freshness, approval boundaries and the next permitted action.
+- id: R-S1-33
+  source: S1
+  speaker: external
+  kind: principle
+  statement: Use deterministic checks for architecture, references, authority, compatibility, artifacts, and semantic contracts.
+  quote: Use deterministic enforcement where appropriate for architecture boundaries, reference integrity, source authority,
+    compatibility, generated artifacts and implemented semantic contracts.
+- id: R-S1-34
+  source: S1
+  speaker: external
+  kind: principle
+  statement: Creative interpretation, relevance, relationship discovery, composition, and expression remain under LLM ownership.
+  quote: Preserve LLM ownership of creative interpretation, relevance, relationship discovery, composition and expression.
+- id: R-S1-35
+  source: S1
+  speaker: external
+  kind: recommendation
+  statement: Do not add infrastructure unless it solves an identified operational problem.
+  quote: Do not create another infrastructure layer unless it resolves an identified operational problem.
+- id: R-S1-36
+  source: S1
+  speaker: external
+  kind: requirement
+  statement: Preserve semantic freedom, novel representation combinations, approved concepts, directing quality, and speed.
+  quote: Preserve semantic-output freedom, novel representation combinations, the approved architectural concepts, existing
+    directing quality, and speed requirements.
+- id: R-S1-37
+  source: S1
+  speaker: external
+  kind: procedure
+  statement: Continue authorized implementation, observation, repair, and checkpointing, stopping only for genuine blockers,
+    boundaries, budgets, or completion.
+  quote: Continue authorized work autonomously through implementation, observation, repair and checkpointing. Stop only at
+    genuine blockers, authorization boundaries, exhausted budgets or evidence-backed completion.
+- id: R-S1-38
+  source: S1
+  speaker: external
+  kind: concern
+  statement: The system must not weaken success definitions, fabricate evidence, or treat mechanical validity as creative
+    intelligence.
+  quote: Do not redefine success, weaken criteria, fabricate evidence or mistake a mechanically valid system for a creatively
+    intelligent one.
+- id: R-S1-39
+  source: S1
+  speaker: external
+  kind: open_question
+  statement: The current Mac checkout remains uninspected, so actual integration and recovery are unresolved.
+  quote: I inspected the supplied governance documents and researched the relevant engineering workflows, but I have not inspected
+    your current Mac checkout.
+- id: R-S2-01
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: The speaker notes they did not provide context at the start.
+  quote: sorry i didnt give context but i like the fact
+  status: rejected
+  x-reject-reason: Not a claim about the system (model over-split the owner's message).
+- id: R-S2-02
+  source: S2
+  speaker: owner
+  kind: preference
+  statement: The speaker likes discovering the reasons their workflows fail.
+  quote: i just found out the reasons my coding workflows dont survive compactions
+- id: R-S2-03
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: Coding workflows do not survive compactions.
+  quote: my coding workflows dont survive compactions or get loss
+- id: R-S2-04
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: Coding workflows also get lost.
+  quote: dont survive compactions or get loss is because
+- id: R-S2-05
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: The loss is attributed to the harness workflow.
+  quote: or get loss is because of my harness workflow
+- id: R-S2-06
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: The harness workflow is the stated root cause.
+  quote: loss is because of my harness workflow.
+- id: R-S2-07
+  source: S2
+  speaker: owner
+  kind: open_question
+  statement: The implementation approach remains unresolved.
+  quote: and how i can implement this.
+- id: R-S2-08
+  source: S2
+  speaker: owner
+  kind: preference
+  statement: The speaker wants to create a personal skill OS.
+  quote: i think i want to create a personal skill os.
+- id: R-S2-09
+  source: S2
+  speaker: owner
+  kind: requirement
+  statement: The personal skill OS must be callable on demand.
+  quote: personal skill os. that i can always call upon on github
+- id: R-S2-10
+  source: S2
+  speaker: owner
+  kind: requirement
+  statement: The system should be callable via GitHub.
+  quote: i can always call upon on github
+- id: R-S2-11
+  source: S2
+  speaker: owner
+  kind: tool
+  statement: GitHub is named as the place to call upon the skill OS.
+  quote: call upon on github and connect
+- id: R-S2-12
+  source: S2
+  speaker: owner
+  kind: recommendation
+  statement: The skill OS should connect with relative options.
+  quote: and connect with relative options like
+- id: R-S2-13
+  source: S2
+  speaker: owner
+  kind: open_question
+  statement: The option mechanism is unclear, possibly “okf?” or something else.
+  quote: relative options like a okf?or something?
+- id: R-S2-14
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: The speaker struggles with compactions.
+  quote: because i struggle compactions and my repos
+- id: R-S2-15
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: Repositories tend to be built badly.
+  quote: my repos tend to be built bad and
+- id: R-S2-16
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: Repositories are not updated.
+  quote: built bad and not updated and disorganize.
+- id: R-S2-17
+  source: S2
+  speaker: owner
+  kind: concern
+  statement: Repositories are disorganized.
+  quote: bad and not updated and disorganize.
+- id: R-S2-18
+  source: S2
+  speaker: owner
+  kind: recommendation
+  statement: A repository of skills is proposed.
+  quote: maybe both repo of skills with references
+- id: R-S2-19
+  source: S2
+  speaker: owner
+  kind: recommendation
+  statement: The repository may include reference codes.
+  quote: repo of skills with references codes, concepts
+- id: R-S2-20
+  source: S2
+  speaker: owner
+  kind: recommendation
+  statement: The repository may include concepts.
+  quote: skills with references codes, concepts, archtiecture???
+- id: R-S2-21
+  source: S2
+  speaker: owner
+  kind: recommendation
+  statement: The repository may include architecture.
+  quote: repo of skills with references codes, concepts, archtiecture???
+- id: R-S2-22
+  source: S2
+  speaker: owner
+  kind: open_question
+  statement: It is unclear whether the repository should serve both skills and references.
+  quote: maybe both repo of skills with references codes, concepts, archtiecture???
+- id: R-S3-01
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Work is lost at compaction because state isn't written to disk beforehand or re-read afterward.
+  quote: The problem is that the state often isn't saved to disk *before* compaction, and nothing reads it back *after*.
+- id: R-S3-02
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Existing hooks only nudge; nothing enforces updating the repo state file after real changes.
+  quote: Nothing checks that the repo's state file was updated after real changes.
+- id: R-S3-03
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: No PreCompact hook exists, so the only compaction record is whatever the agent chose to write.
+  quote: No hook runs at `PreCompact`. So when compaction hits, the only record is whatever the agent chose to write.
+- id: R-S3-04
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Each repo names its state file differently, which prevents any generic hook from locating it.
+  quote: Every repo names its state file differently, so no hook can find it.
+- id: R-S3-05
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: The language repo's auto-compaction contract is itself admittedly unverified and triggered by nothing.
+  quote: '`language/AUTO_COMPACT.md` admits this itself: "The actual compaction integration remains unverified."'
+- id: R-S3-06
+  source: S3
+  speaker: assistant
+  kind: example
+  statement: Repo-specific playbooks sit in global skills, e.g. a 597-line single-repo bootstrap skill.
+  quote: For example, `polymath-bootstrap` is 597 lines of one repo's playbook.
+- id: R-S3-07
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Repo knowledge in global skills only reaches an agent when that skill happens to trigger.
+  quote: When an agent starts in that repo, it only gets this if the skill happens to trigger.
+- id: R-S3-08
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: The agent harness itself is not under version control, including skills and config directories.
+  quote: '`~/.claude/skills` and `~/.claude` are not git repos.'
+- id: R-S3-09
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Unversioned harness files drift and cannot be rebuilt on another machine.
+  quote: So the harness drifts, and you can't rebuild it on another machine.
+- id: R-S3-10
+  source: S3
+  speaker: assistant
+  kind: concern
+  statement: Four separate partial harnesses exist without awareness of one another.
+  quote: You have four partial harnesses that don't know about each other
+- id: R-S3-11
+  source: S3
+  speaker: assistant
+  kind: decision
+  statement: Build one private GitHub repo as the single source of truth for the whole system.
+  quote: Build one **private** GitHub repo as the single source for everything.
+- id: R-S3-12
+  source: S3
+  speaker: assistant
+  kind: distinction
+  statement: Kernel and library must be kept as two separate layers inside that repo.
+  quote: Inside it, keep two layers apart.
+- id: R-S3-13
+  source: S3
+  speaker: assistant
+  kind: recommendation
+  statement: Place OKF content in the on-demand library, not in the always-on kernel.
+  quote: OKF belongs in the library, not the kernel.
+- id: R-S3-14
+  source: S3
+  speaker: assistant
+  kind: principle
+  statement: The kernel stays as simple code owning mechanics; meaning belongs to the library.
+  quote: The kernel should stay simple code (code owns mechanics). The meaning lives in the library.
+- id: R-S3-15
+  source: S3
+  speaker: assistant
+  kind: tool
+  statement: One small CLI, devharness, exposes preflight, init, checkpoint, check and snapshot commands.
+  quote: 'Hooks plus one small CLI: `preflight`, `init`, `checkpoint`, `check`'
+- id: R-S3-16
+  source: S3
+  speaker: assistant
+  kind: tool
+  statement: The library is formatted as OKF v0.3 and validated with the existing validate_okf.py.
+  quote: '**OKF v0.3**, with your existing `validate_okf.py`'
+- id: R-S3-17
+  source: S3
+  speaker: assistant
+  kind: requirement
+  statement: Every repo must map five roles to files via .harness/config.json.
+  quote: '**Every repo gets the same five roles**, mapped to files by `.harness/config.json`:'
+- id: R-S3-18
+  source: S3
+  speaker: assistant
+  kind: requirement
+  statement: Traceability must link each requirement to files, proof, and status.
+  quote: '| traceability + evidence | requirement → files → proof → status |'
+- id: R-S3-19
+  source: S3
+  speaker: assistant
+  kind: decision
+  statement: language/ keeps context/SESSION_STATE.md, with config pointing to it rather than renaming it.
+  quote: '`language/` keeps `context/SESSION_STATE.md`. The config just points to it, so nothing gets renamed.'
+- id: R-S3-20
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: The Stop hook blocks once when three or more files changed since state was last written.
+  quote: If 3+ files changed since `STATE.md` was last written, it stops the agent once and says "update state, or say why
+    it's trivial."
+- id: R-S3-21
+  source: S3
+  speaker: assistant
+  kind: principle
+  statement: The key mechanism is that state exists on disk before any compaction can occur.
+  quote: 'This is the key piece: state is on disk before any compaction.'
+- id: R-S3-22
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: PreCompact writes a mechanical record of HEAD, dirty files, recent prompts and a snapshot ref.
+  quote: 'Saves a mechanical record: HEAD, dirty files, your last few prompts, and a git snapshot ref'
+- id: R-S3-23
+  source: S3
+  speaker: assistant
+  kind: distinction
+  statement: Compaction snapshots are stored as git refs, not as branch commits.
+  quote: The snapshot is not a branch commit.
+- id: R-S3-24
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: SessionStart injects the next action, state staleness, and pointers so the agent re-anchors.
+  quote: Injects the next action, how stale the state is, and pointers, so the agent re-anchors without you.
+- id: R-S3-25
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: UserPromptSubmit adds a one-line nudge whenever the state file lags behind.
+  quote: Adds a one-line nudge when the state file is behind.
+- id: R-S3-26
+  source: S3
+  speaker: assistant
+  kind: tool
+  statement: Codex 0.157 reportedly exposes the same hook events, allowing one script set for both CLIs.
+  quote: Codex 0.157 lists the same hook events (including `PreCompact` and `stop_hook_active`), so one set of scripts could
+    serve both.
+- id: R-S3-27
+  source: S3
+  speaker: assistant
+  kind: open_question
+  statement: Codex hook support is inferred from binary strings and remains untested.
+  quote: I only saw this in the binary's strings; I haven't tested it.
+- id: R-S3-28
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: devharness check strictly validates sections, traceability file targets, and evidence on VERIFIED rows.
+  quote: a strict check that required sections exist, traceability rows point at real files, and VERIFIED rows have evidence.
+- id: R-S3-29
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: A weekly audit over registry.yaml flags repos with stale state automatically.
+  quote: '**Weekly `audit --all`** over `registry.yaml:` lists repos whose state is stale.'
+- id: R-S3-30
+  source: S3
+  speaker: assistant
+  kind: principle
+  statement: Repo failure logs feed upward into the shared knowledge lessons library.
+  quote: '**Lessons flow upward:** a repo''s `FAILURES.md` feeds `knowledge/lessons/`.'
+- id: R-S3-31
+  source: S3
+  speaker: assistant
+  kind: principle
+  statement: A recurring failure is promoted into a kernel check so the system improves over time.
+  quote: A failure that keeps coming back becomes a kernel check. That's how the OS gets better over time.
+- id: R-S3-32
+  source: S3
+  speaker: assistant
+  kind: superseded
+  statement: URCP is not revived as the kernel; its ideas are kept as an optional adapter instead.
+  quote: Take its ideas and keep it as an optional adapter.
+- id: R-S3-33
+  source: S3
+  speaker: assistant
+  kind: recommendation
+  statement: Move repo-specific playbooks into that repo's AGENTS.md, leaving skills as short pointers.
+  quote: Move the repo-specific part into that repo's `AGENTS.md`, and keep the skill as a short pointer.
+- id: R-S3-34
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: Step one is putting the harness under git and symlinking files back, changing no behavior.
+  quote: Move skills, agents, hooks, scripts and both global instruction files into `skill-os`, then symlink them back.
+- id: R-S3-35
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: Kernel v0 is proven on a scratch repo by making four edits trigger the Stop hook.
+  quote: 4 edits make the Stop hook fire.
+- id: R-S3-36
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: Proof includes compaction restoring the next action and a fresh session resuming correctly.
+  quote: '`/compact` brings back the next action.'
+- id: R-S3-37
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: Adoption starts with language/, mapped without renames, plus one other repo.
+  quote: '**Adopt it in `language/`** (mapped, no renames) plus one other repo.'
+- id: R-S3-38
+  source: S3
+  speaker: assistant
+  kind: procedure
+  statement: The knowledge layer starts small with 5-10 OKF concept cards linked from skills.
+  quote: Start with 5–10 OKF concept cards, and link skills to them.
+- id: R-S3-39
+  source: S3
+  speaker: assistant
+  kind: preference
+  statement: Suggested defaults (repo name, privacy, symlinks, docs/harness/, snapshot refs) await owner approval.
+  quote: 'Defaults I''d use unless you say otherwise:'
+- id: R-S3-40
+  source: S3
+  speaker: assistant
+  kind: open_question
+  statement: Whether the Stop hook plus SessionStart actually prevents compaction loss is rated only medium confidence.
+  quote: It's untested, and step 2 is where we'd prove or disprove it.
+- id: R-S4-01
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: Build one universal, agent-ready repository baseline reused by every future project.
+  quote: A reusable foundation for every repository you create, regardless of whether the project involves cinematic intelligence,
+    AI applications, software development, automation or knowledge engineering.
+- id: R-S4-02
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: The baseline should combine a repo template, architecture contracts, knowledge, skills and a development harness.
+  quote: It would combine a repository template, architectural contracts, operational knowledge, skills and a development
+    harness.
+- id: R-S4-03
+  source: S4
+  speaker: external
+  kind: concern
+  statement: No single concept alone delivers the needed capability; several are required together.
+  quote: None of those individually accomplishes everything you need.
+- id: R-S4-04
+  source: S4
+  speaker: external
+  kind: requirement
+  statement: Starting a new project must not require reinventing how LLMs understand, build and evolve it.
+  quote: The objective is that whenever you start a new project, you don't have to reinvent how LLMs understand, develop,
+    maintain, verify and evolve it.
+- id: R-S4-05
+  source: S4
+  speaker: external
+  kind: tool
+  statement: GitHub template repositories are proposed as the baseline's distribution mechanism.
+  quote: GitHub officially supports template repositories for generating new independent repositories with an existing directory
+    structure and files.
+- id: R-S4-06
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: OKF's spec deliberately omits taxonomy, retrieval and runtime, so it is not a full intelligence architecture.
+  quote: OKF is particularly relevant, but its specification intentionally does not prescribe a fixed taxonomy, retrieval
+    infrastructure or runtime.
+- id: R-S4-07
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: OKF supplies only a knowledge format, not a whole system architecture.
+  quote: It provides a portable knowledge format, not an entire intelligence architecture.
+- id: R-S4-08
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: Agent Skills teach workflows but cannot substitute for repository architecture.
+  quote: They are excellent for teaching an agent how to perform particular workflows, but they are not a replacement for
+    repository architecture.
+- id: R-S4-09
+  source: S4
+  speaker: external
+  kind: principle
+  statement: The universal layer governs how systems are built, not what each system does.
+  quote: The universal layer should govern **how systems are built and maintained**, without dictating what each system does.
+- id: R-S4-10
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: Package the baseline as a standalone template repository called agent-ready-foundation.
+  quote: 'I would create a standalone template repository named something like:'
+- id: R-S4-11
+  source: S4
+  speaker: external
+  kind: refinement
+  statement: The proposed directory tree is only a starting point, not a mandate to create empty directories.
+  quote: The structure above is a proposed starting point, not a requirement to create every directory before it has a purpose.
+- id: R-S4-12
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: The baseline holds durable architecture; skills hold the operations performed inside it.
+  quote: The repository baseline contains the persistent architecture. Skills teach the LLM how to perform operations within
+    it.
+- id: R-S4-13
+  source: S4
+  speaker: external
+  kind: requirement
+  statement: A bootstrap skill must initialize or reconcile a project's foundation, goals, contracts and workflow.
+  quote: The bootstrap skill would understand how to establish the project goals, inspect existing architecture, determine
+    applicable modules, establish contracts and prepare the implementation workflow.
+- id: R-S4-14
+  source: S4
+  speaker: external
+  kind: example
+  statement: OpenAI's Agents SDK repos pair short instructions with repo-local skills as precedent.
+  quote: OpenAI's Agents SDK repositories use short repository instructions combined with repo-local skills for recurring
+    engineering procedures.
+- id: R-S4-15
+  source: S4
+  speaker: external
+  kind: example
+  statement: Codex's published workflow already uses persistent goals, plans and durable context records.
+  quote: OpenAI's published Codex development workflow already demonstrates several pieces of this pattern, including persistent
+    goals, plans, phase-specific build files and durable context records.
+- id: R-S4-16
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: Use OKF as portable knowledge foundation for applicable projects, extended with project semantics.
+  quote: I would use OKF as the **portable knowledge foundation for applicable projects**, extended with project-specific
+    operational semantics.
+- id: R-S4-17
+  source: S4
+  speaker: external
+  kind: requirement
+  statement: Knowledge authoring contracts must capture when, how, why and where knowledge applies.
+  quote: How, when, why and where knowledge applies.
+- id: R-S4-18
+  source: S4
+  speaker: external
+  kind: example
+  statement: A cinematic project supplies its own vocabulary like Laban, VDL and worldlines.
+  quote: Your cinematic repository would introduce Laban, VDL, worldlines, camera geometry and semantic expression.
+- id: R-S4-19
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: Knowledge structure is reusable while the knowledge content is project-specific.
+  quote: The knowledge architecture is reusable. The knowledge itself is project-specific.
+- id: R-S4-20
+  source: S4
+  speaker: external
+  kind: concern
+  statement: An existing repo's different OKF version and extensions must be reconciled before adopting the baseline spec.
+  quote: Your current repository's OKF version and extensions would need reconciliation before adopting a different specification.
+- id: R-S4-21
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Repositories must be self-describing so a fresh LLM needs no prior conversation.
+  quote: A new LLM can understand the repository without previous conversations.
+- id: R-S4-22
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Every important property, operation and decision needs an authoritative owner.
+  quote: Every important property, operation and decision has an authoritative owner.
+- id: R-S4-23
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Components, concepts and operations must have discoverable, meaningful relationships.
+  quote: Components, concepts and operations have meaningful, discoverable relationships.
+- id: R-S4-24
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Adding ordinary knowledge must not force runtime redesign.
+  quote: Adding ordinary knowledge does not require redesigning the runtime.
+- id: R-S4-25
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: Authored source truth must stay separate from indexes, caches and generated derivatives.
+  quote: Authored truth remains distinct from indexes, caches and generated derivatives.
+- id: R-S4-26
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Sessions and context compaction must never silently drop requirements or blockers.
+  quote: Sessions and compaction cannot silently erase requirements or blockers.
+- id: R-S4-27
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Changes must not silently destroy existing capabilities.
+  quote: Changes cannot silently destroy existing capabilities.
+- id: R-S4-28
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Agents should continue authorized work without needless supervision.
+  quote: Agents continue authorized work without unnecessary supervision.
+- id: R-S4-29
+  source: S4
+  speaker: external
+  kind: principle
+  statement: Infrastructure is justified only when it delivers operational value.
+  quote: Infrastructure exists only when it contributes operational value.
+- id: R-S4-30
+  source: S4
+  speaker: external
+  kind: distinction
+  statement: Shared engineering foundations are universal; project intelligence and implementations stay independent.
+  quote: Shared engineering foundations; independent project-specific intelligence and implementations.
+- id: R-S4-31
+  source: S4
+  speaker: external
+  kind: procedure
+  statement: First project step is instantiating the baseline with universal governance foundations.
+  quote: Create the repository with universal governance and development foundations.
+- id: R-S4-32
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: The cinematic repo should become the first application of the foundation, not the foundation itself.
+  quote: Your cinematic intelligence repository becomes the first substantial application of the foundation, rather than the
+    foundation itself.
+- id: R-S4-33
+  source: S4
+  speaker: external
+  kind: open_question
+  statement: How future baseline improvements propagate to already-created repositories is unplanned.
+  quote: How should that improvement reach the ten repositories you previously created?
+- id: R-S4-34
+  source: S4
+  speaker: external
+  kind: concern
+  statement: A template alone cannot propagate improvements, leaving repositories drifting independently.
+  quote: A repository template alone does not solve this.
+- id: R-S4-35
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: Introduce a small baseline-versioning contract recording version, modules, overrides and upgrade policy.
+  quote: I would establish a small baseline-versioning contract.
+- id: R-S4-36
+  source: S4
+  speaker: external
+  kind: procedure
+  statement: An upgrade skill diffs installed vs new baseline and proposes changes without clobbering local decisions.
+  quote: A future upgrade skill would compare the installed baseline with the new version, identify compatibility implications
+    and propose changes without overwriting project-specific decisions.
+- id: R-S4-37
+  source: S4
+  speaker: external
+  kind: concern
+  statement: Without versioned upgrades, the universal foundation becomes a set of drifting repositories.
+  quote: This prevents your universal foundation from becoming another collection of independently drifting repositories.
+- id: R-S4-38
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: Extract domain-independent parts of existing work and avoid unnecessary frameworks.
+  quote: extract the domain-independent portions, and avoid introducing unnecessary frameworks.
+- id: R-S4-39
+  source: S4
+  speaker: external
+  kind: concern
+  statement: Integration with current repositories remains unverified.
+  quote: This is a proposed architecture; its integration with your current repositories has not been verified.
+- id: R-S4-40
+  source: S4
+  speaker: external
+  kind: recommendation
+  statement: The end result is a reusable engineering operating environment for LLMs.
+  quote: What you're really building is a reusable engineering operating environment for LLMs.
+- id: R-S5-01
+  source: S5
+  speaker: external
+  kind: refinement
+  statement: The earlier foundation covered governance and knowledge engineering but lacked architectural understanding, code
+    comprehension and planning.
+  quote: It establishes governance, knowledge engineering, semantic contracts and continuity, but it does not yet provide
+    a sufficiently powerful mechanism for **architectural understanding, code comprehension and implementation planning**.
+- id: R-S5-02
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: SEF must help an LLM grasp what a system should do, how it is built, how parts relate and how it should evolve.
+  quote: helps an LLM understand what a system is supposed to do, how it is constructed, how its components relate
+- id: R-S5-03
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Introduce an Architecture Intelligence Graph joining intent, semantics, architecture, implementation, runtime
+    behavior and evidence.
+  quote: A connected representation of the project's intent, semantics, architecture, implementation, operational behavior
+    and evidence.
+- id: R-S5-04
+  source: S5
+  speaker: external
+  kind: distinction
+  statement: The proposed graph is deliberately more than an ordinary knowledge graph or a code dependency graph.
+  quote: Not merely a knowledge graph. Not merely a code dependency graph.
+- id: R-S5-05
+  source: S5
+  speaker: external
+  kind: concern
+  statement: Evidence that graphs help LLMs is real but conditional, not guaranteed.
+  quote: There is supporting research, although the benefit is conditional.
+- id: R-S5-06
+  source: S5
+  speaker: external
+  kind: tool
+  statement: RepoGraph is cited as evidence that repository-level code graphs improve software-engineering agents.
+  quote: Repository-level code graphs improved several evaluated software-engineering agent systems on SWE-bench.
+- id: R-S5-07
+  source: S5
+  speaker: external
+  kind: tool
+  statement: SCIP is proposed for precise, language-independent definition and reference indexing.
+  quote: Provides language-independent indexing for definitions, references and implementations.
+- id: R-S5-08
+  source: S5
+  speaker: external
+  kind: refinement
+  statement: Graph research does not justify dumping a huge graph into context expecting general intelligence gains.
+  quote: It does not establish that feeding an LLM an enormous graph makes it universally smarter.
+- id: R-S5-09
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Software should traverse and analyze the graph, giving the LLM compact task-specific views.
+  quote: My recommendation is to let software traverse and analyze the graphs, then give the LLM compact, meaningful, task-specific
+    graph views.
+- id: R-S5-10
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Model eight connected graph families, from intent and architecture to evidence and change-impact.
+  quote: I would establish eight connected graph views.
+- id: R-S5-11
+  source: S5
+  speaker: external
+  kind: principle
+  statement: Value comes from linking the graph families so code, meaning, intent and proof connect.
+  quote: The power comes from connecting them.
+- id: R-S5-12
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: 'Maintain three architectural views: as designed, as implemented and as observed.'
+  quote: The system should maintain three separate views of architectural truth.
+- id: R-S5-13
+  source: S5
+  speaker: external
+  kind: concern
+  statement: Without design/implementation/observation separation, agents falsely declare completion because expected modules
+    exist.
+  quote: This distinction is essential for combating false completion.
+- id: R-S5-14
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: Compare intended and observed behavior, since expected modules may exist while actual flows differ.
+  quote: Without all three views, the agent might declare the architecture correctly implemented because the expected modules
+    exist.
+- id: R-S5-15
+  source: S5
+  speaker: external
+  kind: tool
+  statement: C4 and arc42 are precedents for separating static structure from runtime behavior.
+  quote: Established architectural documentation approaches such as C4 and arc42 distinguish static system structure from
+    runtime behavior.
+- id: R-S5-16
+  source: S5
+  speaker: external
+  kind: tool
+  statement: OpenTelemetry-style tracing is the proposed precedent for capturing real execution evidence.
+  quote: OpenTelemetry provides a practical precedent for observing actual request execution through traces and spans.
+- id: R-S5-17
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Significant architectural work must be planned from the graph before any code modification.
+  quote: I would not let agents jump directly from a high-level requirement into code modification for significant architectural
+    work.
+- id: R-S5-18
+  source: S5
+  speaker: external
+  kind: example
+  statement: A structured plan document (PLAN-014) beats vague instructions like 'implement capability retrieval'.
+  quote: This is much stronger than telling Codex to implement capability retrieval.
+- id: R-S5-19
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: Provide graph navigation operations such as overview, explain, consumers, impact, flow, plan, resume, gaps and
+    drift.
+  quote: The graph should become an actual navigational capability available to coding agents.
+- id: R-S5-20
+  source: S5
+  speaker: external
+  kind: example
+  statement: Adding a schema distinction is used to show change-impact analysis across consumers and evidence.
+  quote: Suppose you decide that a capability record needs a new distinction between qualitative and deterministic operations.
+- id: R-S5-21
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Never hand the whole graph to the LLM; use a deterministic bounded context builder.
+  quote: Do not supply all graph nodes and edges to the LLM.
+- id: R-S5-22
+  source: S5
+  speaker: external
+  kind: procedure
+  statement: Context assembly walks relationships in both directions, resolving required dependencies and ranking optional
+    ones.
+  quote: Traverse relevant typed relationships in both directions.
+- id: R-S5-23
+  source: S5
+  speaker: external
+  kind: tool
+  statement: Aider's repository map is the practical precedent for budget-aware graph delivery.
+  quote: Aider's repository map is a useful real-world precedent for this kind of budget-aware graph delivery.
+- id: R-S5-24
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Begin with local indexing and adjacency records, deferring graph neural networks and GraphRAG frameworks.
+  quote: I would start with local indexing and lightweight adjacency records, not a graph neural network or a mandatory GraphRAG
+    framework.
+- id: R-S5-25
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: Every graph edge must carry a reliability status such as declared, extracted, observed, inferred, stale or unresolved.
+  quote: Not every graph relationship has equal authority.
+- id: R-S5-26
+  source: S5
+  speaker: external
+  kind: concern
+  statement: Static imports do not prove which code paths actually execute during a real request.
+  quote: For example, static analysis might discover that one Python module imports another. That does not necessarily prove
+    which code paths are executed during an actual user request.
+- id: R-S5-27
+  source: S5
+  speaker: external
+  kind: distinction
+  statement: LLM-inferred responsibilities must not be treated as accepted architectural decisions.
+  quote: A language-model inference that a component owns a particular responsibility is also not equivalent to an accepted
+    architectural decision.
+- id: R-S5-28
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: 'Each relationship needs provenance: supporting source, source version and evidence status.'
+  quote: Every important graph relationship should be connected to its supporting source, source version and evidence status.
+- id: R-S5-29
+  source: S5
+  speaker: external
+  kind: principle
+  statement: The graph is a reproducible derivative of the repository, never an independently maintained second truth.
+  quote: The generated graph must remain a reproducible derivative of the authoritative repository, not a second independently
+    maintained truth.
+- id: R-S5-30
+  source: S5
+  speaker: external
+  kind: procedure
+  statement: Route new ideas into a change inbox where graph analysis determines their meaning and consequences.
+  quote: New ideas enter a change inbox, where their meaning and consequences are analyzed using the architecture graph.
+- id: R-S5-31
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: Critical corrections must immediately stop affected work, even during in-progress implementation.
+  quote: However, an explicit critical correction should prevent further affected work as soon as the agent receives it.
+- id: R-S5-32
+  source: S5
+  speaker: external
+  kind: procedure
+  statement: Agents check for authoritative plan revisions at defined implementation checkpoints rather than continuously.
+  quote: The agent should check for authoritative revisions at defined implementation checkpoints.
+- id: R-S5-33
+  source: S5
+  speaker: external
+  kind: distinction
+  statement: Separate the owner's continuous ideation workflow from the agent's controlled implementation workflow.
+  quote: 'This gives you two distinct workflows: **continuous ideation and controlled implementation**.'
+- id: R-S5-34
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Expand the earlier proposal into ten subsystems including change management, evidence and distribution.
+  quote: I would now expand the original proposal into these ten architectural subsystems.
+- id: R-S5-35
+  source: S5
+  speaker: external
+  kind: recommendation
+  statement: Support Python extraction first, adding language adapters later rather than pretending universality.
+  quote: I would initially support Python projects well, then introduce language-specific extraction adapters as needed.
+- id: R-S5-36
+  source: S5
+  speaker: external
+  kind: requirement
+  statement: The first release must demonstrate requirement through verification and fresh-session recovery.
+  quote: 'The first version of SEF should demonstrate one complete cycle:'
+- id: R-S5-37
+  source: S5
+  speaker: external
+  kind: procedure
+  statement: Validate the foundation by injecting a new requirement mid-implementation and checking affected-work detection.
+  quote: Then introduce a new requirement while the implementation is in progress and demonstrate that the foundation identifies
+    affected work, preserves unrelated progress and revises the appropriate plan.
+- id: R-S5-38
+  source: S5
+  speaker: external
+  kind: principle
+  statement: The vision is a graph-assisted engineering operating system grounded in evidence and controlled evolution.
+  quote: It is a **graph-assisted engineering operating system for LLMs**, built around persistent semantic understanding,
+    architecture-aware planning, controlled evolution and evidence-backed autonomy.
+- id: R-S5-39
+  source: S5
+  speaker: external
+  kind: open_question
+  statement: Graph-delivery gains, autonomous recovery and quality improvements remain unvalidated pending implementation.
+  quote: The graph-delivery performance, autonomous recovery and quality improvements would still need to be established through
+    implementation.
+- id: R-S5-40
+  source: S5
+  speaker: external
+  kind: decision
+  statement: Build SEF as a separate universal project, with the cinematic intelligence repository as first application.
+  quote: I would make this a separate universal project. Your cinematic intelligence repository can then become its first
+    substantial application.
+- id: R-S6-01
+  source: S6
+  speaker: external
+  kind: principle
+  statement: SEF should connect existing specialized repositories through shared contracts rather than reimplementing them.
+  quote: Your Semantic Engineering Foundation (SEF) should connect their capabilities through shared contracts, not recreate
+    their implementations.
+- id: R-S6-02
+  source: S6
+  speaker: external
+  kind: tool
+  statement: OpenSpec is ranked highest for evolving requirements, architectural planning, and controlled changes.
+  quote: Evolving requirements, architectural planning and controlled changes during implementation
+- id: R-S6-03
+  source: S6
+  speaker: external
+  kind: tool
+  statement: Code Review Graph is ranked highest for fast repository comprehension and change impact analysis.
+  quote: Fast code understanding, dependency graphs and change-impact analysis
+- id: R-S6-04
+  source: S6
+  speaker: external
+  kind: tool
+  statement: Agent Skills is proposed as the source of portable operational procedures for various LLMs.
+  quote: Portable operational procedures for different LLMs
+- id: R-S6-05
+  source: S6
+  speaker: external
+  kind: tool
+  statement: Copier is proposed for distributing the foundation as reusable, upgradable repository templates.
+  quote: Reusable repository templates with versioned upgrades
+- id: R-S6-06
+  source: S6
+  speaker: external
+  kind: tool
+  statement: LinkML is a candidate for semantic data modeling with typed relationships and generated schemas.
+  quote: Semantic data modeling, typed relationships and schema generation
+- id: R-S6-07
+  source: S6
+  speaker: external
+  kind: tool
+  statement: JSON Schema is proposed for structural validation and schema reference resolution.
+  quote: Structural validation and schema reference resolution
+- id: R-S6-08
+  source: S6
+  speaker: external
+  kind: tool
+  statement: OpenAI Codex ExecPlans conventions are proposed for durable plans and session continuity.
+  quote: Persistent implementation plans and session continuity
+- id: R-S6-09
+  source: S6
+  speaker: external
+  kind: tool
+  statement: Structurizr is an optional choice for expressing architecture models as code.
+  quote: Architecture models and relationships expressed as code
+- id: R-S6-10
+  source: S6
+  speaker: external
+  kind: tool
+  statement: Beads is considered for persistent task dependencies and agent work continuity.
+  quote: Persistent task dependencies and agent work continuity
+- id: R-S6-11
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Installing all twelve listed repositories as mandatory dependencies is warned against.
+  quote: '**Do not install all twelve as mandatory dependencies.** Several are alternatives, references or optional modules.'
+- id: R-S6-12
+  source: S6
+  speaker: external
+  kind: distinction
+  statement: The numeric ratings express SEF suitability, not measured reliability of the tools.
+  quote: These ratings are my assessment of their suitability for SEF, not measured reliability scores.
+- id: R-S6-13
+  source: S6
+  speaker: external
+  kind: decision
+  statement: Adopt OpenSpec, Code Review Graph, Agent Skills, and Copier immediately, linked by SEF contracts.
+  quote: OpenSpec + Code Review Graph + Agent Skills + Copier, connected by your own semantic contracts.
+- id: R-S6-14
+  source: S6
+  speaker: external
+  kind: recommendation
+  statement: OpenSpec solves continuous ideation by separating proposals, specs, designs, tasks, and archives.
+  quote: Maintains separate change proposals, specifications, technical designs, implementation tasks and archived changes.
+- id: R-S6-15
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Repeatedly sending new master prompts to Codex disrupts work and should be avoided.
+  quote: 'Instead of repeatedly interrupting Codex with new master prompts, establish a structure like this:'
+- id: R-S6-16
+  source: S6
+  speaker: external
+  kind: procedure
+  statement: Run impact analysis before a new proposal becomes active in the workflow.
+  quote: SEF would add an impact-analysis step before a proposal becomes active.
+- id: R-S6-17
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: Only the affected plan may change, preserving already completed implementation work.
+  quote: Preserve completed work and change only the affected plan.
+- id: R-S6-18
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: New proposals must never silently disrupt active implementation work or accepted requirements.
+  quote: New proposals must not silently disrupt active work or overwrite accepted requirements.
+- id: R-S6-19
+  source: S6
+  speaker: external
+  kind: refinement
+  statement: Inventing a plan-revision mechanism is unnecessary because OpenSpec already supports revising active changes.
+  quote: You do not need to invent that entire mechanism.
+- id: R-S6-20
+  source: S6
+  speaker: external
+  kind: decision
+  statement: Start with a single code graph repository rather than evaluating several at once.
+  quote: There are several strong candidates, but initially choose **one**.
+- id: R-S6-21
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Code Review Graph's own docs admit limits in call-flow detection and impact accuracy.
+  quote: Its documentation also acknowledges limitations in call-flow detection and impact-analysis accuracy.
+- id: R-S6-22
+  source: S6
+  speaker: external
+  kind: recommendation
+  statement: Use Code Review Graph for as-implemented structure while SEF owns intended architecture.
+  quote: I would use it as the initial **as-implemented code graph**, while SEF maintains the intended architectural and semantic
+    relationships.
+- id: R-S6-23
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Existing code graph tools cannot automatically recover architectural meaning.
+  quote: Existing code graph tools cannot automatically recover all the meaning behind your architecture.
+- id: R-S6-24
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: SEF must define a universal meta-ontology covering requirements through evidence.
+  quote: Defines requirements, capabilities, operations, contracts, implementations and evidence.
+- id: R-S6-25
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: A typed reference registry must link architectural concepts to artifacts and code symbols.
+  quote: Connects architectural concepts to actual artifacts and code symbols.
+- id: R-S6-26
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: SEF must explicitly define the semantics of relationships like implements, derives, and supersedes.
+  quote: Defines what dependency, complement, implements, derives and supersedes actually mean.
+- id: R-S6-27
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: A context assembler must supply agents with meanings, source locations, and dependencies.
+  quote: Gives agents relevant meanings, source locations and dependencies.
+- id: R-S6-28
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: A completion contract must block success claims lacking appropriate evidence.
+  quote: Prevents an agent from declaring success without appropriate evidence.
+- id: R-S6-29
+  source: S6
+  speaker: external
+  kind: principle
+  statement: The self-built SEF layer should stay small, only making external tools cooperate.
+  quote: This is the relatively small layer that makes the external tools cooperate.
+- id: R-S6-30
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Two competing authoritative schema systems must be avoided.
+  quote: Do not establish two competing authoritative schema systems.
+- id: R-S6-31
+  source: S6
+  speaker: external
+  kind: refinement
+  statement: Begin with lightweight YAML plus JSON Schema; adopt LinkML only when it becomes necessary.
+  quote: I would begin with lightweight YAML metadata and JSON Schema if they already satisfy your requirements.
+- id: R-S6-32
+  source: S6
+  speaker: external
+  kind: procedure
+  statement: On macOS, install the first two tools via brew and uv, then verify versions.
+  quote: 'For macOS, the documented installation paths for the first two tools are:'
+- id: R-S6-33
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Installer-created files must be reviewed so governance instructions are not overwritten.
+  quote: Do not allow an installer to silently overwrite your existing governance instructions.
+- id: R-S6-34
+  source: S6
+  speaker: external
+  kind: recommendation
+  statement: SEF should expose init, change propose, and resume as its main operations.
+  quote: Install the pinned foundation, skills, governance, semantic contracts and applicable development tools.
+- id: R-S6-35
+  source: S6
+  speaker: external
+  kind: example
+  statement: The resume command example recovers plan, architecture, graph, contracts, blockers, and evidence.
+  quote: Recover the current plan, affected architecture, relevant code graph, semantic contracts, blockers and verification
+    evidence.
+- id: R-S6-36
+  source: S6
+  speaker: external
+  kind: refinement
+  statement: The sef commands described are proposals, not existing available tools.
+  quote: These are proposed SEF commands, not currently available tools.
+- id: R-S6-37
+  source: S6
+  speaker: external
+  kind: principle
+  statement: SEF's own software should mainly orchestrate upstream functionality rather than rebuild it.
+  quote: The underlying functionality should largely come from the existing repositories.
+- id: R-S6-38
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: SEF must own meta-ontology, traceability, change reconciliation, and evidence-backed completion contracts.
+  quote: SEF must own the shared meta-ontology, typed references, relationship semantics, architecture-to-code traceability,
+    authority, contextual understanding, change reconciliation and evidence-backed completion contracts.
+- id: R-S6-39
+  source: S6
+  speaker: external
+  kind: distinction
+  statement: Intended architecture, actual code, runtime behavior, and verification evidence must stay un-conflated.
+  quote: Connect intended architecture, actual code structure, observed runtime behavior and verification evidence without
+    conflating them.
+- id: R-S6-40
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: Context delivery should be graph-based to avoid repeated full-repository exploration by agents.
+  quote: Use graph-based context delivery to give agents relevant relationships and meanings rather than requiring repeated
+    full-repository exploration.
+- id: R-S6-41
+  source: S6
+  speaker: external
+  kind: requirement
+  statement: The foundation needs a compact bootstrap, durable state, compaction recovery, and upgrades.
+  quote: Provide a compact agent bootstrap, durable execution state, compaction recovery, versioned project upgrades
+- id: R-S6-42
+  source: S6
+  speaker: external
+  kind: recommendation
+  statement: Prove one complete end-to-end cycle before adding further infrastructure.
+  quote: Establish one working end-to-end implementation cycle before adding more infrastructure.
+- id: R-S6-43
+  source: S6
+  speaker: external
+  kind: procedure
+  statement: Pin validated versions, keep local customizations, and verify integrations against installed tools.
+  quote: Pin validated dependency versions, preserve local project customizations, and verify integrations against actual
+    installed tools.
+- id: R-S6-44
+  source: S6
+  speaker: external
+  kind: concern
+  statement: Tool presence must not be treated as architectural understanding or completeness.
+  quote: Do not claim that a tool's presence establishes architectural understanding or implementation completeness.
+- id: R-S6-45
+  source: S6
+  speaker: external
+  kind: open_question
+  statement: The combined operation of these repositories has not been benchmarked on the owner's Mac.
+  quote: but I have not benchmarked their combined operation on your Mac.
+- id: R-S6-46
+  source: S6
+  speaker: external
+  kind: open_question
+  statement: No tool combination guarantees correct agent behavior in every case.
+  quote: No combination guarantees correct agent behavior every time.
+- id: R-S6-47
+  source: S6
+  speaker: external
+  kind: principle
+  statement: Reliability comes from explicit contracts, pinned revisions, real verification, and durable recovery.
+  quote: The safeguards that make this reliable are explicit semantic contracts, pinned plan revisions, actual verification
+    and a durable recovery path.
+- id: R-S7-01
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The graph must model the system's intended intelligence, architecture, operations, dependencies, responsibilities
+    and evolution, not just visualize conversation.
+  quote: It should become a graph of the system's intended intelligence, architecture, operations, dependencies, responsibilities
+    and evolution.
+- id: R-S7-02
+  source: S7
+  speaker: external
+  kind: example
+  statement: Introducing a CLI logically entails command registries, contracts, help, permissions, mappings, discovery, compatibility
+    and maintenance.
+  quote: Command registries, argument contracts, help documentation, permissions, upstream mappings, discovery, compatibility,
+    error handling and maintenance.
+- id: R-S7-03
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Context loss across compaction and new sessions destroys accumulated project understanding.
+  quote: Experiences context loss during compaction and new sessions.
+- id: R-S7-04
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Agents misunderstand schemas, ontologies, contracts and component responsibilities.
+  quote: Discovers that agents misunderstand schemas, ontologies, contracts and component responsibilities.
+- id: R-S7-05
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The foundation must let the owner keep creative and technical freedom without constant supervision.
+  quote: Wants to preserve creative and technical freedom without continuously supervising implementation.
+- id: R-S7-06
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: It must provide reusable foundations instead of rebuilding engineering workflows per project.
+  quote: Wants reusable foundations rather than repeatedly reconstructing engineering workflows for each project.
+- id: R-S7-07
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Solving these problems must not add unnecessary friction, cognitive overhead or infrastructure.
+  quote: The proposed foundation should address these problems without introducing unnecessary friction, cognitive overhead
+    or infrastructure.
+- id: R-S7-08
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The narrative must follow the owner across the whole project lifecycle, not component messaging.
+  quote: Tell the story of how the system supports this person throughout the complete project lifecycle.
+- id: R-S7-09
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The cinematic project informs requirements but must not be baked into the universal foundation.
+  quote: The cinematic intelligence project is an important application and source of requirements, but the universal foundation
+    must not become dependent on cinematic concepts.
+- id: R-S7-10
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Deliverable work must develop operational detail rather than summarize or redraw earlier proposals.
+  quote: Do not merely summarize the conversation, produce a mind map or reproduce the architecture previously proposed.
+- id: R-S7-11
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Assistant recommendations are not approved decisions unless the owner accepted them.
+  quote: Do not interpret an assistant recommendation as an approved decision unless the owner accepted it.
+- id: R-S7-12
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Later conversation segments may omit valuable earlier discussion content.
+  quote: Do not assume the most recent architectural description contains everything valuable from earlier discussions.
+- id: R-S7-13
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: The listed graph views are logical views, not separate databases or subsystems.
+  quote: These are logical views, not necessarily separate databases or software subsystems.
+- id: R-S7-14
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Complementary relationships between knowledge concepts must not become mandatory dependencies.
+  quote: Do not automatically turn complementary relationships into mandatory dependencies.
+- id: R-S7-15
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Declared architectural relationships differ from relationships actually extracted from code.
+  quote: Preserve the difference between a declared architectural relationship and a relationship extracted from actual code.
+- id: R-S7-16
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Multiple independently maintained truth sources would fragment authority.
+  quote: Do not introduce multiple independently maintained sources of truth.
+- id: R-S7-17
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The system must know a schema's meaning, consumers, governed behavior and change impact, not just its existence.
+  quote: The system should understand not only that a schema exists, but what it means, why it exists, who consumes it, what
+    behavior it governs and what happens when it changes.
+- id: R-S7-18
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Architecture must stop once operational gaps close rather than growing with every imaginable system.
+  quote: Do not expand the architecture indefinitely merely because additional systems can be imagined.
+- id: R-S7-19
+  source: S7
+  speaker: external
+  kind: refinement
+  statement: The listed SEF commands are illustrative proposals, not a finalized or implemented interface.
+  quote: These are illustrative proposed commands, not a finalized or implemented interface.
+- id: R-S7-20
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Upstream commands should not be wrapped merely because they exist.
+  quote: Do not wrap every upstream command merely because it exists.
+- id: R-S7-21
+  source: S7
+  speaker: external
+  kind: recommendation
+  statement: Upstream command inventories may be auto-extracted, but SEF-supported operations stay explicitly curated.
+  quote: while keeping SEF's supported operations explicitly curated.
+- id: R-S7-22
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: No command syntax or capability may be invented; upstream behavior must be verified.
+  quote: Do not invent command syntax or capabilities.
+- id: R-S7-23
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The command registry must have a synchronization mechanism for upstream tool changes.
+  quote: Determine how the registry remains synchronized when upstream tools change.
+- id: R-S7-24
+  source: S7
+  speaker: external
+  kind: recommendation
+  statement: Registries should not each become a separate file or database automatically.
+  quote: Do not automatically create every registry as a separate file or database.
+- id: R-S7-25
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Intended architecture must not be silently redefined to match whatever is implemented.
+  quote: Do not silently redefine the intended architecture to match whatever implementation happens to exist.
+- id: R-S7-26
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Code extraction, observed facts and inferred interpretations must be kept separate.
+  quote: Distinguish code extraction, observed facts and inferred interpretations.
+- id: R-S7-27
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Adopting an existing repository must not demand an extensive rewrite.
+  quote: Determine how a repository can be adopted into SEF without requiring an extensive rewrite.
+- id: R-S7-28
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Documentation about SEF itself is separate from documentation of projects built with it.
+  quote: Distinguish documentation about SEF itself from documentation belonging to projects created or maintained using SEF.
+- id: R-S7-29
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Agents must not rewrite requirements to make documentation agree with incorrect code.
+  quote: Do not allow agents to rewrite requirements simply to make documentation agree with incorrect code.
+- id: R-S7-30
+  source: S7
+  speaker: external
+  kind: procedure
+  statement: Documentation updates should be triggered by change impact, not after every trivial edit.
+  quote: Documentation updates should follow change impact rather than forcing exhaustive documentation after every trivial
+    edit.
+- id: R-S7-31
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Deep planning overhead must not be applied uniformly to every small change.
+  quote: Do not impose the same planning overhead on every small change.
+- id: R-S7-32
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: New ideas must be captured without interrupting or rewriting the active implementation plan.
+  quote: Design a workflow that captures new ideas without automatically interrupting or rewriting the active implementation
+    plan.
+- id: R-S7-33
+  source: S7
+  speaker: external
+  kind: concern
+  statement: A pinned plan may not be used to ignore an explicit owner correction.
+  quote: Do not treat a pinned plan as an excuse to ignore an explicit owner correction.
+- id: R-S7-34
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Implementation agents must learn approved plan revisions without manually pasted master prompts.
+  quote: Establish how implementation agents learn about approved revisions without relying on manually pasted master prompts.
+- id: R-S7-35
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Research and request-specific inventions must not become authoritative knowledge automatically.
+  quote: Research and request-specific inventions must not automatically become authoritative knowledge.
+- id: R-S7-36
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Known relationships should speed discovery without limiting the LLM's ability to find new relationships.
+  quote: Known relationships should accelerate discovery, not restrict the LLM's ability to discover new relationships.
+- id: R-S7-37
+  source: S7
+  speaker: external
+  kind: concern
+  statement: A graph is not always better than a concise source excerpt or full document.
+  quote: Do not assume a graph is always more useful than a concise source excerpt or complete operational document.
+- id: R-S7-38
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Compact graph context must not block access to deeper authoritative sources.
+  quote: The LLM must have access to deeper authoritative sources when compact views are insufficient.
+- id: R-S7-39
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Upstream tool capabilities must be re-verified against current sources, not earlier descriptions.
+  quote: Verify current upstream capabilities rather than relying exclusively on earlier descriptions.
+- id: R-S7-40
+  source: S7
+  speaker: external
+  kind: tool
+  statement: Graft and any successor or related project must be evaluated for integration.
+  quote: Graft and its current successor or related project, if applicable.
+- id: R-S7-41
+  source: S7
+  speaker: external
+  kind: principle
+  statement: One tool per responsibility unless a second offers demonstrable distinct benefit.
+  quote: Prefer one tool per responsibility unless a second provides a demonstrably distinct benefit.
+- id: R-S7-42
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Tools mentioned in conversation should not all be installed.
+  quote: Do not install every tool mentioned in the conversation.
+- id: R-S7-43
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Repository baseline and Agent Skills must distribute from GitHub without divergent instructions.
+  quote: Determine how both are distributed from GitHub without maintaining incompatible versions of the same instructions.
+- id: R-S7-44
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The foundation must support macOS, Linux and Windows where reasonably possible.
+  quote: Support macOS, Linux and Windows wherever reasonably possible.
+- id: R-S7-45
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Adopted projects must not be forced into one language, domain model or dependency stack.
+  quote: The universal foundation must not force every adopted project to use the same application language, domain model
+    or complete dependency stack.
+- id: R-S7-46
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Durable project state must survive independently of conversational memory.
+  quote: Maintain durable state independent of conversational memory.
+- id: R-S7-47
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Compaction and recovery must never silently change goals, permissions, semantics or completion criteria.
+  quote: Design compaction and recovery procedures that cannot silently alter goals, permissions, accepted semantics or completion
+    criteria.
+- id: R-S7-48
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Persistent project authority must be separated from mutable session state.
+  quote: Separate persistent project authority from mutable session state.
+- id: R-S7-49
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Reward hacking, fabricated evidence, weakened checks and mock implementations must be prevented.
+  quote: Prevent reward hacking, superficial completion, fabricated evidence, weakened checks, mock implementations presented
+    as real behavior and unauthorized requirement changes.
+- id: R-S7-50
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Existence of an artifact is not proof that its capability works.
+  quote: The existence of a schema, skill, graph, document, command or code module must not be accepted as proof that the
+    corresponding capability works.
+- id: R-S7-51
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Each scenario must cover owner experience, LLM and software behavior, graph, artifacts, authority and completion.
+  quote: For every scenario describe the owner experience, LLM behavior, software behavior, graph relationships, affected
+    artifacts, authority boundaries and observable completion conditions.
+- id: R-S7-52
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The graph must ship machine-readable plus Markdown and Mermaid, DOT or SVG visualizations.
+  quote: Produce the graph in a portable, machine-readable form, accompanied by human-readable Markdown and useful visualizations
+    such as Mermaid, DOT or SVG.
+- id: R-S7-53
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The machine-readable graph must support navigation, impact analysis, context assembly, documentation discovery
+    and traceability.
+  quote: The machine-readable graph should support navigation, impact analysis, context assembly, documentation discovery
+    and traceability.
+- id: R-S7-54
+  source: S7
+  speaker: external
+  kind: distinction
+  statement: Accepted facts must be recorded separately from merely proposed relationships.
+  quote: Separate accepted facts from proposed relationships.
+- id: R-S7-55
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: Graph views must stay compact enough to remain useful.
+  quote: Graph views must remain compact enough to be useful.
+- id: R-S7-56
+  source: S7
+  speaker: external
+  kind: example
+  statement: Introducing an ontology entails authoring, extension, discovery, interpretation, validation and migration responsibilities.
+  quote: For example, introducing an ontology implies authoring, extension, discovery, interpretation, validation and migration
+    responsibilities.
+- id: R-S7-57
+  source: S7
+  speaker: external
+  kind: example
+  statement: Adopting Graphify entails indexing scope, freshness, provenance, configuration, query interfaces and maintenance.
+  quote: Introducing Graphify implies indexing scope, freshness, provenance, configuration, query interfaces and integration
+    maintenance.
+- id: R-S7-58
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Architectural consequence discovery means each decision reveals several downstream responsibilities.
+  quote: I would describe it as architectural consequence discovery.
+- id: R-S7-59
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Consequences must be found before they become omissions, while avoiding needless complexity.
+  quote: The goal is to discover these consequences before they become architectural omissions, while still distinguishing
+    necessary mechanisms from unnecessary complexity.
+- id: R-S7-60
+  source: S7
+  speaker: external
+  kind: open_question
+  statement: Final registry organization and software stack remain open for refinement.
+  quote: The prompt intentionally leaves the final registry organization and software stack open to refinement.
+- id: R-S7-61
+  source: S7
+  speaker: external
+  kind: concern
+  statement: Adversarial review asks whether the design creates registries needing manual synchronization.
+  quote: Does it create excessive registries requiring manual synchronization?
+- id: R-S7-62
+  source: S7
+  speaker: external
+  kind: open_question
+  statement: Behavior when the architecture's most important assumption proves wrong is unresolved.
+  quote: What happens if its most important architectural assumption is wrong?
+- id: R-S7-63
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Unresolved questions must stay visible instead of being hidden behind sophistication.
+  quote: Do not conceal unresolved questions behind architectural sophistication.
+- id: R-S7-64
+  source: S7
+  speaker: external
+  kind: principle
+  statement: The foundation must preserve meaning, relationships, exploration, implementation, learning and original purpose.
+  quote: Build a foundation that preserves meaning, understands relationships, supports creative and technical exploration,
+    enables reliable implementation, captures what is learned and evolves without losing its original purpose.
+- id: R-S7-65
+  source: S7
+  speaker: external
+  kind: principle
+  statement: Code should understand the semantics it implements.
+  quote: Code should understand the semantics it implements.
+- id: R-S7-66
+  source: S7
+  speaker: external
+  kind: requirement
+  statement: The owner must stay free to think and evolve the vision without reconstructing the system per session.
+  quote: The owner should remain free to think, create and evolve the vision without having to continuously reconstruct the
+    system for every new agent session.
+- id: R-S8-01
+  source: S8
+  speaker: owner
+  kind: requirement
+  statement: The system must include an index of prompts as one of its components.
+  quote: it should also have a prompt indexe, okf, format
+- id: R-S8-02
+  source: S8
+  speaker: owner
+  kind: open_question
+  statement: The owner names OKF as a format to use; the source does not define it.
+  quote: it should also have a prompt indexe, okf, format, think
+  x-curated: assistant
+- id: R-S8-03
+  source: S8
+  speaker: owner
+  kind: requirement
+  statement: The system must handle formats for the content it works with.
+  quote: prompt indexe, okf, format, think and plan around contexts
+- id: R-S8-04
+  source: S8
+  speaker: owner
+  kind: requirement
+  statement: The system must think and plan with awareness of contexts.
+  quote: think and plan around contexts, and refine the idea
+- id: R-S8-05
+  source: S8
+  speaker: owner
+  kind: refinement
+  statement: The design should be refined using important claims as the basis for how it works.
+  quote: and refine the idea on how it should work based on important claims.
+- id: R-S8-06
+  source: S8
+  speaker: owner
+  kind: example
+  statement: Pulling is given as an example scenario for the idea being discussed.
+  quote: for example if pulling.
+- id: R-S8-07
+  source: S8
+  speaker: owner
+  kind: tool
+  statement: A pasted MASTER MISSION document is kept in the source collection as file S7.
+  quote: '[pasted MASTER MISSION, stored as S7]'
+- id: R-S8-08
+  source: S8
+  speaker: owner
+  kind: procedure
+  statement: Master mission content is preserved by pasting it and storing it under an S-numbered file.
+  quote: '[pasted MASTER MISSION, stored as S7]'
+- id: R-S8-09
+  source: S8
+  speaker: owner
+  kind: requirement
+  statement: The owner asks how update dates are used in the system.
+  quote: how dates of updates are used
+  x-curated: assistant
+- id: R-S8-10
+  source: S8
+  speaker: owner
+  kind: concern
+  statement: The note contains garbled or undefined terms, leaving intended meaning uncertain.
+  quote: it should also have a prompt indexe, okf, format
+  status: rejected
+  x-reject-reason: Model judgment about the owner's wording, not a claim in the source.
+- id: R-S9-01
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: The plan is to compose existing open-source components instead of building a new agent orchestration framework.
+  quote: I would **compose existing components rather than build another agent orchestration framework from scratch.**
+  x-curated: assistant
+- id: R-S9-02
+  source: S9
+  speaker: external
+  kind: requirement
+  statement: The architecture must provide durable work state, dependency-aware execution, searchable knowledge, scheduling, verification
+    and human approval.
+  quote: durable work state, dependency-aware execution, searchable knowledge, autonomous scheduling, verification, and human approval.
+- id: R-S9-03
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: The system is framed as a repository-native agent control plane living inside the project repo.
+  quote: The architecture you are describing is essentially a **repository-native agent control plane**
+- id: R-S9-04
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Beads is recommended for persistent agent task management and operational task tracking.
+  quote: Beads is particularly relevant because it already implements much of the operational task schema we discussed.
+- id: R-S9-05
+  source: S9
+  speaker: external
+  kind: refinement
+  statement: Beads no longer uses SQLite; it uses Dolt as its database engine.
+  quote: Importantly, current Beads uses **Dolt instead of SQLite**.
+- id: R-S9-06
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Dolt is valued because it adds version history, branching and merging on top of SQL.
+  quote: Dolt provides SQL combined with database-level version history, branching and merging.
+- id: R-S9-07
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Beads already supplies atomic task claims, dependency graphs, JSON output, project memory and GitHub sync.
+  quote: Beads supports atomic task claims, dependency graphs, raw SQL, structured JSON output, persistent project memory and GitHub
+    issue synchronization.
+- id: R-S9-08
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Beads has no unattended coding execution runtime; an external agent runner is still required.
+  quote: a complete unattended coding execution runtime. It needs an external agent runner or orchestrator.
+- id: R-S9-09
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Symphony is recommended mainly as an architectural specification for separating orchestration responsibilities.
+  quote: Symphony is particularly useful as a reference for separating operational responsibilities.
+- id: R-S9-10
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Symphony's WORKFLOW.md pairs YAML frontmatter configuration with Markdown agent instructions.
+  quote: Symphony uses a `WORKFLOW.md` file with YAML frontmatter for configuration and Markdown for agent instructions.
+- id: R-S9-11
+  source: S9
+  speaker: external
+  kind: principle
+  statement: Operationalizing repository-owned file formats (YAML plus Markdown) is the design pattern being followed.
+  quote: This is precisely the kind of operationalization of file formats you were describing.
+- id: R-S9-12
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Symphony is only an engineering preview tied to Linear and does not require persistent execution state.
+  quote: its specification does not require a persistent execution database. A Beads or SQLite integration would require adaptation
+- id: R-S9-13
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Adapting Symphony to a task database requires real work, not just a configuration toggle.
+  quote: would require adaptation rather than simply enabling a setting
+- id: R-S9-14
+  source: S9
+  speaker: external
+  kind: tool
+  statement: CarryCtx is the closest match when SQLite persistence is a strict requirement.
+  quote: If SQLite is a strict requirement, this is one of the closest matches.
+- id: R-S9-15
+  source: S9
+  speaker: external
+  kind: principle
+  statement: CarryCtx keeps persistence and control separate from execution so agent runtimes stay replaceable.
+  quote: CarryCtx intentionally separates persistence and control from execution. That makes it architecturally attractive if you want
+    replaceable agent runtimes.
+- id: R-S9-16
+  source: S9
+  speaker: external
+  kind: concern
+  statement: CarryCtx's small adoption footprint requires validating concurrency, recovery and migrations first.
+  quote: I would evaluate its concurrency, recovery behavior and migration tests before depending on it.
+- id: R-S9-17
+  source: S9
+  speaker: external
+  kind: concern
+  statement: The SQLite-centric projects have limited public adoption, increasing dependence risk.
+  quote: they have substantially smaller public adoption footprints
+- id: R-S9-18
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Tusk is the closest integrated reference implementation of the desired architecture.
+  quote: Tusk implements an unusually close match to our previous architecture
+- id: R-S9-19
+  source: S9
+  speaker: external
+  kind: tool
+  statement: Tusk provides SQLite migrations, validation triggers, dependencies, checkpoints, verification evidence and autonomous backlog
+    processing.
+  quote: It includes SQLite migrations, validation triggers, task dependencies, checkpoints, verification evidence, autonomous backlog
+    processing and support for Claude Code and Codex.
+- id: R-S9-20
+  source: S9
+  speaker: external
+  kind: preference
+  statement: Tusk's Bash and Python implementation is interesting for studying lightweight architecture.
+  quote: Its documented implementation uses Bash and Python, which makes it particularly interesting for studying lightweight architecture.
+- id: R-S9-21
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Tusk's license is unverified, so its implementation must not be copied or redistributed.
+  quote: Study its design, but do not copy or redistribute its implementation without confirming licensing permission.
+- id: R-S9-22
+  source: S9
+  speaker: external
+  kind: tool
+  statement: QMD is proposed for local Markdown indexing and retrieval via FTS5, BM25 and semantic search.
+  quote: QMD supports SQLite FTS5, BM25 ranking, semantic retrieval, local document indexing and MCP integration.
+- id: R-S9-23
+  source: S9
+  speaker: external
+  kind: principle
+  statement: Avoid building a custom document retrieval system when an existing indexer suffices.
+  quote: This is another component worth considering rather than building your own document retrieval system.
+- id: R-S9-24
+  source: S9
+  speaker: external
+  kind: preference
+  statement: Start with simple keyword retrieval before adding semantic search.
+  quote: For lean architecture, start with keyword retrieval.
+- id: R-S9-25
+  source: S9
+  speaker: external
+  kind: principle
+  statement: Markdown files remain authoritative; the search index is disposable and rebuildable.
+  quote: I would keep the index rebuildable and treat the original Markdown files as authoritative.
+- id: R-S9-26
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Retrieval prevents agents from having to load every Markdown document into context.
+  quote: This provides searchable project knowledge without making every agent load every Markdown file into context.
+- id: R-S9-27
+  source: S9
+  speaker: external
+  kind: tool
+  statement: GitHub Agentic Workflows is GitHub's native approach to agent-driven repository automation.
+  quote: This is GitHub's own approach to agent-powered repository automation.
+- id: R-S9-28
+  source: S9
+  speaker: external
+  kind: tool
+  statement: gh-aw restricts agent write access by routing actions through safe outputs.
+  quote: Restricted write operations through safe outputs.
+- id: R-S9-29
+  source: S9
+  speaker: external
+  kind: example
+  statement: gh-aw is used for issue triage, documentation maintenance, PR review and CI failure investigation.
+  quote: It can handle issue triage, documentation maintenance, PR review, CI failure investigation and recurring repository analysis.
+- id: R-S9-30
+  source: S9
+  speaker: external
+  kind: concern
+  statement: Generated workflows and upstream advisories must be reviewed before allowing unattended execution.
+  quote: Review the upstream security advisories and generated workflows before enabling unattended execution.
+- id: R-S9-31
+  source: S9
+  speaker: external
+  kind: concern
+  statement: The capability comparison across Beads, CarryCtx, Tusk and Symphony rests on documentation, not testing.
+  quote: Based on documented capabilities, not independent runtime testing.
+- id: R-S9-32
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: Use exactly one of Beads or CarryCtx, not both, as the authoritative operational state manager.
+  quote: I would use Beads or CarryCtx—not both—as the authoritative operational state manager.
+  x-curated: assistant
+- id: R-S9-33
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: Custom code should be limited to integration, policy enforcement and project-specific verification.
+  quote: Your custom code should concentrate on integration, policy enforcement and project-specific verification.
+- id: R-S9-34
+  source: S9
+  speaker: external
+  kind: principle
+  statement: Most complexity should come from upstream components rather than custom code.
+  quote: Most of the complex functionality comes from upstream components.
+- id: R-S9-35
+  source: S9
+  speaker: external
+  kind: procedure
+  statement: Adoption proceeds in phases, expanding only once a concrete capability gap appears.
+  quote: Start with the smallest useful combination and expand only after identifying a missing capability.
+- id: R-S9-36
+  source: S9
+  speaker: external
+  kind: procedure
+  statement: A phase checkpoint verifies that killing and restarting the runner does not duplicate work.
+  quote: Killing and restarting the runner does not duplicate work
+- id: R-S9-37
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: 'Final state layer choice: Beads for version-controlled SQL, CarryCtx if SQLite is mandatory.'
+  quote: Beads for version-controlled SQL, or CarryCtx if SQLite is mandatory.
+- id: R-S9-38
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: Investigate Beads first, since versioned SQL may solve cross-machine agent state synchronization.
+  quote: Its use of version-controlled SQL potentially solves a significant problem that plain SQLite does not solve by itself
+- id: R-S9-39
+  source: S9
+  speaker: external
+  kind: contradiction
+  statement: Earlier framing treats SQLite as possibly mandatory, yet the top recommendation is Beads, which uses Dolt.
+  quote: My recommendation is to investigate Beads first.
+  status: rejected
+  x-reject-reason: 'Model judgment: the source makes a conditional recommendation (Beads, or CarryCtx if SQLite is mandatory), not a
+    contradiction.'
+- id: R-S9-40
+  source: S9
+  speaker: external
+  kind: recommendation
+  statement: Package the combination as a reusable template attachable to any project regardless of language.
+  quote: a reusable repository template or installable operational package that can be attached to any existing project, regardless
+    of its application language.
+- id: R-S9-41
+  source: S9
+  speaker: external
+  kind: concern
+  statement: None of these repositories have been cloned, run, benchmarked or security audited.
+  quote: I have verified the upstream documentation and repository descriptions, but have not cloned, executed, benchmarked or security-audited
+    these implementations.
+- id: R-S9-42
+  source: S9
+  speaker: external
+  kind: open_question
+  statement: Interoperability and production reliability remain unproven without integration testing.
+  quote: Their interoperability and production reliability cannot be verified with 100% certainty without integration testing.

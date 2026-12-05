@@ -69,5 +69,15 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 | I-060 | 2026-12-04 | S7 | Scenarios A–I with owner, LLM, software, graph and completion views. | compatible extension | planned | §13 (deliverable 23) |
 | I-061 | 2026-12-04 | S7 | Final adversarial refinement against 17 questions. | compatible extension | planned | §13 |
 | I-062 | 2026-12-04 | S7 | Architectural consequence discovery as the governing method. | compatible extension | planned | §5.12, §3 |
+| I-063 | 2026-12-04 | owner (chat, with S7 re-sent) | "did you do this?? like are you tracking??" The owner wants to see whether a sent mission is being tracked and how far it has got. | compatible extension | planned | §13 status table; `prompts/` runs |
+| I-064 | 2026-12-04 | owner (chat) | "finsihed this and plan. and lmk what you fidn" Finish the S7 architecture package, update the plan, and report what was found. | compatible extension | planned | §13, §9 P0b, `architecture/` |
+| I-065 | 2026-12-04 | S9 | Build a "repository-native agent control plane" by composing existing repos, not another orchestration framework. | compatible extension | planned | §5.7 ([S9] table) |
+| I-066 | 2026-12-04 | S9 | Beads (Dolt-backed SQL) as the one operational task-state manager; Beads or CarryCtx, never both. | compatible extension | planned | OD-19 |
+| I-067 | 2026-12-04 | S9 | OpenAI Symphony's SPEC.md as the orchestration reference; `WORKFLOW.md` (YAML frontmatter + Markdown) operationalizes repo files. | future possibility | planned | OD-29 |
+| I-068 | 2026-12-04 | S9 | QMD for Markdown search, keyword (BM25) first; Markdown stays authoritative, the index rebuildable. | compatible extension | planned | OD-30 |
+| I-069 | 2026-12-04 | S9 | GitHub Agentic Workflows for GitHub-native agent automation, after reviewing its advisories and generated workflows. | future possibility | parked | §5.7; needs a GitHub remote (OD-2) |
+| I-070 | 2026-12-04 | S9 | Six adoption phases with checkpoints, ending in unattended operation; phase 5: killing and restarting the runner does not duplicate work. | future possibility | planned | OD-29, `CQ-runner-restart-safe` |
+| I-071 | 2026-12-04 | S9 | Package the combination as a reusable template or installable package attachable to any project, any language. | compatible extension | planned | §5.3, §5.4 (baseline) |
+| I-072 | 2026-12-04 | S9 | CarryCtx, Tusk and Command Center as SQLite-centric references; sqlite-utils for indexing and migrations. | compatible extension | planned | §5.7 (reference / defer) |
 
-<!-- Add new ideas above this line: next ID is I-063. -->
+<!-- Add new ideas above this line: next ID is I-073. -->

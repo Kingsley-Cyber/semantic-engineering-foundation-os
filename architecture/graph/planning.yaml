@@ -1,0 +1,198 @@
+# Authored planning records: phase dependencies, consequences, risks (deliverables 6, 21, 24).
+# Phases, acceptance criteria and open decisions themselves are read from PLAN.md.
+x-about: "Dependency-aware milestones, architectural consequences (S7 section 8) and risks. 'covered_by' names what already carries a necessary consequence; an uncovered necessary consequence is a gap."
+edge_status: proposed
+
+nodes:
+  # ---------------------------------------------------------------- consequences of major decisions
+  - {id: CQ-cli-op-record, kind: Consequence, class: necessary, status: proposed, covered_by: K-operation, title: "Every command has an operation record before it exists"}
+  - {id: CQ-cli-help-generated, kind: Consequence, class: necessary, status: proposed, covered_by: C-opreg, title: "Help text and command reference generated from the records"}
+  - {id: CQ-cli-exit-codes, kind: Consequence, class: necessary, status: proposed, covered_by: K-operation, title: "Exit codes, idempotency and side effects declared per command"}
+  - {id: CQ-cli-test-per-command, kind: Consequence, class: necessary, status: proposed, title: "A test per public command, recorded as evidence"}
+  - {id: CQ-cli-completion, kind: Consequence, class: optional, status: proposed, title: "Shell completion"}
+  - {id: CQ-cli-gui, kind: Consequence, class: speculative, status: proposed, title: "A graphical front end"}
+  - {id: CQ-cli-wrap-all, kind: Consequence, class: unnecessary, status: proposed, title: "Wrapping every upstream command"}
+  - {id: CQ-graph-freshness, kind: Consequence, class: necessary, status: proposed, covered_by: C-compiler, title: "Graph freshness decided by input hashes (meta.inputs + check)"}
+  - {id: CQ-graph-provenance, kind: Consequence, class: necessary, status: proposed, covered_by: K-vocabulary, title: "Status and origin on every node and edge"}
+  - {id: CQ-graph-deeper-sources, kind: Consequence, class: necessary, status: proposed, covered_by: K-context-package, title: "Context packages point to deeper authoritative files"}
+  - {id: CQ-graph-incremental, kind: Consequence, class: optional, status: proposed, title: "Incremental compile (full compile takes about a second today)"}
+  - {id: CQ-graph-sqlite, kind: Consequence, class: optional, status: proposed, title: "SQLite storage once one JSON file is too large (OD-12)"}
+  - {id: CQ-graph-db-server, kind: Consequence, class: unnecessary, status: proposed, title: "A graph database server"}
+  - {id: CQ-graph-gnn, kind: Consequence, class: speculative, status: proposed, title: "Graph neural networks or GraphRAG frameworks"}
+  - {id: CQ-vocab-generated-docs, kind: Consequence, class: necessary, status: proposed, covered_by: C-compiler, title: "Human vocabulary page generated from the vocabulary file"}
+  - {id: CQ-vocab-migration, kind: Consequence, class: necessary, status: proposed, title: "A migration path when a node kind or relation changes meaning"}
+  - {id: CQ-vocab-json-schema, kind: Consequence, class: optional, status: proposed, title: "JSON Schema exported from the vocabulary for other tools"}
+  - {id: CQ-evidence-rerun, kind: Consequence, class: necessary, status: proposed, covered_by: C-evidence, title: "Evidence marked stale when a subject's hash changes"}
+  - {id: CQ-evidence-tamper, kind: Consequence, class: necessary, status: proposed, title: "Hand-edited evidence must be detectable (today nothing stops an edit to evidence.yaml)"}
+  - {id: CQ-taskdb-no-autopush, kind: Consequence, class: necessary, status: proposed, title: "If Beads is adopted, Dolt auto-push stays off (no remote, or --sandbox) until the owner approves pushes"}
+  - {id: CQ-taskdb-boundary, kind: Consequence, class: necessary, status: proposed, title: "A task database holds who works on what and in which order; intent, decisions and evidence stay in repo records (one authority per fact)"}
+  - {id: CQ-runner-restart-safe, kind: Consequence, class: necessary, status: proposed, title: "Killing and restarting any agent runner neither duplicates nor loses work (S9 phase 5 checkpoint)"}
+  - {id: CQ-search-index-derived, kind: Consequence, class: necessary, status: proposed, covered_by: PR-the-repo-is-the-system-of-record, title: "A search index over Markdown is derived and rebuildable, never an authority"}
+  - {id: CQ-upstream-license-check, kind: Consequence, class: necessary, status: proposed, title: "A repo with no license is read for ideas only; its code is never copied (observed: Tusk)"}
+  - {id: CQ-evidence-subjects, kind: Consequence, class: necessary, status: proposed, title: "Evidence subjects derived from what a test imports, not only from the list given to evidence run (adversarial pass, question 9)"}
+  - {id: CQ-intake-withdrawn, kind: Consequence, class: necessary, status: proposed, covered_by: K-change, title: "A 'withdrawn / sent to the wrong place' change kind (observed this session)"}
+  - {id: CQ-intake-near-duplicate, kind: Consequence, class: necessary, status: proposed, title: "Detect re-sent inputs that differ only in whitespace (observed: S7 re-sent with one extra blank line)"}
+  - {id: CQ-intake-notify, kind: Consequence, class: necessary, status: proposed, title: "Running agents learn of an approved plan revision at their next checkpoint"}
+  - {id: CQ-intake-cross-session-approval, kind: Consequence, class: necessary, status: proposed, title: "Approvals given in a forked session are recorded with that session and carried back (observed: D-007)"}
+  - {id: CQ-kernel-no-precompact, kind: Consequence, class: necessary, status: proposed, covered_by: C-kernel, title: "Recovery must not depend on PreCompact (unexercised on Codex): re-anchor at SessionStart"}
+  - {id: CQ-kernel-hook-budget, kind: Consequence, class: necessary, status: proposed, title: "Hooks measured against the A7 budget (under ~1 s)"}
+  - {id: CQ-kernel-hook-scope, kind: Consequence, class: necessary, status: proposed, title: "Hooks scope injected context to the current project (observed: a hook injected another repo's code)"}
+  - {id: CQ-tool-pin-inventory, kind: Consequence, class: necessary, status: proposed, covered_by: C-opreg, title: "Pinned version + extracted inventory per integrated tool, checked on compile"}
+  - {id: CQ-tool-telemetry, kind: Consequence, class: necessary, status: proposed, title: "Review telemetry and network behavior before integrating a tool (graft has a telemetry command)"}
+  - {id: CQ-tool-installer-review, kind: Consequence, class: necessary, status: proposed, title: "Review what a tool's installer writes (graft init writes hooks into agent configs)"}
+  - {id: CQ-tool-fallback, kind: Consequence, class: necessary, status: proposed, covered_by: C-compiler, title: "SEF still compiles and answers when an optional tool is missing"}
+  - {id: CQ-tool-parser-per-cli, kind: Consequence, class: necessary, status: proposed, covered_by: C-adapters, title: "Inventory extraction needs per-format parsing plus a count check (generic parsing found 0-3 commands for tools with 18-47)"}
+  - {id: CQ-toml-python, kind: Consequence, class: necessary, status: proposed, covered_by: T-uv, title: "tomllib needs Python 3.11+; system Python here is 3.9.6"}
+  - {id: CQ-prompt-hash-runs, kind: Consequence, class: necessary, status: proposed, covered_by: C-records, title: "Prompt records: ID, text pointer with hash, runs, no authority"}
+  - {id: CQ-pull-head-moved, kind: Consequence, class: necessary, status: proposed, title: "Detect that HEAD moved since the last checkpoint and mark affected evidence stale"}
+  - {id: CQ-owner-text-curation, kind: Consequence, class: necessary, status: proposed, title: "Owner words are curated by a person or Claude, never only by a local model (observed: misgrouping)"}
+
+  # ---------------------------------------------------------------- risks
+  - {id: RK-complexity, kind: Risk, severity: high, status: proposed, title: "Graph and registry creep beyond what one owner can keep true", mitigation: "Few authored sources, everything else generated; gaps report; adversarial pass each phase."}
+  - {id: RK-record-rot, kind: Risk, severity: high, status: proposed, title: "Agents stop updating authored records, so the graph describes an old system", mitigation: "Stop hook and check fail on stale state; compile is cheap; evidence goes stale by hash, not by date."}
+  - {id: RK-agents-ignore, kind: Risk, severity: high, status: proposed, title: "Most important assumption: agents read and follow the records and context packages", mitigation: "Measure it (A8, A11) before SEF becomes default; hooks inject the minimum; if wrong, records still serve the owner and reviewers."}
+  - {id: RK-model-extraction, kind: Risk, severity: medium, status: proposed, title: "Local-model extraction mis-groups or editorialises (observed on owner text)", mitigation: "Quotes checked by code; owner items curated; model output tagged inferred."}
+  - {id: RK-hook-noise, kind: Risk, severity: medium, status: proposed, title: "Hooks inject irrelevant context (observed: graft results from another repo)", mitigation: "Scope by project root; budget per hook; measure."}
+  - {id: RK-upstream-churn, kind: Risk, severity: medium, status: proposed, title: "Upstream tools rename, move or change commands (observed: 4 redirects, graft 12 versions behind, gitleaks detect gone)", mitigation: "Pins, inventories, integration check on compile, 30-day TTL."}
+  - {id: RK-host-dependence, kind: Risk, severity: medium, status: proposed, title: "Design depends on a hook one host lacks", mitigation: "Kernel contract is host-independent; PreCompact optional; SessionStart re-anchor."}
+  - {id: RK-tool-overlap, kind: Risk, severity: medium, status: proposed, title: "Three code-graph tools installed plus a fourth proposed", mitigation: "OD-17 bake-off, keep one."}
+  - {id: RK-evidence-forgery, kind: Risk, severity: medium, status: proposed, title: "Evidence edited by hand or invented", mitigation: "Only evidence run writes it; next: re-run sampling or signing (CQ-evidence-tamper)."}
+  - {id: RK-fork-divergence, kind: Risk, severity: medium, status: proposed, title: "Forked sessions hold approvals and state the main session does not see", mitigation: "Record approvals with session id; reconcile on return (CQ-intake-cross-session-approval)."}
+  - {id: RK-e1-missing-source, kind: Risk, severity: medium, status: proposed, title: "S7 cites conversation turns not in sources/ (evidence gap E-1)", mitigation: "Owner exports the conversation; until then those items are marked source-missing."}
+  - {id: RK-plan-size, kind: Risk, severity: low, status: proposed, title: "PLAN.md is about 11,000 words; agents may skim it", mitigation: "Architecture package carries the design; PLAN keeps roadmap and decisions; context packages load slices."}
+  - {id: RK-orchestration-creep, kind: Risk, severity: medium, status: proposed, title: "Adding unattended execution turns SEF into the agent framework NG-3 rules out", mitigation: "OD-29: Symphony's spec as reference; any runner is an optional module after P6, with a restart test."}
+  - {id: RK-small-upstreams, kind: Risk, severity: low, status: proposed, title: "Several S9 candidates have tiny adoption (Tusk 1 star, Command Center 11, CarryCtx 28)", mitigation: "Reference only; never a dependency without a bake-off and a license check."}
+  - {id: RK-python-env, kind: Risk, severity: low, status: proposed, title: "System Python differs across machines (3.9 here)", mitigation: "uv run with a pinned Python; prototype kept 3.9-compatible."}
+
+edges:
+  # phase dependencies (deliverable 21)
+  - [P0b, requires, P0]
+  - [P1, requires, P0]
+  - [P2, requires, P1]
+  - [P3, requires, P2]
+  - [P4, requires, P2]
+  - [P5, requires, P4]
+  - [P5, requires, P0b]
+  - [P5, requires, OD-17]
+  - [P6, requires, P5]
+  - [P6, requires, P3]
+  - [P7, requires, P3]
+  - [P8, requires, P3]
+  - [P8, requires, P4]
+  - [P9, requires, P6]
+  - [P2, requires, OD-7]
+  - [P2, requires, OD-8]
+  - [P3, requires, OD-18]
+  - [P3, requires, OD-4]
+  # what each phase proves
+  - [P0b, fulfills, A14]
+  - [P2, fulfills, A2]
+  - [P2, fulfills, A7]
+  - [P3, fulfills, A3]
+  - [P4, fulfills, A1]
+  - [P4, fulfills, A8]
+  - [P5, fulfills, A11]
+  - [P5, fulfills, A13]
+  - [P6, fulfills, A9]
+  - [P6, fulfills, A10]
+  - [P7, fulfills, A4]
+  - [P8, fulfills, A5]
+  - [P8, fulfills, A6]
+  - [P9, fulfills, A12]
+  # open decisions affect design
+  - [OD-1, affects, C-cli]
+  - [OD-2, affects, C-baseline]
+  - [OD-3, affects, C-baseline]
+  - [OD-4, affects, K-foundation]
+  - [OD-5, affects, K-foundation]
+  - [OD-6, affects, C-baseline]
+  - [OD-7, affects, C-kernel]
+  - [OD-8, affects, C-kernel]
+  - [OD-9, affects, K-record]
+  - [OD-10, affects, C-baseline]
+  - [OD-11, affects, C-skills]
+  - [OD-12, affects, C-compiler]
+  - [OD-13, affects, C-adapters]
+  - [OD-14, affects, C-vocab]
+  - [OD-15, affects, P5]
+  - [OD-16, affects, C-intake]
+  - [OD-17, affects, C-adapters]
+  - [OD-18, affects, C-baseline]
+  - [OD-19, affects, C-intake]
+  - [OD-20, affects, C-vocab]
+  - [OD-21, affects, C-baseline]
+  - [OD-22, affects, C-records]
+  - [OD-23, affects, C-compiler]
+  - [OD-24, affects, C-evidence]
+  - [OD-25, affects, K-record]
+  - [OD-26, affects, C-evidence]
+  - [OD-26, affects, K-evidence]
+  - [OD-27, affects, REQ-minimal-justified-tooling]
+  - [OD-27, affects, PR-simplicity]
+  - [OD-28, affects, K-foundation]
+  - [OD-28, affects, C-baseline]
+  - [OD-29, affects, NG-3]
+  - [OD-29, affects, C-kernel]
+  - [OD-30, affects, C-query]
+  - [T-beads, implies, CQ-taskdb-no-autopush]
+  - [T-beads, implies, CQ-taskdb-boundary]
+  - [OD-29, implies, CQ-runner-restart-safe]
+  - [T-qmd, implies, CQ-search-index-derived]
+  - [PR-reuse-connect-own-little, implies, CQ-upstream-license-check]
+  - [RK-orchestration-creep, affects, NG-3]
+  - [RK-small-upstreams, affects, T-tusk]
+  # consequences: which decision implies them
+  - [C-cli, implies, CQ-cli-op-record]
+  - [C-cli, implies, CQ-cli-help-generated]
+  - [C-cli, implies, CQ-cli-exit-codes]
+  - [C-cli, implies, CQ-cli-test-per-command]
+  - [C-cli, implies, CQ-cli-completion]
+  - [C-cli, implies, CQ-cli-gui]
+  - [C-cli, implies, CQ-cli-wrap-all]
+  - [C-compiler, implies, CQ-graph-freshness]
+  - [C-compiler, implies, CQ-graph-provenance]
+  - [C-compiler, implies, CQ-graph-incremental]
+  - [C-compiler, implies, CQ-graph-sqlite]
+  - [C-compiler, implies, CQ-graph-db-server]
+  - [C-compiler, implies, CQ-graph-gnn]
+  - [C-query, implies, CQ-graph-deeper-sources]
+  - [C-vocab, implies, CQ-vocab-generated-docs]
+  - [C-vocab, implies, CQ-vocab-migration]
+  - [C-vocab, implies, CQ-vocab-json-schema]
+  - [C-evidence, implies, CQ-evidence-rerun]
+  - [C-evidence, implies, CQ-evidence-tamper]
+  - [C-evidence, implies, CQ-evidence-subjects]
+  - [C-intake, implies, CQ-intake-withdrawn]
+  - [C-intake, implies, CQ-intake-near-duplicate]
+  - [C-intake, implies, CQ-intake-notify]
+  - [C-intake, implies, CQ-intake-cross-session-approval]
+  - [C-kernel, implies, CQ-kernel-no-precompact]
+  - [C-kernel, implies, CQ-kernel-hook-budget]
+  - [C-kernel, implies, CQ-kernel-hook-scope]
+  - [C-kernel, implies, CQ-pull-head-moved]
+  - [C-opreg, implies, CQ-tool-pin-inventory]
+  - [C-adapters, implies, CQ-tool-telemetry]
+  - [C-adapters, implies, CQ-tool-installer-review]
+  - [C-adapters, implies, CQ-tool-fallback]
+  - [C-adapters, implies, CQ-tool-parser-per-cli]
+  - [OD-4, implies, CQ-toml-python]
+  - [REQ-prompt-index, implies, CQ-prompt-hash-runs]
+  - [C-records, implies, CQ-owner-text-curation]
+  # risks affect components
+  - [RK-complexity, affects, C-compiler]
+  - [RK-complexity, affects, C-vocab]
+  - [RK-record-rot, affects, C-records]
+  - [RK-agents-ignore, affects, C-kernel]
+  - [RK-agents-ignore, affects, C-skills]
+  - [RK-model-extraction, affects, C-records]
+  - [RK-hook-noise, affects, C-kernel]
+  - [RK-upstream-churn, affects, C-adapters]
+  - [RK-upstream-churn, affects, C-opreg]
+  - [RK-host-dependence, affects, C-kernel]
+  - [RK-tool-overlap, affects, C-adapters]
+  - [RK-evidence-forgery, affects, C-evidence]
+  - [RK-fork-divergence, affects, C-intake]
+  - [RK-fork-divergence, affects, C-kernel]
+  - [RK-e1-missing-source, affects, C-records]
+  - [RK-plan-size, affects, C-records]
+  - [RK-python-env, affects, C-baseline]

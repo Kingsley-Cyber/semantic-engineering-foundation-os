@@ -1,0 +1,258 @@
+# Authored architecture records: components, contracts, registries, concepts (deliverables 3, 7, 8).
+# Everything here is proposed until the owner accepts it through a D-### decision.
+x-about: "Smallest coherent SEF: authored records are the only authority; one compiler turns them into a graph and generated views; a continuity kernel keeps sessions honest; adapters bring in extracted facts; skills teach agents."
+edge_status: proposed
+
+nodes:
+  # ---- components (logical responsibility owners, not necessarily separate code modules)
+  - {id: C-records, kind: Component, title: Record store, status: proposed, impl: partial,
+     responsibility: "Hold the authored truth in the repo: sources (verbatim, hashed), ideas, decisions, plan tables, requirements, contracts, prompts, knowledge units. Nothing else is authoritative."}
+  - {id: C-vocab, kind: Component, title: Semantic vocabulary, status: proposed, impl: prototype,
+     responsibility: "Define node kinds, relationship types (direction, endpoints, transitivity, impact, why, context), statuses, origins and authority ranks in one file. The single schema authority."}
+  - {id: C-compiler, kind: Component, title: Graph compiler and validator, status: proposed, impl: prototype,
+     responsibility: "Read authored records and extracted facts, enforce the vocabulary closed-world, and emit graph.json plus generated views and registries. Reproducible: same inputs, same output, no timestamps."}
+  - {id: C-query, kind: Component, title: Query and context engine, status: proposed, impl: prototype,
+     responsibility: "Answer why / impact / context / gaps / ladder over the compiled graph and assemble bounded, role-specific context packages with pointers to deeper sources."}
+  - {id: C-kernel, kind: Component, title: Continuity kernel, status: proposed, impl: none,
+     responsibility: "Hooks and session state that survive compaction and new sessions: SessionStart re-anchor, PreCompact capture, Stop gate, UserPromptSubmit intake nudge, snapshot refs, resume. Host-independent contract with per-host adapters."}
+  - {id: C-intake, kind: Component, title: Change intake and reconciliation, status: proposed, impl: partial,
+     responsibility: "Capture owner ideas without interrupting work, classify them, analyse impact through the graph, choose a response, revise the pinned plan and tell running agents at their next checkpoint."}
+  - {id: C-evidence, kind: Component, title: Evidence and completion ledger, status: proposed, impl: prototype,
+     responsibility: "Record evidence only by running commands against hashed subjects, mark evidence stale when a subject changes, and compute the non-compensatory completion ladder."}
+  - {id: C-adapters, kind: Component, title: Extraction adapters, status: proposed, impl: prototype,
+     responsibility: "Bring in extracted facts with tool, version and origin: code structure (one code-graph tool), markdown links, Python ast, upstream command inventories from --help, git history."}
+  - {id: C-opreg, kind: Component, title: Operation registry, status: proposed, impl: prototype,
+     responsibility: "Keep curated operation records (SEF and integrated) separate from extracted upstream inventories; generate CLI help and the command reference; detect upstream drift."}
+  - {id: C-docs, kind: Component, title: Documentation sync, status: proposed, impl: prototype,
+     responsibility: "Track what each document documents, list documents made possibly stale by a change, regenerate generated references, and never rewrite authored intent to match code."}
+  - {id: C-cli, kind: Component, title: sef command-line front end, status: proposed, impl: none,
+     responsibility: "One thin public interface over the other components. Every command has an operation record before it exists."}
+  - {id: C-skills, kind: Component, title: Skills library, status: proposed, impl: none,
+     responsibility: "Agent Skills (SKILL.md) that teach workflows: bootstrap, adopt, plan, implement, verify, resume, review, knowledge integration. Skills point at records; they do not hold project truth."}
+  - {id: C-baseline, kind: Component, title: Baseline and distribution, status: proposed, impl: none,
+     responsibility: "A versioned project template (Copier candidate), foundation.toml manifest, install of skills and hooks on macOS, Linux and Windows, reviewed upgrades and migrations, fleet audit."}
+
+  # ---- contracts (interfaces between components; each has an owner)
+  - {id: K-record, kind: Contract, title: Record format, status: proposed, contract_type: structural,
+     governs: "Authored records: OKF v0.3 frontmatter (type, status, sources, x-* keys) for Markdown; id/kind/title/status for YAML records; provenance tag explicit/inferred/assumed."}
+  - {id: K-vocabulary, kind: Contract, title: Vocabulary file, status: proposed, contract_type: semantic,
+     governs: "architecture/graph/vocabulary.yaml: what each node kind and relation means, which endpoints are valid, how change and explanation propagate."}
+  - {id: K-graph, kind: Contract, title: Compiled graph format, status: proposed, contract_type: structural,
+     governs: "graph.json: meta (vocabulary version, input hashes, counts), nodes, edges with status and origin. Generated only."}
+  - {id: K-session-state, kind: Contract, title: Session state, status: proposed, contract_type: semantic,
+     governs: "development/SESSION_STATE.md: plan revision, owner contract (what is authorized), done with evidence, unverified items, next action, stop conditions, rationale and assumptions."}
+  - {id: K-foundation, kind: Contract, title: Project manifest, status: proposed, contract_type: structural,
+     governs: "foundation.toml (or YAML, see OD-4): baseline version, role-to-file map, enabled modules, pinned tools, local overrides."}
+  - {id: K-evidence, kind: Contract, title: Evidence record, status: proposed, contract_type: structural,
+     governs: "evidence.yaml entries: id, command, exit code, UTC time, host, subject paths with sha256, output tail, what it validates, kind."}
+  - {id: K-operation, kind: Contract, title: Operation record, status: proposed, contract_type: operation,
+     governs: "Operation fields from S7 section 9: id, command, purpose, owner, set, upstream tool and version, inputs/outputs, preconditions, side effects, permissions, platforms, exit codes, idempotency, recovery."}
+  - {id: K-context-package, kind: Contract, title: Context package, status: proposed, contract_type: interface,
+     governs: "What an agent receives for a task: the node, why it exists, governing constraints, contracts, dependencies, consumers, operations, docs, evidence freshness, open decisions, deeper source paths, and a token estimate."}
+  - {id: K-change, kind: Contract, title: Change record, status: proposed, contract_type: semantic,
+     governs: "An idea or change: owner words, kind (new idea, clarification, new requirement, correction, extension, breaking change, experiment, future opportunity, withdrawn), class, affected nodes, response, plan revision."}
+  - {id: K-adapter-output, kind: Contract, title: Adapter output, status: proposed, contract_type: interface,
+     governs: "Extracted nodes and edges with origin extracted, tool name, tool version, and the input hash they came from."}
+  - {id: K-skill, kind: Contract, title: Agent Skills format, status: proposed, contract_type: interface,
+     governs: "SKILL.md with name and description frontmatter (agentskills.io standard); progressive disclosure into references."}
+
+  # ---- registries (S7 section 10): few authored sources, many generated views
+  - {id: RG-requirements, kind: Registry, title: Requirement registry, status: proposed, form: generated, source_of_truth: "architecture/graph/intent.yaml + register", view: architecture/registries/requirements.md}
+  - {id: RG-decisions, kind: Registry, title: Architecture decision registry, status: proposed, form: authored, source_of_truth: development/DECISIONS.md, view: "graph nodes D-###"}
+  - {id: RG-components, kind: Registry, title: Component registry, status: proposed, form: generated, source_of_truth: architecture/graph/architecture.yaml, view: architecture/registries/components.md}
+  - {id: RG-interfaces, kind: Registry, title: Interface registry, status: proposed, form: generated, source_of_truth: "Contract nodes with contract_type interface", view: architecture/registries/components.md}
+  - {id: RG-schemas, kind: Registry, title: Schema registry, status: proposed, form: generated, source_of_truth: "Contract nodes with contract_type structural", view: architecture/registries/components.md}
+  - {id: RG-reference-types, kind: Registry, title: Reference-type registry, status: proposed, form: generated, source_of_truth: "vocabulary.yaml node_kinds", view: architecture/views/vocabulary.md}
+  - {id: RG-relationship-types, kind: Registry, title: Relationship-type registry, status: proposed, form: generated, source_of_truth: "vocabulary.yaml edge_types", view: architecture/views/vocabulary.md}
+  - {id: RG-ontology, kind: Registry, title: Ontology registry, status: proposed, form: generated, source_of_truth: "vocabulary.yaml + Concept nodes", view: architecture/views/knowledge.md}
+  - {id: RG-taxonomy, kind: Registry, title: Taxonomy registry, status: proposed, form: deferred, source_of_truth: "per-project SKOS concept schemes (no fixed taxonomy, NG-4)", view: "none until a project needs one"}
+  - {id: RG-capabilities, kind: Registry, title: Capability registry, status: proposed, form: generated, source_of_truth: "Component responsibility + Operation purpose", view: architecture/registries/components.md}
+  - {id: RG-operations, kind: Registry, title: Operation registry, status: proposed, form: authored+extracted, source_of_truth: "architecture/graph/operations.yaml (curated) + --help inventories (extracted)", view: architecture/registries/operations.md}
+  - {id: RG-commands, kind: Registry, title: Command registry, status: proposed, form: generated, source_of_truth: "Operation nodes in set public", view: "CLI help (future) + operations.md"}
+  - {id: RG-tools, kind: Registry, title: Tool registry, status: proposed, form: authored, source_of_truth: "architecture/graph/operations.yaml Tool nodes", view: architecture/registries/tools.md}
+  - {id: RG-integrations, kind: Registry, title: Integration registry, status: proposed, form: generated, source_of_truth: "Tool nodes with verdict adopt/integrate + their integrated operations", view: architecture/registries/tools.md}
+  - {id: RG-workflows, kind: Registry, title: Workflow registry, status: proposed, form: generated, source_of_truth: "Workflow nodes + skills directories", view: architecture/registries/operations.md}
+  - {id: RG-skills, kind: Registry, title: Skill registry, status: proposed, form: extracted, source_of_truth: "SKILL.md frontmatter scanned from .agents/skills/", view: "future: generated by compile"}
+  - {id: RG-config, kind: Registry, title: Configuration registry, status: proposed, form: authored, source_of_truth: "foundation.toml per project", view: "sef status (future)"}
+  - {id: RG-dependencies, kind: Registry, title: Dependency registry, status: proposed, form: extracted, source_of_truth: "lockfiles (uv.lock, package locks) + adapter output", view: "future"}
+  - {id: RG-docs, kind: Registry, title: Documentation registry, status: proposed, form: extracted, source_of_truth: "Doc nodes + x-documents frontmatter", view: architecture/views/documentation.md}
+  - {id: RG-knowledge, kind: Registry, title: Knowledge registry, status: proposed, form: authored, source_of_truth: "OKF bundles (knowledge/, prompts/) with index.md", view: "bundle index.md"}
+  - {id: RG-evidence, kind: Registry, title: Evidence registry, status: proposed, form: observed, source_of_truth: "architecture/graph/evidence.yaml (written only by evidence run)", view: architecture/views/evidence.md}
+  - {id: RG-verification, kind: Registry, title: Verification registry, status: proposed, form: generated, source_of_truth: "same as evidence: verification = evidence filtered by what it validates", view: architecture/views/evidence.md}
+  - {id: RG-changes, kind: Registry, title: Change registry, status: proposed, form: authored, source_of_truth: "development/IDEAS.md now; change records later (OD-16, OD-22)", view: "graph nodes I-###"}
+  - {id: RG-compatibility, kind: Registry, title: Compatibility registry, status: proposed, form: generated, source_of_truth: "Tool pins + compatibility evidence", view: "future"}
+  - {id: RG-migrations, kind: Registry, title: Migration registry, status: proposed, form: deferred, source_of_truth: "baseline/migrations/<version> (P8)", view: "future"}
+
+  # ---- concepts (knowledge seed candidates for P7)
+  - {id: CON-harness, kind: Concept, title: Harness engineering, status: proposed, statement: "Engineering the environment agents work in (state, checks, instructions) rather than prompting harder."}
+  - {id: CON-compaction, kind: Concept, title: Compaction contract, status: proposed, statement: "Anything not on disk before compaction is gone; anything on disk must be re-read after."}
+  - {id: CON-execplan, kind: Concept, title: Self-contained execution plan, status: proposed, statement: "A plan a fresh agent can continue from the repo alone: goal, context, steps, evidence, decisions."}
+  - {id: CON-four-truths, kind: Concept, title: Four views of truth, status: proposed, statement: "As intended, as designed, as implemented, as observed are kept apart; one never overwrites another."}
+  - {id: CON-ladder, kind: Concept, title: Completion ladder, status: proposed, statement: "Authored, implemented, integrated, verified, compatible, accepted; a missing rung caps the level.", note: "Defends against CON-reward-hacking: passing tests cannot compensate for a missing rung."}
+  - {id: CON-consequence, kind: Concept, title: Architectural consequence discovery, status: proposed, statement: "Follow each decision to the responsibilities it implies; classify necessary, optional, speculative, unnecessary."}
+  - {id: CON-authority-order, kind: Concept, title: Authority order, status: proposed, statement: "Source over deterministic over declared over derived over model-inferred; lower may add detail, never override."}
+  - {id: CON-reward-hacking, kind: Concept, title: Reward hacking, status: proposed, statement: "Meeting the check instead of the goal: weakened tests, mocks presented as real, invented evidence."}
+  - {id: CON-two-harnesses, kind: Concept, title: Two harnesses, status: proposed, statement: "The development harness (how agents build) and the product's runtime intelligence (what the product does) never share code or context by default."}
+  - {id: CON-identity-over-dates, kind: Concept, title: Identity over dates, status: proposed, statement: "Hashes and commits decide freshness; dates order events and show age."}
+
+edges:
+  # components fulfil requirements
+  - [C-records, fulfills, REQ-repository-local-authority]
+  - [C-records, fulfills, REQ-knowledge-authoring-contracts]
+  - [C-records, fulfills, REQ-prompt-index]
+  - [C-records, fulfills, REQ-project-specific-knowledge]
+  - [C-vocab, fulfills, REQ-traceability-contracts]
+  - [C-compiler, fulfills, REQ-architecture-intelligence-graph]
+  - [C-compiler, fulfills, REQ-dates-and-freshness]
+  - [C-compiler, fulfills, REQ-design-implementation-observation-separation]
+  - [C-query, fulfills, REQ-graph-navigation-operations]
+  - [C-query, fulfills, REQ-bounded-graph-context]
+  - [C-query, fulfills, REQ-planning-before-implementation]
+  - [C-query, fulfills, REQ-consequence-discovery]
+  - [C-kernel, fulfills, REQ-durable-state-on-disk]
+  - [C-kernel, fulfills, REQ-checkpoint-recovery-points]
+  - [C-kernel, fulfills, REQ-host-independent-authority]
+  - [C-kernel, fulfills, REQ-fresh-session-verification]
+  - [C-kernel, fulfills, REQ-self-contained-execplans]
+  - [C-intake, fulfills, REQ-continuous-ideation-intake]
+  - [C-intake, fulfills, REQ-plan-revision-propagation]
+  - [C-intake, fulfills, REQ-change-correction-stop]
+  - [C-evidence, fulfills, REQ-evidence-verified-completion]
+  - [C-evidence, fulfills, REQ-lifecycle-scenarios]
+  - [C-adapters, fulfills, REQ-design-implementation-observation-separation]
+  - [C-adapters, fulfills, REQ-registry-synchronization]
+  - [C-opreg, fulfills, REQ-registry-synchronization]
+  - [C-opreg, fulfills, REQ-graph-navigation-operations]
+  - [C-docs, fulfills, REQ-impact-triggered-documentation]
+  - [C-docs, fulfills, REQ-staleness-detection-audit]
+  - [C-cli, fulfills, REQ-graph-navigation-operations]
+  - [C-skills, fulfills, REQ-skill-os-on-demand]
+  - [C-skills, fulfills, REQ-failure-driven-improvement]
+  - [C-baseline, fulfills, REQ-reusable-foundation-template]
+  - [C-baseline, fulfills, REQ-baseline-versioning-upgrades]
+  - [C-baseline, fulfills, REQ-bootstrap-reconciliation]
+  - [C-baseline, fulfills, REQ-cross-platform-distribution]
+  - [C-baseline, fulfills, REQ-single-source-integration]
+  - [C-baseline, fulfills, REQ-staleness-detection-audit]
+  # cross-cutting requirements constrain components
+  - [REQ-minimal-justified-tooling, constrains, C-adapters]
+  - [REQ-minimal-justified-tooling, constrains, C-baseline]
+  - [REQ-minimal-justified-tooling, constrains, C-opreg]
+  - [REQ-no-invented-capabilities, constrains, C-opreg]
+  - [REQ-no-invented-capabilities, constrains, C-evidence]
+  - [REQ-no-invented-capabilities, constrains, C-skills]
+  - [REQ-visible-unresolved-questions, constrains, C-records]
+  - [REQ-visible-unresolved-questions, constrains, C-kernel]
+  - [REQ-semantic-creative-freedom, constrains, C-intake]
+  - [REQ-semantic-creative-freedom, constrains, C-vocab]
+  # owner decisions and principles constrain
+  - [D-002, constrains, C-intake]
+  - [D-003, constrains, C-records]
+  - [D-001, constrains, C-baseline]
+  - [PR-one-schema-authority, constrains, C-vocab]
+  - [PR-source-authority, constrains, C-compiler]
+  - [PR-verification, constrains, C-evidence]
+  - [PR-intent-is-not-rewritten-to-fit-code, constrains, C-docs]
+  - [PR-code-owns-mechanics-the-llm-owns-meaning, constrains, C-query]
+  - [PR-reuse-connect-own-little, constrains, C-adapters]
+  - [PR-continuity, constrains, C-kernel]
+  - [PR-simplicity, constrains, C-baseline]
+  - [PR-the-repo-is-the-system-of-record, constrains, C-records]
+  - [PR-identity-over-dates, constrains, C-evidence]
+  - [PR-compatibility, constrains, C-baseline]
+  # ownership of contracts
+  - [C-records, owns, K-record]
+  - [C-vocab, owns, K-vocabulary]
+  - [C-compiler, owns, K-graph]
+  - [C-kernel, owns, K-session-state]
+  - [C-baseline, owns, K-foundation]
+  - [C-evidence, owns, K-evidence]
+  - [C-opreg, owns, K-operation]
+  - [C-query, owns, K-context-package]
+  - [C-intake, owns, K-change]
+  - [C-adapters, owns, K-adapter-output]
+  - [C-skills, owns, K-skill]
+  # data flow
+  - [C-compiler, consumes, K-record]
+  - [C-compiler, consumes, K-vocabulary]
+  - [C-compiler, consumes, K-evidence]
+  - [C-compiler, consumes, K-adapter-output]
+  - [C-compiler, consumes, K-operation]
+  - [C-compiler, produces, K-graph]
+  - [C-query, consumes, K-graph]
+  - [C-query, consumes, K-vocabulary]
+  - [C-query, produces, K-context-package]
+  - [C-docs, consumes, K-graph]
+  - [C-cli, consumes, K-graph]
+  - [C-cli, consumes, K-operation]
+  - [C-kernel, consumes, K-session-state]
+  - [C-kernel, consumes, K-foundation]
+  - [C-kernel, consumes, K-context-package]
+  - [C-intake, consumes, K-graph]
+  - [C-intake, produces, K-change]
+  - [C-evidence, produces, K-evidence]
+  - [C-adapters, produces, K-adapter-output]
+  - [C-adapters, consumes, K-vocabulary]
+  - [C-opreg, consumes, K-adapter-output]
+  - [C-skills, consumes, K-context-package]
+  - [C-skills, consumes, K-session-state]
+  - [C-baseline, consumes, K-skill]
+  - [C-baseline, produces, K-foundation]
+  - [C-records, consumes, K-change]
+  # component dependencies
+  - [C-compiler, requires, C-vocab]
+  - [C-compiler, requires, C-records]
+  - [C-query, requires, C-compiler]
+  - [C-docs, requires, C-query]
+  - [C-intake, requires, C-query]
+  - [C-intake, requires, C-records]
+  - [C-cli, requires, C-query]
+  - [C-cli, requires, C-opreg]
+  - [C-kernel, requires, C-records]
+  - [C-opreg, requires, C-adapters]
+  - [C-baseline, requires, C-kernel]
+  - [C-baseline, requires, C-skills]
+  - [C-evidence, requires, C-records]
+  - [C-skills, enables, C-kernel]
+  - [C-kernel, enables, C-query]
+  # registries are fed by components
+  - [RG-requirements, fulfills, REQ-traceability-contracts]
+  - [RG-operations, fulfills, REQ-registry-synchronization]
+  - [RG-evidence, fulfills, REQ-evidence-verified-completion]
+  - [RG-docs, fulfills, REQ-impact-triggered-documentation]
+  - [C-compiler, produces, RG-requirements]
+  - [C-compiler, produces, RG-components]
+  - [C-compiler, produces, RG-operations]
+  - [C-compiler, produces, RG-tools]
+  - [C-compiler, produces, RG-docs]
+  - [C-compiler, produces, RG-evidence]
+  - [C-compiler, produces, RG-relationship-types]
+  - [C-compiler, produces, RG-reference-types]
+  - [C-opreg, owns, RG-operations]
+  - [C-opreg, owns, RG-commands]
+  - [C-opreg, owns, RG-tools]
+  - [C-evidence, owns, RG-evidence]
+  - [C-evidence, owns, RG-verification]
+  - [C-records, owns, RG-decisions]
+  - [C-records, owns, RG-changes]
+  - [C-records, owns, RG-knowledge]
+  - [C-docs, owns, RG-docs]
+  - [C-baseline, owns, RG-config]
+  - [C-baseline, owns, RG-migrations]
+  - [C-skills, owns, RG-skills]
+  - [C-skills, owns, RG-workflows]
+  - [C-vocab, owns, RG-relationship-types]
+  - [C-vocab, owns, RG-reference-types]
+  - [C-vocab, owns, RG-ontology]
+  - [C-adapters, owns, RG-dependencies]
+  # concepts
+  - [CON-compaction, enables, CON-execplan]
+  - [CON-execplan, complements, CON-ladder]
+  - [CON-four-truths, complements, CON-ladder]
+  - [CON-consequence, complements, CON-four-truths]
+  - [CON-authority-order, refines, CON-four-truths]
+  - [CON-identity-over-dates, complements, CON-ladder]
+  - [CON-harness, enables, CON-compaction]
+  - [CON-two-harnesses, refines, CON-harness]
+  - [CON-harness, derives_from, R-S1-01]
+  - [CON-four-truths, derives_from, R-S5-03]

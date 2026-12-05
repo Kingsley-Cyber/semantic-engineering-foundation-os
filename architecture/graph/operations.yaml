@@ -1,0 +1,314 @@
+# Authored tool, operation and workflow records (deliverables 9 and 10).
+# Upstream command inventories are NOT here: tools/sef_graph.py extracts them from
+# architecture/graph/inventories/<tool>@<version>.help.txt (set upstream-inventory).
+# Checked 2026-12-04 with gh api and local --version; OD-24 gives external facts a 30-day TTL.
+x-about: "Curated operations SEF supports or proposes; tools with SEF's verdict. Syntax is recorded only when verified on this machine."
+edge_status: proposed
+
+nodes:
+  # ---------------------------------------------------------------- tools
+  - {id: T-graft, kind: Tool, title: graft, status: proposed, verdict: integrate, installed: "0.18.0 (0.30.1 available)", upstream: "trailhq/Trail-Code, 11.6k, MIT, 2026-12-03 (nanonets/graft redirects)", checked: "2026-12-04",
+     role: "As-implemented code graph, blast radius, freshness check, MCP server; already wired into Claude Code and Codex hooks.",
+     note: "telemetry command present (anonymous usage stats); init writes hooks into agent configs; 12 minor versions behind. Its UserPromptSubmit hook injected another repo's results into this session (observed)."}
+  - {id: T-codegraph, kind: Tool, title: codegraph, status: proposed, verdict: existing, installed: "3.17.0", upstream: "not checked", checked: "2026-12-04",
+     role: "Local code dependency graph: impact, fn-impact, diff-impact, flow, export to JSON/Mermaid/DOT, CI check.", note: "Overlaps graft and Code Review Graph; bake-off candidate (OD-17)."}
+  - {id: T-graphify, kind: Tool, title: graphify, status: proposed, verdict: defer, installed: "0.9.104", upstream: "Graphify-Labs/graphify, 157k, Apache-2.0, 2026-12-03 (safishamsi/graphify redirects)", checked: "2026-12-04",
+     role: "Knowledge graph over code, docs, papers and media; agent installers.", note: "Candidate for the knowledge view, not the code view."}
+  - {id: T-code-review-graph, kind: Tool, title: Code Review Graph, status: proposed, verdict: defer, installed: "no", upstream: "tirth8205/code-review-graph, 33.0k, MIT, 2026-11-16", checked: "2026-12-04",
+     role: "As-implemented code graph with impact analysis and edge confidence (S6 first pick).", note: "Not installed; its own docs admit call-flow and impact accuracy limits (S6). Bake-off against graft before adoption."}
+  - {id: T-openspec, kind: Tool, title: OpenSpec, status: proposed, verdict: defer, installed: "no", upstream: "Fission-AI/OpenSpec, 76.4k, MIT, 2026-12-04", checked: "2026-12-04",
+     role: "Change proposals, spec deltas, tasks, archive.", note: "Tension with SEF's own intake (R-S6-19 vs R-S5-30); OD-16 decides. Not installed, so no command syntax recorded."}
+  - {id: T-copier, kind: Tool, title: Copier, status: proposed, verdict: adopt, installed: "no", upstream: "copier-org/copier, 3.8k, MIT, 2026-11-28", checked: "2026-12-04",
+     role: "Project generation and versioned template updates for the baseline (OD-18).", note: "Adopt at P3; not installed, so no command syntax recorded yet."}
+  - {id: T-agent-skills, kind: Tool, title: Agent Skills standard, status: proposed, verdict: adopt, installed: "n/a (spec)", upstream: "agentskills/agentskills, 27.9k, Apache-2.0, 2026-11-04", checked: "2026-12-04",
+     role: "Portable SKILL.md format read by Claude Code, Codex and others."}
+  - {id: T-uv, kind: Tool, title: uv, status: proposed, verdict: adopt, installed: "0.11.12 (build 2026-05-08)", upstream: "astral-sh/uv, 93.0k, Apache-2.0, 2026-12-05", checked: "2026-12-04",
+     role: "Python environments, lockfiles and PEP 723 script runs.", note: "Needed: system Python here is 3.9.6, so stdlib tomllib (3.11+) is missing; uv run gives a pinned Python on every OS."}
+  - {id: T-pyyaml, kind: Tool, title: PyYAML, status: proposed, verdict: adopt, installed: "6.0.3", upstream: "yaml/pyyaml (not checked)", checked: "2026-12-04",
+     role: "The prototype's only third-party dependency (declared in its PEP 723 header)."}
+  - {id: T-ruff, kind: Tool, title: Ruff, status: proposed, verdict: integrate, installed: "no", upstream: "astral-sh/ruff, 51.8k, MIT, 2026-12-05", checked: "2026-12-04",
+     role: "Lint and format SEF's own Python; optional module for Python projects."}
+  - {id: T-pyright, kind: Tool, title: Pyright, status: proposed, verdict: defer, installed: "no", upstream: "microsoft/pyright, 15.8k, license reported NOASSERTION, 2026-12-04", checked: "2026-12-04",
+     role: "Static type checking.", note: "Defer until SEF's code is large enough to need it."}
+  - {id: T-pytest, kind: Tool, title: pytest, status: proposed, verdict: defer, installed: "no", upstream: "pytest-dev/pytest, 14.9k, MIT, 2026-12-02", checked: "2026-12-04",
+     role: "Test runner.", note: "Prototype tests use stdlib unittest so they run with no install."}
+  - {id: T-import-linter, kind: Tool, title: Import Linter, status: proposed, verdict: defer, installed: "no", upstream: "import-linter/import-linter, 1.3k, BSD-2, 2026-12-01", checked: "2026-12-04",
+     role: "Python layer and boundary contracts (optional per project, OD-21)."}
+  - {id: T-jsonschema, kind: Tool, title: JSON Schema (python-jsonschema), status: proposed, verdict: defer, installed: "no", upstream: "python-jsonschema/jsonschema, 5.0k, MIT, 2026-11-30", checked: "2026-12-04",
+     role: "Structural validation.", note: "The vocabulary is the single authority; a JSON Schema can be generated from it later instead of maintained beside it."}
+  - {id: T-linkml, kind: Tool, title: LinkML, status: proposed, verdict: defer, installed: "no", upstream: "linkml/linkml, 0.7k, Apache-2.0, 2026-12-04", checked: "2026-12-04",
+     role: "Semantic modeling with generated schemas (OD-20).", note: "Adopt only if it replaces vocabulary.yaml as the single authority, never beside it."}
+  - {id: T-okf-validator, kind: Tool, title: OKF v0.3 validator, status: proposed, verdict: existing, installed: "~/.claude/scripts/validate_okf.py", upstream: "owner's own (not on GitHub)", checked: "2026-12-04",
+     role: "Closed-world validation of OKF bundles (frontmatter, footnotes, reserved files).", note: "Moves under git in P1."}
+  - {id: T-structurizr, kind: Tool, title: Structurizr, status: proposed, verdict: defer, installed: "no", upstream: "structurizr/structurizr, 0.6k, Apache-2.0, 2026-11-07", checked: "2026-12-04",
+     role: "Architecture as code (C4).", note: "Generated Mermaid views cover the need for now."}
+  - {id: T-griffe, kind: Tool, title: Griffe, status: proposed, verdict: defer, installed: "no", upstream: "mkdocstrings/griffe, 0.7k, ISC, 2026-11-28", checked: "2026-12-04",
+     role: "Python API extraction for generated API references.", note: "Useful once SEF has a public Python API."}
+  - {id: T-pre-commit, kind: Tool, title: pre-commit, status: proposed, verdict: defer, installed: "no", upstream: "pre-commit/pre-commit, 15.7k, MIT, 2026-11-09", checked: "2026-12-04",
+     role: "Run checks before commits (optional module).", note: "A plain git hook running sef_graph.py check does the same with no dependency."}
+  - {id: T-lychee, kind: Tool, title: Lychee, status: proposed, verdict: defer, installed: "no", upstream: "lycheeverse/lychee, 4.2k, Apache-2.0, 2026-11-30", checked: "2026-12-04",
+     role: "External link checking.", note: "Internal links are already checked by the compiler and verify_repo.py."}
+  - {id: T-gitleaks, kind: Tool, title: Gitleaks, status: proposed, verdict: integrate, installed: "8.30.1", upstream: "gitleaks/gitleaks, 31.6k, MIT, 2026-11-25", checked: "2026-12-04",
+     role: "Secret scanning before any push or publication.", note: "8.30.1 lists git, dir and stdin; the older detect/protect commands are not listed."}
+  - {id: T-osv-scanner, kind: Tool, title: OSV-Scanner, status: proposed, verdict: defer, installed: "no", upstream: "google/osv-scanner, 11.7k, Apache-2.0, 2026-12-04", checked: "2026-12-04",
+     role: "Dependency vulnerability audit across ecosystems.", note: "SEF has one dependency today; pick this or pip-audit when lockfiles exist."}
+  - {id: T-pip-audit, kind: Tool, title: pip-audit, status: proposed, verdict: reference, installed: "no", upstream: "pypa/pip-audit, 1.4k, Apache-2.0, 2026-12-01", checked: "2026-12-04",
+     role: "Python-only dependency audit; alternative to OSV-Scanner."}
+  - {id: T-opentelemetry, kind: Tool, title: OpenTelemetry (Python), status: proposed, verdict: defer, installed: "no", upstream: "open-telemetry/opentelemetry-python, 2.7k, Apache-2.0, 2026-12-05", checked: "2026-12-04",
+     role: "Traces for the observed execution view (P9)."}
+  - {id: T-git-worktree, kind: Tool, title: git worktree, status: proposed, verdict: adopt, installed: "git 2.50.1", upstream: "git builtin", checked: "2026-12-04",
+     role: "Parallel agent workspaces with separate branches; safe reconciliation boundaries."}
+  - {id: T-codex, kind: Tool, title: Codex CLI, status: proposed, verdict: existing, installed: "0.157.1", upstream: "openai/codex, 137k, Apache-2.0, 2026-12-05", checked: "2026-12-04",
+     role: "Agent host. Feature flags 'goals' and 'hooks' report stable/on; ~/.codex/hooks.json uses SessionStart, UserPromptSubmit, PostToolUse, Stop.",
+     note: "PreCompact and PostCompact appear as strings in the native binary but were not exercised (inferred)."}
+  - {id: T-claude-code, kind: Tool, title: Claude Code, status: proposed, verdict: existing, installed: "2.1.310", upstream: "anthropics/claude-code, 158k, license not reported, 2026-12-05", checked: "2026-12-04",
+     role: "Agent host with SessionStart, PreCompact, Stop, UserPromptSubmit and other hooks; this session ran in it."}
+  - {id: T-tree-sitter, kind: Tool, title: Tree-sitter, status: proposed, verdict: reference, installed: "no", upstream: "tree-sitter/tree-sitter, 27.7k, MIT, 2026-12-05", checked: "2026-12-04",
+     role: "Parser used inside code-graph tools; SEF does not call it directly."}
+  - {id: T-scip, kind: Tool, title: SCIP, status: proposed, verdict: defer, installed: "no", upstream: "scip-code/scip, 0.9k, Apache-2.0, 2026-12-03 (sourcegraph/scip redirects)", checked: "2026-12-04",
+     role: "Precise cross-reference indexes; add only if a code-graph tool's precision is not enough (OD-13)."}
+  - {id: T-aider-repomap, kind: Tool, title: Aider repo map, status: proposed, verdict: reference, installed: "no", upstream: "Aider-AI/aider, 50.4k, last push 2026-05-22 (fails 90-day rule)", checked: "2026-12-04",
+     role: "Design reference for budget-aware ranked repo maps."}
+  - {id: T-repomix, kind: Tool, title: Repomix, status: proposed, verdict: defer, installed: "1.19.0", upstream: "yamadashy/repomix, 29.6k, MIT, 2026-12-02", checked: "2026-12-04",
+     role: "Pack a whole repo for an external model.", note: "Flag-only CLI (no subcommands); overlaps context packages."}
+  - {id: T-beads, kind: Tool, title: Beads (bd), status: proposed, verdict: defer, installed: "1.3.0", upstream: "gastownhall/beads, 29.4k, MIT, 2026-12-04", checked: "2026-12-04",
+     role: "Operational task state: ready queue, atomic claims, dependencies, JSON output (optional adapter, OD-19; S9's first pick).",
+     note: "Backed by Dolt, not SQLite (README and bd help). bd 1.3.0 has every command S9 names (ready, list, blocked, stats, prime, sql, github). Has a Dolt auto-push that --sandbox disables, and --readonly for worker sandboxes. Help uses custom group headers; the inventory parser reads only part of it."}
+  - {id: T-dolt, kind: Tool, title: Dolt, status: proposed, verdict: defer, installed: "2.3.5", upstream: "dolthub/dolt, 25.1k, Apache-2.0, 2026-12-05", checked: "2026-12-04",
+     role: "Version-controlled SQL database behind Beads (branch, merge, push to a remote).", note: "Comes with Beads; never a separate SEF dependency."}
+  - {id: T-symphony, kind: Tool, title: OpenAI Symphony, status: proposed, verdict: reference, installed: "no", upstream: "openai/symphony, 28.3k, Apache-2.0, 2026-09-15", checked: "2026-12-04",
+     role: "Language-independent orchestration spec (SPEC.md): workflow loader, typed config, tracker adapter, orchestrator, workspace manager, agent runner, observability, reconciliation; WORKFLOW.md is YAML frontmatter plus Markdown.",
+     note: "Reference for OD-29. The README calls the implementation a preview demonstrated with Linear; the SPEC asks for restart recovery without a persistent database."}
+  - {id: T-gh-aw, kind: Tool, title: GitHub Agentic Workflows (gh-aw), status: proposed, verdict: defer, installed: "no", upstream: "github/gh-aw, 5.8k, MIT, 2026-12-05", checked: "2026-12-04",
+     role: "GitHub-native agent workflows: YAML triggers and permissions plus Markdown instructions, compiled to Actions; safe outputs restrict writes.",
+     note: "21 published security advisories (gh api). README shows install and compile; S9's 'gh aw init' is not in the README. Needs a GitHub remote and Actions; this repo has neither (OD-2)."}
+  - {id: T-carryctx, kind: Tool, title: CarryCtx, status: proposed, verdict: reference, installed: "no", upstream: "Xuepoo/carryctx, 28 stars, MIT, 2026-11-26", checked: "2026-12-04",
+     role: "Local SQLite project state: dependencies, ownership, checkpoints, worktrees; execution kept separate.",
+     note: "Small adoption. Its README does not mention MCP (S9 lists MCP; code search finds 2 hits). Reference for OD-19 if SQLite is ever required."}
+  - {id: T-tusk, kind: Tool, title: Tusk, status: proposed, verdict: reference, installed: "no", upstream: "gioe/tusk, 1 star, no license, 2026-10-11", checked: "2026-12-04",
+     role: "Integrated loop for Claude Code and Codex: SQLite tasks, worktrees, test gate, review, merge.",
+     note: "No license file, so all rights are reserved by default. Read for design ideas only; never copy code."}
+  - {id: T-commandcenter, kind: Tool, title: Command Center, status: proposed, verdict: reference, installed: "no", upstream: "cgeene/commandcenter, 11 stars, MIT, last push 2026-07-30", checked: "2026-12-04",
+     role: "SQLite task queue plus tmux and worktree Claude Code workers, scheduling and review.", note: "Fails the 90-day activity rule. Design reference only."}
+  - {id: T-sqlite-utils, kind: Tool, title: sqlite-utils, status: proposed, verdict: defer, installed: "no", upstream: "simonw/sqlite-utils, 2.3k, Apache-2.0, 2026-12-04", checked: "2026-12-04",
+     role: "SQLite CLI and Python library: queries, full-text search, migrations.", note: "Useful only if OD-12 moves the graph to SQLite."}
+  - {id: T-qmd, kind: Tool, title: QMD, status: proposed, verdict: defer, installed: "no", upstream: "tobi/qmd, 31.9k, MIT, 2026-11-20", checked: "2026-12-04",
+     role: "Local Markdown search: SQLite FTS5, BM25, optional embeddings, MCP server.",
+     note: "Candidate keyword search over knowledge bundles (OD-30). README confirms collection add, search and status. The index stays derived and rebuildable."}
+  - {id: T-sqlite, kind: Tool, title: SQLite, status: proposed, verdict: defer, installed: "3.51.0", upstream: "sqlite.org", checked: "2026-12-04",
+     role: "Graph storage once graph.json grows past what a single JSON file serves well (OD-12)."}
+  - {id: T-local-gpu, kind: Tool, title: Local GPU offload, status: proposed, verdict: existing, installed: "offload CLI; qwen4-35b-a3b", upstream: "owner's own", checked: "2026-12-04",
+     role: "Bulk model work: the register extraction (8 sources, 298 s) and clustering ran here."}
+
+  # ---------------------------------------------------------------- SEF operations implemented now (prototype, internal)
+  - {id: OP-graph-compile, kind: Operation, title: Compile the graph, status: implemented, set: internal, mutates: true, command: "python3 tools/sef_graph.py compile",
+     purpose: "Validate all records closed-world and write graph.json plus generated views and registries; writes nothing on error."}
+  - {id: OP-graph-check, kind: Operation, title: Check the graph, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py check",
+     purpose: "Validate without writing; fail if graph.json or any generated file is stale."}
+  - {id: OP-graph-show, kind: Operation, title: Show a node, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py show <id>", purpose: "A node, its fields and edges."}
+  - {id: OP-graph-why, kind: Operation, title: Why does it exist, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py why <id>", purpose: "Chain from a node to the requirements, goals and source quotes that justify it."}
+  - {id: OP-graph-impact, kind: Operation, title: Impact of a change, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py impact <id>", purpose: "Nodes affected by a change, grouped by reason, following each relation's impact rule."}
+  - {id: OP-graph-context, kind: Operation, title: Context package, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py context <id> --budget N", purpose: "Bounded, ranked context for an agent with deeper source paths."}
+  - {id: OP-graph-gaps, kind: Operation, title: Structural gaps, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py gaps", purpose: "Requirements nothing fulfils, components with no reason, stale evidence, open decisions, unverified integrations."}
+  - {id: OP-graph-ladder, kind: Operation, title: Completion ladder, status: implemented, set: internal, mutates: false, command: "python3 tools/sef_graph.py ladder [id]", purpose: "Non-compensatory completion level per component."}
+  - {id: OP-evidence-run, kind: Operation, title: Record evidence by running a command, status: implemented, set: internal, mutates: true, command: "python3 tools/sef_graph.py evidence run --id --cmd --subject --validates",
+     purpose: "Run a command, hash its subjects, store exit code and output tail; the only way evidence enters the graph."}
+
+  # ---------------------------------------------------------------- SEF public operations (proposed, from S5/S6/S7; illustrative, not an interface)
+  - {id: OP-init, kind: Operation, title: sef init, status: proposed, set: public, mutates: true, command: "sef init <project>", purpose: "Create a project from the pinned baseline with chosen modules."}
+  - {id: OP-adopt, kind: Operation, title: sef adopt, status: proposed, set: public, mutates: true, command: "sef adopt", purpose: "Map an existing repo's roles and recover as-implemented views without renames or rewrites."}
+  - {id: OP-doctor, kind: Operation, title: sef doctor, status: proposed, set: public, mutates: false, command: "sef doctor", purpose: "Check installation: hooks present, tools at pinned versions, Python, paths."}
+  - {id: OP-understand, kind: Operation, title: sef understand, status: proposed, set: public, mutates: false, command: "sef understand <target>", purpose: "Overview plus context package for a component or file. Merge candidate with context."}
+  - {id: OP-idea, kind: Operation, title: sef idea, status: proposed, set: public, mutates: true, command: "sef idea", purpose: "Capture owner words verbatim as a change record without touching the active plan."}
+  - {id: OP-change-propose, kind: Operation, title: sef change propose, status: proposed, set: public, mutates: true, command: "sef change propose <idea>", purpose: "Run impact analysis on an idea and prepare a plan revision for the owner."}
+  - {id: OP-resume, kind: Operation, title: sef resume, status: proposed, set: public, mutates: false, command: "sef resume", purpose: "Rebuild the agent's working picture: plan revision, state, next action, context package, stale evidence."}
+  - {id: OP-status, kind: Operation, title: sef status, status: proposed, set: public, mutates: false, command: "sef status", purpose: "Where things stand: phase, ladder, open decisions, stale items."}
+  - {id: OP-check, kind: Operation, title: sef check, status: proposed, set: public, mutates: false, command: "sef check", purpose: "All deterministic checks: records, graph, links, evidence freshness, generated files."}
+  - {id: OP-why, kind: Operation, title: sef why, status: proposed, set: public, mutates: false, command: "sef why <id>", purpose: "Public form of the why query."}
+  - {id: OP-impact, kind: Operation, title: sef impact, status: proposed, set: public, mutates: false, command: "sef impact <id|diff>", purpose: "Impact of a node change or of a diff (diff mode maps files to nodes first)."}
+  - {id: OP-context, kind: Operation, title: sef context, status: proposed, set: public, mutates: false, command: "sef context <id> --role <role>", purpose: "Role-specific bounded context package."}
+  - {id: OP-gaps, kind: Operation, title: sef gaps, status: proposed, set: public, mutates: false, command: "sef gaps", purpose: "Public form of the gaps query."}
+  - {id: OP-drift, kind: Operation, title: sef drift, status: proposed, set: public, mutates: false, command: "sef drift", purpose: "Intended vs implemented vs observed disagreements."}
+  - {id: OP-capture, kind: Operation, title: sef capture, status: proposed, set: public, mutates: true, command: "sef capture", purpose: "After a change: record what changed, why, impact, docs touched, evidence run, what is unresolved."}
+  - {id: OP-docs-sync, kind: Operation, title: sef docs sync, status: proposed, set: public, mutates: true, command: "sef docs sync", purpose: "Regenerate generated docs; list authored docs made possibly stale for a person or agent to review."}
+  - {id: OP-review, kind: Operation, title: sef review, status: proposed, set: public, mutates: false, command: "sef review", purpose: "Assemble a reviewer's package (intent, diff, contracts, evidence) for an independent reviewer."}
+  - {id: OP-snapshot, kind: Operation, title: sef snapshot, status: proposed, set: public, mutates: true, command: "sef snapshot", purpose: "Write a snapshot ref (refs/sef/snapshots/<stamp>) through a temporary index; no branch commit."}
+  - {id: OP-upgrade, kind: Operation, title: sef upgrade, status: proposed, set: public, mutates: true, command: "sef upgrade", purpose: "Apply a newer baseline with a reviewed diff, keeping local overrides."}
+  - {id: OP-audit, kind: Operation, title: sef audit, status: proposed, set: public, mutates: false, command: "sef audit --all", purpose: "Fleet check across registered repos: staleness, drift, baseline version."}
+
+  # ---------------------------------------------------------------- integrated upstream operations (only verified syntax)
+  - {id: OP-int-graft-check, kind: Operation, title: graft freshness gate, status: proposed, set: integrated, mutates: false, tool: T-graft, version: "0.18.0", upstream_command: check,
+     purpose: "Fail if the code graph is stale relative to the code (CI or Stop hook)."}
+  - {id: OP-int-graft-blast, kind: Operation, title: graft blast radius of a diff, status: proposed, set: integrated, mutates: false, tool: T-graft, version: "0.18.0", upstream_command: blast,
+     purpose: "Code-level impact of a diff; feeds sef impact in diff mode."}
+  - {id: OP-int-graft-callers, kind: Operation, title: graft callers, status: proposed, set: integrated, mutates: false, tool: T-graft, version: "0.18.0", upstream_command: callers,
+     purpose: "Who calls a symbol; code-level consumers for context packages."}
+  - {id: OP-int-codegraph-export, kind: Operation, title: codegraph export, status: proposed, set: integrated, mutates: false, tool: T-codegraph, version: "3.17.0", upstream_command: export,
+     purpose: "Export the dependency graph as JSON for the code-graph adapter (bake-off alternative to graft)."}
+  - {id: OP-int-git-worktree-add, kind: Operation, title: git worktree add, status: proposed, set: integrated, mutates: true, tool: T-git-worktree, version: "2.50.1", upstream_command: add,
+     purpose: "Separate workspace for a parallel agent or an experimental change."}
+  - {id: OP-int-gitleaks-git, kind: Operation, title: gitleaks git, status: proposed, set: integrated, mutates: false, tool: T-gitleaks, version: "8.30.1", upstream_command: git,
+     purpose: "Scan the repo history for secrets before any push."}
+  - {id: OP-int-copier-update, kind: Operation, title: Copier template update, status: proposed, set: integrated, mutates: true, tool: T-copier, version: "unpinned", upstream_command: unverified,
+     purpose: "Apply a newer baseline version to a project (syntax to be recorded after install, P3)."}
+  - {id: OP-int-openspec-change, kind: Operation, title: OpenSpec change proposal, status: proposed, set: integrated, mutates: true, tool: T-openspec, version: "unpinned", upstream_command: unverified,
+     purpose: "Change record backend if OD-16 picks OpenSpec (syntax to be recorded after install)."}
+
+  # ---------------------------------------------------------------- workflows (taught by skills)
+  - {id: W-bootstrap, kind: Workflow, title: Bootstrap a new project, status: proposed}
+  - {id: W-adopt, kind: Workflow, title: Adopt an existing repository, status: proposed}
+  - {id: W-plan, kind: Workflow, title: Graph-informed planning (depth by risk), status: proposed}
+  - {id: W-implement, kind: Workflow, title: Implement a slice, status: proposed}
+  - {id: W-review, kind: Workflow, title: Independent review and completion, status: proposed}
+  - {id: W-resume, kind: Workflow, title: Resume after compaction or in a new session, status: proposed}
+  - {id: W-idea-intake, kind: Workflow, title: Owner idea intake and reconciliation, status: proposed}
+  - {id: W-change-capture, kind: Workflow, title: Change capture and documentation sync, status: proposed}
+  - {id: W-knowledge-integration, kind: Workflow, title: Add operational knowledge, status: proposed}
+  - {id: W-upgrade, kind: Workflow, title: Upgrade a project to a new baseline, status: proposed}
+  - {id: W-tool-update, kind: Workflow, title: Update an integrated upstream tool, status: proposed}
+
+edges:
+  # ownership of operations
+  - [C-compiler, owns, OP-graph-compile]
+  - [C-compiler, owns, OP-graph-check]
+  - [C-query, owns, OP-graph-show]
+  - [C-query, owns, OP-graph-why]
+  - [C-query, owns, OP-graph-impact]
+  - [C-query, owns, OP-graph-context]
+  - [C-query, owns, OP-graph-gaps]
+  - [C-evidence, owns, OP-graph-ladder]
+  - [C-evidence, owns, OP-evidence-run]
+  - [C-baseline, owns, OP-init]
+  - [C-adapters, owns, OP-adopt]
+  - [C-baseline, owns, OP-doctor]
+  - [C-query, owns, OP-understand]
+  - [C-intake, owns, OP-idea]
+  - [C-intake, owns, OP-change-propose]
+  - [C-kernel, owns, OP-resume]
+  - [C-kernel, owns, OP-status]
+  - [C-compiler, owns, OP-check]
+  - [C-query, owns, OP-why]
+  - [C-query, owns, OP-impact]
+  - [C-query, owns, OP-context]
+  - [C-query, owns, OP-gaps]
+  - [C-adapters, owns, OP-drift]
+  - [C-docs, owns, OP-capture]
+  - [C-docs, owns, OP-docs-sync]
+  - [C-evidence, owns, OP-review]
+  - [C-kernel, owns, OP-snapshot]
+  - [C-baseline, owns, OP-upgrade]
+  - [C-baseline, owns, OP-audit]
+  - [C-adapters, owns, OP-int-graft-check]
+  - [C-adapters, owns, OP-int-graft-blast]
+  - [C-adapters, owns, OP-int-graft-callers]
+  - [C-adapters, owns, OP-int-codegraph-export]
+  - [C-intake, owns, OP-int-git-worktree-add]
+  - [C-baseline, owns, OP-int-gitleaks-git]
+  - [C-baseline, owns, OP-int-copier-update]
+  - [C-intake, owns, OP-int-openspec-change]
+  # implemented prototypes partly realise public operations
+  - [OP-graph-why, implements, OP-why]
+  - [OP-graph-impact, implements, OP-impact]
+  - [OP-graph-context, implements, OP-context]
+  - [OP-graph-gaps, implements, OP-gaps]
+  - [OP-graph-check, implements, OP-check]
+  # operations consume and produce contracts
+  - [OP-graph-compile, consumes, K-record]
+  - [OP-graph-compile, consumes, K-vocabulary]
+  - [OP-graph-compile, produces, K-graph]
+  - [OP-graph-context, produces, K-context-package]
+  - [OP-evidence-run, produces, K-evidence]
+  - [OP-resume, consumes, K-session-state]
+  - [OP-resume, consumes, K-context-package]
+  - [OP-idea, produces, K-change]
+  - [OP-change-propose, consumes, K-change]
+  - [OP-change-propose, consumes, K-graph]
+  - [OP-init, consumes, K-foundation]
+  - [OP-upgrade, consumes, K-foundation]
+  - [OP-adopt, produces, K-adapter-output]
+  - [OP-int-codegraph-export, produces, K-adapter-output]
+  - [OP-int-graft-blast, produces, K-adapter-output]
+  - [OP-capture, produces, K-change]
+  # integrated operations depend on tools
+  - [OP-int-graft-check, requires, T-graft]
+  - [OP-int-graft-blast, requires, T-graft]
+  - [OP-int-graft-callers, requires, T-graft]
+  - [OP-int-codegraph-export, requires, T-codegraph]
+  - [OP-int-git-worktree-add, requires, T-git-worktree]
+  - [OP-int-gitleaks-git, requires, T-gitleaks]
+  - [OP-int-copier-update, requires, T-copier]
+  - [OP-int-openspec-change, requires, T-openspec]
+  - [OP-impact, requires, OP-int-graft-blast]
+  - [OP-upgrade, requires, OP-int-copier-update]
+  - [OP-drift, requires, OP-int-codegraph-export]
+  # operations fulfil requirements
+  - [OP-resume, fulfills, REQ-fresh-session-verification]
+  - [OP-idea, fulfills, REQ-continuous-ideation-intake]
+  - [OP-capture, fulfills, REQ-impact-triggered-documentation]
+  - [OP-audit, fulfills, REQ-staleness-detection-audit]
+  - [OP-adopt, fulfills, REQ-bootstrap-reconciliation]
+  - [OP-evidence-run, fulfills, REQ-evidence-verified-completion]
+  - [OP-snapshot, fulfills, REQ-checkpoint-recovery-points]
+  # tools enable components (verdicts adopt/integrate/existing)
+  - [T-uv, enables, C-baseline]
+  - [T-copier, enables, C-baseline]
+  - [T-agent-skills, enables, C-skills]
+  - [T-graft, enables, C-adapters]
+  - [T-codegraph, enables, C-adapters]
+  - [T-git-worktree, enables, C-intake]
+  - [T-gitleaks, enables, C-baseline]
+  - [T-okf-validator, enables, C-records]
+  - [T-pyyaml, enables, C-compiler]
+  - [T-codex, enables, C-kernel]
+  - [T-claude-code, enables, C-kernel]
+  - [T-local-gpu, enables, C-records]
+  # overlaps (one tool per responsibility)
+  - [T-graft, complements, T-codegraph, {note: "Overlap: both give impact and call graphs; keep one after the OD-17 bake-off."}]
+  - [T-code-review-graph, complements, T-graft, {note: "Overlap: S6's pick vs the installed tool."}]
+  - [T-osv-scanner, complements, T-pip-audit, {note: "Pick one."}]
+  - [T-repomix, complements, C-query, {note: "Whole-repo packing vs bounded context packages."}]
+  - [T-qmd, complements, C-query, {note: "Keyword search over Markdown vs graph traversal; S7 asks both to cooperate."}]
+  - [T-beads, complements, C-intake, {note: "Who works on what and in which order, beside SEF change records."}]
+  - [T-gh-aw, complements, C-evidence, {note: "CI verification gates once a GitHub remote exists."}]
+  - [T-dolt, part_of, T-beads]
+  - [T-pre-commit, complements, OP-graph-check]
+  # workflows
+  - [W-bootstrap, requires, OP-init]
+  - [W-bootstrap, fulfills, REQ-reusable-foundation-template]
+  - [W-adopt, requires, OP-adopt]
+  - [W-adopt, fulfills, REQ-bootstrap-reconciliation]
+  - [W-plan, requires, OP-context]
+  - [W-plan, requires, OP-impact]
+  - [W-plan, fulfills, REQ-planning-before-implementation]
+  - [W-implement, requires, W-plan]
+  - [W-implement, requires, OP-evidence-run]
+  - [W-review, requires, OP-review]
+  - [W-review, requires, OP-graph-ladder]
+  - [W-review, fulfills, REQ-evidence-verified-completion]
+  - [W-review, fulfills, REQ-enforced-architectural-boundaries]
+  - [W-resume, requires, OP-resume]
+  - [W-resume, fulfills, REQ-durable-state-on-disk]
+  - [W-idea-intake, requires, OP-idea]
+  - [W-idea-intake, requires, OP-change-propose]
+  - [W-idea-intake, fulfills, REQ-continuous-ideation-intake]
+  - [W-idea-intake, fulfills, REQ-plan-revision-propagation]
+  - [W-change-capture, requires, OP-capture]
+  - [W-change-capture, requires, OP-docs-sync]
+  - [W-change-capture, fulfills, REQ-impact-triggered-documentation]
+  - [W-knowledge-integration, requires, C-records]
+  - [W-knowledge-integration, fulfills, REQ-knowledge-authoring-contracts]
+  - [W-upgrade, requires, OP-upgrade]
+  - [W-upgrade, fulfills, REQ-baseline-versioning-upgrades]
+  - [W-tool-update, requires, OP-graph-check]
+  - [W-tool-update, fulfills, REQ-registry-synchronization]
+  - [C-skills, owns, W-bootstrap]
+  - [C-skills, owns, W-adopt]
+  - [C-skills, owns, W-plan]
+  - [C-skills, owns, W-implement]
+  - [C-skills, owns, W-review]
+  - [C-skills, owns, W-resume]
+  - [C-skills, owns, W-idea-intake]
+  - [C-skills, owns, W-change-capture]
+  - [C-skills, owns, W-knowledge-integration]
+  - [C-skills, owns, W-upgrade]
+  - [C-skills, owns, W-tool-update]
