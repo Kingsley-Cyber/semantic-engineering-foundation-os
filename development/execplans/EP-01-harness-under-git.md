@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Implement and prove reversible installation on temporary homes through install.py"
+next_action: "Prove relocated execution, adapt copied hook paths, wire OKF and installer checks into CI"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -40,8 +40,10 @@ with P1 acceptance still open. Copying files or passing a scratch test does not 
 - [x] 2026-12-05 05:42 UTC: Copied every admitted source to 245 destinations; all 265 source records match
       SHA-256 and modes. Gitleaks directory scan passed (3.53 MB); EV-harness-copy records exit 0
       with 247 subjects. Original 37 tests passed again. Committed with this line.
-- [ ] Implement root `install.py` and `tools/test_install.py`; prove install, repeat install, dry run,
-      uninstall and restoration through the CLI on temporary homes; commit implementation and evidence.
+- [x] 2026-12-05 05:46 UTC: Implemented root `install.py`; all six immutable CLI tests pass. Dry run,
+      56 links / 265 source records, repeat install, exact restoration, replacement conflicts,
+      source edits, unrelated entries and partial install/removal recovery are exercised on temporary homes.
+      EV-harness-install records exit 0 against 248 subjects; committed with this line.
 - [ ] Run the copied OKF validator, add it and installer tests to CI, verify the copied harness can be resolved
       from a relocated checkout and scratch home, and commit the verified integration with evidence.
 - [ ] Record final coverage, checks and PR results; write exact owner install/reversal instructions, mark
@@ -73,9 +75,13 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
   inspect current host behavior and record any needed decision as an `assistant` row under D-017.
   Run graph check before ledger edits, compile afterwards. Never write an `accepted` row.
 
+- D-023 (`assistant`, under D-017): use OD-6 symlinks at the observed individual host paths;
+  retain shared .agents sources, .codex-only entries and both ADHD variants. `install.py` owns the
+  journal and backups at `<home>/.sef-install`. No whole host directory is replaced.
+
 ## Outcomes & Retrospective
 
-Inventory and byte-for-byte copy checkpoints verified; installation, relocation tests and delivery remain open.
+Inventory, byte-for-byte copy and reversible scratch installation verified; relocation and delivery remain open.
 The launcher owns EP-00's real restart test during this run. The live link and fresh-host
 session acceptance remain owner-gated even after the in-repo work succeeds.
 

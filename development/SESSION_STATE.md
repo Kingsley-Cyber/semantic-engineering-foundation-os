@@ -1,22 +1,23 @@
 # Session state
 
-EP-01 copy checkpoint, 2026-12-05 05:42 UTC: branch `codex/EP-01`, inventory commit `ca18b51`.
-The active plan is `development/execplans/EP-01-harness-under-git.md`. Its first two Progress items
-are verified. Resume installer implementation; do not recreate the branch or repeat ingestion.
+EP-01 installer checkpoint, 2026-12-05 05:46 UTC, branch `codex/EP-01`. Inventory `ca18b51`, copy `01ac5f7`.
+The active plan is `development/execplans/EP-01-harness-under-git.md`; its first three Progress items
+are verified. Resume relocation/CI integration, then delivery and the owner-only link boundary.
 
-All 265 source records resolve to 245 byte-identical repository files with preserved modes.
-`EV-harness-copy` records child exit 0 against the inventory, verifier and every copied file.
-Gitleaks directory scan passed (3.53 MB). Graph baseline and all 37 original tests passed.
-No live home was changed. The copied OKF validator and its dependencies remain unchanged.
+`install.py --home PATH [--dry-run | --uninstall]` uses the 56 inventory bindings and a persistent
+`.sef-install` journal with original files/directories/symlinks moved to numbered backups. It refuses
+changed destinations and symlink parents. Six real CLI tests pass, including recovery after filesystem
+permission errors during install and removal. No mocks, live home writes or existing test edits.
+`EV-harness-install` records child exit 0; `EV-harness-copy` proves all 265 source hashes/modes.
+D-023 is an assistant decision under D-017. Installer evidence does not prove live host sessions.
 
-Next: implement root `install.py` using the 56 inventoried bindings, with CLI tests for reversible
-scratch-home installation, repeat install, dry run, conflicts and interruption recovery. Then apply
-the documented hook path adaptation, prove relocated resolution, add CI and deliver the private PR.
-P1 real installation and fresh host sessions remain owner-only under D-015; stop there.
+Next: apply only the documented hook path adaptation, record derived hashes, test both OKF bundles and
+relocated public entrypoints, expand existing CI, commit, scan and deliver one private EP-01 PR.
+Stop at D-015's real link boundary. No other ExecPlan may be activated.
 
-The launcher record `/tmp/codex-build/runs.jsonl` currently contains only EP-00's exited record;
-real restart proof remains unobserved. Unit-test fake-Codex logs do not establish that proof.
-EP-00 PR #1 is open; inherited D-022 owner review remains separate from Python CI results.
+The launcher record currently contains only EP-00's exited record; real restart proof remains
+unobserved. Fake-Codex test output is not that proof. EP-00 PR #1 is open; inherited D-022 owner review
+remains separate from Python CI results.
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the

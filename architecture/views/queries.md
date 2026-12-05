@@ -225,7 +225,6 @@ responsibility: Capture owner ideas without interrupting work, classify them, an
 C-compiler ladder level: compatible
   authored=Y implemented=Y integrated=Y verified=Y compatible=Y accepted=n
   EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
-  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
   EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
   EV-ep00-ci: exit=0 fresh  cmd: python3 -c 'import json, subprocess
 run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True))
@@ -235,6 +234,7 @@ checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswit
 assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
 '
   EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
