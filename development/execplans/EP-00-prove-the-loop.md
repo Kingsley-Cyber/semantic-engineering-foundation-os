@@ -11,7 +11,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Add .gitignore for run output"
+next_action: "Implement and verify the owner-acceptance guard"
 ---
 
 # EP-00: Prove the Codex build loop
@@ -30,7 +30,7 @@ does not change.
 ## Progress
 
 - [x] (2026-12-05 05:20 UTC) Create branch `codex/EP-00` from current `HEAD` (`main`, `db3c452`).
-- [ ] Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
+- [x] (2026-12-05 05:20 UTC) Add `.gitignore`: `__pycache__/`, `*.pyc`, `.venv/`, `.codex-runs/`, `.DS_Store`.
 - [ ] Add `tools/check_accepted_rows.py` and its tests (see Interfaces), run the tests, and record evidence.
 - [ ] Add `.github/workflows/check.yml` (see Concrete Steps).
 - [ ] Run every command in `verification_required`; record evidence with `python3 tools/sef_graph.py evidence run`.

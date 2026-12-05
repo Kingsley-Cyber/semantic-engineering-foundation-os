@@ -2,7 +2,7 @@
 
 EP-00 checkpoint, 2026-12-05 05:20 UTC: branch `codex/EP-00` created from current `HEAD` (`db3c452`).
 D-022 resolved the previous Git permission blocker. Baseline graph check: 0 errors and 0 stale evidence;
-all 31 existing tests pass. Next: add run-output ignores, acceptance guard and CI, then push the private PR.
+all 31 existing tests pass. Run-output ignores are installed and verified. Next: acceptance guard and CI, then push the private PR.
 Remote `main` lacks owner-approved D-022, so the acceptance guard is expected to flag that inherited row.
 The real restart proof remains assigned to the launcher at EP-01.
 

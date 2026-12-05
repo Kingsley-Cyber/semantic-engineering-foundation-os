@@ -1299,7 +1299,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "0eface69ad99ac3bc3580e33f388785e3f838013350a06fa667d053e52cf4661"
+   "sha256": "9059daf7c79596f7de8966325c48db8c33e5ca7e4c1c17dbea79fd4b27468997"
   },
   {
    "id": "F:development/codex_build.py",
@@ -1317,7 +1317,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-00-prove-the-loop.md",
-   "sha256": "37468116a11d2db84a8051bedcd91f85c119f68a1a0f5d240501c08efeba8f1c"
+   "sha256": "658a79e649903233d87ba501b4f795783cfcc96a2015c6aa917ed283d1affe75"
   },
   {
    "id": "F:development/test_codex_build.py",
