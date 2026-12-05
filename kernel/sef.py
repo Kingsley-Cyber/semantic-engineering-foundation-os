@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -136,16 +137,19 @@ def init(root: Path, state: str | None = None) -> str:
     if (root / ".claude/logs").is_dir():
         roles["journal"] = [".claude/logs"]
     content = "version = 1\n\n[roles]\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in roles.items())
+    new_state_text = None
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         bodies = {"Owner task": "Not recorded; request the owner's task before implementation.",
                   "Current phase": "Initialization", "Next action": "Record the owner's task and authorized next action.",
                   "Stop conditions": "Stop when authority is missing or requirements conflict."}
-        path.write_text("# Session state\n\n" + "\n\n".join(
-            f"## {name}\n\n{bodies.get(name, 'Not recorded.')}" for name in STATE_SECTIONS) + "\n")
+        new_state_text = "# Session state\n\n" + "\n\n".join(
+            f"## {name}\n\n{bodies.get(name, 'Not recorded.')}" for name in STATE_SECTIONS) + "\n"
     if "/.sef/local/" not in ignore_text.splitlines():
         ignore.write_text(ignore_text + ("\n" if ignore_text and not ignore_text.endswith("\n") else "") + "/.sef/local/\n")
     manifest.write_text(content)
+    if new_state_text is not None:
+        path.write_text(new_state_text)
     return f"Initialized foundation.toml; state: {state}" + ("\n" + "\n".join(pointers) if pointers else "")
 
 
@@ -381,14 +385,127 @@ def check(root: Path) -> list[str]:
     return errors
 
 
+def file_identities(root: Path) -> dict:
+    names = set(os.fsdecode(p) for p in git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z").stdout.split(b"\0") if p)
+    result = {}
+    for name in sorted(names):
+        if name.startswith(".sef/local/"):
+            continue
+        path = root / name
+        if path.is_symlink():
+            digest = hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest()
+        elif path.is_file():
+            with path.open("rb") as file:
+                digest = hashlib.file_digest(file, "sha256").hexdigest()
+        elif not path.exists():
+            continue
+        else:
+            digest = git(path, "rev-parse", "HEAD").stdout.decode().strip()
+        result[name] = {"sha256": digest, "mode": path.lstat().st_mode}
+    return result
+
+
+def observe_changes(root: Path, doc: dict) -> tuple[list[str], dict, Path]:
+    state, text = state_text(root, doc)
+    identity = {"path": doc["roles"]["state"], "sha256": hashlib.sha256(text.encode()).hexdigest(),
+                "mtime_ns": state.stat().st_mtime_ns}
+    current = file_identities(root)
+    current.pop(doc["roles"]["state"], None)
+    path = local_dir(root) / "observation.json"
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    if previous.get("state") != identity:
+        baseline = dict(current)
+        for name in changed_paths(root, state):
+            baseline[name] = {"unknown_previous": True}  # Includes deletions with unknown prior bytes.
+        previous = {"state": identity, "baseline": baseline, "blocked": []}
+    baseline = previous["baseline"]
+    changed = sorted(n for n in current.keys() | baseline.keys() if current.get(n) != baseline.get(n))
+    write_json(path, previous)
+    return changed, previous, path
+
+
+def hook(payload: dict, host: str) -> dict:
+    root = Path(payload.get("cwd") or Path.cwd()).resolve()
+    event = payload.get("hook_event_name")
+    if not (root / "foundation.toml").is_file():
+        if event == "SessionStart":
+            pointers = existing_systems(root)
+            message = "SEF: run sef init to map project continuity." + (" " + " ".join(pointers) if pointers else "")
+            return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": message}}
+        return {}
+    doc = load_manifest(root)
+    output = {}
+    if event == "SessionStart":
+        changed, _, _ = observe_changes(root, doc)
+        message = resume(root) + "\nChanged by identity: " + (", ".join(changed) or "none")
+        if payload.get("source") == "compact":
+            message = "Compaction occurred. Re-anchor to the role files before continuing.\n" + message
+        output = {"hookSpecificOutput": {"hookEventName": event, "additionalContext": message}}
+    elif event in {"Stop", "UserPromptSubmit"}:
+        active = payload.get("stop_hook_active")
+        if event == "Stop" and (active is True or (isinstance(active, str) and active.lower() == "true")):
+            output = {}
+        else:
+            changed, observation, path = observe_changes(root, doc)
+            if event == "UserPromptSubmit" and changed:
+                output = {"hookSpecificOutput": {"hookEventName": event, "additionalContext":
+                          f"SEF: state is behind {len(changed)} changed files; update {doc['roles']['state']}."}}
+            elif event == "Stop":
+                threshold = doc.get("hooks", {}).get("stop_changed_files", 3)  # D-019
+                if not isinstance(threshold, int) or isinstance(threshold, bool) or threshold < 1:
+                    raise KernelError("hooks.stop_changed_files must be a positive integer")
+                current = file_identities(root)
+                signature = hashlib.sha256(json.dumps({p: current.get(p) for p in changed}, sort_keys=True).encode()).hexdigest()
+                if len(changed) >= threshold and signature not in observation["blocked"]:
+                    observation["blocked"].append(signature)
+                    message = payload.get("last_assistant_message", "").strip()
+                    trivial = message.startswith("SEF trivial:") and "\n" not in message and bool(message[len("SEF trivial:"):].strip())
+                    if trivial:
+                        observation["trivial_explanation"] = message
+                    else:
+                        output = {"decision": "block", "reason":
+                                  f"SEF: {len(changed)} files changed since state. Update {doc['roles']['state']} "
+                                  "or reply with one line 'SEF trivial: <reason>'. This change set blocks once."}
+                    write_json(path, observation)
+    elif event in {"PreCompact", "SessionEnd"}:
+        checkpoint(root, payload.get("transcript_path"))
+    local = local_dir(root)
+    log = local / "events.jsonl"
+    if log.is_symlink():
+        raise KernelError("Event log must not be a symlink")
+    # Record only kernel-relevant fields; do not copy unrelated conversation or credentials.
+    event_record = {"at": datetime.now(timezone.utc).isoformat(), "host": host,
+                    "event": event, "source": payload.get("source"),
+                    "session_id": payload.get("session_id"), "stop_hook_active": payload.get("stop_hook_active"),
+                    "output": output}
+    with log.open("a") as file:
+        file.write(json.dumps(event_record) + "\n")
+    return output
+
+
+def hook_configuration(host: str) -> dict:
+    adapter = Path(__file__).resolve().parent / "hooks/continuity.py"
+    argv = [sys.executable, str(adapter), "--host", host]
+    command = subprocess.list2cmdline(argv) if os.name == "nt" else shlex.join(argv)
+    hooks = {}
+    for event in ("SessionStart", "UserPromptSubmit", "Stop", "PreCompact", "SessionEnd"):
+        handler = {"type": "command", "command": command}
+        if host == "codex" and event == "SessionEnd":
+            handler["timeout"] = 3  # Documented maximum; Codex's default is one second.
+        hooks[event] = [{"hooks": [handler]}]
+    return {"hooks": hooks}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="sef")
     subs = parser.add_subparsers(dest="command", required=True)
-    for command in ("init", "resume", "preflight", "check", "checkpoint", "snapshot"):
+    for command in ("init", "resume", "preflight", "check", "checkpoint", "snapshot", "hooks"):
         sub = subs.add_parser(command)
         sub.add_argument("--repo", default=".")
         if command == "init":
             sub.add_argument("--state")
+        if command == "hooks":
+            sub.add_argument("--host", required=True, choices=("claude", "codex"))
         if command == "checkpoint":
             sub.add_argument("--transcript")
     args = parser.parse_args(argv)
@@ -396,7 +513,9 @@ def main(argv=None) -> int:
     try:
         if not root.is_dir():
             raise KernelError(f"Repository directory does not exist: {root}")
-        if args.command == "init":
+        if args.command == "hooks":
+            output = json.dumps(hook_configuration(args.host), indent=2)
+        elif args.command == "init":
             output = init(root, args.state)
         elif args.command == "check":
             errors = check(root)

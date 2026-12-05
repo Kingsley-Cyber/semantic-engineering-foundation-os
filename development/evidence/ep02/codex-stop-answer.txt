@@ -1,0 +1,1 @@
+SEF trivial: The scratch edits are acceptance fixtures.

@@ -1125,7 +1125,7 @@ def cmd_check(args) -> int:
     for error in replay_errors:
         print("ERROR", error)
     n = sum(1 for x in g.nodes.values() if x["kind"] == "Evidence" and not x["fresh"])
-    print(f"{'FAIL' if g.errors else 'OK'}: {len(g.errors)} errors, {len(g.warnings)} warnings, "
+    print(f"{'FAIL' if g.errors or replay_errors or stale else 'OK'}: {len(g.errors) + len(replay_errors)} errors, {len(g.warnings)} warnings, "
           f"{len(stale)} stale generated files, {n} stale evidence records.")
     return 1 if g.errors or stale or replay_errors else 0
 

@@ -1606,28 +1606,6 @@ evidence:
 
 
     OK'
-- id: EV-ep02-evidence-replay
-  title: python3 -m unittest tools.test_evidence_replay
-  validates:
-  - C-evidence
-  cmd: python3 -m unittest tools.test_evidence_replay
-  exit: 0
-  kind: test
-  ran_at: '2026-12-05T08:45:55+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    tools/sef_graph.py: 6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9
-    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
-    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
-  output_tail: '.
-
-    ----------------------------------------------------------------------
-
-    Ran 1 test in 0.427s
-
-
-    OK'
-  replay: true
 - id: EV-ep02-capture
   title: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml pytho
   validates:
@@ -1656,3 +1634,81 @@ evidence:
 
 
     OK'
+- id: EV-ep02-hooks
+  title: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml pytho
+  validates:
+  - C-kernel
+  - C-evidence
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel_hooks
+    tools.test_kernel tools.test_kernel_capture tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:52:38+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/sef.py: ee3ad88f50201fe2ac98d627858aa2e729d04b176d64a6b3e718e81409f52ae0
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/sef_graph.py: 6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9
+    scripts/update_tree.py: 03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a
+    scripts/_paths.py: 73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634
+  output_tail: '.................
+
+    ----------------------------------------------------------------------
+
+    Ran 17 tests in 10.047s
+
+
+    OK'
+- id: EV-ep02-evidence-replay
+  title: python3 -m unittest tools.test_evidence_replay
+  validates:
+  - C-evidence
+  cmd: python3 -m unittest tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:53:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+  output_tail: '.
+
+    ----------------------------------------------------------------------
+
+    Ran 1 test in 0.448s
+
+
+    OK'
+  replay: true
+- id: EV-ep02-host-observations
+  title: python3 tools/check_kernel_host_evidence.py
+  validates:
+  - C-kernel
+  cmd: python3 tools/check_kernel_host_evidence.py
+  exit: 0
+  kind: run
+  ran_at: '2026-12-05T08:56:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/sef.py: ee3ad88f50201fe2ac98d627858aa2e729d04b176d64a6b3e718e81409f52ae0
+    kernel/hooks/continuity.py: f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586
+    tools/check_kernel_host_evidence.py: ba0e3facf6648778ec4cbdf089b36af27bbf1882b37f151a61eedcbcea5b1bde
+    development/evidence/ep02/codex-events.jsonl: 7d16a4aebb075c93f54a05f3320ac14fa15ddc201b22abe598f5602e1d6c03d5
+    development/evidence/ep02/claude-events.jsonl: 061408840afc4b36bb5c644218de0083cf4e7343607c6128e90008b8bd653112
+    development/evidence/ep02/codex-compaction-messages.jsonl: a1786ecf67d2d59b9ec54e70565a55e49176b5bc927284d5c22ba92c8c337aee
+    development/evidence/ep02/codex-fresh-answer.txt: 190ef449a5fffaa0e50c7c0e97d4fef5e159ca600707d1ec10d18defddde01c8
+    development/evidence/ep02/codex-stop-answer.txt: 34701bae2061d6d74301d7df2a83d0188c9c6706c413a856060858ae09949285
+    development/evidence/ep02/codex-checkpoint-fresh-answer.txt: 08f7a73f4700ea9184de2204a4356cba6aac93a2998017c3f3d164014d2e6402
+    development/evidence/ep02/claude-fresh.json: 7844a74e6f325d5e5d1db2a4b3ecba3b596aafde21f287836a840876d93c02bf
+    development/evidence/ep02/claude-fresh-retry.json: 71bc6ac777ffca87bbd8c5967938fe19cacd8f3973720c4d7f306233a1d0e9f6
+    development/evidence/ep02/provenance.json: bce36ebba17aafff72c0367810ecbacf24f44b650db75e3be3b5049559fcbabb
+  output_tail: 'PASS: archived Codex fresh, Stop-once, compaction and checkpoint recovery observations.
+
+    OPEN: Claude model acceptance requires isolated login; both observed attempts failed authentication.'

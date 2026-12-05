@@ -1,7 +1,7 @@
 # Session state
 
 EP-02 is active on `codex/EP-02`, created from `206cc7e` on 2026-12-05.
-Recovery, structural checks, capture and snapshots pass thirteen scratch tests. Both host adapters and real-host proof are next.
+Seventeen deterministic kernel checks pass. Codex live recovery, Stop-once and compaction pass; Claude model acceptance needs OS-3 login.
 
 Contract: execute EP-02 completely, including real scratch-host acceptance and GitHub delivery.
 D-026 queues genuine owner-only actions without waiving the in-repo work or proof.
@@ -13,7 +13,7 @@ Host interfaces: Codex 0.157.1 and Claude Code 2.1.310; documented hook parity r
 Python 3.11.15 works with `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache`.
 D-019 replay now runs explicitly registered unittest evidence and fails on changed exits.
 
-Next: connect thin host adapters; prove stale-state gating and recovery through actual scratch-host sessions.
+Next: refresh final evidence, deliver the EP-02 PR, observe CI, and activate EP-03 under D-026.
 Stop after two failed attempts at one step. Preserve OS-1 and OS-2.
 
 ## Previous handoff

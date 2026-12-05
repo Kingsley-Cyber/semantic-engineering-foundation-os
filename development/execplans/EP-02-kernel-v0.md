@@ -14,7 +14,7 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Connect thin host adapters and exercise real scratch sessions"
+next_action: "Refresh final evidence, deliver the PR, observe CI and activate EP-03"
 x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 ---
 
@@ -41,7 +41,7 @@ Host sessions used for acceptance are consumers of the kernel, not part of its i
 - [x] 2026-12-05T08:37:53+00:00: Created `codex/EP-02` from `206cc7e`; recorded baseline and observed host interfaces.
 - [x] 2026-12-05T08:42:14.662042+00:00: Implemented manifest roles, safe initialization and CLI recovery; seven public CLI checks pass.
 - [x] 2026-12-05T08:46:17.230393+00:00: Structural checks, capture and snapshots pass thirteen CLI/Git checks; replay detects changed exits.
-- [ ] Connect both hosts through thin adapters; prove stale-state gating, compaction recovery and fresh-session recovery.
+- [x] 2026-12-05T08:56:02.902462+00:00: Connected both hosts; seventeen deterministic checks pass. Codex live scenarios pass; OS-3 preserves Claude authentication-bound acceptance.
 - [ ] Record evidence, retain and extend CI, deliver the PR, queue owner-only observations and activate EP-03.
 
 ## Surprises & Discoveries
@@ -290,3 +290,27 @@ The replay canary changes external state, then observes check fail when the reco
 
 `EV-ep02-capture` records thirteen passing tests, including original recovery tests.
 The sparse-file exclusion, twenty-ref retention, unborn HEAD and incomplete-transcript cases passed.
+
+Host slice observations, 2026-12-05:
+
+- Codex 0.157.1 invoked SessionStart, UserPromptSubmit, Stop, PreCompact and SessionEnd.
+- Three scratch edits caused one Stop block. The next Stop had `stop_hook_active: true` and did not block.
+- Manual `/compact` completed. The subsequent SessionStart injected a newly written action and requested re-anchoring.
+- The model named that action and its state-file source. The prompt did not contain the answer.
+- A separate fresh session recovered after checkpointing without a PreCompact event in that session.
+- Nested sandboxing prevented one direct host shell read. Hook filesystem reads and model recovery still succeeded.
+- Claude 2.1.310 invoked startup, prompt and end hooks. Two isolated model attempts required login and exited 1.
+- Existing OAuth metadata did not unblock the second attempt; bootstrap returned HTTP 401. OS-3 retains the missing model scenarios.
+
+An initial scratch setup used unresolved `/tmp` paths and failed before registration. Corrected setup uses resolved paths.
+The first hook test run caught initialization metadata counted as stale work.
+Initialization now writes new state after its manifest and ignore entry. No existing state or test assertion changed.
+The second run passed all seventeen checks.
+
+Host evidence is under `development/evidence/ep02/`. Its checker validates archived observations, not a new live execution.
+`kernel/README.md` gives CLI and registration instructions. Existing inventoried hooks and bindings remain intact.
+
+Exact Codex launch: `CODEX_HOME=/tmp/sef-ep02/live/codex/config codex exec -C /tmp/sef-ep02/live/codex/project -s workspace-write --dangerously-bypass-hook-trust --json`.
+Interactive compaction used the same isolation with `codex --no-alt-screen`, followed by `/compact`.
+The automation trust flag applies only to these inspected hooks. The workspace sandbox remained enabled.
+Claude launches and recovery commands are recorded under OS-3 in OWNER_STEPS.md.
