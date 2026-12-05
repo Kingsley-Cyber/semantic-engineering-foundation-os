@@ -13,6 +13,9 @@ import re
 import subprocess
 import sys
 import time
+import tempfile
+import uuid
+from datetime import datetime, timezone
 import tomllib
 
 STATE_SECTIONS = (
@@ -181,20 +184,230 @@ def resume(root: Path) -> str:
                       "Role pointers:", *pointers, *existing_systems(root), "Recorded state:", text])
 
 
+def local_dir(root: Path) -> Path:
+    local = root / ".sef/local"
+    if not local.resolve().is_relative_to(root):
+        raise KernelError(".sef/local escapes project")
+    local.mkdir(parents=True, exist_ok=True)
+    return local
+
+
+def write_json(path: Path, value: dict) -> None:
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as file:
+        temp = Path(file.name)
+        try:
+            json.dump(value, file, indent=2)
+            file.write("\n")
+            file.flush()
+            os.fsync(file.fileno())
+        except BaseException:
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def snapshot(root: Path) -> dict:
+    load_manifest(root)
+    local = local_dir(root)
+    head = git(root, "rev-parse", "--verify", "HEAD", check=False).stdout.decode().strip()
+    limit = git(root, "config", "--int", "--get", "core.bigFileThreshold", check=False)
+    if limit.returncode not in (0, 1):
+        raise KernelError(limit.stderr.decode())
+    # Git's documented default definition of a big file, not a new SEF quota.
+    big = int(limit.stdout) if limit.returncode == 0 else 512 * 1024 * 1024
+    paths = sorted(set(p for p in git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z").stdout.split(b"\0") if p))
+    ignored = git(root, "ls-files", "--others", "--ignored", "--exclude-standard", "-z").stdout.split(b"\0")
+    excluded = [{"path": os.fsdecode(p), "reason": "gitignore"} for p in ignored if p and not p.startswith(b".sef/local/")]
+    with tempfile.TemporaryDirectory(dir=local) as directory:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(directory) / "index"))
+        git(root, "read-tree", "--empty", env=env)
+        entries = []
+        for raw in paths:
+            name = os.fsdecode(raw)
+            path = root / name
+            if name.startswith(".sef/local/"):
+                continue
+            if path.is_symlink():
+                data = os.fsencode(os.readlink(path))
+                oid = git(root, "hash-object", "-w", "--stdin", data=data).stdout.strip()
+                mode = b"120000"
+            elif not path.exists():
+                continue
+            elif not path.is_file():
+                raise KernelError(f"Snapshot cannot capture directory/gitlink {name}; no snapshot ref created")
+            elif path.stat().st_size > big:
+                excluded.append({"path": name, "reason": "core.bigFileThreshold", "bytes": path.stat().st_size})
+                continue
+            else:
+                oid = git(root, "hash-object", "-w", "--no-filters", "--", name).stdout.strip()
+                mode = b"100755" if path.stat().st_mode & 0o111 else b"100644"
+            entries.append(mode + b" " + oid + b"\t" + raw + b"\0")
+        git(root, "update-index", "-z", "--index-info", env=env, data=b"".join(entries))
+        tree = git(root, "write-tree", env=env).stdout.decode().strip()
+        identity = dict(env, GIT_AUTHOR_NAME="SEF snapshot", GIT_AUTHOR_EMAIL="sef@localhost",
+                        GIT_COMMITTER_NAME="SEF snapshot", GIT_COMMITTER_EMAIL="sef@localhost")
+        parents = ["-p", head] if head else []
+        commit = git(root, "commit-tree", tree, *parents, "-m", "SEF local recovery snapshot", env=identity).stdout.decode().strip()
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ") + "-" + uuid.uuid4().hex
+        ref = "refs/sef/snapshots/" + stamp
+        git(root, "update-ref", ref, commit)
+    refs = git(root, "for-each-ref", "--sort=refname", "--format=%(refname)", "refs/sef/snapshots/").stdout.decode().splitlines()
+    for old in refs[:-20]:  # D-019 retains twenty snapshot refs.
+        git(root, "update-ref", "-d", old)
+    result = {"ref": ref, "commit": commit, "head": head or None, "excluded": excluded,
+              "large_file_policy": {"source": "git core.bigFileThreshold", "bytes": big}}
+    path = local / ("snapshot-" + stamp + ".json")
+    write_json(path, result)
+    result["metadata"] = str(path)
+    return result
+
+
+def transcript_prompts(path: str | None) -> list[str]:
+    if not path:
+        return []
+    prompts = []
+    with Path(path).open() as file:
+        for number, line in enumerate(file, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError as exc:
+                raise KernelError(f"Invalid transcript JSON at line {number}: {path}") from exc
+            if row.get("type") == "user":
+                content = row.get("message", {}).get("content", "")
+                if isinstance(content, str):
+                    prompts.append(content)
+                elif isinstance(content, list):
+                    prompts.extend(x["text"] for x in content if x.get("type") == "text" and isinstance(x.get("text"), str))
+            elif row.get("type") == "event_msg" and row.get("payload", {}).get("type") == "user_message":
+                prompts.append(row["payload"]["message"])
+    return prompts
+
+
+def checkpoint(root: Path, transcript: str | None = None) -> dict:
+    doc = load_manifest(root)
+    state, _ = state_text(root, doc)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    path = local_dir(root) / ("capture-" + stamp + ".json")
+    result = {"at": stamp, "transcript_path": transcript, "status": "incomplete"}
+    write_json(path, result)
+    try:
+        result.update(head=git(root, "rev-parse", "--verify", "HEAD", check=False).stdout.decode().strip() or None,
+                      dirty=git(root, "status", "--porcelain=v1", "-z").stdout.decode().split("\0"),
+                      changed_since_state=changed_paths(root, state), user_prompts=transcript_prompts(transcript))
+        result["snapshot"] = snapshot(root)
+        result["status"] = "complete"
+    except (KernelError, OSError, ValueError) as exc:
+        result["error"] = str(exc)
+        write_json(path, result)
+        raise KernelError(f"Checkpoint incomplete: {path}: {exc}") from exc
+    write_json(path, result)
+    return dict(result, capture=str(path))
+
+
+def cell_paths(cell: str) -> list[str]:
+    links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", cell)
+    codes = re.findall(r"`([^`]+)`", re.sub(r"\[[^\]]*\]\([^)]+\)", "", cell))
+    if links or codes:
+        return links + codes
+    return [x.strip() for x in re.split(r"[,;]", cell) if x.strip() not in {"", "-", "—", "None", "none"}]
+
+
+def check(root: Path) -> list[str]:
+    doc = load_manifest(root)
+    state, text = state_text(root, doc)
+    errors = []
+    required = doc.get("check", {}).get("required_sections", list(STATE_SECTIONS))
+    if not isinstance(required, list) or not all(isinstance(s, str) for s in required):
+        raise KernelError("check.required_sections must be a list of headings")
+    bodies = sections(text)
+    for heading in required:
+        if not bodies.get(heading.casefold()):
+            errors.append(f"{doc['roles']['state']}: missing or empty section {heading}")
+    for role in doc["roles"]:
+        for name in role_paths(doc, role):
+            if not project_path(root, name).exists():
+                errors.append(f"Missing {role} path: {name}")
+    for name in role_paths(doc, "traceability"):
+        path = project_path(root, name)
+        if not path.is_file():
+            continue
+        header = None
+        for line in path.read_text().splitlines():
+            if not line.startswith("|"):
+                header = None
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if header is None:
+                header = [c.casefold() for c in cells]
+                continue
+            if all(re.fullmatch(r"[-: ]*", c) for c in cells):
+                continue
+            if len(cells) != len(header):
+                errors.append(f"{name}: malformed traceability row")
+                continue
+            row = dict(zip(header, cells))
+            evidence = cell_paths(row.get("evidence", ""))
+            if row.get("status", "").strip("`*") == "VERIFIED" and not evidence:
+                errors.append(f"{name}: VERIFIED row has no evidence: {cells[0]}")
+            for column in ("implemented by (paths)", "contracts", "evidence"):
+                for target in cell_paths(row.get(column, "")):
+                    target = target.split("#")[0]
+                    try:
+                        exists = project_path(root, target).exists()
+                    except KernelError:
+                        exists = False
+                    if not exists:
+                        errors.append(f"{name}: missing {column} target {target}")
+    readme = root / "README.md"
+    if readme.is_file():
+        text = readme.read_text()
+        start, end = "<!-- REPO_TREE_START -->", "<!-- REPO_TREE_END -->"
+        if start in text or end in text:
+            from scripts.update_tree import build_tree
+            if start not in text or end not in text or text.index(start) >= text.index(end):
+                errors.append("README.md: malformed repository tree markers")
+            elif text.split(start, 1)[1].split(end, 1)[0].strip() != build_tree(root).strip():
+                errors.append("README.md: stale repository tree; run scripts/update_tree.py")
+    if (root / "architecture/graph/evidence.yaml").is_file():
+        tool = Path(__file__).resolve().parents[1] / "tools/sef_graph.py"
+        proc = subprocess.run([sys.executable, str(tool), "--root", str(root), "check"], capture_output=True, text=True)
+        if proc.returncode:
+            errors.append("Graph/evidence check failed:\n" + proc.stdout + proc.stderr)
+    return errors
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="sef")
     subs = parser.add_subparsers(dest="command", required=True)
-    for command in ("init", "resume", "preflight"):
+    for command in ("init", "resume", "preflight", "check", "checkpoint", "snapshot"):
         sub = subs.add_parser(command)
         sub.add_argument("--repo", default=".")
         if command == "init":
             sub.add_argument("--state")
+        if command == "checkpoint":
+            sub.add_argument("--transcript")
     args = parser.parse_args(argv)
     root = Path(args.repo).resolve()
     try:
         if not root.is_dir():
             raise KernelError(f"Repository directory does not exist: {root}")
-        output = init(root, args.state) if args.command == "init" else resume(root)
+        if args.command == "init":
+            output = init(root, args.state)
+        elif args.command == "check":
+            errors = check(root)
+            print("\n".join(errors) if errors else "OK: structural checks passed")
+            return int(bool(errors))
+        elif args.command == "snapshot":
+            output = json.dumps(snapshot(root), indent=2)
+        elif args.command == "checkpoint":
+            output = json.dumps(checkpoint(root, args.transcript), indent=2)
+        else:
+            output = resume(root)
         print(output)
         return 0
     except (KernelError, OSError, ValueError) as exc:

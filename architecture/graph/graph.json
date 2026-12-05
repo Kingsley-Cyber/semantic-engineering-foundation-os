@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 1812,
-   "edges": 4036
+   "nodes": 1836,
+   "edges": 4109
   }
  },
  "nodes": [
@@ -986,8 +986,10 @@
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
    "ran_at": "2026-12-05T06:46:32+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1023,8 +1025,10 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
    "ran_at": "2026-12-05T06:45:41+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1325,8 +1329,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T08:31:22+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -1400,6 +1406,49 @@
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
    "ran_at": "2026-12-05T08:38:36+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep02-capture",
+   "kind": "Evidence",
+   "title": "env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml pytho",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
+    "kernel/sef.py": "88d0e32e58eb63a5c991075912746ea873c17dc2bd576465aea29771d878b862",
+    "tools/sef_graph.py": "6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
+    "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
+   },
+   "ran_at": "2026-12-05T08:46:03+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep02-evidence-replay",
+   "kind": "Evidence",
+   "title": "python3 -m unittest tools.test_evidence_replay",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "tools/sef_graph.py": "6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
+   },
+   "ran_at": "2026-12-05T08:45:55+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -1418,8 +1467,10 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
    },
    "ran_at": "2026-12-05T08:42:15+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1443,8 +1494,10 @@
     "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1"
    },
    "ran_at": "2026-12-05T08:26:32+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -2271,8 +2324,10 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T08:24:18+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2339,8 +2394,10 @@
     "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df"
    },
    "ran_at": "2026-12-05T06:45:44+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -2364,8 +2421,10 @@
     "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df"
    },
    "ran_at": "2026-12-05T06:45:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -2399,8 +2458,10 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
    "ran_at": "2026-12-05T06:45:37+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2626,7 +2687,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "d46de9fd6dbb19497c58ad9d6d4137129453f1e0b66c5ba407353a79059dbaae"
+   "sha256": "68e41238f51abe9ff857215c32e63777936b49e25f7f4c417c727ebfcf03647e"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -2743,7 +2804,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "247669cad3bb72bdc8a3c088935b56d96efd03b9306c51a6651cbf7f88e02777"
+   "sha256": "8834575942cac33005f5bf0e025475bcbbebb7ac80ee9cc35e8839118a6bdfd9"
   },
   {
    "id": "F:development/codex_build.py",
@@ -2779,7 +2840,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-02-kernel-v0.md",
-   "sha256": "9579376a3534baa668e276f05991488b87ad3a6af64da27cd6643ace1fb8a86c"
+   "sha256": "db3f68097eb67c3b8743368a430bed27a241bd5726f7080a9a76b2ded43c256b"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -2860,7 +2921,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "7198b6f559ac5a48cf5e9d365d083dc1da3924102dcd2cb91f72f5fb65e02dea"
+   "sha256": "88d0e32e58eb63a5c991075912746ea873c17dc2bd576465aea29771d878b862"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -4795,7 +4856,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "sha256": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df"
+   "sha256": "6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9"
   },
   {
    "id": "F:tools/test_check_accepted_rows.py",
@@ -4805,6 +4866,15 @@
    "origin": "extracted",
    "path": "tools/test_check_accepted_rows.py",
    "sha256": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
+  },
+  {
+   "id": "F:tools/test_evidence_replay.py",
+   "kind": "Code",
+   "title": "tools/test_evidence_replay.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_evidence_replay.py",
+   "sha256": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
   },
   {
    "id": "F:tools/test_harness_portability.py",
@@ -4841,6 +4911,15 @@
    "origin": "extracted",
    "path": "tools/test_kernel.py",
    "sha256": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
+  },
+  {
+   "id": "F:tools/test_kernel_capture.py",
+   "kind": "Code",
+   "title": "tools/test_kernel_capture.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "sha256": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e"
   },
   {
    "id": "F:tools/test_sef_graph.py",
@@ -9415,110 +9494,173 @@
   {
    "id": "PY:kernel/sef.py::KernelError",
    "kind": "Function",
-   "title": "KernelError (kernel/sef.py:33)",
+   "title": "KernelError (kernel/sef.py:36)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 33
+   "line": 36
+  },
+  {
+   "id": "PY:kernel/sef.py::cell_paths",
+   "kind": "Function",
+   "title": "cell_paths (kernel/sef.py:312)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 312
   },
   {
    "id": "PY:kernel/sef.py::changed_paths",
    "kind": "Function",
-   "title": "changed_paths (kernel/sef.py:156)",
+   "title": "changed_paths (kernel/sef.py:159)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 156
+   "line": 159
+  },
+  {
+   "id": "PY:kernel/sef.py::check",
+   "kind": "Function",
+   "title": "check (kernel/sef.py:320)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 320
+  },
+  {
+   "id": "PY:kernel/sef.py::checkpoint",
+   "kind": "Function",
+   "title": "checkpoint (kernel/sef.py:291)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 291
   },
   {
    "id": "PY:kernel/sef.py::existing_systems",
    "kind": "Function",
-   "title": "existing_systems (kernel/sef.py:91)",
+   "title": "existing_systems (kernel/sef.py:94)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 91
+   "line": 94
   },
   {
    "id": "PY:kernel/sef.py::git",
    "kind": "Function",
-   "title": "git (kernel/sef.py:49)",
+   "title": "git (kernel/sef.py:52)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 49
+   "line": 52
   },
   {
    "id": "PY:kernel/sef.py::init",
    "kind": "Function",
-   "title": "init (kernel/sef.py:105)",
+   "title": "init (kernel/sef.py:108)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 105
+   "line": 108
   },
   {
    "id": "PY:kernel/sef.py::load_manifest",
    "kind": "Function",
-   "title": "load_manifest (kernel/sef.py:57)",
+   "title": "load_manifest (kernel/sef.py:60)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 57
+   "line": 60
+  },
+  {
+   "id": "PY:kernel/sef.py::local_dir",
+   "kind": "Function",
+   "title": "local_dir (kernel/sef.py:187)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 187
   },
   {
    "id": "PY:kernel/sef.py::main",
    "kind": "Function",
-   "title": "main (kernel/sef.py:184)",
+   "title": "main (kernel/sef.py:384)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 184
+   "line": 384
   },
   {
    "id": "PY:kernel/sef.py::project_path",
    "kind": "Function",
-   "title": "project_path (kernel/sef.py:37)",
+   "title": "project_path (kernel/sef.py:40)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 37
+   "line": 40
   },
   {
    "id": "PY:kernel/sef.py::resume",
    "kind": "Function",
-   "title": "resume (kernel/sef.py:170)",
+   "title": "resume (kernel/sef.py:173)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 170
+   "line": 173
   },
   {
    "id": "PY:kernel/sef.py::role_paths",
    "kind": "Function",
-   "title": "role_paths (kernel/sef.py:76)",
+   "title": "role_paths (kernel/sef.py:79)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 76
+   "line": 79
   },
   {
    "id": "PY:kernel/sef.py::sections",
    "kind": "Function",
-   "title": "sections (kernel/sef.py:81)",
+   "title": "sections (kernel/sef.py:84)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 81
+   "line": 84
+  },
+  {
+   "id": "PY:kernel/sef.py::snapshot",
+   "kind": "Function",
+   "title": "snapshot (kernel/sef.py:212)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 212
   },
   {
    "id": "PY:kernel/sef.py::state_text",
    "kind": "Function",
-   "title": "state_text (kernel/sef.py:149)",
+   "title": "state_text (kernel/sef.py:152)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 149
+   "line": 152
+  },
+  {
+   "id": "PY:kernel/sef.py::transcript_prompts",
+   "kind": "Function",
+   "title": "transcript_prompts (kernel/sef.py:268)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 268
+  },
+  {
+   "id": "PY:kernel/sef.py::write_json",
+   "kind": "Function",
+   "title": "write_json (kernel/sef.py:195)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 195
   },
   {
    "id": "PY:scripts/_okf.py::Issue",
@@ -12844,11 +12986,11 @@
   {
    "id": "PY:tools/sef_graph.py::cmd_check",
    "kind": "Function",
-   "title": "cmd_check (tools/sef_graph.py:1078)",
+   "title": "cmd_check (tools/sef_graph.py:1108)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1078
+   "line": 1108
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_compile",
@@ -12862,65 +13004,65 @@
   {
    "id": "PY:tools/sef_graph.py::cmd_context",
    "kind": "Function",
-   "title": "cmd_context (tools/sef_graph.py:1190)",
+   "title": "cmd_context (tools/sef_graph.py:1223)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1190
+   "line": 1223
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_evidence_run",
    "kind": "Function",
-   "title": "cmd_evidence_run (tools/sef_graph.py:1226)",
+   "title": "cmd_evidence_run (tools/sef_graph.py:1259)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1226
+   "line": 1259
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_gaps",
    "kind": "Function",
-   "title": "cmd_gaps (tools/sef_graph.py:1199)",
+   "title": "cmd_gaps (tools/sef_graph.py:1232)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1199
+   "line": 1232
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_impact",
    "kind": "Function",
-   "title": "cmd_impact (tools/sef_graph.py:1181)",
+   "title": "cmd_impact (tools/sef_graph.py:1214)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1181
+   "line": 1214
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_ladder",
    "kind": "Function",
-   "title": "cmd_ladder (tools/sef_graph.py:1213)",
+   "title": "cmd_ladder (tools/sef_graph.py:1246)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1213
+   "line": 1246
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_show",
    "kind": "Function",
-   "title": "cmd_show (tools/sef_graph.py:1163)",
+   "title": "cmd_show (tools/sef_graph.py:1196)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1163
+   "line": 1196
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_why",
    "kind": "Function",
-   "title": "cmd_why (tools/sef_graph.py:1172)",
+   "title": "cmd_why (tools/sef_graph.py:1205)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1172
+   "line": 1205
   },
   {
    "id": "PY:tools/sef_graph.py::first_sentence",
@@ -12961,11 +13103,11 @@
   {
    "id": "PY:tools/sef_graph.py::main",
    "kind": "Function",
-   "title": "main (tools/sef_graph.py:1253)",
+   "title": "main (tools/sef_graph.py:1291)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1253
+   "line": 1291
   },
   {
    "id": "PY:tools/sef_graph.py::md_sections",
@@ -12997,11 +13139,11 @@
   {
    "id": "PY:tools/sef_graph.py::need",
    "kind": "Function",
-   "title": "need (tools/sef_graph.py:1100)",
+   "title": "need (tools/sef_graph.py:1133)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1100
+   "line": 1133
   },
   {
    "id": "PY:tools/sef_graph.py::norm_ws",
@@ -13033,38 +13175,56 @@
   {
    "id": "PY:tools/sef_graph.py::render_context",
    "kind": "Function",
-   "title": "render_context (tools/sef_graph.py:1142)",
+   "title": "render_context (tools/sef_graph.py:1175)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1142
+   "line": 1175
   },
   {
    "id": "PY:tools/sef_graph.py::render_impact",
    "kind": "Function",
-   "title": "render_impact (tools/sef_graph.py:1130)",
+   "title": "render_impact (tools/sef_graph.py:1163)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1130
+   "line": 1163
   },
   {
    "id": "PY:tools/sef_graph.py::render_show",
    "kind": "Function",
-   "title": "render_show (tools/sef_graph.py:1108)",
+   "title": "render_show (tools/sef_graph.py:1141)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1108
+   "line": 1141
   },
   {
    "id": "PY:tools/sef_graph.py::render_why",
    "kind": "Function",
-   "title": "render_why (tools/sef_graph.py:1118)",
+   "title": "render_why (tools/sef_graph.py:1151)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1118
+   "line": 1151
+  },
+  {
+   "id": "PY:tools/sef_graph.py::replay_command",
+   "kind": "Function",
+   "title": "replay_command (tools/sef_graph.py:1102)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1102
+  },
+  {
+   "id": "PY:tools/sef_graph.py::replay_evidence",
+   "kind": "Function",
+   "title": "replay_evidence (tools/sef_graph.py:1078)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1078
   },
   {
    "id": "PY:tools/sef_graph.py::settled_ids",
@@ -13218,6 +13378,24 @@
    "origin": "extracted",
    "path": "tools/test_check_accepted_rows.py",
    "line": 79
+  },
+  {
+   "id": "PY:tools/test_evidence_replay.py::ReplayTests",
+   "kind": "Function",
+   "title": "ReplayTests (tools/test_evidence_replay.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_evidence_replay.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_evidence_replay.py::ReplayTests.test_recorded_exit_is_replayed_and_mismatch_fails",
+   "kind": "Function",
+   "title": "ReplayTests.test_recorded_exit_is_replayed_and_mismatch_fails (tools/test_evidence_replay.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_evidence_replay.py",
+   "line": 14
   },
   {
    "id": "PY:tools/test_harness_portability.py::PortabilityTests",
@@ -13479,6 +13657,87 @@
    "origin": "extracted",
    "path": "tools/test_kernel.py",
    "line": 28
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests",
+   "kind": "Function",
+   "title": "CaptureTests (tools/test_kernel_capture.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "kind": "Function",
+   "title": "CaptureTests.cli (tools/test_kernel_capture.py:26)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 26
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "kind": "Function",
+   "title": "CaptureTests.git (tools/test_kernel_capture.py:21)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 21
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.setUp",
+   "kind": "Function",
+   "title": "CaptureTests.setUp (tools/test_kernel_capture.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 14
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.test_checkpoint_captures_prompts_and_reports_partial_failure",
+   "kind": "Function",
+   "title": "CaptureTests.test_checkpoint_captures_prompts_and_reports_partial_failure (tools/test_kernel_capture.py:77)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 77
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.test_missing_sections_and_false_verified_rows_fail",
+   "kind": "Function",
+   "title": "CaptureTests.test_missing_sections_and_false_verified_rows_fail (tools/test_kernel_capture.py:91)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 91
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.test_readme_tree_uses_existing_generator",
+   "kind": "Function",
+   "title": "CaptureTests.test_readme_tree_uses_existing_generator (tools/test_kernel_capture.py:106)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 106
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.test_retention_large_exclusion_and_unborn_head",
+   "kind": "Function",
+   "title": "CaptureTests.test_retention_large_exclusion_and_unborn_head (tools/test_kernel_capture.py:61)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 61
+  },
+  {
+   "id": "PY:tools/test_kernel_capture.py::CaptureTests.test_snapshot_restores_worktree_and_preserves_index",
+   "kind": "Function",
+   "title": "CaptureTests.test_snapshot_restores_worktree_and_preserves_index (tools/test_kernel_capture.py:32)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_kernel_capture.py",
+   "line": 32
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests",
@@ -23739,6 +23998,97 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep02-capture",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:scripts/_paths.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:scripts/update_tree.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-capture",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-evidence-replay",
+   "t": "F:tools/sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-evidence-replay",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-evidence-replay",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep02-evidence-replay",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep02-recovery",
    "t": "F:kernel/sef.py",
    "type": "observes",
@@ -31523,6 +31873,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:tools/test_evidence_replay.py",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:tools/test_sef_graph.py",
    "t": "F:tools/sef_graph.py",
    "type": "calls",
@@ -35240,6 +35597,13 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:kernel/sef.py::cell_paths",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:kernel/sef.py::changed_paths",
    "t": "PY:kernel/sef.py::git",
    "type": "calls",
@@ -35248,6 +35612,132 @@
   },
   {
    "s": "PY:kernel/sef.py::changed_paths",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::cell_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::project_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::role_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::sections",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::state_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::changed_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::local_dir",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::snapshot",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::state_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::transcript_prompts",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
+   "t": "PY:kernel/sef.py::write_json",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::checkpoint",
    "t": "F:kernel/sef.py",
    "type": "part_of",
    "status": "implemented",
@@ -35331,8 +35821,36 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:kernel/sef.py::local_dir",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::local_dir",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:kernel/sef.py::main",
    "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::check",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::checkpoint",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -35347,6 +35865,13 @@
   {
    "s": "PY:kernel/sef.py::main",
    "t": "PY:kernel/sef.py::resume",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::main",
+   "t": "PY:kernel/sef.py::snapshot",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -35443,6 +35968,48 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::local_dir",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::write_json",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:kernel/sef.py::state_text",
    "t": "PY:kernel/sef.py::KernelError",
    "type": "calls",
@@ -35458,6 +36025,27 @@
   },
   {
    "s": "PY:kernel/sef.py::state_text",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::transcript_prompts",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::transcript_prompts",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::write_json",
    "t": "F:kernel/sef.py",
    "type": "part_of",
    "status": "implemented",
@@ -40953,6 +41541,13 @@
   },
   {
    "s": "PY:tools/sef_graph.py::cmd_check",
+   "t": "PY:tools/sef_graph.py::replay_evidence",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::cmd_check",
    "t": "C-compiler",
    "type": "implements",
    "status": "implemented",
@@ -41060,6 +41655,13 @@
    "s": "PY:tools/sef_graph.py::cmd_context",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::cmd_evidence_run",
+   "t": "PY:tools/sef_graph.py::replay_command",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -41610,6 +42212,27 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/sef_graph.py::replay_command",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::replay_evidence",
+   "t": "PY:tools/sef_graph.py::replay_command",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::replay_evidence",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/sef_graph.py::settled_ids",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
@@ -41822,6 +42445,20 @@
   {
    "s": "PY:tools/test_check_accepted_rows.py::CheckAcceptedRowsTests.test_invalid_revision_does_not_report_success",
    "t": "F:tools/test_check_accepted_rows.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_evidence_replay.py::ReplayTests",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_evidence_replay.py::ReplayTests.test_recorded_exit_is_replayed_and_mismatch_fails",
+   "t": "F:tools/test_evidence_replay.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -42228,6 +42865,139 @@
   {
    "s": "PY:tools/test_kernel.py::KernelCLI.write",
    "t": "F:tools/test_kernel.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.setUp",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.setUp",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.setUp",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_checkpoint_captures_prompts_and_reports_partial_failure",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_checkpoint_captures_prompts_and_reports_partial_failure",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_checkpoint_captures_prompts_and_reports_partial_failure",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_missing_sections_and_false_verified_rows_fail",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_missing_sections_and_false_verified_rows_fail",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_readme_tree_uses_existing_generator",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_readme_tree_uses_existing_generator",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_retention_large_exclusion_and_unborn_head",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_retention_large_exclusion_and_unborn_head",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_retention_large_exclusion_and_unborn_head",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_snapshot_restores_worktree_and_preserves_index",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_snapshot_restores_worktree_and_preserves_index",
+   "t": "PY:tools/test_kernel_capture.py::CaptureTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_kernel_capture.py::CaptureTests.test_snapshot_restores_worktree_and_preserves_index",
+   "t": "F:tools/test_kernel_capture.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

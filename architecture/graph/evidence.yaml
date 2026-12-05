@@ -1606,3 +1606,53 @@ evidence:
 
 
     OK'
+- id: EV-ep02-evidence-replay
+  title: python3 -m unittest tools.test_evidence_replay
+  validates:
+  - C-evidence
+  cmd: python3 -m unittest tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:45:55+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+  output_tail: '.
+
+    ----------------------------------------------------------------------
+
+    Ran 1 test in 0.427s
+
+
+    OK'
+  replay: true
+- id: EV-ep02-capture
+  title: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml pytho
+  validates:
+  - C-kernel
+  - C-evidence
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep02/uv-cache uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture
+    tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T08:46:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    sef: 2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86
+    kernel/sef.py: 88d0e32e58eb63a5c991075912746ea873c17dc2bd576465aea29771d878b862
+    tools/sef_graph.py: 6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    scripts/update_tree.py: 03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a
+    scripts/_paths.py: 73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634
+  output_tail: '.............
+
+    ----------------------------------------------------------------------
+
+    Ran 13 tests in 7.053s
+
+
+    OK'

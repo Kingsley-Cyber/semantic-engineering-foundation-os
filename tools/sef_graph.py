@@ -1075,6 +1075,36 @@ def cmd_compile(args) -> int:
     return 0
 
 
+def replay_evidence(root: Path) -> List[str]:
+    """Replay the explicitly registered sample; no implicit sampling quota (D-019)."""
+    path = root / GRAPH / "evidence.yaml"
+    doc = yaml.safe_load(path.read_text()) if path.is_file() else {}
+    errors = []
+    for record in (doc or {}).get("evidence", []):
+        if not record.get("replay"):
+            continue
+        argv = shlex.split(record["cmd"], posix=(platform.system() != "Windows"))
+        # Registration admits read-only test commands; never replay an arbitrary historical mutation.
+        if not replay_command(argv):
+            errors.append(f"{record['id']}: replay command must run Python unittest modules")
+            continue
+        try:
+            proc = subprocess.run(argv, cwd=str(root), capture_output=True, text=True)
+        except OSError as exc:
+            errors.append(f"{record['id']}: replay failed: {exc}")
+            continue
+        print(f"REPLAY {record['id']}: recorded={record['exit']} observed={proc.returncode}")
+        if proc.returncode != record["exit"]:
+            errors.append(f"{record['id']}: evidence exit changed ({record['exit']} -> {proc.returncode})")
+    return errors
+
+
+def replay_command(argv: List[str]) -> bool:
+    return (len(argv) > 3 and Path(argv[0]).name.startswith("python")
+            and argv[1:3] == ["-m", "unittest"]
+            and all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", arg) for arg in argv[3:]))
+
+
 def cmd_check(args) -> int:
     """sef-implements: C-compiler, OP-graph-check"""
     root = Path(args.root)
@@ -1091,10 +1121,13 @@ def cmd_check(args) -> int:
                 stale.append(f"{rel} is not what compile would write")
     for s in stale:
         print("STALE", s)
+    replay_errors = replay_evidence(root)
+    for error in replay_errors:
+        print("ERROR", error)
     n = sum(1 for x in g.nodes.values() if x["kind"] == "Evidence" and not x["fresh"])
     print(f"{'FAIL' if g.errors else 'OK'}: {len(g.errors)} errors, {len(g.warnings)} warnings, "
           f"{len(stale)} stale generated files, {n} stale evidence records.")
-    return 1 if g.errors or stale else 0
+    return 1 if g.errors or stale or replay_errors else 0
 
 
 def need(g: Graph, nid: str) -> bool:
@@ -1234,6 +1267,9 @@ def cmd_evidence_run(args) -> int:
             return 2
         subjects[Path(s).as_posix()] = sha256_file(p)
     argv = shlex.split(args.cmd, posix=(platform.system() != "Windows"))
+    if getattr(args, "replay", False) and not replay_command(argv):
+        print("Replay registration requires a Python unittest module command")
+        return 2
     proc = subprocess.run(argv, cwd=str(root), capture_output=True, text=True)
     tail = (proc.stdout + proc.stderr).strip().splitlines()[-12:]
     rec = {"id": args.id, "title": args.title or args.cmd[:80], "validates": args.validates, "cmd": args.cmd,
@@ -1241,6 +1277,8 @@ def cmd_evidence_run(args) -> int:
            "ran_at": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat(),
            "host": f"{platform.system()} {platform.release()}, Python {platform.python_version()}",
            "subjects": subjects, "output_tail": "\n".join(tail)[-1500:]}
+    if getattr(args, "replay", False):
+        rec["replay"] = True
     p = root / GRAPH / "evidence.yaml"
     doc = yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else None
     doc = doc or {"x-about": "Observed evidence. Written only by tools/sef_graph.py evidence run, never by hand.", "evidence": []}
@@ -1281,6 +1319,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--subject", nargs="+", required=True)
     p.add_argument("--validates", nargs="+", required=True)
     p.add_argument("--title")
+    p.add_argument("--replay", action="store_true", help="include this unittest command in the D-019 replay sample")
     p.add_argument("--kind", default="test", choices=["test", "check", "compatibility", "run"])
     p.set_defaults(fn=cmd_evidence_run)
     args = ap.parse_args(argv)

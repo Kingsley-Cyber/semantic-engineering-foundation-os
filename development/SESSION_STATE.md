@@ -1,7 +1,7 @@
 # Session state
 
 EP-02 is active on `codex/EP-02`, created from `206cc7e` on 2026-12-05.
-The recovery CLI slice passes seven scratch tests. Structural checks, capture and snapshots are next.
+Recovery, structural checks, capture and snapshots pass thirteen scratch tests. Both host adapters and real-host proof are next.
 
 Contract: execute EP-02 completely, including real scratch-host acceptance and GitHub delivery.
 D-026 queues genuine owner-only actions without waiving the in-repo work or proof.
@@ -11,9 +11,9 @@ Baseline: original tests pass; graph check reports zero errors, warnings and sta
 One historical evidence record remains stale. The owner-acceptance CI flag is inherited.
 Host interfaces: Codex 0.157.1 and Claude Code 2.1.310; documented hook parity remains unproven at runtime.
 Python 3.11.15 works with `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache`.
-The graph checker lacks the D-019 replay check; close that gap during structural checking.
+D-019 replay now runs explicitly registered unittest evidence and fails on changed exits.
 
-Next: implement `check`, `checkpoint` and `snapshot`, including D-019 evidence replay.
+Next: connect thin host adapters; prove stale-state gating and recovery through actual scratch-host sessions.
 Stop after two failed attempts at one step. Preserve OS-1 and OS-2.
 
 ## Previous handoff
