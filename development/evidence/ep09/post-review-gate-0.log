@@ -1,0 +1,11 @@
+34Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+{"at": "2026-12-06T02:14:39Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "aca73db81", "head_after": "acd061f93", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed during the run"}
+{"at": "2026-12-06T02:14:44Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "26fae1968", "head_after": "2563c8ad1", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed during the run"}
+{"at": "2026-12-06T02:14:49Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "56d5afb31", "head_after": "2f187c18a", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+{"at": "2026-12-06T02:15:00Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "2f187c18a", "head_after": "352b2a87d", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits": [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+{"at": "2026-12-06T02:15:00Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md": "done", "EP-01-x.md": "done"}}
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 45.353s
+
+OK

@@ -38,7 +38,8 @@ tools/test_observed_cli.py and tools/test_observed_check.py exercise public comm
 
 ## Remediation Order
 
-The ingestion and enforcement slices are verified. Run final gates and deliver the branch with the real-use gap explicit.
+All local gates pass after the two provenance corrections. Delivery and actual implementation CI review remain next.
+OS-20 stays open after delivery; no new phase or provider run is admitted.
 Each slice uses public verifiers. Scratch observations can be removed without changing historical evidence or live projects.
 
 ## Verification Record
@@ -49,7 +50,9 @@ Public observation tests pass, including original-byte preservation, idempotence
 The graph registry initially lacked OP-flow; its admitted operation record now resolves the documentation reference.
 The first evidence recorder invocation omitted env; recorder-invocation-failure.log retains that startup failure.
 Source identities remain unchanged according to integrity.py.
-EV-ep09-learning records two passing public check tests. verify_replay.py audits the retained public command results.
+The post-review suites pass: 48 prototype, 28 kernel, seven graph/proposal and eight observation tests.
+All three OKF bundles and gitleaks pass. verify_gates.py binds results to current runtime and original test identities.
+verify_replay.py audits retained public commands. The original CI workflow remains byte-identical to the admission revision.
 The report initially used invalid remediation and verdict labels. It now keeps the full acceptance verdict open for later-use evidence.
 
 ## Residual Unknowns

@@ -111,8 +111,8 @@ def ingest(root, run, contract, receipts):
         data = source_bytes(root, name)
         receipt_from(data)
         ref = reference(name, data)
-        if ref in events:
-            raise KernelError("Duplicate receipt reference in one run")
+        if any(item["sha256"] == ref["sha256"] for item in events):
+            raise KernelError("Duplicate receipt identity in one run")
         events.append(ref)
     names = set(doc["authority"]) | {p for step in doc["steps"] for p in step["implementation"]}
     record = {"format": 1, "run": run, "contract": reference(contract, raw_contract),
@@ -163,6 +163,8 @@ def read_run(root, run):
 
     doc = contract_from(read(record.get("contract")), root)
     receipts = [receipt_from(read(ref)) for ref in record["receipts"]]
+    if len({ref["sha256"] for ref in record["receipts"]}) != len(receipts):
+        raise KernelError(f"Duplicate receipt identity in archived run: {run}")
     names = set(doc["authority"]) | {p for step in doc["steps"] for p in step["implementation"]}
     if set(record["static_at_ingestion"]) != names:
         raise KernelError(f"Invalid static observation references: {run}")
@@ -225,6 +227,12 @@ def archive_sources(root):
             for path in sorted(run.iterdir()):
                 safe = archive_path(root, f"{run.name}/{path.name}")
                 result[safe.relative_to(root).as_posix()] = safe.read_bytes()
+            # Explicit imports retain freshness inputs even when Git ignores their original paths.
+            names = set(record["static_at_ingestion"])
+            names.update(ref["path"] for ref in [record["contract"], *record["receipts"]])
+            for name in names:
+                if project_path(root, name).is_file():
+                    result[name] = source_bytes(root, name)
     return result
 
 

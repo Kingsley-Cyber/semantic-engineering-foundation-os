@@ -5,7 +5,7 @@
    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-   "architecture/graph/operations.yaml": "8700394c6f41417c40e71bb33a2c3dd7265a57d36cdbd50d0f909bcad13adc13",
+   "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2364,
-   "edges": 10611
+   "nodes": 2391,
+   "edges": 11049
   }
  },
  "nodes": [
@@ -10310,6 +10310,392 @@
    "evidence_kind": "check"
   },
   {
+   "id": "EV-ep09-final-0",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:11:12+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-1",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:12:37+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-2",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:12:51+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-3",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:13:00+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-4",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py prompts",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py prompts",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:13:04+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-5",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py architecture",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py architecture",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:13:07+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-6",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py knowledge",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py knowledge",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:13:11+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-7",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: gitleaks git --no-banner --redact .",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "gitleaks git --no-banner --redact .",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:13:19+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-final-proof",
+   "kind": "Evidence",
+   "title": "Final local gates and receipt replay bound to unchanged runtime; OS-20 remains open",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep09/verify_gates.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep09/verify_gates.py": "2efa086a6b91b3a0501c2b864387916b018ba5c18dd364f01894f65b0015ef82",
+    "development/evidence/ep09/verify_replay.py": "c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303",
+    "development/evidence/ep09/integrity.py": "bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540",
+    "development/evidence/ep09/post-review-gates.json": "1da9490fe86892f57b9cdc2fefd511db2b5ad6e7ab4e7a50995e7abe96c5c8af",
+    "development/evidence/ep09/replay/commands.json": "3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8",
+    "development/evidence/ep09/replay/comparisons.json": "5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704",
+    "development/evidence/ep09/recovery-launch.json": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd",
+    "development/evidence/ep09/cases.json": "03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a",
+    "development/evidence/ep09/contract.md": "4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
+   },
+   "ran_at": "2026-12-06T02:18:07+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-graph-check",
+   "kind": "Evidence",
+   "title": "Graph consistency after observed execution and learning changes",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 tools/sef_graph.py check",
+   "exit": 0,
+   "subjects": {
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1"
+   },
+   "ran_at": "2026-12-06T02:19:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-ep09-learning",
    "kind": "Evidence",
    "title": "Failure-derived check rejects false VERIFIED claims; historical replay only",
@@ -10329,8 +10715,10 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T02:08:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10364,6 +10752,342 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-ep09-post-review-0",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:15:03+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-1",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:16:28+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-2",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:16:42+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-3",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:16:52+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-4",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py prompts",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py prompts",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:16:56+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-5",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py architecture",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py architecture",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:17:00+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-6",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: python3 scripts/validate_okf.py knowledge",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 scripts/validate_okf.py knowledge",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:17:03+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-post-review-7",
+   "kind": "Evidence",
+   "title": "EP-09 final gate: gitleaks git --no-banner --redact .",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "gitleaks git --no-banner --redact .",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
+    "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
+    "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
+    "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
+    "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
+    "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
+    "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
+    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:17:12+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-ep09-replay",
    "kind": "Evidence",
    "title": "Archived real receipt provenance and public command replay; no later recurrence",
@@ -10381,8 +11105,10 @@
     "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf"
    },
    "ran_at": "2026-12-06T02:08:31+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11387,7 +12113,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0"
+   "sha256": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
   },
   {
    "id": "F:AGENTS.md",
@@ -11603,7 +12329,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "08ccdf9c1053238c6d4b6100ade2db7c6421766cc781cbdc31a378837f106ed9"
+   "sha256": "14e7fd5f19c35753dd434b70c981cf2fa327a916b4904fa01670ffe6331f4936"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11621,7 +12347,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "8700394c6f41417c40e71bb33a2c3dd7265a57d36cdbd50d0f909bcad13adc13"
+   "sha256": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -11900,7 +12626,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "c2de9850f21064ed5019f1d7249953085337eeae748ed6ec4ada60b3b67bf889"
+   "sha256": "5925d84a7c769523b2b74b8c61b3b8df7ab03735c8bfba8cacf9ec4c605da447"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -13541,6 +14267,15 @@
    "sha256": "4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a"
   },
   {
+   "id": "F:development/evidence/ep09/final-gates.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/final-gates.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/final-gates.json",
+   "sha256": "7b1a2e582bd18d362e0fd17c5a11d5773e8747f20d87e82bfeb82851af057a36"
+  },
+  {
    "id": "F:development/evidence/ep09/integrity.py",
    "kind": "Code",
    "title": "development/evidence/ep09/integrity.py",
@@ -13556,7 +14291,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep09/intent-gap.md",
-   "sha256": "b8faa18731373bd6d954347a89c30433e69c1afddf0d134466197ae8334a760d"
+   "sha256": "7947bd79ddf697ed7761ee870ad5effe32fa52cb5d3cdc6424ac269926bad0fb"
   },
   {
    "id": "F:development/evidence/ep09/originals.json",
@@ -13566,6 +14301,15 @@
    "origin": "extracted",
    "path": "development/evidence/ep09/originals.json",
    "sha256": "4400f5606682b9c6bfd32091b073a5b97ca0d67a2c800262a1de1027ed13a987"
+  },
+  {
+   "id": "F:development/evidence/ep09/post-review-gates.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/post-review-gates.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/post-review-gates.json",
+   "sha256": "1da9490fe86892f57b9cdc2fefd511db2b5ad6e7ab4e7a50995e7abe96c5c8af"
   },
   {
    "id": "F:development/evidence/ep09/recovery-launch.json",
@@ -13775,6 +14519,33 @@
    "sha256": "368217de494b123e582af34121f614308a08f0150017ef8108ae0ddb24d59d69"
   },
   {
+   "id": "F:development/evidence/ep09/review.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/review.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/review.md",
+   "sha256": "30e72bf0863a38799bcb0d2ce668d401da32a9b439369f5004a74543648d74a0"
+  },
+  {
+   "id": "F:development/evidence/ep09/verify_ci.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/verify_ci.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/verify_ci.py",
+   "sha256": "c1cd98fef8b349917b5bb675490710143169fb93828616de60f7f46d198ab3cb"
+  },
+  {
+   "id": "F:development/evidence/ep09/verify_gates.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/verify_gates.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/verify_gates.py",
+   "sha256": "2efa086a6b91b3a0501c2b864387916b018ba5c18dd364f01894f65b0015ef82"
+  },
+  {
    "id": "F:development/evidence/ep09/verify_replay.py",
    "kind": "Code",
    "title": "development/evidence/ep09/verify_replay.py",
@@ -13871,7 +14642,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-09-observed-learning.md",
-   "sha256": "94ee09c6d2acf456d8ed909e2ebeb1670ad831f14dd83ac1c785c2c928103e4d"
+   "sha256": "e4ed13818b3ee1788d59e3dd2a8538b202b720899a23d26dab5543299d611609"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -13925,7 +14696,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "5cab754ca4959e4493b2ad46e7b3dc6eaccfbc07e0dc09d2c0f2825e75679d6c"
+   "sha256": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60"
   },
   {
    "id": "F:kernel/change.py",
@@ -13988,7 +14759,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "sha256": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf"
+   "sha256": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b"
   },
   {
    "id": "F:kernel/sef.py",
@@ -16241,6 +17012,15 @@
    "sha256": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece"
   },
   {
+   "id": "F:tools/test_observed_identity.py",
+   "kind": "Code",
+   "title": "tools/test_observed_identity.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_identity.py",
+   "sha256": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a"
+  },
+  {
    "id": "F:tools/test_recovery_surface.py",
    "kind": "Code",
    "title": "tools/test_recovery_surface.py",
@@ -17607,7 +18387,7 @@
    "purpose": "Compare explicit mechanical expectations with original receipts; static presence cannot imply execution success.",
    "output": "Match, mismatch, unknown or stale with supporting events",
    "exit_codes": "0 match; 1 mismatch, unknown, stale or invalid",
-   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
+   "platforms": "macOS exercised; Linux and Windows observation paths unverified",
    "origin": "declared"
   },
   {
@@ -17632,7 +18412,7 @@
    "purpose": "Show declared intent, static references and original observed receipts with failures and freshness.",
    "output": "Three-view JSON; absent observations remain unknown",
    "exit_codes": "0 readable comparison; 1 invalid archive",
-   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
+   "platforms": "macOS exercised; Linux and Windows observation paths unverified",
    "origin": "declared"
   },
   {
@@ -17883,7 +18663,7 @@
    "output": "Immutable receipt bytes and source identities in .sef/observations/RUN",
    "exit_codes": "0 imported or identical; 1 invalid or conflicting",
    "idempotency": "Identical reingestion leaves archive unchanged",
-   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
+   "platforms": "macOS exercised; Linux and Windows observation paths unverified",
    "origin": "declared"
   },
   {
@@ -21585,20 +22365,20 @@
   {
    "id": "PY:kernel/observed.py::archive_sources",
    "kind": "Function",
-   "title": "archive_sources (kernel/observed.py:215)",
+   "title": "archive_sources (kernel/observed.py:217)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 215
+   "line": 217
   },
   {
    "id": "PY:kernel/observed.py::check_runs",
    "kind": "Function",
-   "title": "check_runs (kernel/observed.py:265)",
+   "title": "check_runs (kernel/observed.py:273)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 265
+   "line": 273
   },
   {
    "id": "PY:kernel/observed.py::contract_from",
@@ -21621,29 +22401,29 @@
   {
    "id": "PY:kernel/observed.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/observed.py:289)",
+   "title": "dispatch (kernel/observed.py:297)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 289
+   "line": 297
   },
   {
    "id": "PY:kernel/observed.py::flow",
    "kind": "Function",
-   "title": "flow (kernel/observed.py:175)",
+   "title": "flow (kernel/observed.py:177)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 175
+   "line": 177
   },
   {
    "id": "PY:kernel/observed.py::graph_records",
    "kind": "Function",
-   "title": "graph_records (kernel/observed.py:231)",
+   "title": "graph_records (kernel/observed.py:239)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 231
+   "line": 239
   },
   {
    "id": "PY:kernel/observed.py::identifier",
@@ -21684,11 +22464,11 @@
   {
    "id": "PY:kernel/observed.py::register",
    "kind": "Function",
-   "title": "register (kernel/observed.py:279)",
+   "title": "register (kernel/observed.py:287)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 279
+   "line": 287
   },
   {
    "id": "PY:kernel/observed.py::source_bytes",
@@ -26441,6 +27221,33 @@
    "origin": "extracted",
    "path": "tools/test_observed_cli.py",
    "line": 28
+  },
+  {
+   "id": "PY:tools/test_observed_identity.py::ObservedIdentity",
+   "kind": "Function",
+   "title": "ObservedIdentity (tools/test_observed_identity.py:8)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_identity.py",
+   "line": 8
+  },
+  {
+   "id": "PY:tools/test_observed_identity.py::ObservedIdentity.test_aliases_cannot_duplicate_one_observed_event",
+   "kind": "Function",
+   "title": "ObservedIdentity.test_aliases_cannot_duplicate_one_observed_event (tools/test_observed_identity.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_identity.py",
+   "line": 14
+  },
+  {
+   "id": "PY:tools/test_observed_identity.py::ObservedIdentity.test_explicit_ignored_sources_have_real_freshness",
+   "kind": "Function",
+   "title": "ObservedIdentity.test_explicit_ignored_sources_have_real_freshness (tools/test_observed_identity.py:31)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_identity.py",
+   "line": 31
   },
   {
    "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests",
@@ -79156,6 +79963,1588 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep09-final-0",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-0",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-1",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-2",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-3",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-4",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-5",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-6",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-7",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/cases.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/contract.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/integrity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/post-review-gates.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/recovery-launch.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/replay/commands.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/replay/comparisons.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/verify_gates.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:development/evidence/ep09/verify_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "A12",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "OP-check",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "OP-flow",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-final-proof",
+   "t": "OP-observe",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-graph-check",
+   "t": "F:architecture/graph/operations.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-graph-check",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-graph-check",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-graph-check",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-graph-check",
+   "t": "OP-graph-check",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep09-learning",
    "t": "F:development/FAILURES.md",
    "type": "observes",
@@ -79333,6 +81722,1462 @@
   {
    "s": "EV-ep09-observed",
    "t": "OP-observe",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-0",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-1",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-2",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-3",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-4",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-5",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-6",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:development/test_codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_change_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_evidence_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_harness_portability.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_install_recovery.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_kernel.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_kernel_capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_kernel_hooks.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_recovery_surface.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-post-review-7",
+   "t": "OP-drift",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"
@@ -92695,6 +96540,13 @@
   },
   {
    "s": "PY:kernel/observed.py::archive_sources",
+   "t": "PY:kernel/observed.py::source_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::archive_sources",
    "t": "F:kernel/observed.py",
    "type": "part_of",
    "status": "implemented",
@@ -101180,6 +105032,27 @@
   {
    "s": "PY:tools/test_observed_cli.py::ObservedCLI.write",
    "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_identity.py::ObservedIdentity",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_identity.py::ObservedIdentity.test_aliases_cannot_duplicate_one_observed_event",
+   "t": "F:tools/test_observed_identity.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_identity.py::ObservedIdentity.test_explicit_ignored_sources_have_real_freshness",
+   "t": "F:tools/test_observed_identity.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

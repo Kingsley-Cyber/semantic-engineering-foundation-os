@@ -32,7 +32,7 @@ Graph projects also run their existing evidence checker and require its PyYAML d
 
 `observe` copies the contract and receipts into `.sef/observations/<run>/` before deriving relationships.
 All input paths are relative to the target repository. Repeating an identical import leaves the archive unchanged.
-A conflicting run identity fails. Use a new run identity for another execution; never overwrite an earlier observation.
+A conflicting run identity fails. Duplicate receipt bytes cannot establish two events within one run. Use a new run identity for another execution; never overwrite an earlier observation.
 This archive is project evidence, suitable for version control after secret review. It is not a signed audit log.
 
 Contract format 1 requires an ID, authority paths, scope, and ordered steps.

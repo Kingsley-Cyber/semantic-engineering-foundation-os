@@ -1,0 +1,4 @@
+DUPLICATE {"archive":".sef/observations/duplicate-alias","events":2,"ingested":true,"run":"duplicate-alias"}
+
+DUPLICATE COMPARISON match
+IGNORED SOURCE match stale

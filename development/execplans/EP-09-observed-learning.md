@@ -12,6 +12,7 @@ verification_required:
   - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   - uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli
   - uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
+  - uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - python3 scripts/validate_okf.py knowledge
@@ -40,6 +41,11 @@ Live use over time remains a separate owner outcome under D-026 when it cannot o
 - [ ] Run gates, review A12 and learning evidence, deliver one PR, and record any remaining owner outcomes.
 
 ## Surprises & Discoveries
+
+First review reproduced duplicate receipt aliases counting twice and ignored source files receiving false stale labels.
+The adapter now rejects duplicate content identities and includes explicit source references in graph freshness inputs.
+New regression tests cover both defects. All original tests remain unchanged.
+The first complete gate run passed before these corrections; its receipts remain under final-gates.json.
 
 The first recorder invocation treated an environment assignment as an executable. The retained log records its failure.
 Using env fixes invocation without changing the recorder. Ten public observation and existing graph tests pass.

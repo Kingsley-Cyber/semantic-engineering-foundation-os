@@ -1,5 +1,16 @@
 # Session state
 
+EP-09 remains active on codex/EP-09. All local gates pass after two public provenance corrections.
+Results: 48 prototype, 28 kernel, seven graph/proposal and eight new observation tests. All three OKF bundles pass.
+Both real startup failures fail VERIFIED enforcement; the permitted launch matches only the mechanical contract.
+Review corrected duplicate receipt aliases and false stale graph labels for explicitly imported ignored sources.
+verify_gates.py binds execution to current runtime and original tests. The original CI workflow is byte-identical to admission.
+Gitleaks finds no leaks. Original sources, frozen contracts and the protected launcher remain unchanged.
+Next: commit delivery proof, push codex/EP-09, open its draft PR and inspect actual implementation CI.
+OS-20 retains later natural recurrence and live use; A9 remains partial. No next roadmap phase is authorized.
+
+## Earlier session record
+
 EP-09 remains active on codex/EP-09. Observed ingestion and flow/drift are committed as 6a17662.
 The failure-derived check now rejects VERIFIED rows referencing mismatching, unknown, stale or corrupt runs.
 Both real startup failures fail the check; the permitted launch passes only the mechanical contract.

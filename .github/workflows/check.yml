@@ -38,7 +38,6 @@ jobs:
       - run: python -m unittest tools.test_baseline
       - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
       - run: python -m unittest tools.test_recovery_surface
-      - run: python -m unittest tools.test_observed_check
       - run: python -m unittest tools.test_audit_cli tools.test_upgrade_cli
 
   graph:
@@ -50,7 +49,6 @@ jobs:
           python-version: "3.11"
       - run: pip install pyyaml code-review-graph==2.4.0
       - run: python -m unittest tools.test_graph_cli
-      - run: python -m unittest tools.test_observed_cli
       - uses: actions/setup-node@v4
         with:
           node-version: "22.20.0"
