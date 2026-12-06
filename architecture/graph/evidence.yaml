@@ -10522,3 +10522,19 @@ evidence:
     PASS: hooks and Git security configuration unchanged; owner gate retains all seven supplied decision flags.
 
     LIMIT: A9 remains partial; no semantic evaluation was performed by this handoff verifier.'
+- id: EV-ep07-frozen-contract
+  title: EP-07 questions frozen before cards; original source identities preserved
+  validates:
+  - REQ-knowledge-authoring-contracts
+  cmd: python3 -c 'import json,hashlib,pathlib; p=pathlib.Path; i=json.loads(p("development/evidence/ep07/source-inventory.json").read_text());
+    assert not p("knowledge").exists(); assert hashlib.sha256(p("development/evidence/ep07/queries.json").read_bytes()).hexdigest()==i["queries_sha256"];
+    assert all(hashlib.sha256(p(k).read_bytes()).hexdigest()==v for k,v in i["protected_sha256"].items()); print("Frozen before
+    authoring; source and protected hashes match")'
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T00:51:38+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep07/queries.json: 9a991dfcd14b1ae998585e234ec42150711c4fb67a7b6abbcb67004ac9eeb2c8
+    development/evidence/ep07/source-inventory.json: 78f6070a6f7150f6760b132f4632f54f169c8b2be9ec5ef0fbf37718cdb5ef4c
+  output_tail: Frozen before authoring; source and protected hashes match

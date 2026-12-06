@@ -16,7 +16,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-07 from current HEAD in the next bounded run; inspect source-backed knowledge and freeze retrieval questions"
+next_action: "Author the five admitted cards; execute the frozen comparison and retain every receipt"
 ---
 
 # EP-07: Knowledge seed
@@ -35,8 +35,8 @@ Valid Markdown proves structure only. Retrieval must return useful, correctly sc
 
 ## Progress
 
-- [ ] After activation, read accepted decisions, inventory existing knowledge and record the intent/runtime gap contract.
-- [ ] Freeze real questions, gold source sections and contrast cases before authoring the admitted cards.
+- [x] 2026-12-06T00:51:09.743808+00:00 Read accepted decisions, inventoried sources, and recorded intent-gap.md. Baseline gates pass.
+- [x] 2026-12-06T00:51:09.743808+00:00 Froze queries.json and source-inventory.json before authoring five cards.
 - [ ] Author cards and compare retrieval methods on the unchanged questions; retain every failure.
 - [ ] Record evidence, run gates, deliver one PR and prepare the P8 plan.
 
@@ -48,6 +48,8 @@ D-042 accepts that partial A9 result. OS-16 retains the limitation; no fourth re
 Do not treat either result as knowledge retrieval benefit.
 
 ## Decision Log
+
+D-043 admits five cards and six frozen questions using existing graph edges and explicit OKF admission inspection.
 
 D-013 permits QMD only if P7's evaluation demonstrates a need. Start with available file and graph retrieval.
 D-042 permits this phase without complete A9 proof. Preserve the partial result in any knowledge claim about recovery.

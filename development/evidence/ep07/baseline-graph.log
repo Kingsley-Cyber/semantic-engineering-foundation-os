@@ -1,0 +1,20 @@
+Downloading pygments (1.2MiB)
+Downloading networkx (2.0MiB)
+Downloading code-review-graph (1.0MiB)
+Downloading tree-sitter-language-pack (31.5MiB)
+Downloading beartype (1.5MiB)
+Downloading cryptography (3.8MiB)
+Downloading pydantic-core (2.0MiB)
+ Downloaded code-review-graph
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded pygments
+ Downloaded beartype
+ Downloaded networkx
+ Downloaded tree-sitter-language-pack
+Installed 69 packages in 139ms
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 11.431s
+
+OK

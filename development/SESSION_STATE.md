@@ -1,5 +1,15 @@
 # Session state
 
+EP-07 is active on codex/EP-07, created from 626970a.
+Baseline gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both existing OKF bundles and secret scan pass.
+D-043 admits five draft cards and six frozen questions. No knowledge bundle existed before this run.
+Contract, source hashes, unchanged-path inventory and comparison methods are in development/evidence/ep07.
+Next: author the five cards, run the frozen comparison, review semantics and apply retrieved guidance to P8 planning.
+No recovery rerun, knowledge promotion, original test change or external repository write is authorized.
+A9 remains partial under D-042; OS-16 and previous owner outcomes remain open.
+
+## Earlier session record
+
 EP-06 is done under owner decision D-042. EP-07 is the sole active plan for the next bounded run.
 Remain on `codex/EP-06` through this handoff. The next run creates `codex/EP-07` from current HEAD.
 Do not execute P7 or start another launcher during this EP-06 run.

@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0",
+   "development/DECISIONS.md": "c0dbea50815a9fc317cd8134670d9b9a4dd94ef4b897317c0aadfa3b83e0683b",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2181,
-   "edges": 10285
+   "nodes": 2185,
+   "edges": 10288
   }
  },
  "nodes": [
@@ -9627,8 +9627,11 @@
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
    "ran_at": "2026-12-06T00:44:20+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-07-knowledge-seed.md",
+    "development/DECISIONS.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -9645,8 +9648,11 @@
     "development/execplans/EP-07-knowledge-seed.md": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf"
    },
    "ran_at": "2026-12-06T00:44:16+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/DECISIONS.md",
+    "development/execplans/EP-07-knowledge-seed.md"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -9883,6 +9889,23 @@
     "development/evidence/ep06/cycle-round3/proof.json": "daace24c4e85e63261ed81a0e4e695e273ca0a8c38fb86339bb47b9015e5dac5"
    },
    "ran_at": "2026-12-06T00:19:32+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep07-frozen-contract",
+   "kind": "Evidence",
+   "title": "EP-07 questions frozen before cards; original source identities preserved",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'import json,hashlib,pathlib; p=pathlib.Path; i=json.loads(p(\"development/evidence/ep07/source-inventory.json\").read_text()); assert not p(\"knowledge\").exists(); assert hashlib.sha256(p(\"development/evidence/ep07/queries.json\").read_bytes()).hexdigest()==i[\"queries_sha256\"]; assert all(hashlib.sha256(p(k).read_bytes()).hexdigest()==v for k,v in i[\"protected_sha256\"].items()); print(\"Frozen before authoring; source and protected hashes match\")'",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep07/queries.json": "9a991dfcd14b1ae998585e234ec42150711c4fb67a7b6abbcb67004ac9eeb2c8",
+    "development/evidence/ep07/source-inventory.json": "78f6070a6f7150f6760b132f4632f54f169c8b2be9ec5ef0fbf37718cdb5ef4c"
+   },
+   "ran_at": "2026-12-06T00:51:38+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -11103,7 +11126,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "d192a0ec36364351947bbe93587dd62a0648c6da89f846050616ddd7a5bfb0be"
+   "sha256": "6678b4f18b375a20362947914a86a67b4f58277839dcd79e91d6c1c576f1b5ac"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11337,7 +11360,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0"
+   "sha256": "c0dbea50815a9fc317cd8134670d9b9a4dd94ef4b897317c0aadfa3b83e0683b"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -11373,7 +11396,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "2411542e8ac172cd8ca7e786c91580f9414917be18a9acd31388ba5ee6aea9a2"
+   "sha256": "d5306d275fc49eb22ee965a615c8ec1d2c7b0cf93fbab371f760587cc0d5a69d"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12537,6 +12560,33 @@
    "sha256": "84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b"
   },
   {
+   "id": "F:development/evidence/ep07/intent-gap.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep07/intent-gap.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep07/intent-gap.md",
+   "sha256": "59ea5a6f025cce62f768f08c46b805dcfd696f823a83576bfe8a820546dddf71"
+  },
+  {
+   "id": "F:development/evidence/ep07/queries.json",
+   "kind": "Data",
+   "title": "development/evidence/ep07/queries.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep07/queries.json",
+   "sha256": "9a991dfcd14b1ae998585e234ec42150711c4fb67a7b6abbcb67004ac9eeb2c8"
+  },
+  {
+   "id": "F:development/evidence/ep07/source-inventory.json",
+   "kind": "Data",
+   "title": "development/evidence/ep07/source-inventory.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep07/source-inventory.json",
+   "sha256": "78f6070a6f7150f6760b132f4632f54f169c8b2be9ec5ef0fbf37718cdb5ef4c"
+  },
+  {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
    "kind": "Doc",
    "title": "development/execplans/EP-00-prove-the-loop.md",
@@ -12606,7 +12656,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-07-knowledge-seed.md",
-   "sha256": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf"
+   "sha256": "83efdd100ec25dc6cb80d3cb98ef0fdf71660de7fbd69c6d7c00301504100a89"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -76429,6 +76479,27 @@
   {
    "s": "EV-ep06-round3-reviewed-inputs",
    "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep07-frozen-contract",
+   "t": "F:development/evidence/ep07/queries.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep07-frozen-contract",
+   "t": "F:development/evidence/ep07/source-inventory.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep07-frozen-contract",
+   "t": "REQ-knowledge-authoring-contracts",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"
