@@ -7,6 +7,8 @@ description: "Recover authorized work from mapped project records after a fresh 
 
 Start with the project's `sef resume` command from AGENTS.md, then read foundation.toml's role mappings.
 Read mapped authority, state, active plan, decisions and relevant acceptance records.
+Name the governing roles and their mapped paths in the recovery report.
+Explain which records authorize work and which only record observations.
 Read the plan's reconciliation checkpoint and preserved prior revisions in the mapped change records.
 Confirm the repository revision, current worktree, source versions and evidence for the next action.
 SEF stores recovery commits under `refs/sef/snapshots/` without moving HEAD or the index.

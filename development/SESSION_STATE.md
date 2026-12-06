@@ -1,5 +1,26 @@
 # Session state
 
+EP-06 is blocked on permitted execution of the final recovery round. Round 2 remains incomplete on governing role mappings.
+Branch: `codex/EP-06`; existing draft PR #7. EP-07 remains draft.
+All final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.
+Archive/input audits and worktree secret scanning pass. Delivery CI will be checked on the pushed revision.
+
+Round 2 fixes the prior revision, reconciliation-checkpoint and snapshot errors. Its role-mapping report remains partial.
+recovery-round2-review.md cites every frozen criterion, actual answer passages, event lines and source records.
+The archive preserves all five outputs byte-for-byte. Both failed semantic rounds remain visible.
+D-040 admits two generic reporting sentences in the shared recovery skill. No kernel or grading change is needed.
+The unchanged cycle driver regenerated `/private/tmp/sef-ep06/cycle-p8qxea5p`.
+round3-provenance.json preserves 90 existing evidence/test files and records every changed source hash.
+The unchanged evaluator verifies all 52 files and one alias against working and checkpoint bytes.
+Local recovery exits 1 before app-server initialization: Operation not permitted. No answer or usage was produced.
+
+Next: supervisor executes OS-14 from a permitted runtime, archives every output, and reopens EP-06 for review.
+Two semantic rounds completed and failed. The final permitted round remains unexecuted; startup failures are not semantic evaluations.
+OS-13 execution is complete. OS-11 and earlier owner outcomes remain separate and open.
+No original test, frozen criterion, prompt template, prior evidence, live adoption or protected launcher changed.
+
+## Earlier session record
+
 EP-06 is blocked only on supervisor execution of recovery round 2. The recovery-surface fix is implemented and verified.
 Branch: `codex/EP-06`. Delivered in draft PR #7. EP-07 stays draft.
 Commit `95d97b4` passes all implementation jobs on push 47584426039 and PR 47584429569.

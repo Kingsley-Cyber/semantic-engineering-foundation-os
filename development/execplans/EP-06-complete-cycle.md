@@ -15,13 +15,13 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Supervisor runs OS-13 against the regenerated cycle; archive and review round 2 against unchanged criteria; keep EP-07 draft"
+next_action: "Supervisor executes OS-14 final recovery round on audited regenerated inputs; archive and review every frozen criterion; keep EP-07 draft until A9 passes"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-Recovery discoverability is corrected and the regenerated cycle passes mechanical checks. A9 awaits supervisor evaluation round 2.
+Round 2 remains incomplete on role reporting. The generic correction and final-round inputs are ready; permitted execution is blocked locally.
 
 ## Purpose / Big Picture
 
@@ -31,6 +31,12 @@ Introduce a new requirement during implementation. Reconcile affected work while
 Owner review remains separate from mechanical proof. Authored scenarios do not establish independent production adoption.
 
 ## Progress
+
+- [x] 2026-12-06T00:06:03.865434+00:00: EV-ep06-finalround-kernel/prototype/proposal pass 24, 48 and seven unchanged checks. Both OKF bundles and worktree secret scanning pass.
+
+- [x] 2026-12-06T00:01:47.232368+00:00: Archived all five round-2 outputs byte-for-byte; reviewed every frozen criterion in recovery-round2-review.md.
+- [x] 2026-12-06T00:01:47.232368+00:00: Added generic role-reporting instructions; regenerated the cycle with the unchanged driver and evaluator.
+- [x] 2026-12-06T00:01:47.232368+00:00: Final-round audit passes. Local recovery exits 1 before app-server initialization; OS-14 retains permitted execution.
 
 - [x] 2026-12-05T23:51:42.522368+00:00: Delivered `95d97b4`; all implementation CI jobs pass on push 47584426039 and PR 47584429569. Owner-acceptance remains inherited.
 
@@ -44,12 +50,22 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 - [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
 - [x] 2026-12-05T23:13:36Z: Authored mechanical cycle passes; source snapshots, proposal impact, native checks and checkpoint preserved.
 - [x] 2026-12-05T23:33:50.312262+00:00: Archived the permitted recovery and reviewed every frozen criterion in evidence/ep06/recovery-review.md.
-- [ ] A9 remains unproven: the answer omits revision/mapping detail and the reconciliation checkpoint, and misstates snapshot provenance.
+- [ ] A9 remains unproven: round 2 corrects revisions and checkpoint provenance but omits governing role-to-path relationships.
 - [x] 2026-12-05T23:33:50.312262+00:00: The unchanged recovery driver still fails before app-server initialization here. OS-12 records permitted-runtime execution.
 - [x] 2026-12-05T23:24:09.224216+00:00: Delivered draft PR #7. d1ca3d5 passes all implementation jobs on push 47581945673 and PR 47581965596. Owner-acceptance remains failed.
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
+
+The first final-gate registration passed a shell assignment to an argv-only executor. It raised FileNotFoundError before running tests.
+The corrected command uses `env UV_CACHE_DIR=/tmp/sef-ep06/uv`; no suite or assertion changes.
+
+Round 2 reads the manifest but reports only a generic link. Reading evidence does not prove communicating its governing relationships.
+The correction adds two generic sentences to the shared skill. No expected answer or scenario-specific mapping enters it.
+The new cycle changes that skill plus regenerated project names, interpreter paths, timings and source hashes.
+All product code, mapped plans, criteria, drivers, prior evidence and existing tests remain unchanged.
+The final-round startup again fails before generation; its empty output is preserved and consumes no semantic round.
+
 
 The checkpoint capture already records ref and commit. Reading Git refs avoids another metadata store and survives deleted local caches.
 Resume displays mapped plan records verbatim, including prior OpenSpec plans. Interpretation stays with the agent.
@@ -76,6 +92,20 @@ One evidence registration named a missing kernel/hooks.py subject. Its corrected
 The failed registration ran no child test; gate-invocation-error.log preserves the correction.
 
 ## Decision Log
+
+D-040 records the round-2 judgment and generic reporting correction. The unresolved finding already existed in round 1.
+No new criterion, kernel behavior or prose-grading rule is admitted. OS-13 execution is complete, not semantic acceptance.
+The corrected isolated cycle is ready for OS-14. Two semantic rounds failed; the third is the final permitted round.
+
+
+- Decision: OS-13 round 2 is executed. The supervising assistant ran it outside the sandbox on 2026-12-05:
+  `python3 development/evidence/ep06/audit_round2.py` (exit 0, status PASS), then `python3
+  development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-9ebuo8dk /tmp/sef-ep06-recovery-round2` (exit 0,
+  63 s, `answer.md` 4,695 bytes). Before the run, a search of the new scratch project found no round-1 findings,
+  review text or criteria. Driver, prompt template and criteria were not changed. The events show the fresh session
+  ran `git for-each-ref refs/sef/snapshots/` and `git show` on the snapshot ref. Next: archive the directory byte for
+  byte, judge every criterion with answer passages and source citations, and record A9 as builder review. If round 2
+  fails, diagnose before round 3 (the last). Date/Author: 2026-12-05, assistant.
 
 - Decision (assistant, D-028 cases 3 and 4): do not run round 2 on unchanged inputs. A second run of the same prompt
   that happens to pass would be favorable-result selection, not proof. The owner's rule is to diagnose the design flaw
@@ -121,6 +151,19 @@ D-036 records the setup correction and directory-alias integration. No assertion
 D-037 preserves the runtime blocker. Missing recovery is not an owner-review substitute.
 
 ## Outcomes & Retrospective
+
+Round 2 passes purpose, implementation, checkpoint, evidence-limit and next-action review. Manifest role reporting remains partial.
+The archived answer and all previous failures remain intact. A9 stays unproven; EP-07 stays draft.
+The two-sentence skill correction passes structural validation and appears in the regenerated baseline.
+The unchanged evaluator verifies 52 source files and one alias against working and snapshot bytes.
+The new scratch root is `/private/tmp/sef-ep06/cycle-p8qxea5p`; round3-provenance.json records all changed source identities.
+Local recovery exits 1 before app-server initialization with Operation not permitted. No answer or usage exists.
+OS-14 names the exact permitted-runtime procedure. OS-11 remains separate owner review.
+EV-ep06-round2-reviewed-archive proves archive integrity. EV-ep06-finalround-inputs proves preserved sources, not recovery quality.
+Final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.
+The protected launcher, Git configuration, hooks and accepted decision rows remain unchanged.
+
+### Previous recovery-surface outcome
 
 D-039 implements the supplied recovery remediation. Public resume now exposes existing Git anchors and mapped current/prior plans.
 The baseline entry and shared recovery skill direct agents to that path before inspecting evidence.

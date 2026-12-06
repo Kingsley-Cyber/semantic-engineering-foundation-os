@@ -1,0 +1,12 @@
+{
+  "source": "/tmp/sef-ep06-recovery-round3-local",
+  "archive": "development/evidence/ep06/recovery-round3-local",
+  "sha256": {
+    "prompt.txt": "11570e76c9ba75c07a744a3d9b568168c678a690a6ff932d53ec64bab25ec72f",
+    "answer.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.txt": "2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473",
+    "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt.json": "59215aa2dfd41bb8422d5845b9218d94d3fa4fbd85763472e93b0ea6f4a2fbb2"
+  },
+  "semantic_round_completed": false
+}

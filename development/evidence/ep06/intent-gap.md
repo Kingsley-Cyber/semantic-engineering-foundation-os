@@ -3,100 +3,70 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-06-complete-cycle.md
-**Revision:** 47d8117 plus the implemented recovery-surface correction and regenerated-cycle evidence
-**Audited at:** 2026-12-05T23:47:49.692967+00:00
+**Revision:** 14b1347 plus round-2 review and generic recovery-report correction
+**Audited at:** 2026-12-06T00:02:25.412391+00:00
 
 ## Intent Contract
 
-Prove A9 and A10 on an authored Python scratch project through public commands.
-Connect requirement, contract, architecture, functioning code, source-backed index, observed verification and fresh recovery.
-Capture a mid-slice requirement with OpenSpec plus SEF impact. Preserve unrelated work and prior plan bytes.
-Classification remains proposed. Only authorized revisions change the active plan; no tool invents owner acceptance.
-Retain failures and recovery output. Deliver a branch PR and prepare P7 only after executable acceptance passes.
+Prove the authored A9 requirement-to-recovery cycle and A10 mid-slice reconciliation through public commands.
+Preserve unrelated work, prior plans, original tests, frozen criteria and every unsuccessful evaluation.
+Owner review remains separate. Deliver the verified branch and activate P7 only after executable acceptance passes.
 
 ## Actual Runtime
 
-`sef` calls `kernel.sef.main`. `init` calls the pinned Copier renderer.
-`kernel.graph.register` exposes index and impact; `Index.impact` traverses the existing vocabulary.
-`index` joins declared document references with CRG 2.4.0 imports in `.sef/local/graph.sqlite`.
-`resume` loads mapped state; `checkpoint` persists snapshots. OpenSpec baseline directories already exist.
-The active plan admits a recovery-surface correction before evaluation round 2.
-`resume` now prints real Git snapshot refs and mapped current/prior plans. `checkpoint` retains its existing local capture record.
-The fresh session inspected unborn HEAD but missed that separate recovery anchor.
-The initial search found no dispatcher. `kernel.sef.main` now calls `kernel.change.propose`.
-OpenSpec creates schema metadata; the adapter preserves source, plan and graph impact in that change directory.
-Internal directory aliases retain link-byte identities. Canonical sources remain the sole content authority.
+`sef` dispatches through `kernel.sef.main`; init renders the Copier baseline and shared recovery skill.
+`kernel.change.propose` delegates change structure to OpenSpec and impact to the existing graph adapter.
+The mapped records retain authority. `.sef/local/graph.sqlite` remains the sole derived code/document index.
+`resume` exposes mapped roles, plan records and real snapshot refs independently of HEAD.
+The frozen recovery task forbids external-repository commands. Round 2 uses the documented Git fallback and reads local records.
+Its answer fixes revisions and snapshot provenance, but does not report the manifest's governing relationships.
+The only admitted behavior change adds generic role/path reporting to `skills/session-recovery/SKILL.md`.
+The unchanged cycle driver copies that skill through public baseline initialization into the new scratch project.
+The final-round driver fails before app-server initialization here. It produces no answer or usage.
 
 ## Gap Matrix
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | Public proposal plus impact | OpenSpec creation with source, plan and fresh impact receipts | entrypoint: sef change propose; wiring: kernel.sef.main to kernel.change.propose; outcome: OpenSpec source, prior plan and impact files; verification:PASS EV-ep06-graph-proposal-final | WORKING | A10 adapter available | Existing graph and OpenSpec | None; adapter is proven | Public CLI with real pinned OpenSpec |
-| REQ-002 | A9 complete cycle | Application outputs, graph links, native verification and fresh recovery | cycle-audit.json confirms 52 files and one alias match working and checkpoint bytes. The actual answer fails recovery-review.md. | BLOCKED | Fresh recovery unproven | Permitted model runtime | Supervisor runs OS-13 against audited regenerated inputs, then reviews every frozen criterion | Unchanged recover.py and recovery-criteria.md |
-| REQ-004 | Discoverable recovery anchors | Public resume exposes the real snapshot ref, current plan and preserved prior plan | entrypoint: sef resume/preflight; wiring: kernel.sef.main to resume; outcome: real snapshot ref plus mapped current/prior plan text; verification:PASS EV-ep06-recovery-surface and cycle-round2/commands.json | WORKING | Recovery anchors are discoverable | Existing Git refs, mapped plans and OpenSpec prior-plan records | None; fresh semantic evaluation remains separate | tools.test_recovery_surface through public CLI |
-| REQ-003 | A10 reconciliation | Mid-slice source, classification, affected work, unchanged unrelated hashes, revised plan | entrypoint: sef change propose; wiring: kernel.change.propose and existing graph impact; outcome: OpenSpec change, plan revisions 1 and 2, unchanged health and original tests; verification:PASS audit_cycle.py and cycle-integrated/commands.json | WORKING | Authored scenario proves mechanical preservation | REQ-001 | None; owner review remains separate | python3 development/evidence/ep06/audit_cycle.py |
+| REQ-001 | Public proposal plus impact | OpenSpec change preserves source, plan and impact | entrypoint: sef change propose; wiring: kernel.sef.main to kernel.change.propose; outcome: source, prior plan and impact files; verification:PASS cycle-round3/commands.json and round3-input-audit.json | WORKING | A10 adapter works | OpenSpec and graph | None; public adapter is proven | python3 development/evidence/ep06/audit_round3.py |
+| REQ-002 | A9 complete cycle with correct fresh recovery | Real application receipts, source-linked chain and complete fresh report | recovery-round2-review.md finds criterion 2 partial. Other frozen criteria pass. recovery-round3-local/receipt.json records exit 1, no answer, no usage. | BLOCKED | A9 remains unproven | Permitted fresh runtime | Execute OS-14, archive output and review every frozen criterion | Unchanged recover.py and recovery-criteria.md |
+| REQ-003 | A10 reconciliation and preservation | Classified change, affected paths, prior/current plans and preserved unrelated bytes | entrypoint: sef change propose; wiring: OpenSpec adapter plus graph impact; outcome: revisions 1/2, unchanged health.py and original tests; verification:PASS unchanged cycle evaluator via audit_round3.py | WORKING | Authored preservation proven | REQ-001 | None; owner judgment stays separate | python3 development/evidence/ep06/audit_round3.py |
+| REQ-004 | Discoverable recovery anchors | Resume exposes snapshot and mapped plans | entrypoint: sef resume/preflight; wiring: kernel.sef.main to resume; outcome: refs independent of HEAD and mapped current/prior records; verification:PASS 24 unchanged kernel/recovery checks and cycle-round3/commands.json | WORKING | Mechanism available | Git refs and role map | None; semantic reporting remains REQ-002 | tools.test_recovery_surface |
 
 ## Directory Contract
 
-`kernel/sef.py` owns dispatch; `kernel/change.py` adapts OpenSpec and existing graph impact.
-OpenSpec owns `openspec/changes`; mapped repository files retain plan and requirement authority.
-`kernel/graph.py` retains the sole derived index. No task database or classifier service is admitted.
-`tools/test_change_cli.py` owns adapter checks; `development/evidence/ep06` owns the authored cycle and receipts.
-`kernel/sef.py` owns the admitted recovery slice. The baseline entry and shared recovery skill direct agents to that CLI.
-Inputs are existing role mappings, plan files and Git refs. Output is a read-only recovery view; no second authority is created.
-Missing snapshots remain explicit. Unsafe mapped paths fail through the existing project-path boundary.
-Scratch projects and dependency caches stay under `/tmp/sef-ep06`.
+`kernel/sef.py` owns continuity dispatch; `kernel/change.py` owns the OpenSpec boundary.
+Mapped files own requirements and plans. The graph stores derived relationships, not a second task authority.
+`skills/session-recovery/SKILL.md` owns shared recovery procedure; baseline rendering copies it without scenario-specific substitutions.
+`development/evidence/ep06` owns receipts, source identities and builder reviews. Scratch projects remain under `/tmp/sef-ep06`.
+Original tests, drivers, criteria and historical evidence remain immutable. No new parser or grading heuristic is admitted.
 
 ## Remediation Order
 
-1. Completed: public proposal capture and authored mechanical cycle with source and checkpoint receipts.
-2. Completed: archive the permitted answer and review every criterion. The answer fails; retain P7 as draft.
-3. Completed: expose existing anchors and plan records through resume; 24 kernel/recovery checks pass.
-4. Completed: unchanged driver regenerates the cycle; unchanged evaluator audits its new bytes. All original artifacts remain intact.
-5. OS-13 hands evaluation round 2 to the supervisor using the unchanged prompt and criteria. Preserve every result.
+1. Completed: preserve round 2 byte-for-byte and review every criterion against inspected sources.
+2. Completed: require generic role/path reporting, regenerate the isolated cycle and audit its working/snapshot bytes.
+3. Blocked: execute the final semantic round from a permitted runtime using OS-14.
+4. After actual review passes, finish EP-06 and activate P7 for the next bounded run.
 
-Rollback: revert the adapter commit or discard its isolated scratch project. Live projects and host configuration remain untouched.
-Recovery-slice rollback: revert its kernel, baseline-entry and skill changes together; historical evidence remains intact.
+Rollback: revert only the skill correction; retain all historical evidence. No live repository or host configuration changes are required.
 
 ## Verification Record
 
-`python3 tools/sef_graph.py check`: exit 0; no errors, warnings or stale generated files.
-Frontmatter prototype suite: exit 0, 48 tests. Kernel suite: exit 0, 22 tests. Graph suite: exit 0, five tests.
-Both OKF bundles and history secret scan pass. Baseline logs are adjacent to this report.
-Pinned OpenSpec `new change --help` exposes name, schema and JSON options.
-GPU extraction failed twice with HTTP 500; the alternate model also failed. No generated extraction exists.
+Baseline graph check: exit 0; no errors, warnings or stale generated files. Historical stale evidence remains visible.
+Unchanged suites: 48 prototype, 24 kernel/recovery and seven graph/proposal checks pass. Both OKF bundles pass.
+`python3 development/evidence/ep06/audit_recovery_round2.py`: exit 0; five archived files and 82 frozen files match.
+`python3 development/evidence/ep06/audit_round3.py`: exit 0; 90 frozen files remain intact.
+The unchanged cycle evaluator verifies 52 source files and one alias against working and snapshot bytes.
+`quick_validate.py skills/session-recovery`: exit 0. This validates skill structure, not semantic recovery.
+`recover.py` on cycle-p8qxea5p: exit 1 before app-server initialization; Operation not permitted.
+Both local GPU models returned upstream HTTP 500. No local-model extraction or draft was produced.
 
 ## Residual Unknowns
 
-The permitted answer has real usage and preserved events. It omits the reconciliation checkpoint and misstates snapshot provenance.
-It also omits the prior revision number and manifest role relationships. recovery-review.md records the complete builder judgment.
-The unchanged driver still exits 1 before app-server initialization here: Operation not permitted. Local GPU startup returns HTTP 500.
-OS-13 supplies the regenerated-cycle procedure. No acceptance can be claimed from the current answer.
-Owner review remains separate from execution. Neither authored scenarios nor builder review prove live adoption.
-
-Current checks: all 48 original prototype tests, 22 kernel checks and five graph checks pass.
-The new proposal and directory-alias checks pass with real providers. No original assertion changed.
-The authored native suite passes before and after reconciliation; OpenSpec validate passes.
-Public default and extended totals are 375 and 400; invalid fee exits 2.
-Audit: 52 source files and one directory link match both working bytes and the checkpoint commit.
-
-Delivery: draft PR #7. d1ca3d5 passes implementation CI on push 47581945673 and PR 47581965596.
-EV-ep06-implementation-ci matches 435 implementation/proof subjects to that tested commit.
-The separate owner-acceptance job fails on inherited accepted decisions; its raw log remains beside this report.
-P7 stays draft. OS-10 execution is complete; OS-12 records the current runtime prerequisite. OS-11 retains owner review.
-Archive audit: both outputs match recorded hashes; prompts and criteria remain unchanged. This proves provenance, not semantic recovery.
-
-Recovery correction: EV-ep06-recovery-surface passes 24 kernel/recovery checks through public commands.
-EV-ep06-round2-inputs confirms 52 new source files and one alias match the new checkpoint and working tree.
-The six changed final files are the shared recovery skill, AGENTS.md, Copier answers, README, native receipts and impact receipt.
-The first two contain generic recovery guidance. The others reflect regenerated project identity, timings or source hashes.
-`round2-provenance.json` records every old and new hash. The mapped state, both plan revisions and product code are unchanged.
-The original evaluator runs byte-for-byte against new inputs through a scratch copy; no assertion changed.
-All 68 frozen originals, including 15 existing test files, match the starting revision. New evaluation has not run.
-Rejected: a new checkpoint metadata authority, a prose-grading heuristic, changed criteria, and retries on unchanged inputs.
-No remaining in-repository remediation precedes OS-13. Supervisor execution is the required next action.
-
-Recovery delivery: commit `95d97b4` passes all implementation jobs on push 47584426039 and PR 47584429569.
-EV-ep06-recovery-surface-ci confirms the changed implementation files match that tested revision.
-The owner-acceptance job fails on inherited D-022 and D-024 through D-028; round2-owner-failure.log preserves its output.
-This final checkpoint changes reporting only. Fresh semantic recovery still requires OS-13; no additional round ran here.
+The role-reporting correction has no successful fresh-session observation yet. A9 remains unproven.
+Two semantic rounds failed. The repository permits one more; startup failures do not consume a semantic round.
+Round 2's remaining omission existed in round 1. This review adds no new criteria or implementation requirements.
+Round 3 changes only the generic skill plus regenerated names, interpreter paths, timing receipts and source hashes.
+The product code, both plan revisions, frozen driver, prompt template and criteria remain identical.
+OS-14 owns permitted execution. OS-11 retains owner review; earlier owner outcomes remain open.
+Live adoption, independent review and owner acceptance are not proven by these authored scenarios.

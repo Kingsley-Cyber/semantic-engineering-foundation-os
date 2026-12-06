@@ -165,7 +165,7 @@ If sources change, record the change and affected evidence before evaluating; ne
 
 | ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-13 | P6 | Supervisor runs fresh recovery round 2 after the recovery-surface fix. The existing nested runtime fails before app-server initialization. | Run the commands below from a permitted terminal. | Archive every output and review every unchanged criterion; keep round 1 and its failed verdict. | Preserve the output before removing only its new output directory. Leave both source snapshots intact. | supervisor runs; execution prerequisite, not owner judgment |
+| OS-13 | P6 | Supervisor runs fresh recovery round 2 after the recovery-surface fix. The existing nested runtime fails before app-server initialization. | Run the commands below from a permitted terminal. | Archive every output and review every unchanged criterion; keep round 1 and its failed verdict. | Preserve the output before removing only its new output directory. Leave both source snapshots intact. | executed by supervisor; round 2 archived and reviewed, with role reporting still partial; see OS-14 |
 
 From this checkout in a permitted terminal:
 
@@ -184,3 +184,32 @@ Review against `development/evidence/ep06/recovery-criteria.md`; cite actual ans
 One semantic round completed and failed. This is round 2; round 3 is the repository's final allowed round.
 A provider exit is not semantic acceptance. Preserve any failure, diagnose it, and never select only favorable results.
 Reopen EP-06 for review after execution. Leave EP-07 draft until A9 passes; OS-11 remains separate owner review.
+
+## P6 final recovery evaluation
+
+Round 2 fixes checkpoint and revision recovery. Governing role-to-path reporting remains partial under the original criterion.
+D-040 adds generic role-reporting guidance; the isolated cycle and all source identities have been regenerated.
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-14 | P6 | Supervisor runs the final semantic recovery round from a permitted runtime. Local app-server initialization fails with Operation not permitted. | Run the commands below. | Archive every output and review every frozen criterion; retain both prior failures. | Preserve output before removing only the new output directory; leave all source snapshots intact. | supervisor runs; execution prerequisite, not owner judgment |
+
+From this checkout in a permitted terminal:
+
+```sh
+python3 development/evidence/ep06/audit_round3.py &&
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-p8qxea5p /tmp/sef-ep06-recovery-round3
+```
+
+Stop on audit failure. Do not change inputs, hashes, criteria, the driver or prompt during evaluation.
+The audit preserves 90 existing evidence/test files and checks every new working and snapshot byte.
+No product source, current/prior plan, frozen criterion or evaluator assertion changed.
+The shared skill only adds generic reporting guidance. Regenerated interpreter paths, project names and receipts retain their actual identities.
+Do not supply prior answers, criteria, reviews or this handoff to the fresh session.
+Keep recovery read-only within the project. Archive prompt, answer, events, stderr and receipt byte-for-byte.
+Review each criterion using actual answer passages and source citations. A process exit does not establish correct recovery.
+Two semantic rounds failed. This is the final round under the repository's three-round limit.
+Local startup failed before generation; recovery-round3-local preserves that receipt and empty answer.
+If the final answer fails, retain A9 as unproven and report the exhausted evaluation allowance.
+If it passes, finish EP-06 delivery and activate EP-07 for the next bounded run.
+OS-11 remains owner review. No owner acceptance or live adoption is implied.
