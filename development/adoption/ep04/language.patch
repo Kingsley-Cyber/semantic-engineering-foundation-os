@@ -1,0 +1,57 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -2,3 +2,4 @@
+ *.pyc
+ .venv/
+ runs/
++/.sef/local/
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -80,3 +80,11 @@
+ required owner review/promotion. Preserve unmet and unknown outcomes explicitly.
+ Report contract, necessary changes, proof, notable rejected claims and any open
+ contract gaps. Do not ask again for routine reversible implementation permission.
++
++## Foundation continuity discovery
++
++foundation.toml maps this repository's existing authority and state. Those files retain their governing roles.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.11 python /Users/king/Documents/semantic-engineering-foundation-os/sef resume --repo .` for the recorded next action and role pointers.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.11 python /Users/king/Documents/semantic-engineering-foundation-os/sef check --repo .` for structural checks only.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.11 python /Users/king/Documents/semantic-engineering-foundation-os/sef checkpoint --repo .` at the existing AUTO_COMPACT checkpoint boundaries.
++CHECKLIST.md remains the completion ledger. No SEF command grants admission, evaluation permission or product acceptance.
+--- a/context/SESSION_STATE.md
++++ b/context/SESSION_STATE.md
+@@ -128,3 +128,15 @@
+ promotion. No native-baseline identity or comparative conditions were inferred.
+ Detailed traceability: context/INTENT_GAP_ANALYSIS.md. Exact current identities,
+ all attempts and preservation results: context/semantic_extension_verification.json.
++
++## Next action
++
++Re-anchor to AGENTS.md, GOALS.md, ACCEPTANCE_CRITERIA.md and CHECKLIST.md before resuming.
++CHECKLIST.md's 2026-12-05 owner-removal entry and D069 supersede the older unresolved-lead statements above.
++The owner removed section 19 and its thirteen lead groups. Do not restore them as pending work.
++The remaining inventory work is application and admission review of the defined semantic and carrier candidates.
++Inspect context/semantic_carrier_deltas.json and context/semantic_inventory_removal_20261205.json before choosing that bounded review slice.
++These candidates remain unadmitted. The wider product contract and all C01-C15 gates remain open.
++The effort_to_spacing candidate still requires owner admission; do not activate it.
++A fourth fresh-maintainer recovery evaluation still requires an explicit owner extension of the three-round limit.
++No paid run, test change, commit, push, default installation or external repository write follows from this checkpoint.
+--- /dev/null
++++ b/foundation.toml
+@@ -0,0 +1,15 @@
++version = 1
++
++# Reviewed continuity mappings; existing domain contracts remain authoritative.
++[roles]
++state = "context/SESSION_STATE.md"
++authority = ["AGENTS.md", "GOALS.md", "ACCEPTANCE_CRITERIA.md", "REWARD_HACKING_CONTRACT.md", "AUTO_COMPACT.md", "SOURCE_AUTHORITY.md"]
++plan = ["sources/complete-inputs-v3/CODEX_CONTINUE.md"]
++decisions = ["SOURCE_AUTHORITY.md", "context/semantic_carrier_deltas.json"]
++checklist = ["CHECKLIST.md"]
++evidence = ["evidence", "context"]
++failures = ["context/SESSION_STATE.md"]
++journal = ["CHECKLIST.md"]
++
++[check]
++required_sections = ["Owner intent, authority and boundaries", "Current implementation and actual evidence", "Development recovery failures and next permitted work", "Next action"]

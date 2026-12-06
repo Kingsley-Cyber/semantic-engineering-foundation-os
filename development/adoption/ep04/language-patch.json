@@ -1,0 +1,49 @@
+{
+  "patch_sha256": "b691a82eb34f9bf8671c535ebcc74e93ce013488936b048cf93d7282d33a1a85",
+  "changes": {
+    ".gitignore": {
+      "before": {
+        "sha256": "5448acac5551c58ffa54869f8c58f47be38d605f80b68e15ae141288963d7305",
+        "bytes": 32,
+        "mode": 420
+      },
+      "after": {
+        "sha256": "586983318fa885a1433bb63c68839e436d404a496724a8b847aff39581486a32",
+        "bytes": 45,
+        "mode": 420
+      }
+    },
+    "AGENTS.md": {
+      "before": {
+        "sha256": "fcb95257a785c9945eace942ea0dc6ddb2a4b7e5134f1d1c0f5cfe7fb05c6494",
+        "bytes": 5594,
+        "mode": 420
+      },
+      "after": {
+        "sha256": "a8fbfe40177c99dac1c4b9386bc1ff5e1022e19eb99c6aa52f39600442da8ac4",
+        "bytes": 6418,
+        "mode": 420
+      }
+    },
+    "context/SESSION_STATE.md": {
+      "before": {
+        "sha256": "699b8e2bdc3f1b50bb460fa2dc8d0e09e6007178ec6bc2292dc9fd54c410208a",
+        "bytes": 8648,
+        "mode": 420
+      },
+      "after": {
+        "sha256": "30dbd46aa0f9a94d6365dfb49f70b8912f843c28377e34398eafcb83ff4c0e2f",
+        "bytes": 9632,
+        "mode": 420
+      }
+    },
+    "foundation.toml": {
+      "before": null,
+      "after": {
+        "sha256": "b60fc7c2a6852112443e88a72a0fbb064b25e9171b258737b62a17a96400d80b",
+        "bytes": 725,
+        "mode": 420
+      }
+    }
+  }
+}

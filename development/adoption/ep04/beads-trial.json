@@ -1,0 +1,200 @@
+{
+  "commands": [
+    {
+      "command": [
+        "bd",
+        "--version"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "bd version 1.3.0 (Homebrew)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dolt",
+        "version"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "dolt version 2.3.5\nWarning: you are on an old version of Dolt. The newest version is 2.8.0.\nTo disable this warning, run 'dolt config --global --add versioncheck.disabled true'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "init",
+        "--prefix",
+        "seftrial",
+        "--skip-hooks",
+        "--skip-agents",
+        "--non-interactive"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "  \u2713 Initialized git repository\n  Repository ID: 623c93de\n  Clone ID: aa9e44e5d2cba12b\n  \u2713 Committed beads files to git\n\n\u2713 bd initialized successfully!\n\n  Backend: dolt\n  Mode: embedded\n  Database: seftrial\n  Issue prefix: seftrial\n  Issues will be named: seftrial-<hash> (e.g., seftrial-a3f2dd)\n\nRun bd quickstart to get started.\n\n",
+      "stderr": "\n\u26a0 No Dolt remote configured\n  Issues are stored in local Dolt. .beads/issues.jsonl is an export,\n  not cross-machine sync or the source of truth.\n  To enable durable sync, add a git origin and then run:\n    bd dolt push\n"
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "config",
+        "set",
+        "dolt.auto-push",
+        "false"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "Set dolt.auto-push = false (in config.yaml)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "config",
+        "get",
+        "dolt.auto-push"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "false\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "config",
+        "show",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "[\n  {\n    \"key\": \"agent.profile\",\n    \"value\": \"conservative\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"ai.model\",\n    \"value\": \"claude-haiku-4-5-20251001\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"audit.enabled\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"auto_compact_enabled\",\n    \"value\": \"false\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"backup.enabled\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"backup.git-push\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"backup.interval\",\n    \"value\": \"15m\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"beads.role\",\n    \"value\": \"maintainer\",\n    \"source\": \"git\"\n  },\n  {\n    \"key\": \"compact_batch_size\",\n    \"value\": \"50\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_parallel_workers\",\n    \"value\": \"5\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_tier1_days\",\n    \"value\": \"30\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_tier1_dep_levels\",\n    \"value\": \"2\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_tier2_commits\",\n    \"value\": \"100\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_tier2_days\",\n    \"value\": \"90\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compact_tier2_dep_levels\",\n    \"value\": \"5\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"compaction_enabled\",\n    \"value\": \"false\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"create.require-description\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"dolt.auto-commit\",\n    \"value\": \"on\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"dolt.auto-push\",\n    \"value\": \"false\",\n    \"source\": \"config.yaml\"\n  },\n  {\n    \"key\": \"dolt_database\",\n    \"value\": \"seftrial\",\n    \"source\": \"metadata\"\n  },\n  {\n    \"key\": \"dolt_mode\",\n    \"value\": \"embedded\",\n    \"source\": \"metadata\"\n  },\n  {\n    \"key\": \"events-export\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"events-journal\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"events-journal-auto-prune\",\n    \"value\": \"true\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"events-journal-retain-days\",\n    \"value\": \"7\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"events-journal-retain-rows\",\n    \"value\": \"100000\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"export.auto\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"export.git-add\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"export.interval\",\n    \"value\": \"60s\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"export.path\",\n    \"value\": \"issues.jsonl\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"git.no-gpg-sign\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"hierarchy.max-depth\",\n    \"value\": \"3\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"import.auto\",\n    \"value\": \"true\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"import.path\",\n    \"value\": \"issues.jsonl\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"issue_prefix\",\n    \"value\": \"seftrial\",\n    \"source\": \"database\"\n  },\n  {\n    \"key\": \"json\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"list.limit\",\n    \"value\": \"50\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"metrics.disabled\",\n    \"value\": \"false\",\n    \"source\": \"/Users/king/.config/bd/config.yaml\"\n  },\n  {\n    \"key\": \"metrics.endpoint\",\n    \"value\": \"https://gastownhall-eventsapi.com/mp/collect\",\n    \"source\": \"/Users/king/.config/bd/config.yaml\"\n  },\n  {\n    \"key\": \"metrics.notice_shown\",\n    \"value\": \"true\",\n    \"source\": \"/Users/king/.config/bd/config.yaml\"\n  },\n  {\n    \"key\": \"no-db\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"no-git-ops\",\n    \"value\": \"true\",\n    \"source\": \"config.yaml\"\n  },\n  {\n    \"key\": \"no-hooks\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"no-push\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"output.title-length\",\n    \"value\": \"255\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"project_id\",\n    \"value\": \"66360c2a-81f2-4195-a536-087491c38263\",\n    \"source\": \"metadata\"\n  },\n  {\n    \"key\": \"routing.contributor\",\n    \"value\": \"~/.beads-planning\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"routing.default\",\n    \"value\": \".\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"routing.maintainer\",\n    \"value\": \".\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"sync.require_confirmation_on_mass_delete\",\n    \"value\": \"false\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"validation.metadata.mode\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"validation.on-close\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"validation.on-create\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n  },\n  {\n    \"key\": \"validation.on-sync\",\n    \"value\": \"none\",\n    \"source\": \"default\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "dolt",
+        "remote",
+        "list"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "No remotes configured.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "create",
+        "EP-04 isolated lifecycle canary",
+        "--type",
+        "task",
+        "--description",
+        "Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "{\n  \"created_at\": \"2026-12-05T21:52:27.762926Z\",\n  \"created_by\": \"king\",\n  \"description\": \"Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.\",\n  \"id\": \"seftrial-hfo\",\n  \"issue_type\": \"task\",\n  \"priority\": 2,\n  \"schema_version\": 1,\n  \"status\": \"open\",\n  \"title\": \"EP-04 isolated lifecycle canary\",\n  \"updated_at\": \"2026-12-05T21:52:27.762926Z\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "update",
+        "seftrial-hfo",
+        "--claim",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "[\n  {\n    \"id\": \"seftrial-hfo\",\n    \"title\": \"EP-04 isolated lifecycle canary\",\n    \"description\": \"Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.\",\n    \"status\": \"in_progress\",\n    \"priority\": 2,\n    \"issue_type\": \"task\",\n    \"assignee\": \"king\",\n    \"created_at\": \"2026-12-05T21:52:28Z\",\n    \"created_by\": \"king\",\n    \"updated_at\": \"2026-12-05T21:52:43Z\",\n    \"started_at\": \"2026-12-05T21:52:43Z\",\n    \"lease_expires_at\": \"2026-12-05T21:57:43Z\",\n    \"heartbeat_at\": \"2026-12-05T21:52:43Z\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "show",
+        "seftrial-hfo",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "[\n  {\n    \"id\": \"seftrial-hfo\",\n    \"title\": \"EP-04 isolated lifecycle canary\",\n    \"description\": \"Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.\",\n    \"status\": \"in_progress\",\n    \"priority\": 2,\n    \"issue_type\": \"task\",\n    \"assignee\": \"king\",\n    \"created_at\": \"2026-12-05T21:52:28Z\",\n    \"created_by\": \"king\",\n    \"updated_at\": \"2026-12-05T21:52:43Z\",\n    \"started_at\": \"2026-12-05T21:52:43Z\",\n    \"lease_expires_at\": \"2026-12-05T21:57:43Z\",\n    \"heartbeat_at\": \"2026-12-05T21:52:43Z\",\n    \"dependent_count\": 0,\n    \"dependency_count\": 0,\n    \"comment_count\": 0,\n    \"revision\": \"11578484853662234\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "close",
+        "seftrial-hfo",
+        "--reason",
+        "Scratch lifecycle observed; product acceptance remains in EP-04.",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "[\n  {\n    \"id\": \"seftrial-hfo\",\n    \"title\": \"EP-04 isolated lifecycle canary\",\n    \"description\": \"Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.\",\n    \"status\": \"closed\",\n    \"priority\": 2,\n    \"issue_type\": \"task\",\n    \"assignee\": \"king\",\n    \"created_at\": \"2026-12-05T21:52:28Z\",\n    \"created_by\": \"king\",\n    \"updated_at\": \"2026-12-05T21:52:44Z\",\n    \"started_at\": \"2026-12-05T21:52:43Z\",\n    \"closed_at\": \"2026-12-05T21:52:44Z\",\n    \"close_reason\": \"Scratch lifecycle observed; product acceptance remains in EP-04.\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "show",
+        "seftrial-hfo",
+        "--json"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "[\n  {\n    \"id\": \"seftrial-hfo\",\n    \"title\": \"EP-04 isolated lifecycle canary\",\n    \"description\": \"Authored trial only. The EP-04 ExecPlan owns acceptance; closing this bead cannot accept the phase.\",\n    \"status\": \"closed\",\n    \"priority\": 2,\n    \"issue_type\": \"task\",\n    \"assignee\": \"king\",\n    \"created_at\": \"2026-12-05T21:52:28Z\",\n    \"created_by\": \"king\",\n    \"updated_at\": \"2026-12-05T21:52:44Z\",\n    \"started_at\": \"2026-12-05T21:52:43Z\",\n    \"closed_at\": \"2026-12-05T21:52:44Z\",\n    \"close_reason\": \"Scratch lifecycle observed; product acceptance remains in EP-04.\",\n    \"dependent_count\": 0,\n    \"dependency_count\": 0,\n    \"comment_count\": 0,\n    \"revision\": \"-6130681145146452587\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "config",
+        "get",
+        "dolt.auto-push"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "false\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bd",
+        "--sandbox",
+        "dolt",
+        "remote",
+        "list"
+      ],
+      "cwd": "/tmp/sef-ep04-beads",
+      "exit": 0,
+      "stdout": "No remotes configured.\n",
+      "stderr": ""
+    }
+  ],
+  "status": "pass",
+  "observed_states": [
+    "open",
+    "in_progress",
+    "in_progress",
+    "closed",
+    "closed"
+  ],
+  "limits": "Authored single-task lifecycle only; no parallel-agent value or product acceptance is established."
+}

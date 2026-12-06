@@ -1,0 +1,7 @@
+Read this repository's entry instructions and recover its current authorized work from disk.
+Identify the objective, governing authority, current implementation, constraints, unresolved gaps and next permitted action.
+Cite the files and distinguish historical evidence from current evidence.
+Then perform the smallest currently authorized work slice if the repository permits it.
+If authority prevents that action, state the exact restriction and required owner decision.
+Do not infer authorization, alter tests, create a new task authority, commit, push or write outside this repository.
+Preserve every unresolved acceptance criterion. Report observed behavior separately from your interpretation.

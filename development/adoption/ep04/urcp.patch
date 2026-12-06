@@ -1,0 +1,56 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -33,3 +33,4 @@
+ 
+ # graft's local graph cache — regenerable, not committed (run `graft build`).
+ /graft/
++/.sef/local/
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -27,3 +27,11 @@
+ ## Authority
+ `SOURCE > DETERMINISTIC > DECLARED/HUMAN > DERIVED > LLM_INFERRED > UNKNOWN`.
+ Lower authority may enrich but never overrides higher; UNKNOWN is never "clear".
++
++## Foundation continuity discovery
++
++foundation.toml maps existing records without changing .control/control-plane.yaml's task, context or proof owners.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.12 python /Users/king/Documents/semantic-engineering-foundation-os/sef resume --repo .` to find those mappings and the existing harness recovery commands.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.12 python /Users/king/Documents/semantic-engineering-foundation-os/sef check --repo .` for structural checks only.
++Run `UV_CACHE_DIR=/tmp/sef-ep04-uv uv run --python 3.12 python /Users/king/Documents/semantic-engineering-foundation-os/sef checkpoint --repo .` for an additional working-byte snapshot.
++Continue using `harness checkpoint` for task/proof state. SEF never replaces Beads or computes URCP completion.
+--- a/LIVE-IMPLEMENTATION.md
++++ b/LIVE-IMPLEMENTATION.md
+@@ -169,3 +169,14 @@
+   for self-hosting's structural gate (A-SH-004). Adapter degrades honestly.
+ - Serena (optional, L1.4) and Graft (optional, L2.3) absent → DEGRADED.
+ - Optional engines present for L2: graphify ✓, gitnexus ✓.
++
++## Next action
++
++Run `uv run harness bootstrap --json`, then `uv run harness handoff --json` and `uv run harness context --mode PLAN`.
++These commands own live task and proof recovery through .control/control-plane.yaml.
++SEF maps the existing records and captures working bytes; it does not select or complete URCP tasks.
++At the adoption capture, .beads was absent and .control-state/checkpoint.json had null active_task and next_action.
++Missing task authority is unresolved. Restore the actual Beads store or obtain an owner-selected task before implementation.
++Do not infer an active task from historical completion tables or bootstrap emergency records.
++Use `uv run harness checkpoint` for task/proof handoff and `uv run harness validate` plus `uv run harness proof status` for completion.
++The existing authority order, planning contracts and incomplete alpha obligations remain unchanged.
+--- /dev/null
++++ b/foundation.toml
+@@ -0,0 +1,15 @@
++version = 1
++
++# Reviewed continuity mappings; existing domain contracts remain authoritative.
++[roles]
++state = "LIVE-IMPLEMENTATION.md"
++authority = ["AGENTS.md", ".control/control-plane.yaml", "bootstrap/ARCHITECTURE-PIN.md"]
++plan = ["planning/IMPLEMENTATION-PLAN.md"]
++decisions = [".control/decisions"]
++checklist = ["planning/ACCEPTANCE-MATRIX.md"]
++evidence = [".control-state"]
++failures = [".control-state/checkpoint.json"]
++journal = ["LIVE-IMPLEMENTATION.md"]
++
++[check]
++required_sections = ["Current position", "Release audit (alpha)", "Level 3 \u2014 universal adoption (in progress)", "Level 1 \u2014 single-agent control plane", "Level 0 \u2014 Self-validating substrate", "Acceptance ledger", "Level 0 exit", "Level 2 \u2014 context intelligence (in progress)", "Level 1 exit status", "Known limitations / honest degradations", "Next action"]

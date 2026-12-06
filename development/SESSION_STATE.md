@@ -1,5 +1,44 @@
 # Session state
 
+EP-04 is done under D-026. EP-05 is the sole active plan, 2026-12-05.
+Current branch: `codex/EP-04`. The next bounded run creates `codex/EP-05` from current HEAD.
+Do not start another launcher or execute P5 within this EP-04 run.
+
+## Current delivery and proof
+
+PR #5: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/5 .
+Both real repositories have reviewed source-hash guards and reversible adoption patches.
+Public apply/check/resume/checkpoint, drift rejection, snapshot preservation and exact reversal pass in scratch.
+Language passes 24 unchanged native executions before and after adoption.
+URCP retains 194 passes and the same three failures with identical reasons under D-028.
+D-030 corrects only verifier interpreter selection and URCP instructions to Python 3.12. Every assertion remains unchanged.
+Both live source inventories still match. No live adoption or fourth language recovery evaluation occurred.
+Beads completed an authored open/claim/close trial with auto-push false and no remote. Parallel-agent value remains unproven.
+
+All local gates pass: 48 prototype tests, 22 kernel/baseline/replay checks, both OKF bundles and gitleaks.
+Candidate `8537b2f` passes every implementation job on push 47574709201 and PR 47574712851.
+EV-ep04-implementation-ci confirms all 363 behavior and proof subjects match the tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merge.
+The final handoff changes planning state and evidence; inspect its own CI in PR #5.
+No original test, protected launcher, live Git configuration or live Git hook changed.
+
+## Open owner outcomes
+
+OS-7 retains live apply, verification and guarded undo in development/adoption/ep04/OWNER_PROCEDURE.md.
+OS-8 requires an explicit owner extension before another language recovery evaluation, then actual recovery judgment.
+Live adoption and useful fresh-language recovery remain unproven; intent-gap.md retains that BLOCKED outcome.
+OS-6 retains URCP's missing Beads state, protected mise trust and installed-provider expectation failures.
+OS-2, OS-3 and OS-5 also remain open. Earlier host authentication and sandbox failures are not successful acceptance.
+
+## Next action
+
+Read development/execplans/EP-05-graph-v0.md and create its branch from current HEAD.
+Begin P5 with the S5 research, current runtime map and same-repository graft versus Code Review Graph comparison.
+Preserve the real schema-consumer contrast, bounded context and A11 planning comparison in that plan.
+Keep owner outcomes explicit. D-026 permits the next in-repo phase; it does not prove live adoption.
+
+## Earlier session record
+
 EP-03 is done under D-026. EP-04 is the sole active plan, 2026-12-05.
 Remain on `codex/EP-03` for this handoff; the next bounded run creates `codex/EP-04` from current HEAD.
 Do not start another launcher or execute EP-04 within the EP-03 run.
