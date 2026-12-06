@@ -1,0 +1,10 @@
+{
+  "source": "/tmp/sef-ep02/live/codex/config/sessions/2026/12/05/rollout-2026-12-05T01-50-52-01a24566-277c-7df3-af73-77ae2d6b25fc.jsonl",
+  "sha256": "35654593f5c37c30fe7567143f4bd110fb4e7a5e196b5d516c3c3b7acc949e41",
+  "extraction": "User and assistant message records, plus compacted event timestamps. Reasoning and unrelated metadata excluded.",
+  "codex_version": "0.157.1",
+  "claude_version": "2.1.310",
+  "platform": "macOS",
+  "claude_boundary": "Both isolated attempts exited 1: Not logged in. Bootstrap returned HTTP 401.",
+  "codex_limit": "Nested sandbox prevented one direct shell read. Hook reads and model recovery succeeded."
+}

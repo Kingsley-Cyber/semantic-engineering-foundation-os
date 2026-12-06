@@ -1,5 +1,34 @@
 # Session state
 
+EP-02 is done under D-026. EP-03 is the sole active plan, 2026-12-05.
+The next bounded run creates `codex/EP-03` from the current HEAD and executes the baseline plan.
+
+## Current delivery
+
+PR #3: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/3 .
+The kernel exposes init, resume/preflight, structural check, checkpoint, snapshot and host registration.
+All 47 original tests and seventeen kernel/replay checks pass. Both OKF bundles and secret scanning pass.
+Codex live sessions prove Stop-once, compaction re-anchoring, and fresh recovery without PreCompact.
+Claude startup, prompt and end hooks ran; two model attempts required login and returned HTTP 401.
+OS-3 retains Claude Stop, compaction and fresh-session acceptance. Windows behavior remains untested.
+
+Candidate `eb520cc` passed all implementation jobs on push and PR: runs `47501873529` and `47501959030`.
+`EV-ep02-ci` compares tested source bytes against the current behavior subjects.
+The inherited owner-acceptance job fails on earlier owner decisions; its recorded exit remains 1.
+The final handoff only changes planning state and evidence. Its own CI is visible in PR #3.
+Historical evidence whose subjects changed remains visibly stale; fresh final records cover the delivered implementation.
+
+## Next action and boundaries
+
+Read `development/execplans/EP-03-baseline-v1.md`; create `codex/EP-03` from current HEAD.
+Inspect baseline contracts and pin exercised Copier/OpenSpec interfaces before implementing the template.
+Preserve OS-1, OS-2 and OS-3. Owner observations do not block in-repo work under D-026.
+Original tests are immutable. Stop after two failed attempts at the same step.
+No live home, Git configuration, Git hook or protected launcher changed during EP-02.
+Do not start another launcher. The existing launcher owns the next bounded run.
+
+## Previous handoff
+
 EP-01 is done under D-026; EP-02 is the sole active plan, 2026-12-05.
 Handoff commit `0af5d17` is pushed on `codex/EP-01`; this checkpoint records its CI results.
 The inherited owner decision supersedes the previous stop at P1 live installation.
@@ -110,7 +139,7 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 - Local-model coverage check of S7 against the package: 80 leads; confirmed ones fixed; false ones
   (files not in its input) dropped. Adversarial pass (S7 §25) in `architecture/13-open-items-and-adversarial.md`.
 
-## Not done / unverified
+## Historical planning gaps (superseded by current phase evidence)
 
 - Every design in `PLAN.md` §5 and `architecture/` is a proposal. Only the graph prototype is built and tested,
   on macOS only. Hooks, intake, baseline and CLI are not built.
@@ -130,8 +159,8 @@ in `sources/`.
 
 ## Next action
 
-The next bounded run executes `development/execplans/EP-02-kernel-v0.md`.
-Create `codex/EP-02` from current HEAD and follow its first unchecked Progress item.
+The next bounded run executes `development/execplans/EP-03-baseline-v1.md`.
+Create `codex/EP-03` from current HEAD and follow its first unchecked Progress item.
 The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
 OS-2 remains open for live P1 acceptance; it does not block the build.
 

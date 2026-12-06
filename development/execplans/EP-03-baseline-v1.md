@@ -1,0 +1,152 @@
+---
+id: EP-03
+phase: P3
+objective: "Initialize new projects through a versioned Copier foundation, with shared governance, role mapping and recovery"
+state: active
+requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
+authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
+blocked_by: []
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  - uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks
+  - python3 scripts/validate_okf.py prompts
+  - python3 scripts/validate_okf.py architecture
+  - gitleaks git --no-banner --redact .
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "Create codex/EP-03 from current HEAD, inspect baseline contracts and pin validated Copier/OpenSpec interfaces"
+x-documents: [C-baseline, K-foundation, K-session-state]
+---
+
+# EP-03: Baseline v1.0.0
+
+This living plan follows `development/PLANS.md` and `development/CODEX_BUILD.md`.
+
+## Purpose / Big Picture
+
+A new project receives one foundation through either host. Its files explain authority, work, evidence and the next action.
+Use Copier for the template and OpenSpec for changes, as D-019 requires.
+The product's domain intelligence stays separate from its development harness.
+
+## Progress
+
+- [ ] Create the branch from current HEAD; inspect contracts, existing universal skills and actual tool interfaces.
+- [ ] Build baseline v1.0.0 and its Copier entry path; initialize a real scratch project and run `sef check`.
+- [ ] Add necessary governance templates and universal Agent Skills; verify mappings, optional modules and preservation on repeat initialization.
+- [ ] Exercise both hosts with the requested initialization prompt and fresh-session explanation; preserve actual evidence and genuine access boundaries.
+- [ ] Refresh evidence, retain existing CI checks, deliver one PR, queue owner steps and activate EP-04.
+
+## Surprises & Discoveries
+
+EP-02 supplies root `sef`, deterministic mechanics in `kernel/sef.py`, and isolated host registration through `sef hooks`.
+Its minimal `init` preserves existing state and does not implement Copier.
+Its new-state sections are structural. `sef check` does not establish semantic correctness.
+Codex recovery works through real hooks. Nested sandboxing blocked a direct host shell read during EP-02.
+Claude model acceptance required isolated login; OS-3 retains that boundary. Attempt authorized P3 checks before declaring a new blocker.
+OS-2 remains the owner's live installation action. It does not block scratch implementation under D-026.
+
+## Decision Log
+
+D-019 chooses one repository, `foundation.toml`, Copier and OpenSpec changes with SEF impact analysis.
+D-011 requires Python 3.11+ through uv for new tools. Keep the prototype's Python 3.9 checks intact.
+Proposed implementation: `baseline/` owns the Copier source; the existing `sef init` owns the public initialization path.
+Avoid a competing manifest, state authority, installer or evidence recorder.
+Keep existing repositories' role names and files. Require explicit choices when authorities conflict.
+No unrequested limit, tool version or acceptance threshold is presumed here. Record measured or authoritative values before using them.
+
+## Outcomes & Retrospective
+
+No P3 runtime implementation is claimed by this plan's creation.
+Record working paths, real initialized outputs, fresh-host explanations and remaining owner observations here.
+
+## Context and Orientation
+
+Read `PLAN.md` sections 5.2, 5.3, 5.4 and 9. They define universal skills, baseline files, distribution and P3 acceptance.
+Read accepted decisions in `development/DECISIONS.md`; proposed architecture does not replace owner authority.
+Read `architecture/10-continuity-distribution-governance.md` and `kernel/README.md` for continuity boundaries.
+Existing skills live under `skills/`; reuse an applicable procedure instead of copying competing authority.
+`install.py` owns the inventoried live-harness links. Preserve that contract and its original tests.
+
+The baseline includes short AGENTS.md, CLAUDE.md importing it, README, GOALS, ARCHITECTURE and foundation.toml.
+Governance includes acceptance criteria, reward-hacking rules, checklist and authority.
+Development includes state, plans, decisions, traceability, failures, blockers and evidence locations.
+Create directories only when adopted content uses them. Knowledge modules use the repository's OKF contracts.
+Repository skills use Agent Skills format, with the host compatibility links defined in PLAN section 5.3.
+Manifest metadata records baseline version, adopted modules, overrides and role mappings.
+
+## Plan of Work
+
+Inspect installed Copier and OpenSpec first. Read their current official contracts before choosing supported commands.
+Pin only versions exercised by the build. Store dependencies in their owning implementation, with reproducible execution commands.
+Trace `sef init` from CLI to files before changing it. Preserve EP-02's recovery, snapshot and mapping behavior.
+
+Build the smallest complete Copier path that creates the specified baseline and passes `sef check`.
+Make template authority explicit. Repeated initialization must not replace owner files or invent decisions.
+Connect optional governance, development harness, knowledge engineering and verification modules to actual generated content.
+Include OpenSpec under its accepted change-system contract. Do not implement P5's graph or P8's upgrade rollout early.
+
+Generalize only domain-independent governance. The `language` repository stays unchanged.
+Inspect relevant source contracts read-only when available; record unavailable sources as explicit gaps.
+Author the universal skills required by PLAN section 5.2, using existing skills where they already satisfy those responsibilities.
+Validate skill structure and prove their public initialization workflow through actual generated projects.
+
+Exercise Claude Code and Codex in isolated configuration with: `Initialize this project using my foundation`.
+Give each host foundation instructions and access to the CLI, without placing expected answers in test prompts.
+Inspect resulting files, run `sef check`, and start a fresh session to explain authority, modules and the next action.
+Judge those explanations against generated files and intended project purpose. Schema validity alone cannot prove understanding.
+If authentication or nested sandboxing prevents a scenario, retain the exact failure and queue its owner action under D-026.
+Continue all independent in-repo work. Do not substitute mocked host calls for acceptance evidence.
+
+## Concrete Steps
+
+Start from the current checkout and preserve inherited work:
+
+    git status --short --branch
+    git switch -c codex/EP-03
+    python3 tools/sef_graph.py check
+
+Run every existing verification command listed in frontmatter before editing.
+Record the installed tool versions and actual Copier/OpenSpec commands in this section before using them.
+Initialize new scratch repositories under permitted scratch storage. Exercise the public `sef init` path from both hosts.
+Run root `sef check --repo <scratch-project>` and `sef resume --repo <scratch-project>` against each output.
+Add contract tests for new public behavior without changing existing tests or evaluation assertions.
+
+Record each slice with `tools/sef_graph.py evidence run`; inspect its child's recorded exit code.
+Update this plan and SESSION_STATE, compile, check and commit each verified slice on `codex/EP-03`.
+Run gitleaks before pushing that branch. Use `gh` to open one PR targeting `main` and observe CI.
+
+## Validation and Acceptance
+
+A generated project contains the baseline files and selected modules required by PLAN section 5.3.
+Its single manifest records version 1.0.0, actual adopted modules, overrides and existing role mappings.
+Copier performs generation through its real executable API. OpenSpec files follow the pinned, exercised interface.
+`sef check` passes. `sef resume` identifies the recorded authorized next action and its source.
+Repeated initialization preserves owner data and explicit overrides. Conflicting authority fails with an actionable error.
+Governance contains source authority and the immutable-test rule; no generated skill weakens them.
+Both real hosts initialize from the requested prompt. A fresh agent explains the generated repository correctly.
+Keep authentication-bound or owner-judged acceptance visibly open; D-026 does not convert it into passing evidence.
+Original checks, new contract checks, OKF validation, graph checks, secret scanning and delivered-revision CI must pass.
+The inherited owner-acceptance CI flag remains separate from implementation checks.
+
+## Idempotence and Recovery
+
+Use the current HEAD as the branch parent. Never reset prior commits, rewrite sources, or change protected Git configuration.
+Keep test projects, host configuration and dependency caches inside permitted scratch storage.
+Do not apply changes to live homes or adopted repositories. Queue those actions with commands, proof and undo.
+After interruption, use passing evidence whose subjects are unchanged and resume the first unchecked Progress item.
+Stop after two failed attempts at the same step. Report specification conflicts without editing tests.
+
+## Artifacts and Notes
+
+Keep generated-project evidence, pinned versions, host events, explanation comparisons and source hashes with recorded commands.
+Use local GPU extraction for bulk inventories, then verify decisive findings against source or runtime output.
+No tool-presence claim counts as integration proof. No template count counts as semantic understanding.
+After delivery, mark this plan done under D-026, author EP-04 for P4 adoption and mark only EP-04 active.
+Leave EP-04 execution to the next bounded launcher run.
+
+## Interfaces and Dependencies
+
+`baseline/` owns template source. `foundation.toml` remains the project authority for roles and adopted baseline metadata.
+Root `sef` and `kernel/sef.py` retain their existing command contract; add only necessary Copier integration.
+Copier owns generation. OpenSpec owns change records. The graph evidence recorder remains the only evidence writer.
+Existing installer and hook paths keep their behavior. No live registration is part of this automated run.

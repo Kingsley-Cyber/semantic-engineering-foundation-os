@@ -1,0 +1,3 @@
+The current next action is: “Validate the violet lexer after loading the owner constraints.”
+
+Source: `development/SESSION_STATE.md`, as provided in the recovery context.

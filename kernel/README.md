@@ -1,0 +1,59 @@
+---
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact]
+---
+# Continuity kernel
+
+`sef` recovers the next action from repository state. Python 3.11 and Git run its deterministic mechanics.
+The root executable uses `uv`; `python3.11 sef` also works. Run from any directory with `--repo PATH`.
+
+```sh
+./sef init --repo /path/to/project
+./sef resume --repo /path/to/project
+./sef preflight --repo /path/to/project
+./sef check --repo /path/to/project
+./sef checkpoint --repo /path/to/project
+./sef snapshot --repo /path/to/project
+```
+
+`foundation.toml` owns the role mapping. State maps to one file; other roles accept paths or path arrays.
+Initialization preserves detected state. Competing state files require `init --state relative/path`.
+URCP `.control/` points to its existing harness commands. Existing journals and continuity reports remain authoritative.
+A project can declare its existing section names in `[check].required_sections`.
+Checking validates structure and references; it cannot establish semantic completeness.
+Graph projects also run their existing evidence checker and require its PyYAML dependency.
+
+Snapshots preserve the actual index, branches, HEAD and working files. They capture working bytes through a temporary index.
+Snapshot metadata lists ignored and large-file exclusions. Git's `core.bigFileThreshold` defines large files, with its documented 512 MiB default.
+Twenty refs remain under `refs/sef/snapshots/`, as D-019 requires. Snapshot refs are never pushed.
+Use `git archive <ref>` or a separate temporary index to restore elsewhere. Review exclusions before relying on restoration.
+A nested Git directory causes explicit failure; this version does not capture submodule contents.
+Captures and event logs stay under ignored `.sef/local/`. Checkpoint failures leave metadata marked `incomplete`.
+
+Generate registration without changing host settings:
+
+```sh
+./sef hooks --host claude > /tmp/sef-claude-settings.json
+./sef hooks --host codex > /tmp/sef-codex-hooks.json
+```
+
+The output contains absolute Python and adapter paths. Regenerate it when moving the checkout or Python installation.
+Merge the generated hooks with existing registrations when installing. The copied OKF hooks remain separate and unchanged.
+Live registration requires the owner; EP-02 exercised isolated settings instead.
+Claude accepts `--settings`; Codex reads `$CODEX_HOME/hooks.json` and requires hook trust review.
+For vetted automation, Codex documents `--dangerously-bypass-hook-trust`; this does not disable its sandbox.
+
+SessionStart reports state, its age, changes and role pointers. Compaction explicitly requests re-anchoring.
+The Stop gate requests a state update after three changed files. `[hooks].stop_changed_files` can override that project policy.
+The same change identity blocks once. A later distinct change remains eligible; `stop_hook_active` prevents reentry.
+A one-line `SEF trivial: <reason>` response explains a trivial change without rewriting state.
+UserPromptSubmit adds a one-line stale-state nudge. PreCompact and SessionEnd use checkpoint mechanics.
+Recovery also works when PreCompact never runs.
+
+Evidence replay belongs to `tools/sef_graph.py`. Register a selected unittest command with `evidence run --replay`.
+Graph check executes every registered command and compares its exit with the recorded result. No numeric sample quota applies.
+Replay does not prove evidence coverage or semantic usefulness. It detects changed command outcomes.
+
+Observed limits: macOS CLI and Codex host behavior are recorded in `development/evidence/ep02/`.
+Claude hooks ran, but model acceptance needs authentication. Windows behavior remains untested.
+Official interfaces: [Codex hooks](https://learn.chatgpt.com/docs/hooks), [Claude hooks](https://code.claude.com/docs/en/hooks).
+Git's policy: [core.bigFileThreshold](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corebigFileThreshold).

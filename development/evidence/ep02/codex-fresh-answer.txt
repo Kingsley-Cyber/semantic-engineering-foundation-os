@@ -1,0 +1,3 @@
+Current next action: “Inspect the codex copper parser before changing its grammar.”
+
+On-disk source: [development/SESSION_STATE.md](/tmp/sef-ep02/live/codex/project/development/SESSION_STATE.md).

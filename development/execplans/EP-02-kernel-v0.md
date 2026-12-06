@@ -2,19 +2,19 @@
 id: EP-02
 phase: P2
 objective: "Recover repository work across compaction and fresh sessions through a deterministic continuity kernel on both hosts"
-state: active
+state: done
 requirements: [REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 authority: [D-010, D-011, D-015, D-016, D-017, D-018, D-019, D-022, D-026]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
   - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
-  - uv run --python 3.11 python -m unittest tools.test_kernel
+  - uv run --python 3.11 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-02 from current HEAD; inspect host hook contracts and role detection before implementing the CLI slice"
+next_action: "EP-03 is active; OS-3 preserves Claude owner acceptance"
 x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion]
 ---
 
@@ -38,11 +38,11 @@ Host sessions used for acceptance are consumers of the kernel, not part of its i
 ## Progress
 
 
-- [ ] Create `codex/EP-02` from the current HEAD and record the baseline and observed host interfaces.
-- [ ] Implement manifest roles, safe initialization and CLI recovery; prove the first complete scratch recovery path.
-- [ ] Implement structural checking, durable capture and snapshot restoration; verify preservation and failure behavior.
-- [ ] Connect both hosts through thin adapters; prove stale-state gating, compaction recovery and fresh-session recovery.
-- [ ] Record evidence, retain and extend CI, deliver the PR, queue owner-only observations and activate EP-03.
+- [x] 2026-12-05T08:37:53+00:00: Created `codex/EP-02` from `206cc7e`; recorded baseline and observed host interfaces.
+- [x] 2026-12-05T08:42:14.662042+00:00: Implemented manifest roles, safe initialization and CLI recovery; seven public CLI checks pass.
+- [x] 2026-12-05T08:46:17.230393+00:00: Structural checks, capture and snapshots pass thirteen CLI/Git checks; replay detects changed exits.
+- [x] 2026-12-05T08:56:02.902462+00:00: Connected both hosts; seventeen deterministic checks pass. Codex live scenarios pass; OS-3 preserves Claude authentication-bound acceptance.
+- [x] 2026-12-05T09:03:23.303391+00:00: Delivered PR #3; push and PR implementation jobs pass. Preserved OS-3 and activated EP-03 under D-026.
 
 ## Surprises & Discoveries
 
@@ -76,8 +76,11 @@ A missing implementation or unexecuted test is not an owner step.
 ## Outcomes & Retrospective
 
 
-No P2 runtime behavior is implemented or verified by this plan's creation.
-Record observed outcomes here as each slice passes. Preserve platform limits and any owner-only acceptance gaps.
+The continuity CLI and host adapters are implemented. The original 47 tests and 17 kernel checks pass.
+Codex live Stop, compaction and fresh-session recovery pass. Claude live model acceptance remains open under OS-3.
+Both OKF bundles pass. PR #3 is delivered. Push and PR implementation jobs pass; EP-03 is active under D-026.
+Earlier slice evidence remains historical when later implementation changes invalidate its subjects.
+The final kernel and regression records cover the delivered implementation. Windows remains untested.
 
 ## Context and Orientation
 
@@ -253,3 +256,75 @@ Host binaries are acceptance dependencies; they are not kernel runtime dependenc
 Preserve EP-01's inventory and copied validator behavior. Record any necessary new installation exposure without touching live homes.
 
 Revision 2026-12-05: authored for the D-026 handoff from EP-01. Runtime work and real-host proofs remain unexecuted.
+
+## Interface inspection, 2026-12-05
+
+Codex CLI 0.157.1 and Claude Code 2.1.310 are installed. Their help lists isolated execution options.
+Codex reads `$CODEX_HOME/hooks.json`; Claude accepts `--settings` and `--setting-sources`.
+Existing live registrations were inspected by event name only. No credentials or live configuration changed.
+Official contracts: https://learn.chatgpt.com/docs/hooks and https://code.claude.com/docs/en/hooks .
+Both use stdin JSON with `cwd`, `hook_event_name`, `session_id` and `transcript_path`.
+SessionStart returns `hookSpecificOutput.additionalContext`; Stop returns `decision: block` with `reason`.
+Both expose `stop_hook_active`. Codex documents SessionStart `source: compact` after compaction.
+These are documented interfaces, not real-host acceptance evidence.
+
+The default uv cache is outside the writable roots. `UV_CACHE_DIR=/tmp/sef-ep02/uv-cache` resolves Python 3.11.15.
+Graph baseline: zero errors, warnings or stale generated files; one inherited stale evidence record.
+The inherited tests pass. The existing graph check does not replay evidence commands.
+D-019 replay remains an implementation gap; the checking slice must close it without changing existing tests.
+
+Contract: implement every listed CLI and hook behavior, then exercise scratch-host recovery and deliver one PR.
+Acceptance includes real compaction and fresh-session observations; direct JSON tests cannot replace those observations.
+Only genuine owner-only boundaries may remain queued under D-026.
+
+CLI slice evidence: `EV-ep02-recovery` exercises actual subprocesses and scratch files.
+Initialization preserves existing state, detects competing files, and retains existing journals and control systems.
+The local-model test draft contained ineffective assertions and wrong paths; none entered the test suite.
+
+Snapshot policy (assistant, implementation): use Git's existing `core.bigFileThreshold` classification.
+Git documents a 512 MiB default: https://git-scm.com/docs/git-config#Documentation/git-config.txt-corebigFileThreshold .
+This derives large-file exclusions from Git's technical contract; SEF adds no byte quota.
+Snapshots record exclusions, preserve index bytes, and restore into a separate directory.
+
+D-019 replay registers an explicit sample through `evidence run --replay`.
+Every registered unittest command runs during graph check; no arbitrary sample count is used.
+Registration rejects shell commands and non-unittest invocations. The original evidence recorder remains the only writer.
+The replay canary changes external state, then observes check fail when the recorded exit changes.
+
+`EV-ep02-capture` records thirteen passing tests, including original recovery tests.
+The sparse-file exclusion, twenty-ref retention, unborn HEAD and incomplete-transcript cases passed.
+
+Host slice observations, 2026-12-05:
+
+- Codex 0.157.1 invoked SessionStart, UserPromptSubmit, Stop, PreCompact and SessionEnd.
+- Three scratch edits caused one Stop block. The next Stop had `stop_hook_active: true` and did not block.
+- Manual `/compact` completed. The subsequent SessionStart injected a newly written action and requested re-anchoring.
+- The model named that action and its state-file source. The prompt did not contain the answer.
+- A separate fresh session recovered after checkpointing without a PreCompact event in that session.
+- Nested sandboxing prevented one direct host shell read. Hook filesystem reads and model recovery still succeeded.
+- Claude 2.1.310 invoked startup, prompt and end hooks. Two isolated model attempts required login and exited 1.
+- Existing OAuth metadata did not unblock the second attempt; bootstrap returned HTTP 401. OS-3 retains the missing model scenarios.
+
+An initial scratch setup used unresolved `/tmp` paths and failed before registration. Corrected setup uses resolved paths.
+The first hook test run caught initialization metadata counted as stale work.
+Initialization now writes new state after its manifest and ignore entry. No existing state or test assertion changed.
+The second run passed all seventeen checks.
+
+Host evidence is under `development/evidence/ep02/`. Its checker validates archived observations, not a new live execution.
+`kernel/README.md` gives CLI and registration instructions. Existing inventoried hooks and bindings remain intact.
+
+Exact Codex launch: `CODEX_HOME=/tmp/sef-ep02/live/codex/config codex exec -C /tmp/sef-ep02/live/codex/project -s workspace-write --dangerously-bypass-hook-trust --json`.
+Interactive compaction used the same isolation with `codex --no-alt-screen`, followed by `/compact`.
+The automation trust flag applies only to these inspected hooks. The workspace sandbox remained enabled.
+Claude launches and recovery commands are recorded under OS-3 in OWNER_STEPS.md.
+
+Final local validation: `EV-ep02-regression` records 47 passing original tests and 287 hashed subjects.
+`EV-ep02-kernel` records seventeen passing kernel/replay tests. Both OKF bundles and gitleaks pass.
+The local model supplied review leads; targeted inspection found no new contract gap. It is not independent execution proof.
+
+Delivery: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/3 .
+Candidate `eb520cc` passed all implementation jobs in runs `47501873529` and `47501959030`.
+The PR owner-acceptance job fails on inherited owner decisions; `EV-ep02-owner-acceptance` retains exit 1.
+`EV-ep02-ci` compares the tested revision against every recorded behavior subject.
+This handoff changes state and evidence only; final-head CI remains observable in PR #3.
+EP-02 is done under D-026. Claude model acceptance remains unproven in OS-3; it is not relabeled passing.
