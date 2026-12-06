@@ -1,5 +1,25 @@
 # Session state
 
+EP-08 is blocked during preflight on codex/EP-08. No P9 plan was activated.
+The branch starts from EP-07 HEAD 47d760ee2fdbb6a16ee47d41c60fdaadb94298e7.
+
+The immutable assertion at tools/test_baseline.py:39 requires generated foundation.version to equal 1.0.0.
+EP-08 requires baseline 1.1.0. PLAN section 5.4 requires Copier answers as the sole template-version authority.
+D-028 allows setup changes only with unchanged assertions; it cannot authorize this assertion replacement.
+The user's test-integrity rule requires stopping at this conflict and requesting explicit instructions.
+Suggested resolution: authorize checks for baseline 1.1.0 in Copier answers and no duplicate installed version in foundation.toml.
+No test, implementation, baseline version, source, protected launcher or host configuration changed.
+
+Baseline gates pass: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
+Graph check reports zero errors, warnings or stale generated files, with 66 historical stale evidence records.
+The final compile reports 68 stale records because this checkpoint changes earlier handoff subjects.
+All three OKF bundles and gitleaks history scanning pass. Logs remain under /tmp/sef-ep08/baseline-*.log.
+Audit, migration, preservation, undo, weekly scheduling and existing-repository preparation remain open.
+All prior owner steps and A9's partial status remain unchanged.
+Next: obtain explicit instructions resolving the version assertion conflict, then resume the first EP-08 Progress item.
+
+## Earlier session record
+
 EP-07 is done under D-026. EP-08 is the sole active plan for the next bounded run.
 Remain on codex/EP-07 for this handoff; the next run creates codex/EP-08 from current HEAD.
 Do not execute P8 or start another launcher during this EP-07 run.

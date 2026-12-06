@@ -3,7 +3,7 @@ id: EP-08
 phase: P8
 x-documents: [W-upgrade, OP-upgrade, OP-audit]
 objective: "Audit registered repositories and apply a reviewed baseline 1.1.0 upgrade while preserving local overrides"
-state: active
+state: blocked
 requirements: [REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion]
 authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
 blocked_by: []
@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-08 from current HEAD; inventory baseline provenance and adoption state before implementation"
+next_action: "Resolve the immutable baseline-version assertion conflict; resume EP-08 on codex/EP-08 after explicit owner instructions"
 ---
 
 # EP-08: Audit and upgrade
@@ -41,6 +41,13 @@ Live application outside this repository remains an owner step under D-026. Repo
 
 ## Surprises & Discoveries
 
+2026-12-06: Preflight found a specification conflict before implementation.
+tools/test_baseline.py:39 requires generated foundation.version to equal 1.0.0.
+This plan requires baseline 1.1.0 and Copier answers as the sole installed-version authority.
+PLAN section 5.4 explicitly forbids a second template version in foundation.toml.
+The original assertion cannot validate that contract unchanged. D-028 permits setup changes, but requires unchanged assertions.
+The user's test-integrity rule requires stopping and requesting explicit instructions. No test or implementation was changed.
+
 EP-07 retrieved upgrade guidance and applied it while writing this plan; application.md records the exact passages and consequences.
 The current baseline is 1.0.0. baseline/render.py invokes Copier run_copy and preserves existing files during initialization.
 kernel/sef.py currently registers no audit or upgrade command. The baseline-upgrade skill explicitly prepares only.
@@ -57,7 +64,16 @@ No arbitrary staleness threshold, retry count, quota or performance target is ad
 
 ## Outcomes & Retrospective
 
-Not executed. No audit, upgrade, weekly schedule or live adoption success is claimed.
+Blocked during preflight on 2026-12-06. codex/EP-08 starts from 47d760ee2fdbb6a16ee47d41c60fdaadb94298e7.
+Unchanged baseline suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
+Graph check, all three OKF bundles and history secret scanning pass.
+Graph check reports 66 historical stale evidence records; no functional failure is concealed.
+After this checkpoint, graph check reports 68 stale records because earlier handoff subjects changed.
+Audit, upgrade, preservation, undo, scheduling and existing-repository preparation remain unimplemented in this run.
+No baseline bump, test edit, live application or P9 activation occurred.
+Proposed resolution: explicitly authorize replacing the legacy version assertion with checks of the sole Copier version authority.
+The replacement must require baseline 1.1.0 in Copier answers and reject a duplicate installed version in foundation.toml.
+No proposed test change has been applied.
 
 ## Context and Orientation
 

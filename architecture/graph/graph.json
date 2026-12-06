@@ -9917,8 +9917,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T01:11:47+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-08-audit-upgrade.md",
+    "development/SESSION_STATE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9956,8 +9959,10 @@
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5"
    },
    "ran_at": "2026-12-06T01:11:50+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/execplans/EP-08-audit-upgrade.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11528,7 +11533,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "064ceb51cb6189c90e350db9bef14b290d9d5e3a86236872d00bda768ff606e7"
+   "sha256": "bbb9c34ecfa4e6abf7758093365c5b18a70b443b650e71f09c5149baca6c2751"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12959,7 +12964,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-08-audit-upgrade.md",
-   "sha256": "52696b3e7a7a4949bd4bea02d13b593b82a6733cade4dc193f435dc29642c2bf"
+   "sha256": "1cd1443842703cfe91dc10d44af668a37c20a351cc3a98367fdbdbd9f6d57f36"
   },
   {
    "id": "F:development/harness-inventory.json",
