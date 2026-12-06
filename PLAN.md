@@ -2,9 +2,9 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.14.0
+plan_version: 0.15.0
 updated: 2026-12-06
-sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
+sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
@@ -260,6 +260,9 @@ current `SKILL.md` files already use name/description frontmatter (`inferred`). 
 path is an edit in the hub checkout, and `tools/harness_inventory.py save` commits it with the regenerated graph.
 `add` copies a new live item in and records it; `install.py` then links it without an uninstall. A home path that
 links into another repository stays with that repository, and the installer skips it.
+The first skill grown this way is `ideation-session` (I-082, S10). It runs ideation as a real conversation, a
+one-pass trace or a workshop kit. Its test cases are in `skills/ideation-session/evals/`, and
+`scripts/board.py selftest` checks its board checker.
 
 **Knowledge (OKF).** The OS keeps its own OKF bundle:
 
@@ -1128,3 +1131,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.13.0 | 2026-12-06 | The build finished: EP-00…EP-09 are done (PRs #1–#10). Owner: analyze the repo end to end, fix it and finish its documentation (I-080). Updated the status block, the P0 and P0b status, §9.1 tense, and added §9.2 build outcome. No goal, acceptance criterion or decision changed. | I-080, D-048 |
 | 0.13.1 | 2026-12-06 | The PR stack is merged to `main` in order, on the owner's word: "merge them all in order" (OS-1). The status block says so. No goal, criterion or decision changed. | OS-1 |
 | 0.14.0 | 2026-12-06 | Owner: make this repo the skill hub, then "Yes, build and link" (I-081). Added the growth paragraph to §5.2 and the hub worktree to §5.4. The hub commands are `status`, `add`, `sync` and `save`; `install.py` links new bindings and skips home paths owned by other repositories (D-049). No goal or acceptance criterion changed. | I-081, D-049 |
+| 0.15.0 | 2026-12-06 | Owner: "i need a elite ideation skill created for this repo" (I-082, S10). Added the `ideation-session` skill to the hub, one shared copy for `~/.claude/skills` and `~/.agents/skills`, and a sentence on it to §5.2. No goal, criterion or decision changed. | I-082 |

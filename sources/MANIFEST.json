@@ -61,5 +61,12 @@
     "kind": "external-proposal",
     "chars": 13513,
     "body_sha256": "a6e6aaa8910d5d9336c0d280f9c7a7bd624fa63feb0c48f4a057e540db4d546a"
+  },
+  {
+    "id": "S10",
+    "file": "2026-12-06_S10_ideation-techniques-mental-graph-prompt.md",
+    "kind": "external-proposal",
+    "chars": 4945,
+    "body_sha256": "eba5cf23e288bebdeb6b64ee2ecd96c858d2d446cdd747f10e2412acfd356b73"
   }
 ]

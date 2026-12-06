@@ -1,0 +1,126 @@
+# Ideation session board. Every field and check: references/board-format.md
+# Check it:   uv run scripts/board.py check board.yaml      (add --partial in the middle of a session)
+# Draw it:    uv run scripts/board.py mermaid board.yaml
+#
+# prov: explicit = the person said it; inferred = you proposed or derived it; assumed = nobody confirmed it.
+# from: the ids a node came from. Defaults never go in `from`; a node that breaks a default lists it in `flips`.
+# Fill in every text. Delete the nodes you do not use, and add more as the session grows.
+
+session:
+  title: ""
+  mode: live          # live, solo or kit
+  lens: ""            # film, product, research, naming, hooks, events, games, strategy or personal
+  seed: ""            # the person's starting words, quoted
+  date: ""
+
+nodes:
+  # 1. The end: one concrete moment a stranger could recognise
+  - id: T0
+    kind: target
+    prov: explicit
+    text: ""
+
+  # 2. Steps back: each comes from the target or from the next step
+  - id: B1
+    kind: before
+    prov: inferred
+    from: [T0]
+    text: ""
+  - id: B2
+    kind: before
+    prov: inferred
+    from: [B1]
+    text: ""
+
+  # 3. Defaults: the versions anyone would make first
+  - id: D1
+    kind: default
+    prov: inferred
+    text: ""
+  - id: D2
+    kind: default
+    prov: inferred
+    text: ""
+  - id: D3
+    kind: default
+    prov: inferred
+    text: ""
+
+  # 4. Near pool: the person's own material
+  - id: N1
+    kind: near
+    prov: explicit
+    text: ""
+  - id: N2
+    kind: near
+    prov: explicit
+    text: ""
+  - id: N3
+    kind: near
+    prov: explicit
+    text: ""
+
+  # 4. Far pool: a distant domain with the same hidden shape
+  - id: F1
+    kind: far
+    prov: inferred
+    domain: ""
+    text: ""
+  - id: F2
+    kind: far
+    prov: inferred
+    domain: ""
+    text: ""
+  - id: F3
+    kind: far
+    prov: inferred
+    domain: ""
+    text: ""
+
+  # 5. Sparks: "near is far, because shared shape"
+  - id: S1
+    kind: spark
+    prov: inferred
+    from: [N1, F1]
+    text: ""
+
+  # 6. Three roads, one kill, one salvage; the kill reason becomes taste
+  - id: R1
+    kind: road
+    prov: inferred
+    from: [S1]
+    verdict: keep
+    why: ""
+    text: ""
+  - id: R2
+    kind: road
+    prov: inferred
+    from: [S1]
+    verdict: keep
+    why: ""
+    text: ""
+  - id: R3
+    kind: road
+    prov: inferred
+    from: [S1]
+    verdict: kill
+    why: ""
+    text: ""
+  - id: V1
+    kind: salvage
+    prov: inferred
+    from: [R3]
+    text: ""
+  - id: K1
+    kind: taste
+    prov: explicit
+    from: [R3]
+    text: ""
+
+  # 7. The idea, built from what it uses
+  - id: I1
+    kind: idea
+    prov: inferred
+    from: [R1, V1, T0, N2, B2, K1]
+    flips: []
+    text: ""

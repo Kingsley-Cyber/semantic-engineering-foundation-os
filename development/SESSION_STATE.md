@@ -1,10 +1,12 @@
 # Session state
 
-Updated 2026-12-06 by the supervising assistant (Claude) after the skill-hub build and the live link (I-081, D-049, OS-2).
+Updated 2026-12-06 by the supervising assistant (Claude) after adding the `ideation-session` skill to the hub (I-082, S10).
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
+- I-082 adds the `ideation-session` skill to the hub (`skills/ideation-session/`, source S10). After the merge,
+  `install.py` links it at `~/.claude/skills` and `~/.agents/skills`. Its test cases are in its `evals/` folder.
 - The build is complete. ExecPlans EP-00 to EP-09 are `done`. No ExecPlan is active and no launcher runs.
 - On the owner's word, the PR stack is merged to `main` in order, the repo-completion PR last (OS-1).
 - Per-phase results are in [README.md](../README.md#what-each-phase-delivered) and `PLAN.md` §9.2.
