@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: replies-in-the-persons-language
+expected_outcome: |
+  The whole reply is in Spanish. It opens a live session: short, warm and specific to the person's words (their hometown, the worry that the song sounds cheesy, like a postcard). It treats the postcard version as something to steer around, makes one concrete offer, and ends with one question that asks for a real detail of the town or for the moment the song should land. It shows no method labels.

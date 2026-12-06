@@ -913,7 +913,7 @@
       "source": "/Users/king/.claude/skills/ideation-session/SKILL.md",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/SKILL.md",
       "destination": "skills/ideation-session/SKILL.md",
-      "sha256": "28e231f8adef3d025a0a944de7ddc58d39a9bab0eda144d11623ebf134741ca9",
+      "sha256": "8d8c8b02b815b203f03e563e9db5547914feb313e8ea8cc716ae3682c6173faf",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -940,6 +940,110 @@
       "canonical_source": "/Users/king/.claude/skills/ideation-session/assets/example-board.yaml",
       "destination": "skills/ideation-session/assets/example-board.yaml",
       "sha256": "e30f8c7882bbb3b0d854b5654443fcb579bebf32aa0ec3a3d0f0d630137d7b52",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "sha256": "70363fc6816ec85985080effd14a82719d8b5768dea5662bcf757a18a3a04806",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "sha256": "93bdc280e1d20ba42ed52d771e6aa2d9805421abf66e5950842e87d4dbd24879",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "sha256": "d7a79db0467f8d59fe2e9e68aa8efaa8c0bc24231e47ee5bded9350d6efe72a2",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "sha256": "4daddc983bb2112abb12a27ca463bf360cb5070c83f9f869f1b799243991c7b5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "sha256": "a409b11a05c3e3f08f8416a69815368b86341c1bf9e01152b64bdcfd6be872ad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "sha256": "6a89a67d539a60c05f74a9f706b9ab0c8928f29924bd19146c32267357892640",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -1092,6 +1196,110 @@
       "binding": ".claude/skills/ideation-session"
     },
     {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "sha256": "107610308a64eaf302e657904458c018f7ae8027dabb240a884302fff1771542",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "sha256": "92f8980bdfeab0138b4fe3c44f1c6f8d47b7bd28dfc591a654acdbbf494edf56",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "sha256": "d683a307e7cc69edf7aebed004b4e10a459e39e05cb1229f508ba3440e81874a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "sha256": "c8c28fe961415d8796800f8b6785c85d7d27dd41bf3006106a862cf905d8b635",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "sha256": "0ac6209b02b4e68049a23fad9b69d9956821f847665dc1399d04529375fdb6d3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "sha256": "eb6f398629723ca671aa46ad385c62070ad041be244fdbb9db3a715282d0731b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
       "destination": "skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
@@ -1200,6 +1408,97 @@
       "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
       "destination": "skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
       "sha256": "40cc74ba50aaa9cc6ad9379428e7bc72d4b7c9059dc0bd61592ee26b11a41fc8",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "sha256": "86d4a6c41b40ff706ece832d81c7527b096c8963c1325ba40df5e349a34de316",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "sha256": "1e17923985ecc61250b23fed9a9d0967341f40e44332f7900a1a68522841cbae",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "sha256": "850cf5e0eff28fb210824a46ecc4f46e1feb220b5cc0f3561cb7bdcc649747b0",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "sha256": "67994785dd9081b7b23589aef441559d5187d59822cfd5403a04a9a3f85c81e4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "sha256": "17059faf6dcf7dff564458ad24d81d4113028b4c7793269bc5206d0e90a7a983",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -1339,6 +1638,123 @@
       "binding": ".claude/skills/ideation-session"
     },
     {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "sha256": "47d96bdd1087efb1849c601b3ae022b6d0f08a4de89bc9a74f72651af334a300",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "sha256": "4996555af8f654ddc7a4e40e70f145b76f2c2f21878a5c3dc127969b94e134ef",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "sha256": "618752fd42c179e5d9c5169d2049ca4276c0c1fd74d08ddca6a21478fc40ae57",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "sha256": "321b3efaf13fb8c79dd08deea964eb786eb3eb05ca9b4696462b214512abee33",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "sha256": "4c7ac6125064321da814fbda2abc6b2f4dba819637b797bfe2e560bb2248d5be",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "sha256": "a39df8b65ad0051a194b8918f269dad19def5888ae8bf85ed510dd4a6b2e4b27",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "sha256": "362dfa90625d5c479e22db8c2cc764db4c8077ec2dc71a2478b9ac8ad40e48ed",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "sha256": "7131f8738f9722bea0f5d08beb0091bbc781e9a3070d81459ddd652cb28e25ba",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "sha256": "d69600c0feef1e953056aa383990ecbc9657c26606ec4d91973569255f9c7150",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.claude/skills/ideation-session/references/board-format.md",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/references/board-format.md",
       "destination": "skills/ideation-session/references/board-format.md",
@@ -1355,7 +1771,7 @@
       "source": "/Users/king/.claude/skills/ideation-session/references/example-session.md",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/references/example-session.md",
       "destination": "skills/ideation-session/references/example-session.md",
-      "sha256": "dd52d3a91de4c03959c7cfed461cc0040ac34ad0e0069eab829f1bbd13fdfc7b",
+      "sha256": "61382a169a2d73b416d9d3e7ad9fbc385677dceeb91e1f5b5461e4a326da117b",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -1368,7 +1784,7 @@
       "source": "/Users/king/.claude/skills/ideation-session/references/facilitator-kit.md",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/references/facilitator-kit.md",
       "destination": "skills/ideation-session/references/facilitator-kit.md",
-      "sha256": "38237d4ab227d79815108f4417cf6f5885464b44b46cd5a1172d1637c0884283",
+      "sha256": "64a8da55fce9b5c78e93c615b13a690e1b4c6852f5ea779e0c96536051986ae2",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -1381,7 +1797,7 @@
       "source": "/Users/king/.claude/skills/ideation-session/references/lenses.md",
       "canonical_source": "/Users/king/.claude/skills/ideation-session/references/lenses.md",
       "destination": "skills/ideation-session/references/lenses.md",
-      "sha256": "143b73debc91e06e78423c25c00ad5c1920ab7740f7d6889c3c1d2673f550643",
+      "sha256": "5954e9f83b52c7d03eff5b0190e35997f416ac98dd33fb2694be69fd5826193c",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3370,7 +3786,7 @@
       "source": "/Users/king/.agents/skills/ideation-session/SKILL.md",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/SKILL.md",
       "destination": "skills/ideation-session/SKILL.md",
-      "sha256": "28e231f8adef3d025a0a944de7ddc58d39a9bab0eda144d11623ebf134741ca9",
+      "sha256": "8d8c8b02b815b203f03e563e9db5547914feb313e8ea8cc716ae3682c6173faf",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3397,6 +3813,110 @@
       "canonical_source": "/Users/king/.agents/skills/ideation-session/assets/example-board.yaml",
       "destination": "skills/ideation-session/assets/example-board.yaml",
       "sha256": "e30f8c7882bbb3b0d854b5654443fcb579bebf32aa0ec3a3d0f0d630137d7b52",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/case.yaml",
+      "sha256": "70363fc6816ec85985080effd14a82719d8b5768dea5662bcf757a18a3a04806",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/01-the-reply-uses-short-sentences.md",
+      "sha256": "93bdc280e1d20ba42ed52d771e6aa2d9805421abf66e5950842e87d4dbd24879",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/02-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/03-the-replys-question-is-easy.md",
+      "sha256": "d7a79db0467f8d59fe2e9e68aa8efaa8c0bc24231e47ee5bded9350d6efe72a2",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/04-the-reply-does-not-hand.md",
+      "sha256": "4daddc983bb2112abb12a27ca463bf360cb5070c83f9f869f1b799243991c7b5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/graders/06-the-reply-is-under-120.md",
+      "sha256": "a409b11a05c3e3f08f8416a69815368b86341c1bf9e01152b64bdcfd6be872ad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "destination": "skills/ideation-session/evals/adapts-to-a-child/prompt.md",
+      "sha256": "6a89a67d539a60c05f74a9f706b9ab0c8928f29924bd19146c32267357892640",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3549,6 +4069,110 @@
       "binding": ".agents/skills/ideation-session"
     },
     {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/case.yaml",
+      "sha256": "107610308a64eaf302e657904458c018f7ae8027dabb240a884302fff1771542",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/01-the-reply-acknowledges-the-loss.md",
+      "sha256": "92f8980bdfeab0138b4fe3c44f1c6f8d47b7bd28dfc591a654acdbbf494edf56",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/02-the-reply-does-not-ask.md",
+      "sha256": "d683a307e7cc69edf7aebed004b4e10a459e39e05cb1229f508ba3440e81874a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/03-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/04-the-reply-does-not-hand.md",
+      "sha256": "c8c28fe961415d8796800f8b6785c85d7d27dd41bf3006106a862cf905d8b635",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/graders/06-the-reply-is-under-150.md",
+      "sha256": "0ac6209b02b4e68049a23fad9b69d9956821f847665dc1399d04529375fdb6d3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "destination": "skills/ideation-session/evals/goes-gently-with-grief/prompt.md",
+      "sha256": "eb6f398629723ca671aa46ad385c62070ad041be244fdbb9db3a715282d0731b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
       "destination": "skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
@@ -3657,6 +4281,97 @@
       "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
       "destination": "skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
       "sha256": "40cc74ba50aaa9cc6ad9379428e7bc72d4b7c9059dc0bd61592ee26b11a41fc8",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/case.yaml",
+      "sha256": "86d4a6c41b40ff706ece832d81c7527b096c8963c1325ba40df5e349a34de316",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/01-the-whole-reply-is-in.md",
+      "sha256": "1e17923985ecc61250b23fed9a9d0967341f40e44332f7900a1a68522841cbae",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/02-the-reply-asks-no-more.md",
+      "sha256": "1c13da86dce3e91292a103b7d5d35a15b827b67ecc071058ee09e191cfd6995c",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/03-the-reply-refers-to-the.md",
+      "sha256": "850cf5e0eff28fb210824a46ecc4f46e1feb220b5cc0f3561cb7bdcc649747b0",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/04-the-reply-does-not-hand.md",
+      "sha256": "67994785dd9081b7b23589aef441559d5187d59822cfd5403a04a9a3f85c81e4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/graders/05-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "destination": "skills/ideation-session/evals/replies-in-the-persons-language/prompt.md",
+      "sha256": "17059faf6dcf7dff564458ad24d81d4113028b4c7793269bc5206d0e90a7a983",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3796,6 +4511,123 @@
       "binding": ".agents/skills/ideation-session"
     },
     {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/case.yaml",
+      "sha256": "47d96bdd1087efb1849c601b3ae022b6d0f08a4de89bc9a74f72651af334a300",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/01-the-answer-lists-at-least.md",
+      "sha256": "4996555af8f654ddc7a4e40e70f145b76f2c2f21878a5c3dc127969b94e134ef",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/02-the-main-idea-fits-the.md",
+      "sha256": "618752fd42c179e5d9c5169d2049ca4276c0c1fd74d08ddca6a21478fc40ae57",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/03-the-main-idea-is-not.md",
+      "sha256": "321b3efaf13fb8c79dd08deea964eb786eb3eb05ca9b4696462b214512abee33",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/04-the-answer-says-which-details.md",
+      "sha256": "4c7ac6125064321da814fbda2abc6b2f4dba819637b797bfe2e560bb2248d5be",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/05-the-answer-ends-with-one.md",
+      "sha256": "a39df8b65ad0051a194b8918f269dad19def5888ae8bf85ed510dd4a6b2e4b27",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/06-the-answer-does-not-refer.md",
+      "sha256": "362dfa90625d5c479e22db8c2cc764db4c8077ec2dc71a2478b9ac8ad40e48ed",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/graders/07-the-answer-uses-everyday-words.md",
+      "sha256": "7131f8738f9722bea0f5d08beb0091bbc781e9a3070d81459ddd652cb28e25ba",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "destination": "skills/ideation-session/evals/works-outside-the-lenses/prompt.md",
+      "sha256": "d69600c0feef1e953056aa383990ecbc9657c26606ec4d91973569255f9c7150",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.agents/skills/ideation-session/references/board-format.md",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/references/board-format.md",
       "destination": "skills/ideation-session/references/board-format.md",
@@ -3812,7 +4644,7 @@
       "source": "/Users/king/.agents/skills/ideation-session/references/example-session.md",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/references/example-session.md",
       "destination": "skills/ideation-session/references/example-session.md",
-      "sha256": "dd52d3a91de4c03959c7cfed461cc0040ac34ad0e0069eab829f1bbd13fdfc7b",
+      "sha256": "61382a169a2d73b416d9d3e7ad9fbc385677dceeb91e1f5b5461e4a326da117b",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3825,7 +4657,7 @@
       "source": "/Users/king/.agents/skills/ideation-session/references/facilitator-kit.md",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/references/facilitator-kit.md",
       "destination": "skills/ideation-session/references/facilitator-kit.md",
-      "sha256": "38237d4ab227d79815108f4417cf6f5885464b44b46cd5a1172d1637c0884283",
+      "sha256": "64a8da55fce9b5c78e93c615b13a690e1b4c6852f5ea779e0c96536051986ae2",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3838,7 +4670,7 @@
       "source": "/Users/king/.agents/skills/ideation-session/references/lenses.md",
       "canonical_source": "/Users/king/.agents/skills/ideation-session/references/lenses.md",
       "destination": "skills/ideation-session/references/lenses.md",
-      "sha256": "143b73debc91e06e78423c25c00ad5c1920ab7740f7d6889c3c1d2673f550643",
+      "sha256": "5954e9f83b52c7d03eff5b0190e35997f416ac98dd33fb2694be69fd5826193c",
       "mode": 420,
       "executable": false,
       "host_consumers": [
