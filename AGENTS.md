@@ -1,8 +1,9 @@
 # AGENTS.md — Semantic Engineering Foundation OS
 
-Status: built, not merged (2026-12-06). Codex built phases P0–P9 through ExecPlans EP-00…EP-09 under the accepted
-build contract (D-015…D-018, D-022); all ten are `done`. Nothing is merged to `main` and the harness is not linked
-into the live home folders: those are owner steps in `development/OWNER_STEPS.md` (OS-1, OS-2).
+Status: built and merged (2026-12-06). Codex built phases P0–P9 through ExecPlans EP-00…EP-09 under the accepted
+build contract (D-015…D-018, D-022); all ten are `done`. On the owner's word, the PR stack is merged to `main` in
+order (OS-1). The harness is not linked into the live home folders yet: that is owner step OS-2 in
+`development/OWNER_STEPS.md`.
 
 ## Read in this order
 

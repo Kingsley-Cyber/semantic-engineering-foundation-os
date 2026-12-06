@@ -7,14 +7,13 @@ SEF-OS is an engineering operating environment for LLM coding agents (Claude Cod
 - It keeps one versioned harness: skills, agents, hooks, global rules and scripts.
 - It offers an optional code graph that answers impact questions before a change.
 
-## Status: built, not merged (2026-12-06)
+## Status: built and merged (2026-12-06)
 
 Codex built phases P0 to P9 of [PLAN.md](PLAN.md) through ExecPlans EP-00 to EP-09. All ten are `done`.
-The owner has not merged the work or accepted the designs yet.
+On the owner's word, the PR stack is merged to `main` in order (OS-1). The owner has not accepted the designs yet.
 
 | Still open | Owner step |
 |---|---|
-| Nothing is on `main`. PRs #1 to #10 and the repo-completion PR wait for a merge, oldest first. | OS-1 |
 | The harness is not linked into `~/.claude`, `~/.codex` and `~/.agents`. | OS-2 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures. The `language` and URCP continuity patches are prepared, not applied. | OS-6, OS-7, OS-8 |

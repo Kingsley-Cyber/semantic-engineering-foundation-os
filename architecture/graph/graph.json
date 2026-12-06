@@ -2,7 +2,7 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+   "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
@@ -2176,7 +2176,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -2463,7 +2463,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:04:24+00:00",
+   "ran_at": "2026-12-06T04:33:37+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -3184,7 +3184,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -3473,7 +3473,7 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:05:20+00:00",
+   "ran_at": "2026-12-06T04:34:30+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -4260,7 +4260,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -4549,7 +4549,7 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:06:15+00:00",
+   "ran_at": "2026-12-06T04:35:23+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -4756,8 +4756,8 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -5123,7 +5123,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:06:30+00:00",
+   "ran_at": "2026-12-06T04:35:37+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -5599,8 +5599,8 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -5966,7 +5966,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:08:24+00:00",
+   "ran_at": "2026-12-06T04:37:19+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -5981,8 +5981,8 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -6348,7 +6348,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:08:42+00:00",
+   "ran_at": "2026-12-06T04:37:35+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6363,8 +6363,8 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -6730,7 +6730,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:08:33+00:00",
+   "ran_at": "2026-12-06T04:37:27+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6762,8 +6762,8 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -7129,7 +7129,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:07:25+00:00",
+   "ran_at": "2026-12-06T04:36:30+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -7563,8 +7563,8 @@
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     ".gitignore": "c8ff5e4bb832014dc79dc0b4490edeb7bbbea37d777514d32eda0790e707edc5",
-    "AGENTS.md": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -7942,7 +7942,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:10:34+00:00",
+   "ran_at": "2026-12-06T04:39:15+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10503,11 +10503,11 @@
    "exit": 0,
    "subjects": {
     "development/execplans/EP-09-observed-learning.md": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d",
-    "development/SESSION_STATE.md": "2e78e08dfee0a42c80ebb6c0a66325bb305040198a9c904080ed0582ddc8a05c",
-    "development/OWNER_STEPS.md": "645c89c992ede9ae746179df0175ce6b23d94597293531bd1a1a895581760b07",
+    "development/SESSION_STATE.md": "c10dbe7aebd231d091e607d4a50a5c75c0bdf13f8b1e9699d0f88c51856fce8c",
+    "development/OWNER_STEPS.md": "56121bf09bd04fac8efc2a595ef29a4f507207d4dd84fc7d5eeba24181abf421",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:58:47+00:00",
+   "ran_at": "2026-12-06T04:31:50+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -11289,13 +11289,13 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
     "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:55:57+00:00",
+   "ran_at": "2026-12-06T04:31:42+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -11836,7 +11836,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -12123,7 +12123,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:00:11+00:00",
+   "ran_at": "2026-12-06T04:32:44+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -12272,7 +12272,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa"
+   "sha256": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb"
   },
   {
    "id": "F:CLAUDE.md",
@@ -12290,7 +12290,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17"
+   "sha256": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce"
   },
   {
    "id": "F:README.md",
@@ -12299,7 +12299,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "67ebc421bdfd8e1cb15499b5b039ae67051fdcbc258727004d66ac16f4a22179"
+   "sha256": "af74443ba5f40d215abe078139375aa760545a35af04c15b5275af174d7f13e2"
   },
   {
    "id": "F:agents/builder.md",
@@ -12479,7 +12479,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "47fc673d1cd6e981bfd5044d2cca04acd79fe70d5e0b03a9cd60f347cd91e8cc"
+   "sha256": "8c2ed6e7f4d86e2d58d0665fe196fdb77c23bd131e2cf9021c360cb66dde8b4c"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -12758,7 +12758,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "645c89c992ede9ae746179df0175ce6b23d94597293531bd1a1a895581760b07"
+   "sha256": "56121bf09bd04fac8efc2a595ef29a4f507207d4dd84fc7d5eeba24181abf421"
   },
   {
    "id": "F:development/PLANS.md",
@@ -12776,7 +12776,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/REPO_AUDIT.md",
-   "sha256": "773a9a712747815b04bd103248e032ec06bd93b1a2d3a345e08fe3e8c6ae7703"
+   "sha256": "86f7a19184c97d2b90bb1fcf9947307df044e5c585a1f613368a5c1ce83dba71"
   },
   {
    "id": "F:development/SESSION_LOG.md",
@@ -12794,7 +12794,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "2e78e08dfee0a42c80ebb6c0a66325bb305040198a9c904080ed0582ddc8a05c"
+   "sha256": "c10dbe7aebd231d091e607d4a50a5c75c0bdf13f8b1e9699d0f88c51856fce8c"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",

@@ -2,15 +2,15 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.13.0
+plan_version: 0.13.1
 updated: 2026-12-06
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
 
-> **Status: BUILT, NOT MERGED (2026-12-06).** Codex built P0–P9 through ExecPlans EP-00…EP-09; §9.2 gives the
-> outcome. Nothing is merged to `main` yet: the owner merges (`development/OWNER_STEPS.md`, OS-1). Only entries marked
+> **Status: BUILT AND MERGED (2026-12-06).** Codex built P0–P9 through ExecPlans EP-00…EP-09; §9.2 gives the
+> outcome. On the owner's word, the PR stack is merged to `main` in order (`development/OWNER_STEPS.md`, OS-1). Only entries marked
 > `accepted` in [development/DECISIONS.md](development/DECISIONS.md) are owner decisions. Everything else here is a
 > proposal until the owner accepts it. More ideas are coming; they enter through
 > [development/IDEAS.md](development/IDEAS.md) (see §12).
@@ -1119,3 +1119,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.11.0 | 2026-12-05 | EP-00 done (PR #1, CI passing; restart test passed in EP-01). EP-01 stopped on its own test bug; owner approved the fix and the rule (D-024). Owner writing format made a hard rule (D-025, I-076). | D-024, D-025, I-076 |
 | 0.12.0 | 2026-12-05 | EP-01 delivered its in-repo work (PR #2), then the build stopped at P1's owner-only link step because P2 required all of P1. Owner: owner steps must not stop the build (D-026): they go into `development/OWNER_STEPS.md`, and each phase needs only the previous phase's in-repo deliverables. | D-026, I-077 |
 | 0.13.0 | 2026-12-06 | The build finished: EP-00…EP-09 are done (PRs #1–#10). Owner: analyze the repo end to end, fix it and finish its documentation (I-080). Updated the status block, the P0 and P0b status, §9.1 tense, and added §9.2 build outcome. No goal, acceptance criterion or decision changed. | I-080, D-048 |
+| 0.13.1 | 2026-12-06 | The PR stack is merged to `main` in order, on the owner's word: "merge them all in order" (OS-1). The status block says so. No goal, criterion or decision changed. | OS-1 |

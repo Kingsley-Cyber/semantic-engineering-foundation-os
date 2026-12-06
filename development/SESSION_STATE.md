@@ -1,11 +1,12 @@
 # Session state
 
-Updated 2026-12-06 by the supervising assistant (Claude) at the end of the repo-completion pass (I-080).
+Updated 2026-12-06 by the supervising assistant (Claude) after the repo-completion pass (I-080) and the merge (OS-1).
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
 - The build is complete. ExecPlans EP-00 to EP-09 are `done`. No ExecPlan is active and no launcher runs.
+- On the owner's word, the PR stack is merged to `main` in order, the repo-completion PR last (OS-1).
 - Per-phase results are in [README.md](../README.md#what-each-phase-delivered) and `PLAN.md` §9.2.
 - The repo-completion pass audited the repo end to end. Its report is [REPO_AUDIT.md](REPO_AUDIT.md).
 - It fixed two holes in SEF's graph check: dropped ledger rows, and a stale `graph.json` that passed.
@@ -22,7 +23,6 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 
 | Gap | Owner step |
 |---|---|
-| Merge PRs #1 to #10, then the repo-completion PR, oldest first, with merge commits. | OS-1 |
 | Link the harness into `~/.claude`, `~/.codex` and `~/.agents`. | OS-2 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures; apply the `language` and URCP patches; the `language` recovery extension. | OS-6, OS-7, OS-8 |
@@ -33,7 +33,7 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 
 ## Next action
 
-The owner merges the PR stack in order (OS-1), then works down `OWNER_STEPS.md`.
+The owner works down `OWNER_STEPS.md`. OS-2, linking the harness into the home folders, comes first.
 No agent work is pending. New work starts from a new owner request, entered through `IDEAS.md`.
 
 ## Stop conditions

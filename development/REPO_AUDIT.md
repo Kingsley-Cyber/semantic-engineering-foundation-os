@@ -10,8 +10,9 @@ Audited 2026-12-06 by the supervising assistant (Claude), at the owner's request
   accepted decisions D-042 and D-045. It is fixed, and `check` now fails on that pattern.
 - `check` also passed a stale `graph.json`. It now compares the whole file with what compile writes.
 - Every hand-written document now matches the build. Planning-era claims carry dated *As built* notes.
-- What remains needs the owner: merges, the live link, live Claude-host proofs, the adoption patches
-  and real use. The queue is OS-1…OS-20 in [OWNER_STEPS.md](OWNER_STEPS.md).
+- The PR stack is merged to `main` in order, on the owner's word (OS-1).
+- What remains needs the owner: the live link, live Claude-host proofs, the adoption patches and real use.
+  The queue is in [OWNER_STEPS.md](OWNER_STEPS.md).
 
 ## Method
 
@@ -56,7 +57,7 @@ Audited 2026-12-06 by the supervising assistant (Claude), at the owner's request
 | O5 | Two harness skills hold links that do not resolve here: a `file:///` path in `cpcs-research` and an example link in `okf-authoring`. | Harness content, copied as-is in P1. | owner |
 | O6 | 42 evidence records stay stale. | They are history. 40 were kept at the start: failing receipts, pinned commits, CI and hand-off records. Among them, `EV-ep06-round2-inputs` froze the hash of `tools/test_baseline.py` before the approved D-045 fix (`f933bf8`), so its replay now fails by design. `EV-ep09-ci` and `EV-ep09-final-proof` assert that `.github/workflows/check.yml` keeps its EP-09 bytes (`8d514a7`). F3 added two CI steps, so both now exit 1 by design. | none |
 | O7 | 17 evidence records hold a non-zero exit. | Each records a real failure during the build: the owner-acceptance guard and the CI runs that include it (7, by design until merge); EP-03 compatibility before D-027 and the Claude host login (3); EP-04 sandbox and pre-existing native-suite failures and early adoption attempts (4); the blocked A11 and recovery startups (2); one gate record whose two commands were joined into one, which `unittest` rejected with exit 2 (1). | none |
-| O8 | The `owner-acceptance` CI job fails on every PR until the merge. | By design: it flags accepted rows for the owner (OS-1). | owner |
+| O8 | The `owner-acceptance` CI job failed on every PR until the merge. | Resolved by the merge (OS-1). It now fails only on a PR that newly marks a decision row `accepted`, by design. | none |
 | O9 | Windows is untested. The live host proofs ran on macOS only. | No Windows host in this setup. | owner |
 | O10 | `gaps` lists 22 consequences with no owner, 15 open decisions that affect the design, 19 open risks and 8 contracts with no validation. | Design backlog from P0b, outside P0–P9 acceptance. | owner |
 | O11 | The `sef --help` text has no test. | Each line was checked against the code. A test can show that each command has help text, not that the text stays true. It would go into `tools/test_kernel.py`, which 41 evidence records cite. | owner |
@@ -69,13 +70,13 @@ The exact commands are in [README.md](../README.md#check).
 
 | Gate | Result | Seconds |
 |---|---|---|
-| `python3 tools/sef_graph.py check` | 0 errors, 0 warnings, 0 stale generated files | 6 |
-| Prototype suites (system Python 3.9) | 52 tests OK, including 4 new tests from this pass | 46 |
-| Kernel, baseline, recovery, audit and upgrade suites (Python 3.11, Copier 9.19.1) | 28 tests OK | 87 |
-| Graph and change-proposal suites (code-review-graph 2.4.0, OpenSpec 2.3.0) | 7 tests OK | 13 |
-| Observation suites | 8 tests OK | 7 |
-| `validate_okf.py prompts`, `architecture`, `knowledge` | PASS, PASS, PASS | under 1 each |
-| `gitleaks git --no-banner --redact .` | no leaks found | 7 |
+| `python3 tools/sef_graph.py check` | 0 errors, 0 warnings, 0 stale generated files | 5 |
+| Prototype suites (system Python 3.9) | 52 tests OK, including 4 new tests from this pass | 45 |
+| Kernel, baseline, recovery, audit and upgrade suites (Python 3.11, Copier 9.19.1) | 28 tests OK | 85 |
+| Graph and change-proposal suites (code-review-graph 2.4.0, OpenSpec 2.3.0) | 7 tests OK | 12 |
+| Observation suites | 8 tests OK | 6 |
+| `validate_okf.py prompts`, `architecture`, `knowledge` | PASS, PASS, PASS | 1 or less each |
+| `gitleaks git --no-banner --redact .` | no leaks found | 6 |
 
 `graph.json` compiled under Python 3.9 and under Python 3.11 is byte-identical, so the stricter `check` gives one
 answer on both CI versions.
@@ -105,12 +106,15 @@ answer on both CI versions.
 | `8b042cd` | F1–F6: graph row loss, idea status, Copier and OpenSpec, help text, CI |
 | `fb624b1` | F5 (operation records), F7–F9: documents, ledger rows I-080 and D-048 |
 | `47ce71f` | Re-run 43 evidence records that this pass made stale |
-| last commit | F11, F12, O11, O12 and this audit's counts; re-run the 42 evidence records that were stale after the fixes |
+| `97a18ae` | F11, F12, O11, O12 and this audit's counts; re-run the 42 evidence records that were stale after the fixes |
+| last commit | OS-1 done: status lines say merged, O8 resolved; re-run the 12 evidence records these edits made stale |
 
 ## Provenance
 
 - No `accepted` row was written. D-048 is an `assistant` row. I-080 holds the owner's words verbatim.
-- Nothing was written outside this repo and its scratch folders. Nothing was merged or pushed to `main`.
+- Nothing was written outside this repo and its scratch folders. During the audit, nothing was merged or pushed
+  to `main`. Then, on the owner's word ("merge them all in order"), PRs #1–#10 were merged oldest first with merge
+  commits, and this PR last (OS-1).
 - Evidence entered only through `evidence run`. Generated files came only from `compile`.
 - The local GPU produced leads only. Every fix rests on a line read or a command run in this pass.
 - Before the push, the first code commit was rebuilt with the generated files that compile writes for its own
