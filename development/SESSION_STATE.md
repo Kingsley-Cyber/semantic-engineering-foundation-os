@@ -3,7 +3,9 @@
 EP-06 is blocked on permitted execution of the final recovery round. Round 2 remains incomplete on governing role mappings.
 Branch: `codex/EP-06`; existing draft PR #7. EP-07 remains draft.
 All final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.
-Archive/input audits and worktree secret scanning pass. Delivery CI will be checked on the pushed revision.
+Archive/input audits and secret scanning pass. Commit `5917562` passes every implementation CI job.
+Push 47585951644 and PR 47585953518 preserve the exact results; EV-ep06-finalround-ci binds the tested subjects.
+The owner-acceptance job retains identical inherited failures. This checkpoint changes delivery evidence and planning state only.
 
 Round 2 fixes the prior revision, reconciliation-checkpoint and snapshot errors. Its role-mapping report remains partial.
 recovery-round2-review.md cites every frozen criterion, actual answer passages, event lines and source records.

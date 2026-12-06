@@ -70,3 +70,8 @@ Round 3 changes only the generic skill plus regenerated names, interpreter paths
 The product code, both plan revisions, frozen driver, prompt template and criteria remain identical.
 OS-14 owns permitted execution. OS-11 retains owner review; earlier owner outcomes remain open.
 Live adoption, independent review and owner acceptance are not proven by these authored scenarios.
+
+Delivery: commit `5917562` passes every implementation job on push 47585951644 and PR 47585953518.
+EV-ep06-finalround-ci binds current implementation and audit bytes to that tested commit.
+The owner-acceptance job retains identical inherited failures; round3-owner-comparison.json and round3-owner-failure.log preserve them.
+Secret scanning passes. No semantic recovery success is claimed; OS-14 remains the blocked next action.

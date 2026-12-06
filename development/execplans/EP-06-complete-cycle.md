@@ -32,6 +32,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-06T00:08:57.275512+00:00: Delivered 5917562; implementation CI passes on push 47585951644 and PR 47585953518. EV-ep06-finalround-ci preserves the inherited owner failure.
+
 - [x] 2026-12-06T00:06:03.865434+00:00: EV-ep06-finalround-kernel/prototype/proposal pass 24, 48 and seven unchanged checks. Both OKF bundles and worktree secret scanning pass.
 
 - [x] 2026-12-06T00:01:47.232368+00:00: Archived all five round-2 outputs byte-for-byte; reviewed every frozen criterion in recovery-round2-review.md.
@@ -162,6 +164,9 @@ OS-14 names the exact permitted-runtime procedure. OS-11 remains separate owner 
 EV-ep06-round2-reviewed-archive proves archive integrity. EV-ep06-finalround-inputs proves preserved sources, not recovery quality.
 Final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.
 The protected launcher, Git configuration, hooks and accepted decision rows remain unchanged.
+Commit `5917562` passes every implementation job on push 47585951644 and PR 47585953518.
+EV-ep06-finalround-ci matches changed implementation and audit files to that tested commit.
+The separate owner-acceptance job retains identical inherited failures. This checkpoint changes delivery evidence and planning state only.
 
 ### Previous recovery-surface outcome
 

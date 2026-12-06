@@ -14,7 +14,7 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2166,
+   "nodes": 2168,
    "edges": 10251
   }
  },
@@ -11266,7 +11266,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "1e6229f07aa68471e8f753f3f4df18ddb7e8c3a72f95059e28a93e7b31903661"
+   "sha256": "06a1598b739ba71f98eb1cc8f52d5a43c76d5651a3147927a3e92a436471cc68"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12076,7 +12076,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "058128c17bb7ba22841f3e3b8af4ac680c5c86a53d997b6cd7cec3260a859237"
+   "sha256": "e4fa050a756fc05a795c67c66c7facd3b22e2bc0d5b44221b5e61216b51fbcdb"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -12313,6 +12313,24 @@
    "sha256": "f618550e2c48706c11d91e9820f2d03beee3d93dc971f4750f31c6e165e720e4"
   },
   {
+   "id": "F:development/evidence/ep06/round3-ci-pr.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round3-ci-pr.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round3-ci-pr.json",
+   "sha256": "0482a7a2a5658a2487a5ae9f35061c1f2ae5a20d01ba20ba861a314a07a0529c"
+  },
+  {
+   "id": "F:development/evidence/ep06/round3-ci-push.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round3-ci-push.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round3-ci-push.json",
+   "sha256": "f2bb41c8b8b9b9d3ea72bb51b72ad059a34e8b3df226afc3ae6a869f8f27c0f0"
+  },
+  {
    "id": "F:development/evidence/ep06/round3-input-audit.json",
    "kind": "Data",
    "title": "development/evidence/ep06/round3-input-audit.json",
@@ -12409,7 +12427,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "b715db2448160b726dc886b258f53a096e921f9ae7372f3e03301424bf8a1227"
+   "sha256": "36cfdd05c3cf770ca5e7869a1dee8acda889fe012491c6c338ecba9914ae1409"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
