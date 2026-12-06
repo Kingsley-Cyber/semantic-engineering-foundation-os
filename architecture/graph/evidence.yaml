@@ -10355,3 +10355,43 @@ evidence:
 
 
     OK'
+- id: EV-ep06-finalround-ci
+  title: Implementation CI passes; inherited owner failure and semantic recovery gap remain
+  validates:
+  - C-kernel
+  - C-evidence
+  cmd: "python3 -c 'import json, subprocess\nfrom pathlib import Path\nbase=Path(\"development/evidence/ep06\")\nrevision=\"\
+    591756225463deeb46b9a51c43552b2c84886300\"\nexpected={\"check (3.9)\",\"check (3.11)\",\"kernel\",\"graph\"}\nfor kind\
+    \ in (\"push\",\"pr\"):\n row=json.loads((base/(\"round3-ci-\"+kind+\".json\")).read_text())\n assert row[\"headSha\"\
+    ]==revision and row[\"status\"]==\"completed\"\n jobs={j[\"name\"]:j[\"conclusion\"] for j in row[\"jobs\"]}\n assert\
+    \ expected.issubset(jobs) and all(jobs[name]==\"success\" for name in expected)\n print(kind,row[\"databaseId\"],jobs)\n\
+    comparison=json.loads((base/\"round3-owner-comparison.json\").read_text())\nassert comparison[\"before\"]==comparison[\"\
+    after\"]\nprint(\"Owner acceptance retains exit\",comparison[\"after\"][\"exit\"])\nfor name in ['\"'\"'skills/session-recovery/SKILL.md'\"\
+    '\"', '\"'\"'kernel/sef.py'\"'\"', '\"'\"'baseline/template/AGENTS.md.jinja'\"'\"', '\"'\"'.github/workflows/check.yml'\"\
+    '\"', '\"'\"'development/evidence/ep06/audit_recovery_round2.py'\"'\"', '\"'\"'development/evidence/ep06/audit_round3.py'\"\
+    '\"']:\n assert subprocess.check_output([\"git\",\"show\",revision+\":\"+name])==Path(name).read_bytes(),name\nprint(\"\
+    Changed implementation and audit subjects match the tested commit; semantic recovery remains unproven\")\n'"
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T00:09:45+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    skills/session-recovery/SKILL.md: d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4
+    kernel/sef.py: a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212
+    baseline/template/AGENTS.md.jinja: 8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34
+    .github/workflows/check.yml: 59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050
+    development/evidence/ep06/audit_recovery_round2.py: 6d2e09d942eed66d17572a743ec593a24ffb19163d38186fe6b4e1604e3293ae
+    development/evidence/ep06/audit_round3.py: b1993f60fe060f8252e7d7d25568416e8848b7651421da94f5278f74ca60245a
+    development/evidence/ep06/round3-ci-push.json: f2bb41c8b8b9b9d3ea72bb51b72ad059a34e8b3df226afc3ae6a869f8f27c0f0
+    development/evidence/ep06/round3-ci-pr.json: 0482a7a2a5658a2487a5ae9f35061c1f2ae5a20d01ba20ba861a314a07a0529c
+    development/evidence/ep06/round3-owner-comparison.json: cf4ec574726bbc78ba65911351679fba5d150307ddb60f2066a7225085773e76
+    development/evidence/ep06/round3-owner-failure.log: 8039b3b5f1a54837b87ca5a972ca7963bc0f8bb10fb304d844603dab19fafc5e
+  output_tail: 'push 47585951644 {''graph'': ''success'', ''check (3.9)'': ''success'', ''kernel'': ''success'', ''check (3.11)'':
+    ''success'', ''owner-acceptance'': ''skipped''}
+
+    pr 47585953518 {''kernel'': ''success'', ''check (3.11)'': ''success'', ''check (3.9)'': ''success'', ''owner-acceptance'':
+    ''failure'', ''graph'': ''success''}
+
+    Owner acceptance retains exit 1
+
+    Changed implementation and audit subjects match the tested commit; semantic recovery remains unproven'

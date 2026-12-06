@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2168,
-   "edges": 10251
+   "nodes": 2170,
+   "edges": 10261
   }
  },
  "nodes": [
@@ -8979,6 +8979,31 @@
    "evidence_kind": "run"
   },
   {
+   "id": "EV-ep06-finalround-ci",
+   "kind": "Evidence",
+   "title": "Implementation CI passes; inherited owner failure and semantic recovery gap remain",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'import json, subprocess\nfrom pathlib import Path\nbase=Path(\"development/evidence/ep06\")\nrevision=\"591756225463deeb46b9a51c43552b2c84886300\"\nexpected={\"check (3.9)\",\"check (3.11)\",\"kernel\",\"graph\"}\nfor kind in (\"push\",\"pr\"):\n row=json.loads((base/(\"round3-ci-\"+kind+\".json\")).read_text())\n assert row[\"headSha\"]==revision and row[\"status\"]==\"completed\"\n jobs={j[\"name\"]:j[\"conclusion\"] for j in row[\"jobs\"]}\n assert expected.issubset(jobs) and all(jobs[name]==\"success\" for name in expected)\n print(kind,row[\"databaseId\"],jobs)\ncomparison=json.loads((base/\"round3-owner-comparison.json\").read_text())\nassert comparison[\"before\"]==comparison[\"after\"]\nprint(\"Owner acceptance retains exit\",comparison[\"after\"][\"exit\"])\nfor name in ['\"'\"'skills/session-recovery/SKILL.md'\"'\"', '\"'\"'kernel/sef.py'\"'\"', '\"'\"'baseline/template/AGENTS.md.jinja'\"'\"', '\"'\"'.github/workflows/check.yml'\"'\"', '\"'\"'development/evidence/ep06/audit_recovery_round2.py'\"'\"', '\"'\"'development/evidence/ep06/audit_round3.py'\"'\"']:\n assert subprocess.check_output([\"git\",\"show\",revision+\":\"+name])==Path(name).read_bytes(),name\nprint(\"Changed implementation and audit subjects match the tested commit; semantic recovery remains unproven\")\n'",
+   "exit": 0,
+   "subjects": {
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
+    ".github/workflows/check.yml": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050",
+    "development/evidence/ep06/audit_recovery_round2.py": "6d2e09d942eed66d17572a743ec593a24ffb19163d38186fe6b4e1604e3293ae",
+    "development/evidence/ep06/audit_round3.py": "b1993f60fe060f8252e7d7d25568416e8848b7651421da94f5278f74ca60245a",
+    "development/evidence/ep06/round3-ci-push.json": "f2bb41c8b8b9b9d3ea72bb51b72ad059a34e8b3df226afc3ae6a869f8f27c0f0",
+    "development/evidence/ep06/round3-ci-pr.json": "0482a7a2a5658a2487a5ae9f35061c1f2ae5a20d01ba20ba861a314a07a0529c",
+    "development/evidence/ep06/round3-owner-comparison.json": "cf4ec574726bbc78ba65911351679fba5d150307ddb60f2066a7225085773e76",
+    "development/evidence/ep06/round3-owner-failure.log": "8039b3b5f1a54837b87ca5a972ca7963bc0f8bb10fb304d844603dab19fafc5e"
+   },
+   "ran_at": "2026-12-06T00:09:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
    "id": "EV-ep06-finalround-inputs",
    "kind": "Evidence",
    "title": "Final-round source and preservation audit, not semantic acceptance",
@@ -10996,7 +11021,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "76a82a36ec9e63d5ccc40e20c5dc41dd1e54329d7f8c49b819970abf9a568881"
+   "sha256": "8fba34d260c0f74919980c8e5ad5d64b2a17de956211e184d67f5e616f295be8"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -12340,6 +12365,15 @@
    "sha256": "a55a910b39d4abf96976ff5e2ce1b0a500446e87173e0b04bdd771f0e33811cc"
   },
   {
+   "id": "F:development/evidence/ep06/round3-owner-comparison.json",
+   "kind": "Data",
+   "title": "development/evidence/ep06/round3-owner-comparison.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep06/round3-owner-comparison.json",
+   "sha256": "cf4ec574726bbc78ba65911351679fba5d150307ddb60f2066a7225085773e76"
+  },
+  {
    "id": "F:development/evidence/ep06/round3-provenance.json",
    "kind": "Data",
    "title": "development/evidence/ep06/round3-provenance.json",
@@ -12427,7 +12461,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "36cfdd05c3cf770ca5e7869a1dee8acda889fe012491c6c338ecba9914ae1409"
+   "sha256": "b328c178f463036fa45e98601a81f6f4c180dde07c4e5f26834c6d94bdcce2ba"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -72665,6 +72699,76 @@
   },
   {
    "s": "EV-ep06-cycle-mechanics",
+   "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:development/evidence/ep06/audit_recovery_round2.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:development/evidence/ep06/audit_round3.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:development/evidence/ep06/round3-ci-pr.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:development/evidence/ep06/round3-ci-push.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:development/evidence/ep06/round3-owner-comparison.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "F:skills/session-recovery/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-finalround-ci",
    "t": "C-kernel",
    "type": "validates",
    "status": "recorded",

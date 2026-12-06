@@ -32,6 +32,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-06T00:10:18.106954+00:00: Completed EV-ep06-finalround-ci after correcting the GitHub log cache location; archived unchanged owner failures.
+
 - [x] 2026-12-06T00:08:57.275512+00:00: Delivered 5917562; implementation CI passes on push 47585951644 and PR 47585953518. EV-ep06-finalround-ci preserves the inherited owner failure.
 
 - [x] 2026-12-06T00:06:03.865434+00:00: EV-ep06-finalround-kernel/prototype/proposal pass 24, 48 and seven unchanged checks. Both OKF bundles and worktree secret scanning pass.
@@ -58,6 +60,10 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
+
+GitHub log retrieval failed because its default cache was outside the writable sandbox.
+Checkpoint fb821cb recorded confirmed CI results before the evidence registration finished.
+The scratch cache `/tmp/sef-ep06/gh-cache` permits retrieval; the following checkpoint supplies the actual evidence record and failure archive.
 
 The first final-gate registration passed a shell assignment to an argv-only executor. It raised FileNotFoundError before running tests.
 The corrected command uses `env UV_CACHE_DIR=/tmp/sef-ep06/uv`; no suite or assertion changes.
