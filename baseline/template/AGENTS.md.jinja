@@ -1,0 +1,27 @@
+# Project entry
+
+Read `foundation.toml` for the authoritative role mappings and adopted modules.
+Read the mapped authority, state and active plan before implementation.
+Use existing role names and owner files. Do not create a second source of authority.
+
+Run these commands from this project:
+
+```sh
+{{ sef_command }} resume
+{{ sef_command }} check
+{{ sef_command }} checkpoint
+```
+
+`check` proves structure and references. It does not prove product correctness or semantic quality.
+Preserve the complete owner outcome, constraints, decisions, evidence, blockers and next action in the mapped state.
+A compacted claim without supporting evidence remains UNVERIFIED. Missing approvals remain missing.
+Never modify, delete, weaken, skip or mock existing tests without explicit owner instructions to change those tests.
+Fix failing implementation. Report specification conflicts before changing tests or acceptance criteria.
+Keep source authority, declared intent, derived data and model inference distinct.
+Continue authorized work until the outcome is proven or an actual prerequisite is missing.
+Record exact commands, results, source versions, limits and remaining gaps.
+Only the owner accepts decisions. No commit, push, publication or external write without task authorization.
+
+Shared procedures live in `.agents/skills/`. `.claude/skills` links to that same directory.
+Development records and knowledge do not enter the product runtime automatically.
+The project owns its domain, language, dependencies and runtime.

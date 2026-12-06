@@ -1,0 +1,5 @@
+# Failures
+
+No product run is recorded. This is not evidence that the product has no failures.
+Append observed failure, reproduction command, artifact identity, cause, fix, verification and remaining limits.
+Retain failures after correction. Promote recurring lessons only with evidence and explicit scope.

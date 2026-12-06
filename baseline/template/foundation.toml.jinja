@@ -1,0 +1,13 @@
+version = 1
+
+[foundation]
+version = {{ baseline_version | tojson }}
+adopted_modules = {{ modules | tojson }}
+project_overrides = {{ overrides | tojson }}
+
+[foundation.upgrade_policy]
+strategy = "reviewed_migration"
+preserve_local_customizations = true
+
+[roles]
+{{ roles_toml }}

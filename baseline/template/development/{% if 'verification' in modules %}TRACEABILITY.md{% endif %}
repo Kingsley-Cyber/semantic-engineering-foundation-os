@@ -1,0 +1,8 @@
+# Traceability
+
+Link each requirement to its implementation, contracts and observed evidence.
+Statuses: PLANNED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, DROPPED.
+A VERIFIED row requires existing evidence; structural validity alone does not establish semantic correctness.
+
+| REQ | Requirement | Implemented by (paths) | Contracts | Evidence | Status | Limits |
+|---|---|---|---|---|---|---|

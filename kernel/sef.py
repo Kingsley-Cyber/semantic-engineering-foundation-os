@@ -24,12 +24,12 @@ STATE_SECTIONS = (
     "Completed work and evidence", "Remaining gaps", "Current phase", "Next action", "Stop conditions",
 )
 DEFAULT_ROLES = {
-    "authority": ["GOALS.md", "governance"],
+    "authority": ["GOALS.md", "governance", "ACCEPTANCE_CRITERIA.md", "SOURCE_AUTHORITY.md"],
     "plan": ["development/PLANS.md", "development/active"],
     "decisions": ["development/DECISIONS.md"],
     "traceability": ["development/TRACEABILITY.md"],
-    "evidence": ["development/evidence"],
-    "checklist": ["governance/CHECKLIST.md"],
+    "evidence": ["development/evidence", "evidence"],
+    "checklist": ["governance/CHECKLIST.md", "CHECKLIST.md"],
     "failures": ["development/FAILURES.md"],
 }
 
@@ -106,12 +106,16 @@ def existing_systems(root: Path) -> list[str]:
     return pointers
 
 
-def init(root: Path, state: str | None = None) -> str:
+def init(root: Path, state: str | None = None, modules=None, mappings=None, overrides=None) -> str:
     manifest = project_path(root, "foundation.toml")
     if manifest.exists():
         doc = load_manifest(root)
         if state and state != doc["roles"]["state"]:
             raise KernelError("Existing manifest owns the state mapping; edit it explicitly to change authority.")
+        if modules is not None and sorted(modules) != sorted(doc.get("foundation", {}).get("adopted_modules", [])):
+            raise KernelError("Existing manifest owns modules; use a reviewed migration to change them.")
+        if mappings or overrides:
+            raise KernelError("Existing manifest owns roles and overrides; edit it explicitly after review.")
         return f"Preserved foundation.toml; state: {doc['roles']['state']}"
     pointers = existing_systems(root)
     if (root / ".control").is_dir() and not state:
@@ -127,8 +131,7 @@ def init(root: Path, state: str | None = None) -> str:
     path = project_path(root, state)
     if path.exists() and not path.is_file():
         raise KernelError(f"State is not a file: {state}")
-    ignore = project_path(root, ".gitignore")
-    ignore_text = ignore.read_text() if ignore.exists() else ""
+    project_path(root, ".gitignore")
     roles = {"state": state}
     for role, paths in DEFAULT_ROLES.items():
         found = [p for p in paths if (root / p).exists()]
@@ -136,20 +139,11 @@ def init(root: Path, state: str | None = None) -> str:
             roles[role] = found
     if (root / ".claude/logs").is_dir():
         roles["journal"] = [".claude/logs"]
-    content = "version = 1\n\n[roles]\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in roles.items())
-    new_state_text = None
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        bodies = {"Owner task": "Not recorded; request the owner's task before implementation.",
-                  "Current phase": "Initialization", "Next action": "Record the owner's task and authorized next action.",
-                  "Stop conditions": "Stop when authority is missing or requirements conflict."}
-        new_state_text = "# Session state\n\n" + "\n\n".join(
-            f"## {name}\n\n{bodies.get(name, 'Not recorded.')}" for name in STATE_SECTIONS) + "\n"
-    if "/.sef/local/" not in ignore_text.splitlines():
-        ignore.write_text(ignore_text + ("\n" if ignore_text and not ignore_text.endswith("\n") else "") + "/.sef/local/\n")
-    manifest.write_text(content)
-    if new_state_text is not None:
-        path.write_text(new_state_text)
+    from baseline.render import generate
+    try:
+        generate(root, roles, modules, mappings or [], overrides or [])
+    except (ValueError, RuntimeError) as exc:
+        raise KernelError(str(exc)) from exc
     return f"Initialized foundation.toml; state: {state}" + ("\n" + "\n".join(pointers) if pointers else "")
 
 
@@ -504,6 +498,9 @@ def main(argv=None) -> int:
         sub.add_argument("--repo", default=".")
         if command == "init":
             sub.add_argument("--state")
+            sub.add_argument("--modules", help="Comma-separated modules, or 'none' for the continuity core")
+            sub.add_argument("--role", action="append", default=[], help="Existing role mapping ROLE=PATH; repeat for multiple paths")
+            sub.add_argument("--override", action="append", default=[], help="Record a project customization")
         if command == "hooks":
             sub.add_argument("--host", required=True, choices=("claude", "codex"))
         if command == "checkpoint":
@@ -516,7 +513,8 @@ def main(argv=None) -> int:
         if args.command == "hooks":
             output = json.dumps(hook_configuration(args.host), indent=2)
         elif args.command == "init":
-            output = init(root, args.state)
+            modules = None if args.modules is None else ([] if args.modules == "none" else args.modules.split(","))
+            output = init(root, args.state, modules, args.role, args.override)
         elif args.command == "check":
             errors = check(root)
             print("\n".join(errors) if errors else "OK: structural checks passed")

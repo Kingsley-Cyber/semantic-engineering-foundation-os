@@ -1,0 +1,47 @@
+{
+  "records": [
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/init.jsonl",
+      "archive": "development/evidence/ep03/codex-init.jsonl",
+      "sha256": "e6ca5807471422f0431677a2c1e418f4f9486fb2add47b0218c95bace5b9afbb"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/init-result.json",
+      "archive": "development/evidence/ep03/codex-init-result.json",
+      "sha256": "ca47f2e2ba37dd0bef02d156f7079af832773f10266a1afce0d3b36ed141afe5"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/init-retry.jsonl",
+      "archive": "development/evidence/ep03/codex-init-retry.jsonl",
+      "sha256": "5586507931c60264715639ff746a84639e4565cd2bd72d61e748c0d898b83f5f"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/init-retry-result.json",
+      "archive": "development/evidence/ep03/codex-init-retry-result.json",
+      "sha256": "b8315ce8bc7a5e15f5013999990f2ce30d7961c7bef5aacabf2c904d35b78203"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/init-retry-answer.txt",
+      "archive": "development/evidence/ep03/codex-init-retry-answer.txt",
+      "sha256": "f85afff9ca086fb877080d86e1e4fd7200a89f6697a939341ffdb598aeafbefc"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/claude/init.json",
+      "archive": "development/evidence/ep03/claude-init.json",
+      "sha256": "3ca9065bd595b005c20399c76bca78768072632083c5495552876a4f417ebeb8"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/claude/init-result.json",
+      "archive": "development/evidence/ep03/claude-init-result.json",
+      "sha256": "9c9c9c4f358a0b677bd659c76b65c1556950682d335ef6d67e8ef45255801ccb"
+    },
+    {
+      "source": "/private/tmp/sef-ep03-live/codex/config/sessions/2026/12/05/rollout-2026-12-05T02-30-03-01a2458a-071f-7ba3-a3d2-99b7796d5393.jsonl",
+      "source_sha256": "62b12bd7ad8bdd11aada37870c9c3c9e2ec37d0d81592f78c553e021e31a979f",
+      "archive": "development/evidence/ep03/codex-sandbox-errors.jsonl",
+      "extraction": "Only tool outputs containing sandbox errors; reasoning omitted."
+    }
+  ],
+  "scope": "Real EP-03 host attempts. Both initialization scenarios remain blocked; fresh explanation depends on initialization.",
+  "credentials": "Existing Codex login was copied only to scratch and removed after the attempt. No credentials archived."
+}

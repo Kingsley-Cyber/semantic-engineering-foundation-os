@@ -1,7 +1,33 @@
 # Session state
 
-EP-02 is done under D-026. EP-03 is the sole active plan, 2026-12-05.
-The next bounded run creates `codex/EP-03` from the current HEAD and executes the baseline plan.
+EP-03 is done under D-026. EP-04 is the sole active plan, 2026-12-05.
+Remain on `codex/EP-03` for this handoff; the next bounded run creates `codex/EP-04` from current HEAD.
+Do not start another launcher or execute EP-04 within the EP-03 run.
+
+D-027's approved setup correction is delivered in d689add. Only that line changed; all assertions remain identical.
+EV-ep03-approved-compatibility passes all 22 kernel, baseline and replay checks.
+EV-ep03-prototype-final passes all 48 prototype checks. Both OKF bundles, graph validation and gitleaks pass.
+Push run 47570785934 and PR run 47570791188 pass every implementation job on d689add.
+EV-ep03-implementation-ci confirms 335 behavior subjects match the tested commit.
+EV-ep03-approved-ci preserves exit 1 for the separate owner-acceptance job. OS-1 retains review and merging.
+The final handoff changes planning state and evidence; inspect its own CI in PR #4.
+PR #4: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/4 .
+
+OS-4 is resolved. OS-1, OS-2, OS-3 and OS-5 remain open owner actions under D-026.
+OS-5 still requires real initialization and fresh explanation on both hosts.
+Claude needs login. Codex's authenticated attempt failed at nested sandbox execution with exit 71.
+Neither host initialized a manifest. Those outcomes remain unproven; failed evidence remains recorded.
+The OpenSpec authored scratch cycle proves CLI integration only. Windows behavior remains untested.
+No live homes, protected launcher, Git configuration or Git hooks changed.
+
+## Next action
+
+Execute `development/execplans/EP-04-adopt-continuity.md` in the next bounded run.
+Prepare continuity adoption for language and another existing repository using current read-only source inventories.
+Preserve source authority and active work; prove reviewable patches in scratch and queue live apply and owner judgment.
+The EP-04 plan includes D-009's optional Beads trial and the boundary against competing task authority.
+
+## Earlier delivery checkpoints
 
 ## Current delivery
 
@@ -18,7 +44,7 @@ The inherited owner-acceptance job fails on earlier owner decisions; its recorde
 The final handoff only changes planning state and evidence. Its own CI is visible in PR #3.
 Historical evidence whose subjects changed remains visibly stale; fresh final records cover the delivered implementation.
 
-## Next action and boundaries
+## Historical EP-02 handoff boundaries
 
 Read `development/execplans/EP-03-baseline-v1.md`; create `codex/EP-03` from current HEAD.
 Inspect baseline contracts and pin exercised Copier/OpenSpec interfaces before implementing the template.
@@ -157,15 +183,11 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 with their recommended picks as `assistant` rows (D-017). Evidence gap E-1 (§13): the conversation behind S7 is not
 in `sources/`.
 
-## Next action
+## Historical blocked next action (superseded by D-027)
 
-The next bounded run executes `development/execplans/EP-03-baseline-v1.md`.
-Create `codex/EP-03` from current HEAD and follow its first unchecked Progress item.
-The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
-OS-2 remains open for live P1 acceptance; it does not block the build.
-
-Before editing graph inputs or planning ledgers, run `python3 tools/sef_graph.py check`.
-Afterward, compile and refresh affected evidence.
+The earlier checkpoint required explicit OS-4 authorization before changing the original capture test setup.
+Do not create a new branch, launch another runner, or activate EP-04 while compatibility remains blocked.
+The current EP-03 state at the top supersedes historical handoffs below it.
 
 ## Stop conditions
 

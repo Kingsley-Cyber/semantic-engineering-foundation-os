@@ -1,0 +1,18 @@
+_subdirectory: template
+_answers_file: .copier-answers.yml
+project_name:
+  type: str
+state_path:
+  type: str
+roles_toml:
+  type: str
+modules:
+  type: json
+overrides:
+  type: json
+baseline_version:
+  type: str
+sef_command:
+  type: str
+created_date:
+  type: str

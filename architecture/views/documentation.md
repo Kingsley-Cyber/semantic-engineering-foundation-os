@@ -29,9 +29,11 @@ verified: false
 | architecture/11-roadmap.md | P0, P0b, P1, P2, P3, P4, P5, P6, P7, P8, P9, OD-31, CQ-execplan-per-phase, CQ-owner-gates-in-runs |
 | architecture/12-scenarios.md | W-bootstrap, W-adopt, W-idea-intake, W-change-capture, W-knowledge-integration, W-resume, W-review, W-tool-update, W-upgrade |
 | architecture/13-open-items-and-adversarial.md | RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs, RK-git-write-escalation |
+| baseline/README.md | C-baseline, K-foundation, K-session-state, OP-init |
 | development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 | development/execplans/EP-02-kernel-v0.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion |
 | development/execplans/EP-03-baseline-v1.md | C-baseline, K-foundation, K-session-state |
+| development/execplans/EP-04-adopt-continuity.md | C-kernel, C-adapters, K-foundation, K-session-state, W-adopt |
 | kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact |
 
 An impact query on any node lists these documents as possibly stale when the node changes.

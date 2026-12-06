@@ -1,0 +1,17 @@
+# {{ project_name }}
+
+This project uses SEF baseline {{ baseline_version }}.
+`foundation.toml` maps authority and continuity roles to project files.
+Adopted modules: {{ modules | join(', ') if modules else 'continuity core only' }}.
+
+Read `GOALS.md` for the product purpose. The initial product requirements remain unrecorded.
+Record the owner task before implementing product behavior.
+Read `AGENTS.md` for recovery commands and shared procedures.
+Local customizations are preserved and listed in `foundation.project_overrides`.
+
+{% if 'development_harness' in modules %}
+Changes use OpenSpec 2.3.0. Read `openspec/README.md` before proposing a change.
+{% endif %}
+{% if 'knowledge_engineering' in modules %}
+Knowledge follows OKF 0.3. Start with `knowledge/index.md`; project vocabulary remains domain-owned.
+{% endif %}
