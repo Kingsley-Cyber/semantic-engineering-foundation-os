@@ -1017,16 +1017,13 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
-    ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-05T06:46:32+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:59:51+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -1038,15 +1035,13 @@
    "cmd": "gitleaks git --no-banner --redact .",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
-   "ran_at": "2026-12-05T06:45:42+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:36:42+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -1058,16 +1053,14 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
-   "ran_at": "2026-12-05T06:45:41+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T02:36:33+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1445,7 +1438,7 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
@@ -1456,11 +1449,9 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
-   "ran_at": "2026-12-05T08:38:36+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T02:38:30+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1473,21 +1464,17 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "88d0e32e58eb63a5c991075912746ea873c17dc2bd576465aea29771d878b862",
-    "tools/sef_graph.py": "6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
-    "tools/test_kernel_capture.py": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-05T08:46:03+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/sef_graph.py",
-    "tools/test_kernel_capture.py"
-   ],
+   "ran_at": "2026-12-06T02:39:17+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1870,23 +1857,19 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "ee3ad88f50201fe2ac98d627858aa2e729d04b176d64a6b3e718e81409f52ae0",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
-    "tools/test_kernel_capture.py": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
-    "tools/sef_graph.py": "6e20cdb2f0c7e247e9499f0710cbc315f0d564bea2821aabc85f515984f163d9",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-05T08:52:38+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_kernel_capture.py",
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T02:39:58+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1929,10 +1912,10 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "ee3ad88f50201fe2ac98d627858aa2e729d04b176d64a6b3e718e81409f52ae0",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
-    "tools/test_kernel_capture.py": "6a8e08b7edd30172b189ab5368e2fe5f86fe2d155b0e61313d2a5040b209976e",
+    "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
@@ -1940,12 +1923,9 @@
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-05T08:58:10+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_kernel_capture.py"
-   ],
+   "ran_at": "2026-12-06T02:40:39+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1979,14 +1959,12 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "7198b6f559ac5a48cf5e9d365d083dc1da3924102dcd2cb91f72f5fb65e02dea",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
    },
-   "ran_at": "2026-12-05T08:42:15+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py"
-   ],
+   "ran_at": "2026-12-06T02:38:42+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -1998,7 +1976,7 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "ef243404b6207a365b41e37e3cfdd896b46d3d61d986e29756a4134086661cf1",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -2020,14 +1998,14 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
-    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -2286,14 +2264,9 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T08:58:43+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "architecture/graph/operations.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-06T02:41:29+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -2325,20 +2298,17 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
-   "ran_at": "2026-12-05T21:19:49+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:43:03+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "compatibility"
   },
   {
@@ -2351,8 +2321,8 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
-    "kernel/README.md": "ef34ccd8e2131383ade3524cb68c790ea1e574cc283da51218c224d4649a2548",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
@@ -2360,12 +2330,12 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
-    "baseline/render.py": "3686232ca2526dfe0830d05139bfa4c8be5bd992cd13e14b04ef1ecc8609edd8",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -2378,7 +2348,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -2392,29 +2362,18 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "skills/repository-bootstrap/SKILL.md": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/implementation/SKILL.md": "57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
     "skills/compatibility-review/SKILL.md": "e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1"
    },
-   "ran_at": "2026-12-05T09:19:57+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/test_baseline.py",
-    "kernel/README.md",
-    "kernel/sef.py",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/render.py",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "skills/session-recovery/SKILL.md",
-    "skills/baseline-upgrade/SKILL.md"
-   ],
+   "ran_at": "2026-12-06T02:41:53+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -2494,13 +2453,11 @@
    "subjects": {
     "prompts/index.md": "0be9db925d58644803c6a7a8bce46b62c8dcfd327153f40a720d1db4c50eb0cb",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
-    "development/evidence/ep03/intent-gap.md": "9f6b588aa74f6f9be0e049b02c6bd25353f3cc92801a99540fdb651a05d6bac9"
+    "development/evidence/ep03/intent-gap.md": "df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7"
    },
-   "ran_at": "2026-12-05T21:21:42+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "development/evidence/ep03/intent-gap.md"
-   ],
+   "ran_at": "2026-12-06T02:43:57+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -3009,7 +2966,7 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -3031,14 +2988,14 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "5757a8bf0cbee05c92e07404847b33a3eb469e3404e14d42f16fb0511b0572ed",
-    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -3299,14 +3256,9 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T21:21:06+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "architecture/graph/operations.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-06T02:43:53+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "compatibility"
   },
   {
@@ -3319,18 +3271,18 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/README.md.jinja": "e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
@@ -3354,16 +3306,9 @@
     "baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
     "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a"
    },
-   "ran_at": "2026-12-05T09:27:10+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_baseline.py",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/foundation.toml.jinja",
-    "baseline/template/AGENTS.md.jinja"
-   ],
+   "ran_at": "2026-12-06T02:42:13+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "compatibility"
   },
   {
@@ -3441,19 +3386,15 @@
    "exit": 0,
    "subjects": {
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "development/adoption/ep04/README.md": "4875573746f999e3bac6b9a80d460bffcf8d5897d33e95015befca34c1f5752b",
-    "development/adoption/ep04/intent-gap.md": "8b3b1208cf0d2ecfe55c4c60372a4690adb9ae63028318d1060ce43645441bd9",
-    "development/execplans/EP-04-adopt-continuity.md": "7f85a300b1167447a95b621f6cd1503df18be115e699371642ea11ae74a6f21b",
+    "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
+    "development/adoption/ep04/intent-gap.md": "2b03615dd226833a5e8b08f57bc1b26ced8f9b7fdbf2678baf6571c19064b324",
+    "development/execplans/EP-04-adopt-continuity.md": "f45393cfeb8ab52e9eddae71f4434ba8aa9109d90a8deb44bdc3ba299b798822",
     "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
     "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
    },
-   "ran_at": "2026-12-05T21:39:57+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "development/adoption/ep04/README.md",
-    "development/adoption/ep04/intent-gap.md",
-    "development/execplans/EP-04-adopt-continuity.md"
-   ],
+   "ran_at": "2026-12-06T03:00:20+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -3887,20 +3828,17 @@
    "exit": 0,
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
-    "kernel/sef.py": "64cfa8a0b5a80568af83e57c3d39f1f0f8e9d1c04b5d4bc00878bea274297561",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
-   "ran_at": "2026-12-05T22:03:08+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:45:47+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -4085,7 +4023,7 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "2ae55baaff6a80d321e4e7eee4b7b1e9d0163197f7f98836b26a0563f1940384",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -4107,14 +4045,14 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "ac0c5aea826747efd280de7acf7f8f3359210caa899be88a28ed6fd3fc49f2ca",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -4375,14 +4313,9 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:02:26+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "architecture/graph/operations.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-06T02:44:56+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -4586,8 +4519,8 @@
    "cmd": "/tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -4609,17 +4542,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -4632,7 +4565,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -4646,9 +4579,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "27d2d3b01020eec1c9e410a9c016cd8dd1f1dbc27dc9aa0afad7c70dbd470e16",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -4682,8 +4615,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -4691,7 +4624,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -4718,7 +4651,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -4892,7 +4825,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -4942,7 +4875,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -4954,26 +4887,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:31:57+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:45:57+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -5427,8 +5343,8 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep05-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -5450,17 +5366,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -5473,7 +5389,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -5487,9 +5403,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "27d2d3b01020eec1c9e410a9c016cd8dd1f1dbc27dc9aa0afad7c70dbd470e16",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -5523,8 +5439,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -5532,7 +5448,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -5559,7 +5475,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -5733,7 +5649,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -5783,7 +5699,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -5795,26 +5711,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:33:35+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:47:37+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -5826,8 +5725,8 @@
    "cmd": "python3 scripts/validate_okf.py architecture",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -5849,17 +5748,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -5872,7 +5771,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -5886,9 +5785,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "27d2d3b01020eec1c9e410a9c016cd8dd1f1dbc27dc9aa0afad7c70dbd470e16",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -5922,8 +5821,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -5931,7 +5830,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -5958,7 +5857,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -6132,7 +6031,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -6182,7 +6081,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -6194,26 +6093,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:33:39+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:47:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -6225,8 +6107,8 @@
    "cmd": "python3 scripts/validate_okf.py prompts",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -6248,17 +6130,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -6271,7 +6153,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -6285,9 +6167,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "27d2d3b01020eec1c9e410a9c016cd8dd1f1dbc27dc9aa0afad7c70dbd470e16",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -6321,8 +6203,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -6330,7 +6212,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -6357,7 +6239,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -6531,7 +6413,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -6581,7 +6463,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -6593,26 +6475,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:33:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:47:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -6641,8 +6506,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -6664,17 +6529,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -6687,7 +6552,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -6701,9 +6566,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "27d2d3b01020eec1c9e410a9c016cd8dd1f1dbc27dc9aa0afad7c70dbd470e16",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -6737,8 +6602,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -6746,7 +6611,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -6773,7 +6638,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -6947,7 +6812,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -6997,7 +6862,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -7009,26 +6874,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:32:54+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:46:46+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -7439,9 +7287,9 @@
    "cmd": "sh -c 'python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay && env UV_CACHE_DIR=/tmp/sef-ep05-uv uv run --python 3.11 --with copier==9.19.1 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_graph_cli'",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "7d2382bb8a9c5de686186b37c51b2ebe0885a65ecfbb9a817bc6d233ef260d21",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     ".gitignore": "c8ff5e4bb832014dc79dc0b4490edeb7bbbea37d777514d32eda0790e707edc5",
-    "AGENTS.md": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e",
+    "AGENTS.md": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -7463,17 +7311,17 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "baseline/BASELINE_VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/README.md": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d",
     "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
-    "baseline/template/AGENTS.md.jinja": "9dd9b8af1e4750d52a2e28bf5196522bc1d0a6019c7e898a19c19fa14c54f8db",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
     "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
     "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
@@ -7486,7 +7334,7 @@
     "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
     "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
     "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
-    "baseline/template/foundation.toml.jinja": "c5068b0c6452886c5e1358d7d53229166c0c29e9d0aba82f2caefd5efaa6bca3",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
@@ -7500,9 +7348,9 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28",
-    "development/DECISIONS.md": "65ff4c6b469037b8b8629bf4dea297fa7a749e7864460323cfb2a063ea93320f",
-    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
-    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "development/PLANS.md": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
@@ -7548,8 +7396,8 @@
     "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
     "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "kernel/README.md": "274637966f807520d45b6089881d0d630c73bd9992824b5ebe5616e8fdeda009",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/README.md": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
@@ -7557,7 +7405,7 @@
     "kernel/hooks/pre_tool_guard.py": "aa3395dde640f1ca7d62124e028df83e3344e0b7e55df5ff4f40b22fc0e50851",
     "kernel/hooks/session_start.py": "7772cab4f437e4bcdab10c732e614a5a0ca8da98908c76c883ff604023a8bb1a",
     "kernel/hooks/stop_gate.py": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781",
-    "kernel/sef.py": "b7a91c9a082784e2f735ae214a10cc3720db2c2c1c45f0b2586845345e3b3e64",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "prompts/PROMPT-001_agent-first-engineering-directive.md": "92bce730eb859f8606f652fb9bb8f1a66791f1cc2f2b29431f839fa5b7f9ede8",
     "prompts/PROMPT-002_build-sef-with-upstream-tools.md": "97fa5425f916cc49e00481d34e21d168e24d5106cf47e5b3925142569e41ca31",
     "prompts/PROMPT-003_master-mission-architecture-intelligence.md": "ec91c2b42ae9c031ae375b1545386b7052f96d3806b341c9f3c5cb53b72ac8cd",
@@ -7584,7 +7432,7 @@
     "skills/anime-ideation/SKILL.md": "9602b10d405a0a414cb915f0bdaeddb9ecb872d0c90d73903217d01c04e83e99",
     "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
     "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
-    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
     "skills/codebase-intent-gap-analysis/SKILL.md": "14cfdae6c4dde9c7e755991b4963682e51c5b3d204afac024fff3a4b59261d37",
     "skills/codebase-intent-gap-analysis/agents/openai.yaml": "22c41aee917865dfddfa59c0d5fc46509c77a30c453b7065fec7cbbdfa0cdd6e",
     "skills/codebase-intent-gap-analysis/references/autonomy-gates.md": "73fd3458986a6c5c360757a02923f4d628ceef19bf688c3cd2ed09bd1b57ebf1",
@@ -7758,7 +7606,7 @@
     "skills/retrieval-eval/SKILL.md": "039fe892543cdf96956ecc32bce112f8b371eb2b4e210278381f4385a37b2eb2",
     "skills/rtx-compute/SKILL.md": "10015affa32310386eb668a59eb9f24978fcec3c6cd47a483e9bd8c009ab3f42",
     "skills/session-ops/SKILL.md": "def05f94c5a3d3d067f759de905e7e88ef4065b8c5ee47fadcb8332eff4f9bf4",
-    "skills/session-recovery/SKILL.md": "67659bd850868973830af15865059e884ef79638a403e3d91d4096a3c3c40460",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
     "skills/video-playbook/.claude-plugin/plugin.json": "bcb817a7606488bb8cdb012f61c200383c0a9629be89bf86faa56a021196017e",
     "skills/video-playbook/PROFILES.md": "c057f08aa5242474a6de2955200ca418f15f1d1c5d658fba4665ab21720760ff",
@@ -7808,7 +7656,7 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -7820,26 +7668,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T22:56:18+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "architecture/graph/operations.yaml",
-    "baseline/BASELINE_VERSION",
-    "baseline/README.md",
-    "baseline/template/AGENTS.md.jinja",
-    "baseline/template/foundation.toml.jinja",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/PLANS.md",
-    "kernel/README.md",
-    "kernel/graph.py",
-    "kernel/sef.py",
-    "skills/baseline-upgrade/SKILL.md",
-    "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:49:25+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9096,8 +8927,8 @@
    "exit": 0,
    "subjects": {
     "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
-    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
-    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "development/evidence/ep06/run_cycle.py": "84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b",
     "development/evidence/ep06/audit_cycle.py": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c",
@@ -9106,12 +8937,9 @@
     "development/evidence/ep06/cycle-integrated/commands.json": "e8455f9436aafa440157f698506c6a1a82ac01d003b17d821405f2955c753e52",
     "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
    },
-   "ran_at": "2026-12-05T23:18:14+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/graph.py",
-    "kernel/sef.py"
-   ],
+   "ran_at": "2026-12-06T02:49:36+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "run"
   },
   {
@@ -9173,7 +9001,7 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
@@ -9181,16 +9009,13 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1"
    },
-   "ran_at": "2026-12-06T00:04:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:52:29+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9202,20 +9027,17 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
-    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
     "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
-   "ran_at": "2026-12-06T00:05:35+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "kernel/graph.py"
-   ],
+   "ran_at": "2026-12-06T02:52:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9254,20 +9076,17 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv npm_config_cache=/tmp/sef-ep06/npm uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
    "exit": 0,
    "subjects": {
-    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
-    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
     "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
-   "ran_at": "2026-12-05T23:18:45+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/graph.py",
-    "kernel/sef.py"
-   ],
+   "ran_at": "2026-12-06T02:49:47+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9749,24 +9568,20 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
-    "kernel/graph.py": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
     "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_baseline.py": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
-   "ran_at": "2026-12-05T23:19:55+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "kernel/graph.py",
-    "tools/test_baseline.py"
-   ],
+   "ran_at": "2026-12-06T02:50:35+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9826,16 +9641,13 @@
    "exit": 0,
    "subjects": {
     "kernel/change.py": "1f6148992a98266eeb1cd999dfd5bfffa2f2ff6380ad256f287aa773808bb912",
-    "kernel/sef.py": "42fd9cbc5084dddea93b846b9009c353dbc2dfd1b7b29abbe42740a752613f37",
-    "kernel/graph.py": "95437328e2b6b4a043cd038b5b8499afec75489bd0b1f5b4a666cd25b84b7edb",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
    },
-   "ran_at": "2026-12-05T23:09:33+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "kernel/graph.py"
-   ],
+   "ran_at": "2026-12-06T02:49:31+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9922,19 +9734,15 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212",
-    "skills/session-recovery/SKILL.md": "b5726b144369222f78c9da79ecca66e2fd68bd2dcd27244ecc357afc2fcf8ea0",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    ".github/workflows/check.yml": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050"
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
    },
-   "ran_at": "2026-12-05T23:46:15+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    "skills/session-recovery/SKILL.md",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:51:29+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10158,8 +9966,8 @@
    "cmd": "python3 scripts/validate_okf.py knowledge",
    "exit": 0,
    "subjects": {
-    "knowledge/index.md": "6837553581c27a3cda08bc3df5c53c1c3c0736a1b2076bb8a48dd63295af8b1f",
-    "knowledge/log.md": "4f79fa1927e208c4685cec420c24ace1aaf42e3dd496b71ccf74217b3058abe7",
+    "knowledge/index.md": "3fe32a8d20dd523192b173399a055076e86b3241d32e35b44e8a1b84d5ad8418",
+    "knowledge/log.md": "3e9f0f47b577ac1e3b704b3f5efbf05843c6bfecbad494a6be0b2a2fa2235441",
     "knowledge/_drafts/harness-separation.md": "0a232b542e2dbb878b58ad9e27af3bb9af0f6541ed14d4e0f13debde434f1d98",
     "knowledge/_drafts/durable-execplans.md": "17bd0a11440fa257e491eaaf2ffcc36e878afe30b70a1db9786e9007f3b0acc5",
     "knowledge/_drafts/traceability-and-truth.md": "6c11e6d8565855fc94992026f09aa01db49b26d14494515b328a4e0940914408",
@@ -10168,12 +9976,9 @@
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53"
    },
-   "ran_at": "2026-12-06T01:07:16+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "knowledge/index.md",
-    "knowledge/log.md"
-   ],
+   "ran_at": "2026-12-06T02:52:49+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10363,8 +10168,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10386,12 +10191,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:11:12+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:53:58+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10405,8 +10207,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10428,12 +10230,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:12:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:18+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10447,8 +10246,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10470,12 +10269,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:12:51+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:32+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10489,8 +10285,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10512,12 +10308,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:13:00+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10531,8 +10324,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10554,12 +10347,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:13:04+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10573,8 +10363,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10596,12 +10386,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:13:07+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:49+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10615,8 +10402,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10638,12 +10425,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:13:11+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:55:53+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10657,8 +10441,8 @@
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
-    ".github/workflows/check.yml": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10680,12 +10464,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:13:19+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:56:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10748,7 +10529,7 @@
    "exit": 0,
    "subjects": {
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
-    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "development/FAILURES.md": "849af34977b87e1aba393d01a3d1f96a33876cb1b503077a7b96e1202606e4b9",
     "knowledge/_drafts/observed-launch-failures.md": "4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729",
@@ -10757,11 +10538,9 @@
     "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
-   "ran_at": "2026-12-06T02:08:29+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py"
-   ],
+   "ran_at": "2026-12-06T02:53:08+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10773,8 +10552,8 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_graph_cli tools.test_graph_alias",
    "exit": 0,
    "subjects": {
-    "kernel/observed.py": "a90ab96cf9145ff2f63eb213d80304a0316b04c112fd84fd67496ec6a4b678ad",
-    "kernel/sef.py": "0b91cd03815f53614a260a9f1dc3590972cc3959f998719a6c807a07e441fd80",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
@@ -10786,12 +10565,9 @@
     "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
-   "ran_at": "2026-12-06T02:04:31+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/observed.py",
-    "kernel/sef.py"
-   ],
+   "ran_at": "2026-12-06T02:53:03+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10806,7 +10582,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10829,11 +10605,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:15:03+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:56:52+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10848,7 +10622,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10871,11 +10645,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:16:28+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:17+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10890,7 +10662,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10913,11 +10685,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:16:42+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:33+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10932,7 +10702,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10955,11 +10725,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:16:52+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:43+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10974,7 +10742,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10997,11 +10765,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:16:56+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:47+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11016,7 +10782,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11039,11 +10805,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:17:00+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:50+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11058,7 +10822,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11081,11 +10845,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:17:03+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:58:54+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11100,7 +10862,7 @@
     "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11123,11 +10885,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:17:12+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T02:59:04+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11167,22 +10927,18 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
-    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
-    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T09:04:31+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "architecture/graph/operations.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-06T03:00:06+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -11720,7 +11476,7 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "08e5df4e6e76a985074fe4ddaa874452b0236abbf0a4e99e02d6e2c45f00e364",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
     "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -11742,14 +11498,14 @@
     "architecture/13-open-items-and-adversarial.md": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-    "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/index.md": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced",
     "architecture/log.md": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca",
-    "development/IDEAS.md": "fdd1334e495d6b3f5fd17ac5e5d25643103c2d8541b5fb0b41d79ff842da5db1",
+    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
+    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -12001,22 +11757,16 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
-   "ran_at": "2026-12-05T08:24:18+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "architecture/graph/operations.yaml",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T02:37:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -12138,15 +11888,13 @@
    "cmd": "python3 -m unittest tools.test_sef_graph",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "07200a9d0ed97d593fd7af1044d0dad710e5f74bf0c9f353b4dc4c2c792752df",
+    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
-   "ran_at": "2026-12-05T06:45:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T02:36:23+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -12372,7 +12120,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "7837d57f93e69f14fb63b26f9fbb44d32fbb3bf2b2ed966785dd2fb4c6ea44b2"
+   "sha256": "7b2609bdf002bdf84890281f0cf3f8c313c3f38eb65a6c75e97548780f2c5f8d"
   },
   {
    "id": "F:architecture/graph/intent.yaml",

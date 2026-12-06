@@ -240,13 +240,6 @@ assert run["status"] == "completed"
 checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")}
 assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
 '
-  EV-unit-tests: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph
-  EV-ep00-unit-tests: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
-  EV-ep00-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
-  EV-ep02-regression: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
-  EV-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
-  EV-ep04-prototype-final: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep05-prototype: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-ep05-unified: exit=0 STALE  cmd: /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys
 base=[sys.executable,"sef"]
 def run(*args):
@@ -312,6 +305,13 @@ subjects=json.loads((here/"ci-subjects.json").read_text())
 for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name
 print(f"PASS: implementation jobs on push and PR; {len(subjects)} implementation/proof subjects match {sha}")
 '
+  EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
+  EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+  EV-ep02-regression: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+  EV-ep04-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep05-prototype: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
@@ -354,5 +354,5 @@ integrated operation not verified against its tool inventory: 2  e.g. OP-int-cop
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 92  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 40  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
 ```
