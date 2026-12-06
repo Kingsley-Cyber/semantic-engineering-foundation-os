@@ -117,6 +117,7 @@ verified: false
 | EV-ep08-audit-upgrade | python3 development/evidence/ep08/verify_receipts.py | 0 | fresh | REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion | 2026-12-06T01:45:36+00:00 |
 | EV-ep08-implementation-ci | python3 development/evidence/ep08/verify_ci.py | 0 | fresh | REQ-evidence-verified-completion | 2026-12-06T01:52:02+00:00 |
 | EV-ep08-preflight | python3 development/evidence/ep08/integrity.py | 0 | fresh | REQ-evidence-verified-completion | 2026-12-06T01:33:59+00:00 |
+| EV-ep09-admission | python3 /Users/king/.codex/skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep09/intent-gap.md | 0 | fresh | OP-drift | 2026-12-06T01:58:05+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | STALE: architecture/graph/operations.yaml, development/DECISIONS.md, development/IDEAS.md | C-compiler | 2026-12-05T09:04:31+00:00 |
 | EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
 | EV-harness-install | python3 -m unittest tools.test_install tools.test_install_recovery | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:45+00:00 |

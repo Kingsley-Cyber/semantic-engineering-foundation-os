@@ -10727,3 +10727,18 @@ evidence:
   output_tail: 'PASS: push and PR implementation jobs; all 109 delivered subjects retain their tested bytes
 
     OWNER GAP: separate accepted-decision review fails; its actual log is retained'
+- id: EV-ep09-admission
+  title: Frozen P9 admission; report structure only
+  validates:
+  - OP-drift
+  cmd: python3 /Users/king/.codex/skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep09/intent-gap.md
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T01:58:05+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/contract.md: 4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a
+    development/evidence/ep09/cases.json: 03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep09/originals.json: 4400f5606682b9c6bfd32091b073a5b97ca0d67a2c800262a1de1027ed13a987
+  output_tail: 'OK: development/evidence/ep09/intent-gap.md'

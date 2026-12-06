@@ -34,7 +34,7 @@ Live use over time remains a separate owner outcome under D-026 when it cannot o
 
 ## Progress
 
-- [ ] Inspect existing execution paths and failure records; freeze the behavior contract and learning case.
+- [x] 2026-12-06T01:58:02.250007+00:00 Inspect existing execution paths and failure records; freeze the behavior contract and learning case.
 - [ ] Implement the smallest observed-event ingestion and public flow/drift path with source-backed evidence.
 - [ ] Implement and exercise the admitted lesson-derived check, preserving negative and failed observations.
 - [ ] Run gates, review A12 and learning evidence, deliver one PR, and record any remaining owner outcomes.
@@ -47,6 +47,9 @@ Live adoption, live A5 and weekly scheduling remain unobserved under OS-7, OS-18
 A9 remains partial under D-042. P9 does not authorize another language recovery evaluation.
 
 ## Decision Log
+
+D-047 admits contract.md, recovery-launch.json and cases.json before implementation. Original identities are frozen in originals.json.
+The selected recurring failure is EP-06 app-server startup refusal. The successful contrast establishes only process completion.
 
 D-010 keeps one graph and a deterministic kernel. D-026 queues owner-only observations without fabricating acceptance.
 D-045 permits honest partial outcomes after the allowed attempts. It never permits weakening tests or relabelling failures.

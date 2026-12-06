@@ -1,5 +1,16 @@
 # Session state
 
+EP-09 is active on codex/EP-09, created from 0f9c719.
+Baseline gates pass: 48 prototype, 28 kernel and seven graph/proposal tests. All three OKF bundles pass.
+D-047 admits immutable observed receipts, public flow/drift and the failure-derived traceability check.
+Contract and source identities are frozen in development/evidence/ep09. Two real EP-06 startup failures supply the learning case.
+The permitted launch is only a mechanical contrast. A9 remains partial; no new recovery evaluation is authorized.
+Next: implement the receipt adapter and public flow/drift path, then exercise the frozen contrasts.
+No original test, earlier evidence, source, protected launcher, host configuration or live project changed.
+
+## Earlier session record
+
+
 EP-08 is done under D-026. EP-09 is the sole active plan for the next bounded run.
 Remain on codex/EP-08 for this handoff. The next run creates codex/EP-09 from current HEAD.
 Do not execute P9 or start another launcher during this run.
