@@ -1,5 +1,68 @@
 # Session state
 
+EP-09 is done under D-026. P9 ends the roadmap; no active ExecPlan or continuation runner remains.
+Full P9 acceptance is partial: OS-20 still requires later natural recurrence during authorized real use.
+
+Public observe, flow and drift preserve source receipts, failure statuses, freshness and uncertainty.
+The failure-derived check rejects false VERIFIED claims. Both real failures are rejected; permitted process completion matches.
+A12 passes only for the frozen mechanical contract. A9 remains partial under D-042; no new recovery evaluation occurred.
+Local gates pass: 48 prototype, 28 kernel, seven graph/proposal and eight observation tests. All three OKF bundles pass.
+Original tests, CI workflow, sources, accepted decisions and protected launcher remain unchanged. Gitleaks reports no leaks.
+
+Implementation commit b7521f4 passes every implementation job on push 47597616217 and PR 47597619443.
+verify_ci.py binds 151 unchanged runtime, test and proof paths. New observation tests ran locally on macOS.
+The separate owner-acceptance job flags inherited D-022, D-024 through D-028, D-042 and D-045; OS-1 retains merging.
+Draft PR #10: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/10 .
+This final checkpoint records delivery and limits; its CI is visible in PR #10.
+
+OS-20 contains the later-use procedure. Earlier owner steps remain open; no live project or host configuration changed.
+The new observation path remains unobserved on Linux and Windows. No knowledge promotion or owner acceptance is claimed.
+Next: owner reviews PR #10 and the existing owner-step queue. Do not create another phase without a stated project outcome.
+
+## Earlier session record
+
+EP-09 remains active on codex/EP-09. All local gates pass after two public provenance corrections.
+Results: 48 prototype, 28 kernel, seven graph/proposal and eight new observation tests. All three OKF bundles pass.
+Both real startup failures fail VERIFIED enforcement; the permitted launch matches only the mechanical contract.
+Review corrected duplicate receipt aliases and false stale graph labels for explicitly imported ignored sources.
+verify_gates.py binds execution to current runtime and original tests. The original CI workflow is byte-identical to admission.
+Gitleaks finds no leaks. Original sources, frozen contracts and the protected launcher remain unchanged.
+Next: commit delivery proof, push codex/EP-09, open its draft PR and inspect actual implementation CI.
+OS-20 retains later natural recurrence and live use; A9 remains partial. No next roadmap phase is authorized.
+
+## Earlier session record
+
+EP-09 remains active on codex/EP-09. Observed ingestion and flow/drift are committed as 6a17662.
+The failure-derived check now rejects VERIFIED rows referencing mismatching, unknown, stale or corrupt runs.
+Both real startup failures fail the check; the permitted launch passes only the mechanical contract.
+F-001 links original failures to an unpromoted lesson and the exercised check. Public command results are archived in ep09/replay.
+OS-20 retains later natural recurrence and live use. No new provider execution or semantic recovery evaluation occurred.
+Next: run all required gates, inspect review leads, deliver the PR and close the final roadmap phase with explicit limits.
+All 473 original frozen paths and frozen EP-09 contracts remain unchanged. A9 remains partial.
+
+## Earlier session record
+
+EP-09 remains active on codex/EP-09. Immutable observation ingestion and public flow/drift are implemented.
+Ten public observation and existing graph tests pass; EV-ep09-observed retains the executed proof.
+Both real failed launches mismatch. The permitted launch matches only the frozen mechanical expectation.
+Original bytes, statuses, uncertainty, stale identities and graph rebuilds are preserved. No semantic recovery success is inferred.
+The first recorder invocation failed before execution; recorder-invocation-failure.log retains it.
+Next: enforce the lesson-derived Observed run check, exercise contrasts, and complete delivery.
+All 473 frozen original paths and frozen EP-09 inputs remain unchanged. A9 remains partial.
+
+## Earlier session record
+
+EP-09 is active on codex/EP-09, created from 0f9c719.
+Baseline gates pass: 48 prototype, 28 kernel and seven graph/proposal tests. All three OKF bundles pass.
+D-047 admits immutable observed receipts, public flow/drift and the failure-derived traceability check.
+Contract and source identities are frozen in development/evidence/ep09. Two real EP-06 startup failures supply the learning case.
+The permitted launch is only a mechanical contrast. A9 remains partial; no new recovery evaluation is authorized.
+Next: implement the receipt adapter and public flow/drift path, then exercise the frozen contrasts.
+No original test, earlier evidence, source, protected launcher, host configuration or live project changed.
+
+## Earlier session record
+
+
 EP-08 is done under D-026. EP-09 is the sole active plan for the next bounded run.
 Remain on codex/EP-08 for this handoff. The next run creates codex/EP-09 from current HEAD.
 Do not execute P9 or start another launcher during this run.

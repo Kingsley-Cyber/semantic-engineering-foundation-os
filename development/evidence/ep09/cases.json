@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "failed-launch": "development/evidence/ep06/recovery/receipt.json",
+    "repeated-failed-launch": "development/evidence/ep06/recovery-retry/receipt.json",
+    "corrected-launch": "development/evidence/ep06/recovery-permitted/receipt.json"
+  },
+  "sha256": {
+    "development/evidence/ep06/recovery/receipt.json": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978",
+    "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
+    "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+  }
+}

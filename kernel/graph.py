@@ -15,6 +15,7 @@ import sqlite3
 import tempfile
 
 from kernel.sef import KernelError, git, load_manifest, local_dir, project_path
+from kernel import observed
 
 PROVIDER = "code-review-graph"
 PROVIDER_VERSION = "2.4.0"
@@ -35,7 +36,7 @@ def sources(root):
     names = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").stdout.decode().split("\0")
     result = {}
     for name in sorted(set(names) - {""}):
-        if (name.startswith((".sef/local/", "architecture/views/", "architecture/registries/", ".code-review-graph/", "graft/"))
+        if (name.startswith((".sef/local/", ".sef/observations/", "architecture/views/", "architecture/registries/", ".code-review-graph/", "graft/"))
                 or name == "architecture/graph/graph.json"):
             continue
         path = project_path(root, name)
@@ -47,6 +48,7 @@ def sources(root):
             raise KernelError(f"Graph source is a symlink; use an in-repository file: {name}")
         if path.is_file():
             result[name] = path.read_bytes()
+    result.update(observed.archive_sources(root))
     return result
 
 
@@ -166,6 +168,12 @@ def index(root):
             if target.is_relative_to(root) and target.relative_to(root).as_posix() in content:
                 add_edge("F:" + name, "F:" + target.relative_to(root).as_posix(), "references", name)
 
+    observed_nodes, observed_edges = observed.graph_records(root)
+    for node in observed_nodes:
+        add_node(node, node["source"])
+    for s, t, kind, path, reliability, attrs in observed_edges:
+        add_edge(s, t, kind, path, reliability, **attrs)
+
     local = local_dir(root)
     with tempfile.TemporaryDirectory(prefix="graph-build-", dir=local) as temporary:
         scratch = Path(temporary)
@@ -217,6 +225,7 @@ def index(root):
             metadata = {"format": 1, "provider": PROVIDER, "provider_version": PROVIDER_VERSION,
                         "roles": mapping, "vocabulary": vocab, "optional": True,
                         "adapter_hash": digest(Path(__file__).read_bytes()),
+                        "observed_adapter_hash": digest(Path(observed.__file__).read_bytes()),
                         "vocabulary_hash": digest(VOCABULARY.read_bytes())}
             db.executemany("INSERT INTO meta VALUES (?,?)", [(k, encode(v)) for k, v in metadata.items()])
             db.executemany("INSERT INTO sources VALUES (?,?)", sorted(hashes.items()))
@@ -248,6 +257,7 @@ class Index:
         self.changed = sorted(name for name in set(current) | set(self.hashes)
                               if current.get(name) != self.hashes.get(name))
         self.adapter_changed = (self.meta["adapter_hash"] != digest(Path(__file__).read_bytes())
+                                or self.meta.get("observed_adapter_hash") != digest(Path(observed.__file__).read_bytes())
                                 or self.meta["vocabulary_hash"] != digest(VOCABULARY.read_bytes()))
         for n in self.nodes.values():
             if (self.adapter_changed or current.get(n["source"]) != n.get("source_hash")

@@ -371,6 +371,10 @@ def check(root: Path) -> list[str]:
             evidence = cell_paths(row.get("evidence", ""))
             if row.get("status", "").strip("`*") == "VERIFIED" and not evidence:
                 errors.append(f"{name}: VERIFIED row has no evidence: {cells[0]}")
+            if row.get("status", "").strip("`*") == "VERIFIED" and "observed runs" in row:
+                from kernel.observed import check_runs
+                errors.extend(f"{name}: VERIFIED {cells[0]}: {error}"
+                              for error in check_runs(root, cell_paths(row["observed runs"])))
             for column in ("implemented by (paths)", "contracts", "evidence"):
                 for target in cell_paths(row.get(column, "")):
                     target = target.split("#")[0]
@@ -510,12 +514,13 @@ def hook_configuration(host: str) -> dict:
 
 
 def main(argv=None) -> int:
-    from kernel import change, graph
+    from kernel import change, graph, observed
     from baseline import audit, upgrade
 
     parser = argparse.ArgumentParser(prog="sef")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
+    observed.register(subs)
     change.register(subs)
     audit.register(subs)
     upgrade.register(subs)
@@ -536,6 +541,10 @@ def main(argv=None) -> int:
     try:
         if not root.is_dir():
             raise KernelError(f"Repository directory does not exist: {root}")
+        if args.command in observed.COMMANDS:
+            result, exit_code = observed.dispatch(args, root)
+            print(graph.encode(result))
+            return exit_code
         if args.command == "upgrade":
             result, exit_code = upgrade.dispatch(args, root)
             print(json.dumps(result, indent=2))

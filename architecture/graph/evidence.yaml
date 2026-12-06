@@ -10727,3 +10727,930 @@ evidence:
   output_tail: 'PASS: push and PR implementation jobs; all 109 delivered subjects retain their tested bytes
 
     OWNER GAP: separate accepted-decision review fails; its actual log is retained'
+- id: EV-ep09-admission
+  title: Frozen P9 admission; report structure only
+  validates:
+  - OP-drift
+  cmd: python3 /Users/king/.codex/skills/codebase-intent-gap-analysis/scripts/validate_report.py development/evidence/ep09/intent-gap.md
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T01:58:05+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/contract.md: 4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a
+    development/evidence/ep09/cases.json: 03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep09/originals.json: 4400f5606682b9c6bfd32091b073a5b97ca0d67a2c800262a1de1027ed13a987
+  output_tail: 'OK: development/evidence/ep09/intent-gap.md'
+- id: EV-ep09-observed
+  title: Public receipt ingestion and three-view mechanical contrasts
+  validates:
+  - OP-observe
+  - OP-flow
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest
+    tools.test_observed_cli tools.test_graph_cli tools.test_graph_alias
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:04:31+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/observed.py: a90ab96cf9145ff2f63eb213d80304a0316b04c112fd84fd67496ec6a4b678ad
+    kernel/sef.py: 0b91cd03815f53614a260a9f1dc3590972cc3959f998719a6c807a07e441fd80
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep09/cases.json: 03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a
+    development/evidence/ep06/recover.py: 5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616
+    development/evidence/ep06/recovery/receipt.json: 0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978
+    development/evidence/ep06/recovery-retry/receipt.json: f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979
+    development/evidence/ep06/recovery-permitted/receipt.json: 136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f
+  output_tail: '..........
+
+    ----------------------------------------------------------------------
+
+    Ran 10 tests in 10.485s
+
+
+    OK'
+- id: EV-ep09-learning
+  title: Failure-derived check rejects false VERIFIED claims; historical replay only
+  validates:
+  - OP-check
+  - A12
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with pyyaml python -m unittest tools.test_observed_check
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:08:29+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    development/FAILURES.md: 849af34977b87e1aba393d01a3d1f96a33876cb1b503077a7b96e1202606e4b9
+    knowledge/_drafts/observed-launch-failures.md: 4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep06/recovery/receipt.json: 0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978
+    development/evidence/ep06/recovery-retry/receipt.json: f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979
+    development/evidence/ep06/recovery-permitted/receipt.json: 136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f
+  output_tail: '..
+
+    ----------------------------------------------------------------------
+
+    Ran 2 tests in 1.218s
+
+
+    OK'
+- id: EV-ep09-replay
+  title: Archived real receipt provenance and public command replay; no later recurrence
+  validates:
+  - A12
+  - OP-flow
+  - OP-drift
+  cmd: python3 development/evidence/ep09/verify_replay.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:08:31+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/verify_replay.py: c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303
+    development/evidence/ep09/integrity.py: bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540
+    development/evidence/ep09/capture.py: 3299bab4b9a0320bf9d46c0cab392f2bf3ac8f9cf33598cee5ff2f7112bb75e4
+    development/evidence/ep09/replay/commands.json: 3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8
+    development/evidence/ep09/replay/comparisons.json: 5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+  output_tail: 'PASS: 473 original paths and all frozen EP-09 inputs retain their bytes
+
+    PASS: original receipts, immutable archives, three-view comparisons and VERIFIED rejection agree
+
+    OPEN: later natural recurrence and live deployment remain unobserved; replay is detector proof only'
+- id: EV-ep09-final-0
+  title: 'EP-09 final gate: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build
+    tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay'
+  validates:
+  - OP-drift
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install
+    tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:11:12+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '42Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+
+    {"at": "2026-12-06T02:10:47Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "664357f20", "head_after":
+    "b41adf035", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-06T02:10:53Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "7e00fe2a0", "head_after":
+    "987d1299e", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-06T02:10:58Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "fef5372ed", "head_after":
+    "7bdc8129c", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-06T02:11:08Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "7bdc8129c", "head_after":
+    "74d8bac16", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-06T02:11:08Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    "done", "EP-01-x.md": "done"}}
+
+    ................................................
+
+    ----------------------------------------------------------------------
+
+    Ran 48 tests in 45.854s
+
+
+    OK'
+- id: EV-ep09-final-1
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python
+    -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+    tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface
+    tools.test_audit_cli tools.test_upgrade_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:12:37+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '............................
+
+    ----------------------------------------------------------------------
+
+    Ran 28 tests in 81.319s
+
+
+    OK'
+- id: EV-ep09-final-2
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with
+    pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest
+    tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:12:51+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '.......
+
+    ----------------------------------------------------------------------
+
+    Ran 7 tests in 10.572s
+
+
+    OK'
+- id: EV-ep09-final-3
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with
+    pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest
+    tools.test_observed_cli tools.test_observed_check
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:13:00+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '......
+
+    ----------------------------------------------------------------------
+
+    Ran 6 tests in 4.966s
+
+
+    OK'
+- id: EV-ep09-final-4
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py prompts'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py prompts
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:13:04+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/prompts
+
+    Files checked: 6
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-final-5
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py architecture'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py architecture
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:13:07+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
+
+    Files checked: 31
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-final-6
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py knowledge'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py knowledge
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:13:11+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/knowledge
+
+    Files checked: 8
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-final-7
+  title: 'EP-09 final gate: gitleaks git --no-banner --redact .'
+  validates:
+  - OP-drift
+  cmd: gitleaks git --no-banner --redact .
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:13:19+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    .github/workflows/check.yml: 5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '7:13PM INF 71 commits scanned.
+
+    7:13PM INF scanned ~29932659 bytes (29.93 MB) in 5.22s
+
+    7:13PM INF no leaks found'
+- id: EV-ep09-post-review-0
+  title: 'EP-09 final gate: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build
+    tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay'
+  validates:
+  - OP-drift
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install
+    tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:15:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '34Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+
+    {"at": "2026-12-06T02:14:39Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "aca73db81", "head_after":
+    "acd061f93", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-06T02:14:44Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "26fae1968", "head_after":
+    "2563c8ad1", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-06T02:14:49Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "56d5afb31", "head_after":
+    "2f187c18a", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-06T02:15:00Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "2f187c18a", "head_after":
+    "352b2a87d", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-06T02:15:00Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    "done", "EP-01-x.md": "done"}}
+
+    ................................................
+
+    ----------------------------------------------------------------------
+
+    Ran 48 tests in 45.353s
+
+
+    OK'
+- id: EV-ep09-post-review-1
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python
+    -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+    tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel
+    tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface
+    tools.test_audit_cli tools.test_upgrade_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:16:28+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '............................
+
+    ----------------------------------------------------------------------
+
+    Ran 28 tests in 81.043s
+
+
+    OK'
+- id: EV-ep09-post-review-2
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with
+    pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest
+    tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:16:42+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '.......
+
+    ----------------------------------------------------------------------
+
+    Ran 7 tests in 10.415s
+
+
+    OK'
+- id: EV-ep09-post-review-3
+  title: 'EP-09 final gate: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with
+    pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity'
+  validates:
+  - OP-drift
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest
+    tools.test_observed_cli tools.test_observed_check tools.test_observed_identity
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:16:52+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '........
+
+    ----------------------------------------------------------------------
+
+    Ran 8 tests in 6.327s
+
+
+    OK'
+- id: EV-ep09-post-review-4
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py prompts'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py prompts
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:16:56+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/prompts
+
+    Files checked: 6
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-post-review-5
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py architecture'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py architecture
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:17:00+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
+
+    Files checked: 31
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-post-review-6
+  title: 'EP-09 final gate: python3 scripts/validate_okf.py knowledge'
+  validates:
+  - OP-drift
+  cmd: python3 scripts/validate_okf.py knowledge
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:17:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/knowledge
+
+    Files checked: 8
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
+- id: EV-ep09-post-review-7
+  title: 'EP-09 final gate: gitleaks git --no-banner --redact .'
+  validates:
+  - OP-drift
+  cmd: gitleaks git --no-banner --redact .
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:17:12+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    .github/workflows/check.yml: 96e4eaebc43729c99af72b0bc967c341ae61eeb331a16e026de5dcc04bf78f6c
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    tools/test_change_cli.py: 3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_graph_alias.py: c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe
+    tools/test_graph_cli.py: 9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a
+    tools/test_harness_portability.py: a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae
+    tools/test_install.py: a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34
+    tools/test_install_recovery.py: 758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46
+    tools/test_kernel.py: 286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc
+    tools/test_kernel_capture.py: 744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2
+    tools/test_kernel_hooks.py: c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    tools/test_recovery_surface.py: fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: '7:17PM INF 71 commits scanned.
+
+    7:17PM INF scanned ~29932659 bytes (29.93 MB) in 5.42s
+
+    7:17PM INF no leaks found'
+- id: EV-ep09-final-proof
+  title: Final local gates and receipt replay bound to unchanged runtime; OS-20 remains open
+  validates:
+  - A12
+  - OP-observe
+  - OP-flow
+  - OP-drift
+  - OP-check
+  cmd: python3 development/evidence/ep09/verify_gates.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:18:07+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/verify_gates.py: 2efa086a6b91b3a0501c2b864387916b018ba5c18dd364f01894f65b0015ef82
+    development/evidence/ep09/verify_replay.py: c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303
+    development/evidence/ep09/integrity.py: bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540
+    development/evidence/ep09/post-review-gates.json: 1da9490fe86892f57b9cdc2fefd511db2b5ad6e7ab4e7a50995e7abe96c5c8af
+    development/evidence/ep09/replay/commands.json: 3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8
+    development/evidence/ep09/replay/comparisons.json: 5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep09/cases.json: 03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a
+    development/evidence/ep09/contract.md: 4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    tools/test_observed_cli.py: 646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    tools/test_observed_identity.py: 6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a
+    .github/workflows/check.yml: 5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336
+  output_tail: 'PASS: 473 original paths and all frozen EP-09 inputs retain their bytes
+
+    PASS: original receipts, immutable archives, three-view comparisons and VERIFIED rejection agree
+
+    OPEN: later natural recurrence and live deployment remain unobserved; replay is detector proof only
+
+    PASS: all required recorded local gates exited zero; current runtime/test identities match their execution
+
+    PASS: original CI workflow restored byte-for-byte; its temporary added invocations do not alter local commands'
+- id: EV-ep09-graph-check
+  title: Graph consistency after observed execution and learning changes
+  validates:
+  - OP-graph-check
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:19:02+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    architecture/graph/operations.yaml: c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1
+  output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
+
+    OK: 0 errors, 0 warnings, 0 stale generated files, 92 stale evidence records.'
+- id: EV-ep09-ci
+  title: Actual implementation CI and unchanged delivery subjects; owner-acceptance failure retained
+  validates:
+  - OP-drift
+  - OP-check
+  cmd: python3 development/evidence/ep09/verify_ci.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:22:24+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/verify_ci.py: c1cd98fef8b349917b5bb675490710143169fb93828616de60f7f46d198ab3cb
+    development/evidence/ep09/ci-subjects.json: f406c307b53fe231b5c29cc8a03f7c5efcffaebbe3a96031a12a4f83685b8bf6
+    development/evidence/ep09/ci-push.json: 6cef98f6b8e0ccfa242034a80e554cb939eda565ac8bf6dfc2fdf2562307aedf
+    development/evidence/ep09/ci-pr.json: 45569410fd2937752f2c17f08b38638a675b960321806f446fb9a1f69a984bc4
+    development/evidence/ep09/ci-owner-failure.log: 3e7122a4b6a7dd04470ba957389c213b3686a69f86d88d60f7188796f653434f
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    .github/workflows/check.yml: 5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336
+  output_tail: 'PASS: push and PR implementation CI; delivered runtime and proof paths retain tested bytes
+
+    OPEN: separate owner-acceptance job flags inherited accepted decisions; its actual log is retained
+
+    LIMIT: new observation tests ran locally; the original CI workflow remains unchanged'
+- id: EV-ep09-closure
+  title: Final roadmap closure under D-026; full P9 acceptance remains partial
+  validates:
+  - P9
+  cmd: 'python3 -c ''from pathlib import Path; from development.codex_build import plans,plan_state,active_plan; r=Path.cwd();
+    assert plan_state(r/"development/execplans/EP-09-observed-learning.md") == "done"; assert all(plan_state(p) != "active"
+    for p in plans(r)); assert active_plan(r) is None; print("PASS: final roadmap phase done; no active plan; OS-20 remains
+    open")'''
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:23:35+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/execplans/EP-09-observed-learning.md: 004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d
+    development/SESSION_STATE.md: 7d86af4a6f06114ec5ef54067b15098af1bc637fa267c2234f4ce6fa179e739c
+    development/OWNER_STEPS.md: 01a7856652eb3b7c866cd7a5a0cc950db669a01b861290faafda3ad753f7445e
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'PASS: final roadmap phase done; no active plan; OS-20 remains open'

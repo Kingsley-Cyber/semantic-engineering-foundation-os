@@ -26,8 +26,9 @@ Sets: **upstream-inventory**: Listed in the integrated tool's own interface (ext
 | OP-context | sef context <id> --role <role> | public | proposed | no | Role-specific bounded context package. | C-query | — | — |
 | OP-docs-sync | sef docs sync | public | proposed | yes | Regenerate generated docs; list authored docs made possibly stale for a person or agent to review. | C-docs | — | — |
 | OP-doctor | sef doctor | public | proposed | no | Check installation: hooks present, tools at pinned versions, Python, paths. | C-baseline | — | — |
-| OP-drift | sef drift | public | proposed | no | Intended vs implemented vs observed disagreements. | C-adapters | — | — |
+| OP-drift | sef drift RUN --repo PATH | public | implemented | no | Compare explicit mechanical expectations with original receipts; static presence cannot imply execution success. | C-adapters | — | — |
 | OP-evidence-run | python3 tools/sef_graph.py evidence run --id --cmd --subject --validates | internal | implemented | yes | Run a command, hash its subjects, store exit code and output tail; the only way evidence enters the graph. | C-evidence | — | — |
+| OP-flow | sef flow RUN --repo PATH | public | implemented | no | Show declared intent, static references and original observed receipts with failures and freshness. | C-query | — | — |
 | OP-gaps | sef gaps | public | proposed | no | Public form of the gaps query. | C-query | — | — |
 | OP-graph-check | python3 tools/sef_graph.py check | internal | implemented | no | Validate without writing; fail if graph.json or any generated file is stale. | C-compiler | — | — |
 | OP-graph-compile | python3 tools/sef_graph.py compile | internal | implemented | yes | Validate all records closed-world and write graph.json plus generated views and registries; writes nothing on error. | C-compiler | — | — |
@@ -48,6 +49,7 @@ Sets: **upstream-inventory**: Listed in the integrated tool's own interface (ext
 | OP-int-graft-callers | — | integrated | proposed | no | Who calls a symbol; code-level consumers for context packages. | C-adapters | T-graft | 0.18.0 |
 | OP-int-graft-check | — | integrated | proposed | no | Fail if the code graph is stale relative to the code (CI or Stop hook). | C-adapters | T-graft | 0.18.0 |
 | OP-int-openspec-change | — | integrated | proposed | yes | Change record backend if OD-16 picks OpenSpec (syntax to be recorded after install). | C-intake | T-openspec | unpinned |
+| OP-observe | sef observe RUN --contract PATH [--receipt PATH] --repo PATH | public | implemented | yes | Archive original command receipts and an explicit mechanical contract without replacing prior run identities. | C-adapters | — | — |
 | OP-resume | sef resume | public | proposed | no | Rebuild the agent's working picture: plan revision, state, next action, context package, stale evidence. | C-kernel | — | — |
 | OP-review | sef review | public | proposed | no | Assemble a reviewer's package (intent, diff, contracts, evidence) for an independent reviewer. | C-evidence | — | — |
 | OP-snapshot | sef snapshot | public | proposed | yes | Write a snapshot ref (refs/sef/snapshots/<stamp>) through a temporary index; no branch commit. | C-kernel | — | — |

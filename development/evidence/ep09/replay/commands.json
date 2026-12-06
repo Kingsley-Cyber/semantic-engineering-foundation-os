@@ -1,0 +1,167 @@
+[
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "observe",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "failed-launch",
+      "--contract",
+      "development/evidence/ep09/recovery-launch.json",
+      "--receipt",
+      "development/evidence/ep06/recovery/receipt.json"
+    ],
+    "exit": 0,
+    "stdout": "{\"archive\":\".sef/observations/failed-launch\",\"events\":1,\"ingested\":true,\"run\":\"failed-launch\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "flow",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "failed-launch"
+    ],
+    "exit": 0,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"mismatch\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.282963625,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery/receipt.json\",\"sha256\":\"0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"failed-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"mismatch\",\"differences\":[\"exit: expected 0, observed 1\",\"answer_present: expected True, observed False\"],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.282963625,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery/receipt.json\",\"sha256\":\"0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "drift",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "failed-launch"
+    ],
+    "exit": 1,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"mismatch\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.282963625,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery/receipt.json\",\"sha256\":\"0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"failed-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"mismatch\",\"differences\":[\"exit: expected 0, observed 1\",\"answer_present: expected True, observed False\"],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.282963625,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery/receipt.json\",\"sha256\":\"0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "check",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em"
+    ],
+    "exit": 1,
+    "stdout": "trace.md: VERIFIED launch: Observed run failed-launch: mismatch; inspect sef drift failed-launch\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "observe",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "repeated-failed-launch",
+      "--contract",
+      "development/evidence/ep09/recovery-launch.json",
+      "--receipt",
+      "development/evidence/ep06/recovery-retry/receipt.json"
+    ],
+    "exit": 0,
+    "stdout": "{\"archive\":\".sef/observations/repeated-failed-launch\",\"events\":1,\"ingested\":true,\"run\":\"repeated-failed-launch\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "flow",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "repeated-failed-launch"
+    ],
+    "exit": 0,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"mismatch\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.27868558299999996,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery-retry/receipt.json\",\"sha256\":\"f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"repeated-failed-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"mismatch\",\"differences\":[\"exit: expected 0, observed 1\",\"answer_present: expected True, observed False\"],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.27868558299999996,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery-retry/receipt.json\",\"sha256\":\"f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "drift",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "repeated-failed-launch"
+    ],
+    "exit": 1,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"mismatch\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.27868558299999996,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery-retry/receipt.json\",\"sha256\":\"f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"repeated-failed-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"mismatch\",\"differences\":[\"exit: expected 0, observed 1\",\"answer_present: expected True, observed False\"],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json\",\"position\":0,\"receipt\":{\"answer_present\":false,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":1,\"seconds\":0.27868558299999996,\"status\":\"BLOCKED\",\"usage\":[]},\"source\":{\"path\":\"development/evidence/ep06/recovery-retry/receipt.json\",\"sha256\":\"f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "check",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em"
+    ],
+    "exit": 1,
+    "stdout": "trace.md: VERIFIED launch: Observed run repeated-failed-launch: mismatch; inspect sef drift repeated-failed-launch\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "observe",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "corrected-launch",
+      "--contract",
+      "development/evidence/ep09/recovery-launch.json",
+      "--receipt",
+      "development/evidence/ep06/recovery-permitted/receipt.json"
+    ],
+    "exit": 0,
+    "stdout": "{\"archive\":\".sef/observations/corrected-launch\",\"events\":1,\"ingested\":true,\"run\":\"corrected-launch\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "flow",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "corrected-launch"
+    ],
+    "exit": 0,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"match\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json\",\"position\":0,\"receipt\":{\"answer_present\":true,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":0,\"seconds\":47.441682291999996,\"status\":\"AWAITING_REVIEW\",\"usage\":[{\"type\":\"turn.completed\",\"usage\":{\"cache_write_input_tokens\":0,\"cached_input_tokens\":102784,\"input_tokens\":134344,\"output_tokens\":1556,\"reasoning_output_tokens\":38}}]},\"source\":{\"path\":\"development/evidence/ep06/recovery-permitted/receipt.json\",\"sha256\":\"136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"corrected-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"match\",\"differences\":[],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json\",\"position\":0,\"receipt\":{\"answer_present\":true,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":0,\"seconds\":47.441682291999996,\"status\":\"AWAITING_REVIEW\",\"usage\":[{\"type\":\"turn.completed\",\"usage\":{\"cache_write_input_tokens\":0,\"cached_input_tokens\":102784,\"input_tokens\":134344,\"output_tokens\":1556,\"reasoning_output_tokens\":38}}]},\"source\":{\"path\":\"development/evidence/ep06/recovery-permitted/receipt.json\",\"sha256\":\"136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "drift",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em",
+      "corrected-launch"
+    ],
+    "exit": 0,
+    "stdout": "{\"authority\":[\"development/evidence/ep06/recover.py\",\"development/execplans/EP-09-observed-learning.md\"],\"changed\":[],\"comparison\":\"match\",\"contract\":{\"path\":\"development/evidence/ep09/recovery-launch.json\",\"sha256\":\"31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd\"},\"events\":[{\"archive\":\".sef/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json\",\"position\":0,\"receipt\":{\"answer_present\":true,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":0,\"seconds\":47.441682291999996,\"status\":\"AWAITING_REVIEW\",\"usage\":[{\"type\":\"turn.completed\",\"usage\":{\"cache_write_input_tokens\":0,\"cached_input_tokens\":102784,\"input_tokens\":134344,\"output_tokens\":1556,\"reasoning_output_tokens\":38}}]},\"source\":{\"path\":\"development/evidence/ep06/recovery-permitted/receipt.json\",\"sha256\":\"136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f\"}}],\"historical_execution_identity\":\"unknown\",\"issues\":[],\"run\":\"corrected-launch\",\"scope\":\"Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.\",\"semantic_acceptance\":\"not evaluated\",\"steps\":[{\"comparison\":\"match\",\"differences\":[],\"id\":\"launch\",\"implemented\":[{\"historical_execution_identity\":\"unknown\",\"path\":\"development/evidence/ep06/recover.py\",\"present\":true,\"sha256_at_ingestion\":\"5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616\"}],\"intended\":{\"argv_prefix\":[\"codex\",\"exec\"],\"expected\":{\"answer_present\":true,\"exit\":0},\"id\":\"launch\",\"implementation\":[\"development/evidence/ep06/recover.py\"]},\"observed\":{\"archive\":\".sef/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json\",\"position\":0,\"receipt\":{\"answer_present\":true,\"argv\":[\"codex\",\"exec\",\"--ephemeral\",\"--ignore-user-config\",\"-C\",\"/private/tmp/sef-ep06/cycle-669cnhlx\",\"-s\",\"read-only\",\"-m\",\"gpt-6-astra\",\"--json\",\"-\"],\"criteria_sha256\":\"bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d\",\"exit\":0,\"seconds\":47.441682291999996,\"status\":\"AWAITING_REVIEW\",\"usage\":[{\"type\":\"turn.completed\",\"usage\":{\"cache_write_input_tokens\":0,\"cached_input_tokens\":102784,\"input_tokens\":134344,\"output_tokens\":1556,\"reasoning_output_tokens\":38}}]},\"source\":{\"path\":\"development/evidence/ep06/recovery-permitted/receipt.json\",\"sha256\":\"136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f\"}}}]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep09/uv/builds-v0/.tmpQ8HME8/bin/python",
+      "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+      "check",
+      "--repo",
+      "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-observed-dmysv5em"
+    ],
+    "exit": 0,
+    "stdout": "OK: structural checks passed\n",
+    "stderr": ""
+  }
+]
