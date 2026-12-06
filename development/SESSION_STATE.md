@@ -1,5 +1,14 @@
 # Session state
 
+EP-00 checkpoint, 2026-12-05 05:28 UTC: private PR #1 is open from `codex/EP-00`.
+Both Python 3.9 and 3.11 PR jobs pass on `19779fb` (run `47483826035`); all 37 local tests pass.
+The non-required owner-acceptance job correctly flags inherited, owner-approved D-022 and leaves the
+overall PR run red. The original tests, decisions and launcher are unchanged by this run.
+The initial Ubuntu 26.04 runtime failure was fixed by pinning the test matrix to Ubuntu 24.04, where
+the official manifest supplies both required Python versions. Evidence is recorded through `evidence run`.
+EP-00 in-run steps are committed; EP-01 is now the single active plan. Next: the launcher starts EP-01. The real kill/restart proof remains open until the
+launcher observes EP-01's first commit and restarts it; fake-Codex tests are not that proof.
+
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
 checkpoint a fresh session reads first after `AGENTS.md`.
@@ -15,6 +24,8 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 - Authorized: the Codex build contract (D-015…D-018). Codex commits on `codex/` branches, pushes them and opens
   PRs; the owner merges. Decided picks for every phase-blocking decision (D-019, D-020). Commit v0.7.0–v0.9.0,
   private GitHub repo, push `main` (D-021).
+- Authorized: `.git` writable in build runs, and the launcher `development/codex_build.py` runs the build with no
+  one driving (D-022).
 - Not authorized: pushing to `main` after D-021, writing `accepted` rows, or changing anything in `~/.claude`,
   `~/.codex` or other repos (P1's link step, P4 and P8 stop for the owner).
 
@@ -94,10 +105,14 @@ in `sources/`.
 
 ## Next action
 
-1. Codex runs `development/execplans/EP-00-prove-the-loop.md` with the command in `development/CODEX_BUILD.md`.
-2. The driver runs the restart test (EP-00, Validation) on the first EP-01 run.
-3. Then one run per ExecPlan: EP-01 (P1, in-repo part), P2, P3, P5, P6, P7. The owner merges each PR and does
-   P1's link step, P4 and P8. P9 needs real use over time.
+EP-01 is active. It must branch from the current EP-00 HEAD, inventory the complete personal harness,
+and commit that verified checkpoint. The launcher kills and restarts it once for the real restart proof.
+EP-00 has not claimed that proof yet. EP-01 stops at the owner-only real link boundary.
+
+1. The launcher (`python3 development/codex_build.py`, D-022) runs EP-00, then each next ExecPlan: EP-01 (P1, in-repo
+   part), P2, P3, P5, P6, P7. Its record: `/tmp/codex-build/runs.jsonl`.
+2. It stops by design at P1's link step, P4 and P8 (owner), at any failed gate, or at a security change.
+3. The owner merges the last PR of the stack when ready; P9 needs real use over time.
 
 Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
 run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.

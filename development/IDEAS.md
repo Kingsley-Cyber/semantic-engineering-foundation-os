@@ -81,5 +81,6 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 | I-072 | 2026-12-04 | S9 | CarryCtx, Tusk and Command Center as SQLite-centric references; sqlite-utils for indexing and migrations. | compatible extension | planned | §5.7 (reference / defer) |
 | I-073 | 2026-12-04 | owner (chat) | "hey we are building the plan locally so codex can build it e2e autonomous and commit on github for me" The plan is the spec; Codex is the builder. Codex should carry it out end to end without the owner at the keyboard, and commit to GitHub for the owner. Changes the plan's premise: today every phase stops for the owner, and AGENTS.md forbids commits and pushes. | critical correction | planned | §9.1, OD-31…OD-34, `development/CODEX_BUILD.md` |
 | I-074 | 2026-12-04 | owner (chat) | "i want codex astra 6 to finish building this today." Codex, on the owner's configured model (`gpt-6-astra`), should finish the build today. | compatible extension | planned | §9.1, `development/execplans/EP-00-prove-the-loop.md` |
+| I-075 | 2026-12-04 | owner (chat) | "auto by codex i dont want to drive nothing" The build runs on its own: Codex commits and pushes, and no person starts runs, pushes or restarts them. | compatible extension | planned | D-022, `development/codex_build.py` |
 
-<!-- Add new ideas above this line: next ID is I-075. -->
+<!-- Add new ideas above this line: next ID is I-076. -->

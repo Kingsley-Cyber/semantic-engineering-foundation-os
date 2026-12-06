@@ -8,7 +8,8 @@ This file states only what this repo adds. How runs use ExecPlans is in [CODEX_B
 ## Where
 
 `development/execplans/EP-<nn>-<slug>.md`, one per phase or slice of a phase. `EP-00` is the smoke test.
-Exactly one ExecPlan has `state: active`.
+Exactly one ExecPlan has `state: active`. Its branch is `codex/<EP-id>`, created from the current `HEAD` (the
+previous ExecPlan's branch), so plans stack without waiting for merges.
 
 ## Required sections (from the cookbook)
 

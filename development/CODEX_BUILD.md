@@ -2,7 +2,8 @@
 
 **Status: accepted** (owner, 2026-12-04): D-015 (scope), D-016 (GitHub delivery), D-017 (open decisions during
 runs), D-018 (sandbox) in [DECISIONS.md](DECISIONS.md). Phase-blocking decisions are settled (D-019, D-020), and
-the private repo and first push are authorized (D-021). [AGENTS.md](../AGENTS.md) states the rules every run follows.
+the private repo and first push are authorized (D-021). Codex commits through a writable `.git`, and a launcher starts
+the runs with no one driving (D-022). [AGENTS.md](../AGENTS.md) states the rules every run follows.
 
 Owner's words (I-073): "hey we are building the plan locally so codex can build it e2e autonomous and
 commit on github for me"
@@ -39,17 +40,37 @@ To know before a push: tracked evidence files contain `/Users/king` paths, which
 
 ## Run contract
 
+### Starting the build (D-022)
+
+```bash
+python3 development/codex_build.py
+```
+
+The launcher runs one `codex exec` per ExecPlan, one after another. After each run it does four things:
+1. It stops if `.git/hooks`, security-relevant git config or the launcher itself changed.
+2. It runs `check`, and stops if that fails.
+3. It pushes the `codex/` branch and opens its PR if the run could not.
+4. It stops when no ExecPlan is active, a plan is blocked, a run made no progress, or a plan timed out twice.
+
+Its record is `/tmp/codex-build/runs.jsonl`, and it is tested in `development/test_codex_build.py`.
+
 ### One run
 
 ```bash
-codex exec -C ~/Documents/semantic-engineering-foundation-os -s workspace-write -c sandbox_workspace_write.network_access=true "Read AGENTS.md, then execute the active ExecPlan in development/execplans/."
+codex exec -C <repo> -s workspace-write -c sandbox_workspace_write.network_access=true --add-dir <repo>/.git "Read AGENTS.md, then execute the active ExecPlan in development/execplans/."
 ```
 
 `workspace-write` lets Codex edit only files under `-C` and any extra roots it is given. With the global
 `approval_policy = "never"`, a write elsewhere fails instead of asking. Network stays on for `gh api`,
 package installs and the push. Both behaviours are confirmed in Codex's source
-(`codex-rs/prompts/templates/permissions/sandbox_mode/workspace_write.md`). Two things are still unverified
-until the first run: whether `.git` is writable under `workspace-write`, and that the `-c` override takes effect.
+(`codex-rs/prompts/templates/permissions/sandbox_mode/workspace_write.md`).
+
+Verified on 2026-12-05:
+- The `-c` override takes effect: the run header shows "network access enabled".
+- `workspace-write` keeps `.git` read-only: EP-00's first run could not create `.git/index.lock`. Codex's source does
+  this on purpose, because writable hooks would run outside the sandbox.
+- `--add-dir <repo>/.git` makes it writable: a one-command run wrote `.git/sef_probe`. D-022 accepts that exposure,
+  and the launcher's integrity check watches for it.
 
 ### Inside a run
 
@@ -58,7 +79,9 @@ until the first run: whether `.git` is writable under `workspace-write`, and tha
 3. Do the next unchecked Progress item. Run its verification. Record proof with `python3 tools/sef_graph.py evidence run`.
 4. Update the ExecPlan (Progress with UTC time, Surprises & Discoveries, Decision Log) and `SESSION_STATE.md`,
    then run `compile` and `check`.
-5. Commit on branch `codex/<EP-id>`: one commit per verified step, with its Progress line in the same commit.
+5. Commit on branch `codex/<EP-id>`, created from the current `HEAD` (the previous ExecPlan's branch; `main`
+   for EP-00): one commit per verified step, with its Progress line in the same commit. PRs target `main`, and
+   merging the last one merges the whole stack.
 6. Repeat until the ExecPlan's acceptance passes or a stop condition fires.
 7. At the end: run `gitleaks git`, push the branch, open or update the PR, write Outcomes & Retrospective,
    and mark the next ExecPlan `active`.
@@ -76,8 +99,8 @@ The run stops and reports in the PR and in `SESSION_STATE.md` when:
 ### Restart safety (`CQ-runner-restart-safe`)
 
 Every step is committed together with its Progress line. A killed run restarts from the last commit and the
-first unchecked item. The smoke run proves this: kill a run mid-step, rerun it, and find no duplicate commit
-and no lost step.
+first unchecked item. The launcher proves it once, on the first run of the second ExecPlan: it kills that run
+after its first new commit, runs it again, and checks that no step commit is duplicated.
 
 ### What Codex never does
 

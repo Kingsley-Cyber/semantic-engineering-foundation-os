@@ -55,6 +55,50 @@ evidence:
 
 
     OK'
+- id: EV-launcher-tests
+  title: Codex build launcher against a fake Codex (planted hook, remote, launcher edit, no progress, failing check, main
+    push, restart)
+  validates:
+  - D-022
+  - RK-git-write-escalation
+  cmd: python3 -m unittest development.test_codex_build
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T05:18:12+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+  output_tail: ' codex/ branch"}
+
+    {"at": "2026-12-05T05:17:46Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+
+    {"at": "2026-12-05T05:17:51Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "ba6b88d43", "head_after":
+    "5bf28dde7", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T05:17:56Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "2783a990a", "head_after":
+    "db0051847", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    during the run"}
+
+    {"at": "2026-12-05T05:18:02Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "d9ea71ea1", "head_after":
+    "82b795df1", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T05:18:12Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "82b795df1", "head_after":
+    "bba05a1d1", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+
+    {"at": "2026-12-05T05:18:12Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    "done", "EP-01-x.md": "done"}}
+
+    .......
+
+    ----------------------------------------------------------------------
+
+    Ran 7 tests in 36.430s
+
+
+    OK'
 - id: EV-okf-architecture
   title: OKF v0.3 validation of the architecture bundle
   validates:
@@ -62,11 +106,11 @@ evidence:
   cmd: python3 /Users/king/.claude/scripts/validate_okf.py architecture
   exit: 0
   kind: check
-  ran_at: '2026-12-05T05:05:07+00:00'
+  ran_at: '2026-12-05T05:18:12+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
     architecture/index.md: bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced
-    architecture/log.md: cac533a190a572a120e7282787199d68269df895104e9a4180fc2a7e6804517e
+    architecture/log.md: eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27
     architecture/01-premise.md: 7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89
     architecture/02-register.md: 8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7
     architecture/03-graph.md: afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1
@@ -79,7 +123,7 @@ evidence:
     architecture/10-continuity-distribution-governance.md: f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b
     architecture/11-roadmap.md: fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e
     architecture/12-scenarios.md: 2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd
-    architecture/13-open-items-and-adversarial.md: 2e021d149b59df6c7b84a5ab4e15b34910edbfd342898429d1070d3b1473da36
+    architecture/13-open-items-and-adversarial.md: 8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae
   output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
 
     Files checked: 31
@@ -97,7 +141,7 @@ evidence:
   cmd: python3 tools/sef_graph.py check
   exit: 0
   kind: check
-  ran_at: '2026-12-05T05:05:09+00:00'
+  ran_at: '2026-12-05T05:18:14+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
     tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
@@ -105,9 +149,124 @@ evidence:
     architecture/graph/intent.yaml: c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85
     architecture/graph/architecture.yaml: eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d
     architecture/graph/operations.yaml: 7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a
-    architecture/graph/planning.yaml: e9f54f2c8d78626ce697885a95870fb466f8799a6dba9843c454d41452c6d873
+    architecture/graph/planning.yaml: 4f85029e91c49bca3cf5f43fceb5fc1f8b4959bc67cc5c974fa2f02181a70de5
     architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
-    PLAN.md: d5d73642f46eb53e18ef56806f41f32911b9e655b3188c396756a1c378e8ee2d
-    development/DECISIONS.md: cb31201c4cf5662eb0a0ab2e31879da1496d66072884b0103b2afddf2e8788d6
-    development/IDEAS.md: 91fd38cb895b5d6a19a83e843dc7d0605bc69c5e59bc8e547b10a8ab6b5dea20
+    PLAN.md: a16d7e6a7d6db6d4ea9139f45e108525025d235490d2f50e783f316fb519385e
+    development/DECISIONS.md: a9b4d5c1dd9a0e00ced4c6e0ed4bf30506ccfded075837c04a884bc58c3104dc
+    development/IDEAS.md: 56bcecfbc5a0f2cf111a7db9fedea1ed1db0a256a9eec5cffd13308171758195
   output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 1 stale evidence records.'
+- id: EV-owner-acceptance
+  title: 'Owner acceptance guard: real Git revision integration tests'
+  validates:
+  - C-records
+  cmd: python3 -m unittest tools.test_check_accepted_rows
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T05:22:35+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: '......
+
+    ----------------------------------------------------------------------
+
+    Ran 6 tests in 1.026s
+
+
+    OK'
+- id: EV-ep00-unit-tests
+  title: EP-00 graph and acceptance guard tests
+  validates:
+  - C-compiler
+  - C-query
+  - C-evidence
+  - C-records
+  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+  exit: 0
+  kind: test
+  ran_at: '2026-12-05T05:23:38+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: 'EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+
+    ..............................
+
+    ----------------------------------------------------------------------
+
+    Ran 30 tests in 3.097s
+
+
+    OK'
+- id: EV-ep00-secrets
+  title: EP-00 pre-push history secret scan
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: gitleaks git --no-banner --redact .
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:26:04+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+  output_tail: '10:26PM INF 12 commits scanned.
+
+    10:26PM INF scanned ~1845906 bytes (1.85 MB) in 692ms
+
+    10:26PM INF no leaks found'
+- id: EV-ep00-ci
+  title: EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022
+  validates:
+  - C-compiler
+  - C-records
+  cmd: 'python3 -c ''import json, subprocess
+
+    run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os",
+    "--json", "status,conclusion,jobs"], text=True))
+
+    print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"],
+    "conclusion": j["conclusion"]} for j in run["jobs"]]}))
+
+    assert run["status"] == "completed"
+
+    checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")}
+
+    assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
+
+    '''
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-05T05:28:03+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+    tools/test_sef_graph.py: 86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239
+    tools/test_check_accepted_rows.py: cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
+  output_tail: '{"run": 47483826035, "status": "completed", "conclusion": "failure", "jobs": [{"name": "owner-acceptance",
+    "conclusion": "failure"}, {"name": "check (3.11)", "conclusion": "success"}, {"name": "check (3.9)", "conclusion": "success"}]}'
+- id: EV-ep00-graph-check
+  title: EP-00 graph validation
+  validates:
+  - C-compiler
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: check
+  ran_at: '2026-12-05T05:31:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    tools/sef_graph.py: 6cf7cf6e1624660cb17e14aa7eb5386a850b95aab3be62d8c7ad525004c88378
+    .github/workflows/check.yml: a6b7d9d27a7b21c94b53d9fcbddfa9cb2b3f27fe3e647a3187e4d7934e8e16a1
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+  output_tail: 'OK: 0 errors, 0 warnings, 0 stale generated files, 0 stale evidence records.'

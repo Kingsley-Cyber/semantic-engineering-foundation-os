@@ -35,3 +35,5 @@ updated: "2026-12-04"
   and `development/PLANS.md` written; OD-31…OD-34, 5 consequences and 3 risks added; documents 11 and 13 updated.
 - 2026-12-04 — Owner accepted the Codex build contract (D-015…D-018), the phase-blocking picks and OD-26 (D-019,
   D-020), and the private repo (D-021). All source tensions settled; 15 decisions open, none blocking a phase.
+- 2026-12-05 — EP-00's first Codex run blocked by the read-only `.git`; D-022: `.git` writable for build runs, launcher
+  `development/codex_build.py` (tested against a fake Codex), RK-git-write-escalation.
