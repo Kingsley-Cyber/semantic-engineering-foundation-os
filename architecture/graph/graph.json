@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "22b6d5b9f3bf8c332bac8d2262c716763bb5c70cdb224e66de3277b0871a1e20",
-   "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
+   "development/DECISIONS.md": "17e865510ab48c1b92fdbddf8e85587789cb6665d7f783041af3e8e8c2cb0652",
+   "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2224,
-   "edges": 10389
+   "nodes": 2230,
+   "edges": 10397
   }
  },
  "nodes": [
@@ -2333,7 +2333,8 @@
    "ran_at": "2026-12-05T21:19:49+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -2400,10 +2401,12 @@
    "ran_at": "2026-12-05T09:19:57+00:00",
    "fresh": false,
    "stale_subjects": [
+    "tools/test_baseline.py",
     "kernel/README.md",
     "kernel/sef.py",
     "baseline/render.py",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "test"
@@ -2469,7 +2472,8 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
-    "tools/test_kernel_capture.py"
+    "tools/test_kernel_capture.py",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -2892,11 +2896,13 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/README.md",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -2960,6 +2966,7 @@
     "kernel/sef.py",
     "baseline/render.py",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "tools/test_kernel_capture.py"
    ],
    "evidence_kind": "compatibility"
@@ -3338,6 +3345,8 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
+    "tools/test_baseline.py",
+    "baseline/template/foundation.toml.jinja",
     "baseline/template/AGENTS.md.jinja"
    ],
    "evidence_kind": "compatibility"
@@ -3836,11 +3845,16 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -3865,7 +3879,8 @@
    "ran_at": "2026-12-05T22:03:08+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -4345,7 +4360,8 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
-    "development/DECISIONS.md"
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
    ],
    "evidence_kind": "test"
   },
@@ -4922,12 +4938,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -5355,12 +5376,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -5745,12 +5771,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -6135,12 +6166,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -6525,12 +6561,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -6932,12 +6973,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -7322,12 +7368,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -7725,12 +7776,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -8149,12 +8205,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -8552,12 +8613,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -8942,12 +9008,17 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -9047,8 +9118,10 @@
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1"
    },
    "ran_at": "2026-12-06T00:04:37+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/test_baseline.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9576,10 +9649,15 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
     "baseline/template/AGENTS.md.jinja",
+    "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/sef.py",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -9606,7 +9684,8 @@
    "ran_at": "2026-12-05T23:19:55+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
   },
@@ -10046,6 +10125,26 @@
     "development/execplans/EP-08-audit-upgrade.md"
    ],
    "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep08-preflight",
+   "kind": "Evidence",
+   "title": "python3 development/evidence/ep08/integrity.py",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep08/integrity.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep08/integrity.py": "8ea058888dc4af67f33cd1257accb10ddf0b4a90fb4627c5a5650295c96cbf7b",
+    "development/evidence/ep08/originals.json": "283923af879ef0229be0f85c9dd2ff66332971f320958d4de7bd4d12a248edb8",
+    "development/evidence/ep08/contract.md": "d1e2975ef0d2ba3c59825ea9b03eed62a7b409868c5ed6c15d811ff6a36300e6",
+    "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287"
+   },
+   "ran_at": "2026-12-06T01:33:59+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
   },
   {
    "id": "EV-graph-check",
@@ -11056,7 +11155,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "6d3a83509b7f0cd8813f2c6ac2b604bbefd4a72f4efb9c7f05319deb4f8df45e"
+   "sha256": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915"
   },
   {
    "id": "F:CLAUDE.md",
@@ -11263,7 +11362,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "7545c94341a1a0c0641aecbc4a684866034ea4fca89c900dbfc8579117b7aecb"
+   "sha256": "1493e0e0970392f5523b7c79f667a8397ce30212237fac3378f734b02aefafed"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11497,7 +11596,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "22b6d5b9f3bf8c332bac8d2262c716763bb5c70cdb224e66de3277b0871a1e20"
+   "sha256": "17e865510ab48c1b92fdbddf8e85587789cb6665d7f783041af3e8e8c2cb0652"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -11506,7 +11605,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6"
+   "sha256": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -11524,7 +11623,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/PLANS.md",
-   "sha256": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e"
+   "sha256": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96"
   },
   {
    "id": "F:development/SESSION_STATE.md",
@@ -11533,7 +11632,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "bbb9c34ecfa4e6abf7758093365c5b18a70b443b650e71f09c5149baca6c2751"
+   "sha256": "cb00a7da2f3e5baa8873e5dc095affff90e6aaac59ef3999258de30830e01d0b"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12886,6 +12985,51 @@
    "sha256": "78f6070a6f7150f6760b132f4632f54f169c8b2be9ec5ef0fbf37718cdb5ef4c"
   },
   {
+   "id": "F:development/evidence/ep08/contract.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep08/contract.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/contract.md",
+   "sha256": "d1e2975ef0d2ba3c59825ea9b03eed62a7b409868c5ed6c15d811ff6a36300e6"
+  },
+  {
+   "id": "F:development/evidence/ep08/integrity.py",
+   "kind": "Code",
+   "title": "development/evidence/ep08/integrity.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/integrity.py",
+   "sha256": "8ea058888dc4af67f33cd1257accb10ddf0b4a90fb4627c5a5650295c96cbf7b"
+  },
+  {
+   "id": "F:development/evidence/ep08/intent-gap.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep08/intent-gap.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/intent-gap.md",
+   "sha256": "96147019bbf8cec4fc5f1e34fc8f7ca2c83081468fef234c852bbfd573b9ca23"
+  },
+  {
+   "id": "F:development/evidence/ep08/live-adoption.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/live-adoption.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/live-adoption.json",
+   "sha256": "b049e651649ac1738bc0f5d126885c4a49abd7ccccbdc1d1a5d0cb6e47453ad7"
+  },
+  {
+   "id": "F:development/evidence/ep08/originals.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/originals.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/originals.json",
+   "sha256": "283923af879ef0229be0f85c9dd2ff66332971f320958d4de7bd4d12a248edb8"
+  },
+  {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
    "kind": "Doc",
    "title": "development/execplans/EP-00-prove-the-loop.md",
@@ -12964,7 +13108,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-08-audit-upgrade.md",
-   "sha256": "1cd1443842703cfe91dc10d44af668a37c20a351cc3a98367fdbdbd9f6d57f36"
+   "sha256": "d2387dfd4059409848a0a80875aeb80d3a61df653e1ca633c0c191f5e32604ed"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -15178,7 +15322,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_baseline.py",
-   "sha256": "6b4a180b5618355d9ceb5dd84c279e421471016cd16079cb4fe7f3af00c1b12b"
+   "sha256": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a"
   },
   {
    "id": "F:tools/test_change_cli.py",
@@ -24262,38 +24406,38 @@
   {
    "id": "PY:tools/test_baseline.py::BaselineCLI.test_modules_are_independent_and_report_actual_selection",
    "kind": "Function",
-   "title": "BaselineCLI.test_modules_are_independent_and_report_actual_selection (tools/test_baseline.py:58)",
+   "title": "BaselineCLI.test_modules_are_independent_and_report_actual_selection (tools/test_baseline.py:60)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_baseline.py",
-   "line": 58
+   "line": 60
   },
   {
    "id": "PY:tools/test_baseline.py::BaselineCLI.test_owner_files_roles_and_overrides_survive_repeat",
    "kind": "Function",
-   "title": "BaselineCLI.test_owner_files_roles_and_overrides_survive_repeat (tools/test_baseline.py:71)",
+   "title": "BaselineCLI.test_owner_files_roles_and_overrides_survive_repeat (tools/test_baseline.py:73)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_baseline.py",
-   "line": 71
+   "line": 73
   },
   {
    "id": "PY:tools/test_baseline.py::BaselineCLI.test_preflight_conflicts_leave_owner_content_untouched",
    "kind": "Function",
-   "title": "BaselineCLI.test_preflight_conflicts_leave_owner_content_untouched (tools/test_baseline.py:97)",
+   "title": "BaselineCLI.test_preflight_conflicts_leave_owner_content_untouched (tools/test_baseline.py:99)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_baseline.py",
-   "line": 97
+   "line": 99
   },
   {
    "id": "PY:tools/test_baseline.py::BaselineCLI.test_rejects_invalid_modules_and_escaping_targets",
    "kind": "Function",
-   "title": "BaselineCLI.test_rejects_invalid_modules_and_escaping_targets (tools/test_baseline.py:104)",
+   "title": "BaselineCLI.test_rejects_invalid_modules_and_escaping_targets (tools/test_baseline.py:106)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_baseline.py",
-   "line": 104
+   "line": 106
   },
   {
    "id": "PY:tools/test_baseline.py::BaselineCLI.write",
@@ -77384,6 +77528,41 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep08-preflight",
+   "t": "F:development/evidence/ep08/contract.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-preflight",
+   "t": "F:development/evidence/ep08/integrity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-preflight",
+   "t": "F:development/evidence/ep08/originals.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-preflight",
+   "t": "F:tools/test_baseline.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-preflight",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -84746,6 +84925,27 @@
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
+  },
+  {
+   "s": "F:development/evidence/ep08/contract.md",
+   "t": "OP-audit",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/evidence/ep08/contract.md",
+   "t": "OP-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/evidence/ep08/contract.md",
+   "t": "W-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
   },
   {
    "s": "F:development/execplans/EP-01-harness-under-git.md",

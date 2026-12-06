@@ -33,6 +33,7 @@ verified: false
 | development/adoption/ep04/BEADS_BOUNDARY.md | CQ-taskdb-no-autopush, CQ-taskdb-boundary, W-adopt |
 | development/adoption/ep04/OWNER_PROCEDURE.md | W-adopt, C-kernel, K-foundation |
 | development/adoption/ep04/README.md | W-adopt, C-adapters, C-kernel |
+| development/evidence/ep08/contract.md | W-upgrade, OP-upgrade, OP-audit |
 | development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 | development/execplans/EP-02-kernel-v0.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion |
 | development/execplans/EP-03-baseline-v1.md | C-baseline, K-foundation, K-session-state |

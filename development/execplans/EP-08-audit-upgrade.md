@@ -3,7 +3,7 @@ id: EP-08
 phase: P8
 x-documents: [W-upgrade, OP-upgrade, OP-audit]
 objective: "Audit registered repositories and apply a reviewed baseline 1.1.0 upgrade while preserving local overrides"
-state: blocked
+state: active
 requirements: [REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion]
 authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
 blocked_by: []
@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Resolve the immutable baseline-version assertion conflict; resume EP-08 on codex/EP-08 after explicit owner instructions"
+next_action: "Implement public registry audit, then exercise reviewed migration and undo"
 ---
 
 # EP-08: Audit and upgrade
@@ -34,12 +34,18 @@ Live application outside this repository remains an owner step under D-026. Repo
 
 ## Progress
 
-- [ ] Inspect baseline provenance, adopted repository state and public command gaps; freeze the acceptance case.
+- [x] 2026-12-06 UTC: Inspected provenance and live adoption; froze contract.md and original identities. D-045 correction passes.
 - [ ] Implement registry and audit through the public CLI; prove each reported condition and the weekly invocation procedure.
 - [ ] Implement and exercise reviewed 1.1.0 migration, preservation, conflict handling and undo in authorized scratch space.
 - [ ] Prepare source-guarded live application, record owner steps, run gates, deliver one PR and prepare P9.
 
 ## Surprises & Discoveries
+
+2026-12-06: D-045 resolves the prior preflight conflict. The authorized assertion now compares Copier answers with BASELINE_VERSION.
+It also rejects foundation.version. Every other original test line stays unchanged.
+The template removes that duplicate version, as PLAN 5.4 requires. Original hashes are recorded in evidence/ep08/originals.json.
+Copier 9.19.1 requires Git template provenance and a clean destination; legacy answers omit the revision.
+D-046 admits the explicit compatibility bridge and frozen acceptance in evidence/ep08/contract.md.
 
 2026-12-06: Preflight found a specification conflict before implementation.
 tools/test_baseline.py:39 requires generated foundation.version to equal 1.0.0.
@@ -55,6 +61,13 @@ EP-04 prepared adoption patches for language and URCP. OS-7 retains live applica
 A9 remains partial under D-042. P8 does not authorize another recovery evaluation.
 
 ## Decision Log
+
+- Decision (owner, D-045, "Yes to both"): replace only `self.assertEqual(doc["foundation"]["version"], "1.0.0")`
+  in `tools/test_baseline.py`. New checks: `.copier-answers.yml` records the version read from
+  `baseline/BASELINE_VERSION` (not a hardcoded literal), and `foundation.toml` has no `version` key under
+  `[foundation]`. Reason: `PLAN.md` §5.4 keeps one source of truth in Copier's answers. Keep every other line. Record
+  before, after and reason under Surprises & Discoveries. From now on, apply `AGENTS.md` cases 5 and 6 and do not stop
+  for the owner. Date/Author: 2026-12-06, assistant recording D-045.
 
 D-019 selected Copier. Reuse its update machinery before proposing any alternative migration engine.
 D-026 queues external application and scheduler installation; it does not prove either outcome happened.

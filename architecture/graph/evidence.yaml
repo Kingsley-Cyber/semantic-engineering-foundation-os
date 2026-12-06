@@ -10662,3 +10662,19 @@ evidence:
     tools/sef_graph.py: 30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5
   output_tail: '{"protected_paths": 479, "original_sources": 10, "archived_files": 268, "queries": 6, "comparisons": 12, "commands":
     44, "integrity": "PASS", "semantics": "Builder judgments only; arithmetic and receipt integrity checked"}'
+- id: EV-ep08-preflight
+  title: python3 development/evidence/ep08/integrity.py
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: python3 development/evidence/ep08/integrity.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T01:33:59+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep08/integrity.py: 8ea058888dc4af67f33cd1257accb10ddf0b4a90fb4627c5a5650295c96cbf7b
+    development/evidence/ep08/originals.json: 283923af879ef0229be0f85c9dd2ff66332971f320958d4de7bd4d12a248edb8
+    development/evidence/ep08/contract.md: d1e2975ef0d2ba3c59825ea9b03eed62a7b409868c5ed6c15d811ff6a36300e6
+    tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
+    baseline/template/foundation.toml.jinja: 9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287
+  output_tail: 'PASS: all 28 frozen paths and supplied D-045; only the exact authorized assertion replacement'

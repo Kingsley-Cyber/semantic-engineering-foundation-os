@@ -1,5 +1,17 @@
 # Session state
 
+EP-08 is active on codex/EP-08. D-045 resolves the prior version-assertion conflict.
+The exact authorized replacement passes all five baseline tests. Every other original test line remains unchanged.
+The original suites passed: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
+contract.md freezes the complete P8 acceptance. intent-gap.md maps missing public audit, migration and undo.
+Copier 9.19.1 rejects legacy answers because their Git template revision is missing; copier-preflight.log preserves that failure.
+Neither language nor URCP has foundation.toml or Copier answers. Language still matches the EP-04 captured source identities.
+Live adoption, application and weekly scheduling remain owner outcomes under D-026. A9 stays partial under D-042.
+Next: implement public audit, then a reviewed Copier compatibility bridge and actual scratch application/undo.
+No source, protected launcher, host configuration or supplied accepted row changed.
+
+## Earlier session record
+
 EP-08 is blocked during preflight on codex/EP-08. No P9 plan was activated.
 The branch starts from EP-07 HEAD 47d760ee2fdbb6a16ee47d41c60fdaadb94298e7.
 

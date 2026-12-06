@@ -55,7 +55,10 @@ next_action: "the next unchecked Progress item, in one line"
    that does not match the documented behavior, and it needs no new approval. Tests and checks from earlier plans or
    from `main` change only as D-028 allows: setup, fixture, path or environment handling, with every assertion
    unchanged. Pre-existing and machine-caused failures use a before-and-after gate. A step that fails twice gets
-   another approach, then is marked blocked while the rest of the plan goes on (D-028, `AGENTS.md`).
+   another approach, then is marked blocked while the rest of the plan goes on (D-028, `AGENTS.md`). An earlier
+   assertion that contradicts accepted `PLAN.md` text is replaced by an equally strict check that matches it; an
+   acceptance that still fails after the allowed attempts is recorded as partial or failed, queued for owner
+   review, and the build continues (D-045, `AGENTS.md` cases 5 and 6).
 6. **Scope.** Writes stay inside this repo and its scratch folders. A step outside it, or any step only the owner
    can do, goes into `OWNER_STEPS.md` with exact commands, a check and the undo. It never stops the build (D-026):
    when everything Codex can do is verified, mark the plan `done`, write the next ExecPlan and mark it `active`.
