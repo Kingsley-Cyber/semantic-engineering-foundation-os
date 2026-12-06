@@ -14,7 +14,7 @@ On the owner's word, the PR stack is merged to `main` in order (OS-1). The owner
 
 | Still open | Owner step |
 |---|---|
-| The harness is not linked into `~/.claude`, `~/.codex` and `~/.agents`. | OS-2 |
+| A fresh Codex session through the linked harness, after its usage limit resets. | OS-21 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures. The `language` and URCP continuity patches are prepared, not applied. | OS-6, OS-7, OS-8 |
 | The five draft knowledge cards wait for review. Nothing is promoted to canon. | OS-17 |
@@ -34,7 +34,7 @@ Every design stays `proposed` until the owner accepts it.
 | Phase | ExecPlan, PR | Delivered in this repo | Result |
 |---|---|---|---|
 | P0 Build loop | EP-00, #1 | CI, the accepted-row guard, `.gitignore` for run output | The launcher's restart test passed in all 7 launcher starts |
-| P1 Harness under git | EP-01, #2 | 56 host paths in `skills/`, `agents/`, `global/`, `scripts/`, `kernel/hooks/`; reversible `install.py` | Live link not run (OS-2) |
+| P1 Harness under git | EP-01, #2 | 56 host paths in `skills/`, `agents/`, `global/`, `scripts/`, `kernel/hooks/`; reversible `install.py` | Linked live from `~/.sef-hub` (OS-2, 2026-12-06) |
 | P2 Kernel v0 | EP-02, #3 | `sef` continuity commands and hooks for both hosts | Codex live proofs pass; Claude live proofs open (OS-3) |
 | P3 Baseline v1 | EP-03, #4 | `baseline/`: Copier template, `foundation.toml`, governance files | Scratch init passes; real init on both hosts open (OS-5) |
 | P4 Adopt continuity | EP-04, #5 | Patches for `language` and URCP in `development/adoption/` | Pass on captured copies; not applied (OS-7) |

@@ -11,7 +11,8 @@ Audited 2026-12-06 by the supervising assistant (Claude), at the owner's request
 - `check` also passed a stale `graph.json`. It now compares the whole file with what compile writes.
 - Every hand-written document now matches the build. Planning-era claims carry dated *As built* notes.
 - The PR stack is merged to `main` in order, on the owner's word (OS-1).
-- What remains needs the owner: the live link, live Claude-host proofs, the adoption patches and real use.
+- What remains needs the owner: live Claude-host proofs, the adoption patches and real use. The live link is
+  done (OS-2, 2026-12-06).
   The queue is in [OWNER_STEPS.md](OWNER_STEPS.md).
 
 ## Method

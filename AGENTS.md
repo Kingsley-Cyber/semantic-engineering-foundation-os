@@ -2,8 +2,7 @@
 
 Status: built and merged (2026-12-06). Codex built phases P0–P9 through ExecPlans EP-00…EP-09 under the accepted
 build contract (D-015…D-018, D-022); all ten are `done`. On the owner's word, the PR stack is merged to `main` in
-order (OS-1). The harness is not linked into the live home folders yet: that is owner step OS-2 in
-`development/OWNER_STEPS.md`.
+order (OS-1). The harness is linked into the live home folders from the hub checkout `~/.sef-hub` (OS-2).
 
 ## Read in this order
 
@@ -38,9 +37,10 @@ order (OS-1). The harness is not linked into the live home folders yet: that is 
   branch). Never change `.git/hooks`, git config (remotes, hooks, credentials, aliases, filters) or
   `development/codex_build.py`: the launcher stops the build if any of them changes (D-022).
 - Outside a build run: no commits or pushes without the owner's word.
-- The harness copies (`skills/`, `agents/`, `global/`, `scripts/`, `kernel/hooks/`) become the owner's live tools
-  once linked (OS-2, D-049). Edit them only when the owner asks: an edit reaches every host at once. Commit them
-  with `python3 tools/harness_inventory.py save` in the hub checkout `~/.sef-hub` (`README.md`, The harness hub).
+- The harness copies (`skills/`, `agents/`, `global/`, `scripts/`, `kernel/hooks/`) are the owner's live tools:
+  the home folders link to them (OS-2, D-049). Edit them only when the owner asks: an edit reaches every host at
+  once. Commit them with `python3 tools/harness_inventory.py save` in the hub checkout `~/.sef-hub` (`README.md`,
+  The harness hub).
 - No writes outside this repo and its scratch folders (`~/.claude`, `~/.codex`, other repositories) without the
   owner's word. Steps only the owner can do (P1's link step, P4, P8, reviews) go into
   `development/OWNER_STEPS.md` with exact commands and the undo. They never stop the build (D-026): finish the plan,

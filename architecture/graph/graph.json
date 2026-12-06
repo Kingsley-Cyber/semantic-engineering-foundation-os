@@ -2203,7 +2203,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -2480,7 +2480,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:42:08+00:00",
+   "ran_at": "2026-12-06T05:59:34+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -3215,7 +3215,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -3494,7 +3494,7 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:43:02+00:00",
+   "ran_at": "2026-12-06T06:00:27+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -3560,7 +3560,7 @@
    "subjects": {
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/10-continuity-distribution-governance.md": "22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/01-premise.md": "dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
@@ -3575,7 +3575,7 @@
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
-   "ran_at": "2026-12-06T05:37:24+00:00",
+   "ran_at": "2026-12-06T06:00:36+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -4295,7 +4295,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -4574,7 +4574,7 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:43:55+00:00",
+   "ran_at": "2026-12-06T06:01:30+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -4781,7 +4781,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -4792,7 +4792,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -5148,7 +5148,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:44:09+00:00",
+   "ran_at": "2026-12-06T06:01:44+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -5628,7 +5628,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -5639,7 +5639,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -5995,7 +5995,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:45:53+00:00",
+   "ran_at": "2026-12-06T06:02:34+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6010,7 +6010,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -6021,7 +6021,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6377,7 +6377,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:46:09+00:00",
+   "ran_at": "2026-12-06T06:02:42+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6392,7 +6392,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -6403,7 +6403,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6759,7 +6759,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:46:01+00:00",
+   "ran_at": "2026-12-06T06:02:51+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6791,7 +6791,7 @@
    "exit": 0,
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -6802,7 +6802,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -7158,7 +7158,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:45:03+00:00",
+   "ran_at": "2026-12-06T06:03:44+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -7596,7 +7596,7 @@
    "subjects": {
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     ".gitignore": "c8ff5e4bb832014dc79dc0b4490edeb7bbbea37d777514d32eda0790e707edc5",
-    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "AGENTS.md": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8",
     "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
@@ -7607,7 +7607,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -7975,7 +7975,7 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:47:49+00:00",
+   "ran_at": "2026-12-06T06:05:24+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10552,11 +10552,11 @@
    "exit": 0,
    "subjects": {
     "development/execplans/EP-09-observed-learning.md": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d",
-    "development/SESSION_STATE.md": "6a8c4d5cdd9dfa0f29bf158da4188aca1695e2b9c37df3e3ddff518f847a959f",
-    "development/OWNER_STEPS.md": "28686e55b603403224a139cb6aef6cd43f7ace33159e941a3f518cfd4e3706f9",
+    "development/SESSION_STATE.md": "96a63009aa62be4ef46ab92803037afe7d832afacbe69dad9e1054a4f90bda28",
+    "development/OWNER_STEPS.md": "51dcc4a7e91aa63d1686cab8baae1a3c0a11a69905effe3c2b5ff6c015dbcdf5",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T05:41:15+00:00",
+   "ran_at": "2026-12-06T06:05:33+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -11968,7 +11968,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12272,7 +12272,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T05:49:09+00:00",
+   "ran_at": "2026-12-06T06:06:25+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -12327,7 +12327,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
+    "architecture/05-architecture.md": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12343,7 +12343,7 @@
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
-   "ran_at": "2026-12-06T05:37:16+00:00",
+   "ran_at": "2026-12-06T06:06:34+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -12424,7 +12424,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353"
+   "sha256": "bcdd1654b63f07fcdad48356c7efc486042385fb99aaffce0d2496e3532788d8"
   },
   {
    "id": "F:CLAUDE.md",
@@ -12451,7 +12451,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "c48f2c6715cb8f883ca2678e0ce48f69b9588746ded976ed31e0c67e3f5e3f28"
+   "sha256": "348ba67f68da3a41bbbf502d3a5e539a4d1b9c1fee4a553ae5174f3d819c934b"
   },
   {
    "id": "F:agents/builder.md",
@@ -12541,7 +12541,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/05-architecture.md",
-   "sha256": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a"
+   "sha256": "aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4"
   },
   {
    "id": "F:architecture/06-registries-and-operations.md",
@@ -12631,7 +12631,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "262618c99bcc0a953c6cf9f25ec2381dcba26ac917a4be192231985ea5ce69d6"
+   "sha256": "66e2bf8f19dc5162c8b931b5bcb2e20bf5d1d7d99db9034f6ea129c434832cbd"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -12910,7 +12910,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "28686e55b603403224a139cb6aef6cd43f7ace33159e941a3f518cfd4e3706f9"
+   "sha256": "51dcc4a7e91aa63d1686cab8baae1a3c0a11a69905effe3c2b5ff6c015dbcdf5"
   },
   {
    "id": "F:development/PLANS.md",
@@ -12928,7 +12928,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/REPO_AUDIT.md",
-   "sha256": "e677616f2d603293380695e9d22d6bdd73050dda239979c5511f234538045d25"
+   "sha256": "fc1f68bdd99697ad2481e9fab841de448538702af4df975b362554a2cd22c768"
   },
   {
    "id": "F:development/SESSION_LOG.md",
@@ -12946,7 +12946,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "6a8c4d5cdd9dfa0f29bf158da4188aca1695e2b9c37df3e3ddff518f847a959f"
+   "sha256": "96a63009aa62be4ef46ab92803037afe7d832afacbe69dad9e1054a4f90bda28"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
