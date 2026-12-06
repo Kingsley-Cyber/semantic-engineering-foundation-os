@@ -3,9 +3,9 @@ id: EP-08
 phase: P8
 x-documents: [W-upgrade, OP-upgrade, OP-audit]
 objective: "Audit registered repositories and apply a reviewed baseline 1.1.0 upgrade while preserving local overrides"
-state: active
+state: done
 requirements: [REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion]
-authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
+authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042, D-045]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Create codex/EP-08 from current HEAD; inventory baseline provenance and adoption state before implementation"
+next_action: "EP-09 is active for the next bounded run; OS-18 and OS-19 retain live outcomes"
 ---
 
 # EP-08: Audit and upgrade
@@ -34,12 +34,33 @@ Live application outside this repository remains an owner step under D-026. Repo
 
 ## Progress
 
-- [ ] Inspect baseline provenance, adopted repository state and public command gaps; freeze the acceptance case.
-- [ ] Implement registry and audit through the public CLI; prove each reported condition and the weekly invocation procedure.
-- [ ] Implement and exercise reviewed 1.1.0 migration, preservation, conflict handling and undo in authorized scratch space.
-- [ ] Prepare source-guarded live application, record owner steps, run gates, deliver one PR and prepare P9.
+- [x] 2026-12-06 UTC: Inspected provenance and live adoption; froze contract.md and original identities. D-045 correction passes.
+- [x] 2026-12-06 UTC: Public audit proves identity drift, missing paths, check failures and read-only inspection. Weekly invocation ran.
+- [x] 2026-12-06 UTC: Public migration/undo tests pass. Captured language retains 24 passing native tests and exact undo identities.
+- [x] 2026-12-06 UTC: Delivered PR #9; every implementation job passes on push and PR. OS-18/19 retain live outcomes; P9 is active.
 
 ## Surprises & Discoveries
+
+2026-12-06: Public migration round 1 failed on the local README override and replayed manifest edits.
+Round 2 preserves existing overridden and mapped paths through explicit Copier exclusions; all three public migration tests pass.
+The captured language continuity patch has no Copier metadata. Its missing-provenance failure remains recorded.
+A separate guarded prerequisite materializes the continuity-core baseline on the captured project; OS-7 remains required live.
+The first captured migration exposed duplicate TOML tables during Copier replay.
+The implementation now excludes foundation.toml from Copier and removes only its duplicate installed version under D-045.
+Every other manifest byte stays unchanged. No test assertion or acceptance criterion changed during these corrections.
+
+2026-12-06: D-045 resolves the prior preflight conflict. The authorized assertion now compares Copier answers with BASELINE_VERSION.
+It also rejects foundation.version. Every other original test line stays unchanged.
+The template removes that duplicate version, as PLAN 5.4 requires. Original hashes are recorded in evidence/ep08/originals.json.
+Copier 9.19.1 requires Git template provenance and a clean destination; legacy answers omit the revision.
+D-046 admits the explicit compatibility bridge and frozen acceptance in evidence/ep08/contract.md.
+
+2026-12-06: Preflight found a specification conflict before implementation.
+tools/test_baseline.py:39 requires generated foundation.version to equal 1.0.0.
+This plan requires baseline 1.1.0 and Copier answers as the sole installed-version authority.
+PLAN section 5.4 explicitly forbids a second template version in foundation.toml.
+The original assertion cannot validate that contract unchanged. D-028 permits setup changes, but requires unchanged assertions.
+The user's test-integrity rule requires stopping and requesting explicit instructions. No test or implementation was changed.
 
 EP-07 retrieved upgrade guidance and applied it while writing this plan; application.md records the exact passages and consequences.
 The current baseline is 1.0.0. baseline/render.py invokes Copier run_copy and preserves existing files during initialization.
@@ -49,6 +70,13 @@ A9 remains partial under D-042. P8 does not authorize another recovery evaluatio
 
 ## Decision Log
 
+- Decision (owner, D-045, "Yes to both"): replace only `self.assertEqual(doc["foundation"]["version"], "1.0.0")`
+  in `tools/test_baseline.py`. New checks: `.copier-answers.yml` records the version read from
+  `baseline/BASELINE_VERSION` (not a hardcoded literal), and `foundation.toml` has no `version` key under
+  `[foundation]`. Reason: `PLAN.md` §5.4 keeps one source of truth in Copier's answers. Keep every other line. Record
+  before, after and reason under Surprises & Discoveries. From now on, apply `AGENTS.md` cases 5 and 6 and do not stop
+  for the owner. Date/Author: 2026-12-06, assistant recording D-045.
+
 D-019 selected Copier. Reuse its update machinery before proposing any alternative migration engine.
 D-026 queues external application and scheduler installation; it does not prove either outcome happened.
 Use the retrieved cards as proposed guidance, with PLAN and accepted decisions controlling conflicts.
@@ -57,7 +85,21 @@ No arbitrary staleness threshold, retry count, quota or performance target is ad
 
 ## Outcomes & Retrospective
 
-Not executed. No audit, upgrade, weekly schedule or live adoption success is claimed.
+In-repository audit, migration, preservation and undo are verified. Live A5 and installed scheduling remain open under D-026.
+D-045's exact version-test replacement resolves the earlier preflight conflict. Every other original test line remains unchanged.
+The suites pass: 48 prototype, 28 kernel/public audit-upgrade tests, and seven graph/proposal tests.
+Language's captured native suite passes all 24 tests before and after migration. Public undo restores the prior file identities.
+The separate prerequisite and live-upgrade bundles are reviewable and source-guarded. OS-7 remains required before OS-18.
+OS-19 records weekly installation and undo. Direct weekly invocation reports the actual missing live adoption.
+Failed Copier preflight, public round 1 and captured round 1 remain archived. No failed result is relabelled as success.
+The local model summarized governing constraints; targeted source reads confirmed the applicable decisions.
+A9 remains partial under D-042. Earlier owner outcomes remain open. No live project or host configuration changed.
+Commit 65f0602 passes every implementation job on push 47595073908 and PR 47595077415.
+The separate owner-acceptance job flags D-022, D-024 through D-028, D-042 and supplied D-045.
+verify_ci.py binds 109 implementation and proof subjects to that tested commit. No accepted row was authored.
+Draft PR #9: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/9 .
+EP-08 is done under D-026. EP-09 is active for the next bounded run; remain on codex/EP-08 for this handoff.
+The final checkpoint records delivery and planning only. Its own CI remains visible in PR #9.
 
 ## Context and Orientation
 

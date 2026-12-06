@@ -1,0 +1,35 @@
+Initialized foundation.toml; state: development/SESSION_STATE.md
+_src_path: /Users/king/Documents/semantic-engineering-foundation-os/baseline
+baseline_version: 1.0.0
+created_date: '2026-12-05'
+modules:
+- governance
+- development_harness
+- verification
+overrides: []
+project_name: tmpeylpg8mo
+roles_toml: 'authority = ["GOALS.md", "governance"]
+
+  checklist = ["governance/CHECKLIST.md"]
+
+  plan = ["development/PLANS.md", "development/active"]
+
+  decisions = ["development/DECISIONS.md"]
+
+  failures = ["development/FAILURES.md"]
+
+  blockers = ["development/BLOCKERS.md"]
+
+  changes = ["openspec/changes"]
+
+  traceability = ["development/TRACEABILITY.md"]
+
+  evidence = ["development/evidence"]
+
+  state = "development/SESSION_STATE.md"
+
+  '
+sef_command: /tmp/sef-ep08/uv/builds-v0/.tmpKupMzD/bin/python /Users/king/Documents/semantic-engineering-foundation-os/sef
+state_path: development/SESSION_STATE.md
+
+UserMessageError: Cannot update because cannot obtain old template references from `.copier-answers.yml`.

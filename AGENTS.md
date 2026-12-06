@@ -54,6 +54,12 @@ Status: the plan is complete enough to build. Codex builds it through ExecPlans 
   3. An unclear spec gets the reading that best serves `PLAN.md` and the phase's acceptance. Write the reason down.
   4. A step that fails twice gets another approach. If that fails too, mark the step blocked, finish the rest, and
      stop the plan only when its acceptance cannot be met.
+  5. An assertion from an earlier plan or `main` that contradicts accepted `PLAN.md` text or an accepted decision
+     is replaced by a check that is at least as strict and matches that text (D-045). Quote the accepted text and
+     record before, after and reason. If the accepted text does not settle it, the assertion stays.
+  6. When a plan's acceptance still fails after the allowed attempts, record the result honestly as partial or
+     failed with its evidence, add an owner review row to `development/OWNER_STEPS.md`, mark the plan `done` with
+     the gap stated in Outcomes & Retrospective and the PR, and start the next plan (D-045). Never call it a pass.
   Hard stops stay: changing, deleting or weakening an assertion or expected value to pass; skipping, xfailing or
   mocking away a failing test; hiding or faking a tool or environment; hardcoding for test inputs; writing an
   `accepted` row; writing outside this repo and its scratch folders; pushing to `main`, force-pushing or making

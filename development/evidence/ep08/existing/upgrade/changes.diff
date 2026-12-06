@@ -1,0 +1,40 @@
+--- a/.copier-answers.yml
++++ b/.copier-answers.yml
+@@ -1,5 +1,5 @@
+-_src_path: /private/tmp/sef-ep08/existing-k2zsifl6/legacy/baseline
+-baseline_version: 1.0.0
++_src_path: /Users/king/Documents/semantic-engineering-foundation-os/baseline
++baseline_version: 1.1.0
+ created_date: '2026-12-05'
+ modules: []
+ overrides:
+--- a/BASELINE-UPGRADE.md
++++ b/BASELINE-UPGRADE.md
+@@ -0,0 +1,17 @@
++# Reviewed baseline migration
++
++The installed version is in `.copier-answers.yml`. `foundation.toml` owns roles, modules and overrides.
++
++Prepare in an authorized workspace, then inspect `plan.json` and `changes.diff`:
++
++```sh
++sef upgrade prepare --repo . --output /tmp/project-upgrade
++sef upgrade apply --repo . --bundle /tmp/project-upgrade
++sef check --repo .
++sef upgrade undo --repo . --bundle /tmp/project-upgrade
++```
++
++Preparation runs Copier in scratch. Application refuses changed sources or unresolved conflicts.
++Application captures a recovery snapshot and checks the migrated project before recording its new version.
++Undo restores only migration paths. It refuses paths edited since application and preserves unrelated work.
++Live writes require task authorization. A prepared migration does not prove application or owner acceptance.
+--- a/foundation.toml
++++ b/foundation.toml
+@@ -15,7 +15,6 @@
+ required_sections = ["Owner intent, authority and boundaries", "Current implementation and actual evidence", "Development recovery failures and next permitted work", "Next action"]
+ 
+ [foundation]
+-version = "1.0.0"
+ adopted_modules = []
+ project_overrides = ["AGENTS.md", "ARCHITECTURE.md", "GOALS.md", "README.md", "context/SESSION_STATE.md"]
+ 

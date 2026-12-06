@@ -88,4 +88,6 @@ Proposals written by assistants live in `PLAN.md` as `proposed`; they are not ow
 
 | I-078 | 2026-12-05 | owner (chat) | "dude why is codex not acting liek a profesional adult coder that understands the intent and executes and make decision??" Then: "Yes, grant it". Codex should act like a professional engineer: understand the intent, decide and execute, and stop only at real safety lines. | critical correction | accepted (D-028) | `AGENTS.md`, `development/PLANS.md`, `development/CODEX_BUILD.md` |
 
-<!-- Add new ideas above this line: next ID is I-079. -->
+| I-079 | 2026-12-06 | owner (chat) | "why does it need an answer when it knows what i wantr" and "make this the last time it needs somethign from me", then "Yes to both". When the accepted plan settles a question, act on it; when acceptance fails after the allowed attempts, record it honestly and continue. No further owner asks in this build. | critical correction | accepted (D-045) | `AGENTS.md` Judgment cases 5 and 6 |
+
+<!-- Add new ideas above this line: next ID is I-080. -->

@@ -33,6 +33,8 @@ verified: false
 | development/adoption/ep04/BEADS_BOUNDARY.md | CQ-taskdb-no-autopush, CQ-taskdb-boundary, W-adopt |
 | development/adoption/ep04/OWNER_PROCEDURE.md | W-adopt, C-kernel, K-foundation |
 | development/adoption/ep04/README.md | W-adopt, C-adapters, C-kernel |
+| development/evidence/ep08/OWNER_PROCEDURE.md | W-upgrade, OP-upgrade, OP-audit |
+| development/evidence/ep08/contract.md | W-upgrade, OP-upgrade, OP-audit |
 | development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 | development/execplans/EP-02-kernel-v0.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion |
 | development/execplans/EP-03-baseline-v1.md | C-baseline, K-foundation, K-session-state |
@@ -40,6 +42,7 @@ verified: false
 | development/execplans/EP-05-graph-v0.md | C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context |
 | development/execplans/EP-06-complete-cycle.md | C-query, C-kernel, C-evidence |
 | development/execplans/EP-08-audit-upgrade.md | W-upgrade, OP-upgrade, OP-audit |
+| development/execplans/EP-09-observed-learning.md | OP-drift |
 | kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose |
 | knowledge/_drafts/baseline-upgrades.md | REQ-baseline-versioning-upgrades |
 | knowledge/_drafts/durable-execplans.md | CON-execplan |

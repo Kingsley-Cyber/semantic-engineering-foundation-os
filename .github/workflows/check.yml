@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -36,6 +38,7 @@ jobs:
       - run: python -m unittest tools.test_baseline
       - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
       - run: python -m unittest tools.test_recovery_surface
+      - run: python -m unittest tools.test_audit_cli tools.test_upgrade_cli
 
   graph:
     runs-on: ubuntu-24.04

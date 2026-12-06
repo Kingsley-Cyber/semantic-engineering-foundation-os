@@ -36,7 +36,9 @@ class BaselineCLI(unittest.TestCase):
         self.cli("check")
         self.assertIn("Record the owner's task and authorized next action.", self.cli("resume"))
         doc = self.manifest()
-        self.assertEqual(doc["foundation"]["version"], "1.0.0")
+        self.assertEqual(__import__("yaml").safe_load((self.root / ".copier-answers.yml").read_text())["baseline_version"],
+                         (ROOT / "baseline/BASELINE_VERSION").read_text().strip())
+        self.assertNotIn("version", doc["foundation"])
         for path in ("AGENTS.md", "CLAUDE.md", "README.md", "GOALS.md", "ARCHITECTURE.md",
                      "governance/ACCEPTANCE_CRITERIA.md", "governance/REWARD_HACKING_CONTRACT.md",
                      "governance/AUTHORITY.md", "governance/CHECKLIST.md", "development/PLANS.md",

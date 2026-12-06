@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-06T01:42:08.320850+00:00",
+  "repositories": [
+    {
+      "path": "/Users/king/Documents/ChatGPT/language",
+      "issues": [
+        "KernelError: No foundation.toml; run sef init."
+      ]
+    },
+    {
+      "path": "/Users/king/Documents/universal-repository-control-plane",
+      "issues": [
+        "KernelError: No foundation.toml; run sef init."
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "tool": "copier",
+      "pinned": "9.19.1",
+      "source": "https://pypi.org/pypi/copier/json",
+      "available": "9.19.1",
+      "differs_from_pin": false,
+      "lookup": "observed"
+    },
+    {
+      "tool": "code-review-graph",
+      "pinned": "2.4.0",
+      "source": "https://pypi.org/pypi/code-review-graph/json",
+      "available": "2.4.0",
+      "differs_from_pin": false,
+      "lookup": "observed"
+    },
+    {
+      "tool": "openspec",
+      "pinned": "2.3.0",
+      "source": "https://registry.npmjs.org/@fission-ai%2fopenspec/latest",
+      "available": "2.3.0",
+      "differs_from_pin": false,
+      "lookup": "observed"
+    }
+  ],
+  "read_only": true
+}

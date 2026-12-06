@@ -1,5 +1,75 @@
 # Session state
 
+EP-08 is done under D-026. EP-09 is the sole active plan for the next bounded run.
+Remain on codex/EP-08 for this handoff. The next run creates codex/EP-09 from current HEAD.
+Do not execute P9 or start another launcher during this run.
+
+Audit reports actual repository state and upstream versions without project writes.
+The reviewed Copier bridge applies baseline 1.1.0 and preserves roles, modules, overrides and unrelated work.
+Public source-drift, override-conflict, merge-conflict and undo checks pass. Original test changes match D-045 exactly.
+Captured language retains 24 native passes before and after application. Undo restores its prior file identities.
+All local suites pass: 48 prototype, 28 kernel/audit/upgrade and seven graph/proposal tests. All three OKF bundles pass.
+verify_receipts.py binds the archived execution to current template identities and preserves failed attempts.
+
+Implementation commit 65f0602 passes all implementation jobs on push 47595073908 and PR 47595077415.
+verify_ci.py binds 109 unchanged behavior/proof paths to that commit. Gitleaks reports no findings.
+The separate owner-acceptance job flags D-022, D-024 through D-028, D-042 and supplied D-045; OS-1 retains merging.
+Draft PR #9: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/9 .
+This final checkpoint records delivery and planning; inspect its own CI in PR #9.
+
+OS-7 remains a prerequisite for live language application. OS-18 includes the guarded baseline prerequisite and unapplied upgrade bundle.
+OS-19 queues weekly scheduling; its command was exercised, but no scheduler was installed.
+A5 live application and Windows behavior remain unobserved. A9 stays partial under D-042; all earlier owner outcomes remain open.
+The supported migration is only 1.0.0 to 1.1.0. Interrupted applications retain snapshots for manual reconciliation.
+No source, protected launcher, host configuration or live project changed. The supplied accepted D-045 row is byte-identical.
+Next: execute EP-09 in its next bounded run; freeze real observed-behavior and learning cases before implementing them.
+
+## Earlier session record
+
+EP-08 remains active on codex/EP-08. In-repository audit and the reviewed 1.0.0 to 1.1.0 transition are verified.
+Public tests prove identity drift, read-only audit, source/override conflict refusal, application and actual guarded undo.
+All suites pass: 48 prototype, 28 kernel/audit/upgrade and seven graph/proposal tests. All three OKF bundles pass.
+Captured language retains 24 native passes before and after migration; undo restores its prior file identities.
+The original live source remains unchanged. existing/ contains a separate prerequisite patch and an unapplied guarded live-upgrade bundle.
+OS-7 remains required. OS-18 queues live application; OS-19 queues weekly installation. Direct weekly audit was exercised.
+Only D-045's exact assertion replacement changed an original test. The supplied accepted row remains byte-identical.
+All failed receipts remain visible. A9 stays partial under D-042; no language recovery rerun occurred.
+Next: commit and deliver this verified slice, inspect implementation CI, then activate P9 for its next bounded run.
+
+## Earlier session record
+
+EP-08 is active on codex/EP-08. D-045 resolves the prior version-assertion conflict.
+The exact authorized replacement passes all five baseline tests. Every other original test line remains unchanged.
+The original suites passed: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
+contract.md freezes the complete P8 acceptance. intent-gap.md maps missing public audit, migration and undo.
+Copier 9.19.1 rejects legacy answers because their Git template revision is missing; copier-preflight.log preserves that failure.
+Neither language nor URCP has foundation.toml or Copier answers. Language still matches the EP-04 captured source identities.
+Live adoption, application and weekly scheduling remain owner outcomes under D-026. A9 stays partial under D-042.
+Next: implement public audit, then a reviewed Copier compatibility bridge and actual scratch application/undo.
+No source, protected launcher, host configuration or supplied accepted row changed.
+
+## Earlier session record
+
+EP-08 is blocked during preflight on codex/EP-08. No P9 plan was activated.
+The branch starts from EP-07 HEAD 47d760ee2fdbb6a16ee47d41c60fdaadb94298e7.
+
+The immutable assertion at tools/test_baseline.py:39 requires generated foundation.version to equal 1.0.0.
+EP-08 requires baseline 1.1.0. PLAN section 5.4 requires Copier answers as the sole template-version authority.
+D-028 allows setup changes only with unchanged assertions; it cannot authorize this assertion replacement.
+The user's test-integrity rule requires stopping at this conflict and requesting explicit instructions.
+Suggested resolution: authorize checks for baseline 1.1.0 in Copier answers and no duplicate installed version in foundation.toml.
+No test, implementation, baseline version, source, protected launcher or host configuration changed.
+
+Baseline gates pass: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
+Graph check reports zero errors, warnings or stale generated files, with 66 historical stale evidence records.
+The final compile reports 68 stale records because this checkpoint changes earlier handoff subjects.
+All three OKF bundles and gitleaks history scanning pass. Logs remain under /tmp/sef-ep08/baseline-*.log.
+Audit, migration, preservation, undo, weekly scheduling and existing-repository preparation remain open.
+All prior owner steps and A9's partial status remain unchanged.
+Next: obtain explicit instructions resolving the version assertion conflict, then resume the first EP-08 Progress item.
+
+## Earlier session record
+
 EP-07 is done under D-026. EP-08 is the sole active plan for the next bounded run.
 Remain on codex/EP-07 for this handoff; the next run creates codex/EP-08 from current HEAD.
 Do not execute P8 or start another launcher during this EP-07 run.

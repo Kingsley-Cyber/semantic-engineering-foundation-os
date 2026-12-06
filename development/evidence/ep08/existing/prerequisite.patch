@@ -1,0 +1,96 @@
+--- /dev/null
++++ b/.agents/skills/repository-bootstrap/SKILL.md
+@@ -0,0 +1,15 @@
++---
++name: repository-bootstrap
++description: "Initialize or reconcile a project with the SEF foundation through sef init, preserving existing authority."
++---
++
++# Repository bootstrap
++
++Find the installed SEF checkout and read its baseline/README.md for supported commands.
++Read the project instructions and existing foundation.toml before writing. Existing role mappings remain authoritative.
++Run the checkout's sef init --repo PROJECT. Use --state for an existing state file and --role ROLE=PATH for other existing roles.
++Use --modules only when the owner selected modules. Knowledge engineering is optional; do not infer product requirements.
++Conflicting authority requires explicit reconciliation. Never replace owner files or invent accepted decisions.
++Run sef check and sef resume against the generated project. Inspect actual roles, adopted modules and preserved overrides.
++Record the owner task, evidence, remaining gaps and next authorized action in the mapped state.
++Do not claim that structural success proves a useful product. Initialization does not authorize product implementation.
+--- /dev/null
++++ b/.agents/skills/session-recovery/SKILL.md
+@@ -0,0 +1,21 @@
++---
++name: session-recovery
++description: "Recover authorized work from mapped project records after a fresh session or compaction."
++---
++
++# Session recovery
++
++Start with the project's `sef resume` command from AGENTS.md, then read foundation.toml's role mappings.
++Read mapped authority, state, active plan, decisions and relevant acceptance records.
++Name the governing roles and their mapped paths in the recovery report.
++Explain which records authorize work and which only record observations.
++Read the plan's reconciliation checkpoint and preserved prior revisions in the mapped change records.
++Confirm the repository revision, current worktree, source versions and evidence for the next action.
++SEF stores recovery commits under `refs/sef/snapshots/` without moving HEAD or the index.
++An unborn HEAD does not mean recovery commits are absent. Inspect the snapshot ref reported by resume.
++If resume is unavailable, run `git for-each-ref --sort=-refname refs/sef/snapshots/` before reporting missing recovery anchors.
++Compare snapshot sources with current files before treating that snapshot as evidence for current work.
++Preserve owner changes, rationale, assumptions, failed results and unresolved obligations.
++A compacted completion claim without evidence remains UNVERIFIED. Missing approvals remain missing.
++Resume the last authorized incomplete action. Do not repeat irreversible actions without checking their actual outcome.
++At material boundaries update the mapped state and run sef checkpoint. Recovery must not depend on PreCompact running.
+--- /dev/null
++++ b/.copier-answers.yml
+@@ -0,0 +1,31 @@
++_src_path: /private/tmp/sef-ep08/existing-k2zsifl6/legacy/baseline
++baseline_version: 1.0.0
++created_date: '2026-12-05'
++modules: []
++overrides:
++- AGENTS.md
++- ARCHITECTURE.md
++- GOALS.md
++- README.md
++- context/SESSION_STATE.md
++project_name: language
++roles_toml: 'state = "context/SESSION_STATE.md"
++
++  authority = ["AGENTS.md", "GOALS.md", "ACCEPTANCE_CRITERIA.md", "REWARD_HACKING_CONTRACT.md",
++  "AUTO_COMPACT.md", "SOURCE_AUTHORITY.md"]
++
++  plan = ["sources/complete-inputs-v3/CODEX_CONTINUE.md"]
++
++  decisions = ["SOURCE_AUTHORITY.md", "context/semantic_carrier_deltas.json"]
++
++  checklist = ["CHECKLIST.md"]
++
++  evidence = ["evidence", "context"]
++
++  failures = ["context/SESSION_STATE.md"]
++
++  journal = ["CHECKLIST.md"]
++
++  '
++sef_command: /tmp/sef-ep08/uv/builds-v0/.tmpgZEDCu/bin/python /Users/king/Documents/semantic-engineering-foundation-os/sef
++state_path: context/SESSION_STATE.md
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1 @@
++@AGENTS.md
+--- a/foundation.toml
++++ b/foundation.toml
+@@ -13,3 +13,13 @@
+ 
+ [check]
+ required_sections = ["Owner intent, authority and boundaries", "Current implementation and actual evidence", "Development recovery failures and next permitted work", "Next action"]
++
++[foundation]
++version = "1.0.0"
++adopted_modules = []
++project_overrides = ["AGENTS.md", "ARCHITECTURE.md", "GOALS.md", "README.md", "context/SESSION_STATE.md"]
++
++[foundation.upgrade_policy]
++strategy = "reviewed_migration"
++preserve_local_customizations = true
++
