@@ -1,0 +1,188 @@
+[
+  {
+    "query": "Q1",
+    "method": "plain",
+    "returned": 12,
+    "relevant": 3,
+    "precision": 0.25,
+    "card_position": 7,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 10
+    },
+    "distractor_positions": {
+      "architecture/10-continuity-distribution-governance.md": 3
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q1",
+    "method": "graph",
+    "returned": 2,
+    "relevant": 2,
+    "precision": 1.0,
+    "card_position": 1,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 2
+    },
+    "distractor_positions": {
+      "architecture/10-continuity-distribution-governance.md": null
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q2",
+    "method": "plain",
+    "returned": 9,
+    "relevant": 6,
+    "precision": 0.6666666666666666,
+    "card_position": 5,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 7,
+      "development/evidence/ep06/recovery-round3-review.md": 4
+    },
+    "distractor_positions": {
+      "architecture/10-continuity-distribution-governance.md": 2
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q2",
+    "method": "graph",
+    "returned": 4,
+    "relevant": 4,
+    "precision": 1.0,
+    "card_position": 1,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 4,
+      "development/evidence/ep06/recovery-round3-review.md": 3
+    },
+    "distractor_positions": {
+      "architecture/10-continuity-distribution-governance.md": null
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q3",
+    "method": "plain",
+    "returned": 13,
+    "relevant": 9,
+    "precision": 0.6923076923076923,
+    "card_position": 9,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 11,
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 13
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": 2
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q3",
+    "method": "graph",
+    "returned": 4,
+    "relevant": 4,
+    "precision": 1.0,
+    "card_position": 2,
+    "gold_positions": {
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": 3,
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 4
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": null
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q4",
+    "method": "plain",
+    "returned": 13,
+    "relevant": 4,
+    "precision": 0.3076923076923077,
+    "card_position": 7,
+    "gold_positions": {
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 13
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": 2
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q4",
+    "method": "graph",
+    "returned": 4,
+    "relevant": 3,
+    "precision": 0.75,
+    "card_position": 3,
+    "gold_positions": {
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 4
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": 2
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q5",
+    "method": "plain",
+    "returned": 8,
+    "relevant": 5,
+    "precision": 0.625,
+    "card_position": 4,
+    "gold_positions": {
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": 7,
+      "skills/baseline-upgrade/SKILL.md": 5
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": 2
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q5",
+    "method": "graph",
+    "returned": 3,
+    "relevant": 3,
+    "precision": 1.0,
+    "card_position": 1,
+    "gold_positions": {
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": 3,
+      "skills/baseline-upgrade/SKILL.md": 2
+    },
+    "distractor_positions": {
+      "architecture/05-architecture.md": null
+    },
+    "rejected": 0
+  },
+  {
+    "query": "Q6",
+    "method": "plain",
+    "returned": 0,
+    "relevant": 0,
+    "precision": null,
+    "card_position": null,
+    "gold_positions": {
+      "skills/okf-authoring/SKILL.md": null
+    },
+    "distractor_positions": {
+      "knowledge/_drafts/durable-execplans.md": null
+    },
+    "rejected": 9
+  },
+  {
+    "query": "Q6",
+    "method": "graph",
+    "returned": 0,
+    "relevant": 0,
+    "precision": null,
+    "card_position": null,
+    "gold_positions": {
+      "skills/okf-authoring/SKILL.md": null
+    },
+    "distractor_positions": {
+      "knowledge/_drafts/durable-execplans.md": null
+    },
+    "rejected": 4
+  }
+]

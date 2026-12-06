@@ -1,5 +1,54 @@
 # Session state
 
+EP-07 is done under D-026. EP-08 is the sole active plan for the next bounded run.
+Remain on codex/EP-07 for this handoff; the next run creates codex/EP-08 from current HEAD.
+Do not execute P8 or start another launcher during this EP-07 run.
+
+Five source-backed draft cards validate. Both retrieval methods find every topic card and original gold section for Q1-Q5.
+Q6 correctly rejects all canon candidates but misses its policy source. Q4 retains an earlier graph distractor.
+Both unsuccessful recorder attempts remain archived; no further retrieval round is authorized in this run.
+The frozen questions, ten source files and 479 protected paths remain unchanged.
+Review is builder-only. Plain search suffices; no QMD or knowledge promotion is justified.
+application.md maps retrieved upgrade and traceability guidance to the authored P8 plan.
+
+Local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. All three OKF bundles pass.
+EV-ep07-knowledge records structure; retrieval evidence records receipt integrity and arithmetic, not independent semantics.
+Commit cbb545f passes every implementation job on push 47591479149 and PR 47591483786.
+Draft PR #8: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/8 .
+The owner-acceptance job flags exactly D-022, D-024 through D-028 and supplied D-042; OS-1 retains merging.
+ci-subjects.json binds 773 unchanged behavior and proof paths to the tested commit.
+This final checkpoint records delivery and handoff; its own CI remains visible in PR #8.
+
+OS-17 retains knowledge review and promotion. A9 stays partial under D-042; OS-16 and earlier owner outcomes remain open.
+No original test, frozen criterion, source, runtime implementation, protected launcher, live project or host configuration changed.
+Next: execute development/execplans/EP-08-audit-upgrade.md in the next bounded run; inspect provenance and adoption before migration design.
+
+## Earlier session record
+
+EP-07 remains active on codex/EP-07. Five draft cards validate with no warnings or unresolved links.
+Final retrieval completed six questions through both methods. All topic cards and original gold sections were returned.
+Both canon filters returned nothing; Q6's policy document was not retrieved. Review must preserve that limitation.
+Two earlier attempts remain archived: missing-frontmatter parser failure and incorrect plain-result ordering.
+The final execution follows the frozen methods; no additional retrieval round is authorized by this run's three-round fuse.
+P8 is drafted from retrieved upgrade and traceability guidance. Its execution and live application remain unproven.
+All unchanged suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks.
+Semantic review and audit pass. EV-ep07-knowledge records structure; EV-ep07-retrieval-integrity records receipts and arithmetic.
+All three OKF bundles pass. No secret was found in the working tree.
+Next: commit the verified slice, deliver its PR and inspect CI before activating P8.
+OS-17 queues owner knowledge review. A9 stays partial under D-042; OS-16 and earlier owner outcomes remain open.
+
+## Earlier session record
+
+EP-07 is active on codex/EP-07, created from 626970a.
+Baseline gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both existing OKF bundles and secret scan pass.
+D-043 admits five draft cards and six frozen questions. No knowledge bundle existed before this run.
+Contract, source hashes, unchanged-path inventory and comparison methods are in development/evidence/ep07.
+Next: author the five cards, run the frozen comparison, review semantics and apply retrieved guidance to P8 planning.
+No recovery rerun, knowledge promotion, original test change or external repository write is authorized.
+A9 remains partial under D-042; OS-16 and previous owner outcomes remain open.
+
+## Earlier session record
+
 EP-06 is done under owner decision D-042. EP-07 is the sole active plan for the next bounded run.
 Remain on `codex/EP-06` through this handoff. The next run creates `codex/EP-07` from current HEAD.
 Do not execute P7 or start another launcher during this EP-06 run.

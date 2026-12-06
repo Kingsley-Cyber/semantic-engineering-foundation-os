@@ -1,0 +1,6 @@
+Observed orchestration exit: 1.
+The outer execution reached run_retrieval.py line 70 while processing Q6.
+AttributeError: 'str' object has no attribute 'get'
+The frontmatter parser treated a Markdown horizontal-rule section as YAML.
+commands.json and all emitted stdout/stderr files preserve the completed subprocess receipts.
+No results.json was emitted; this attempt is incomplete.

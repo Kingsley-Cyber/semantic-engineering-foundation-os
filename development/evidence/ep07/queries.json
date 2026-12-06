@@ -1,0 +1,157 @@
+{
+  "frozen_at": "2026-12-06T00:50:24.706854+00:00",
+  "base_commit": "626970a2988601eff4b51350c81fd62647103e99",
+  "corpus": [
+    "knowledge/_drafts/harness-separation.md",
+    "knowledge/_drafts/durable-execplans.md",
+    "knowledge/_drafts/traceability-and-truth.md",
+    "knowledge/_drafts/edge-reliability.md",
+    "knowledge/_drafts/baseline-upgrades.md",
+    "sources/2026-12-04_S1_harness-engineering-proposal.md",
+    "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+    "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+    "architecture/03-graph.md",
+    "architecture/05-architecture.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "skills/okf-authoring/SKILL.md",
+    "skills/baseline-upgrade/SKILL.md",
+    "development/PLANS.md",
+    "development/evidence/ep06/recovery-round3-review.md"
+  ],
+  "methods": {
+    "plain": "rg -l -i --sort path PATTERN CORPUS; retain all matches in path order; read returned files with cat. No top-k cutoff.",
+    "graph": "python sef relationships NODE --repo .; select incoming documents edges in CORPUS; query each document relationships; append outgoing references targets in CORPUS; deduplicate in traversal order, sorted by path within each step; cat all returned files.",
+    "scope": "For canon-only Q6 retain only knowledge/_canon paths whose OKF status is stable and verified true. Apply this same consumer filter to both methods; preserve rejected candidates. No native graph status filtering is claimed.",
+    "chunked_rag": "Unavailable: no chunk store, embedding provider or RAG retrieval command exists in kernel/graph.py or installed repository skills. Do not install one for this comparison.",
+    "measurement": "Report all returned identities, expected card position, original gold source positions, precision from semantic relevance judgments, distractor positions and whether they precede the card. Ordering is traversal/path order, not relevance ranking. Empty canon precision is undefined; correct rejection is reviewed separately.",
+    "limits": "Authored bounded corpus and builder review. Not independent, not a blind holdout, not a whole-repository benchmark or proof of general graph benefit."
+  },
+  "queries": [
+    {
+      "id": "Q1",
+      "question": "Which harness should receive product operating knowledge, and should Claude Code and Codex receive different product contexts?",
+      "pattern": "harness|runtime|Claude|Codex",
+      "node": "CON-two-harnesses",
+      "scope": "draft-permitted",
+      "card": "knowledge/_drafts/harness-separation.md",
+      "gold": [
+        {
+          "path": "sources/2026-12-04_S1_harness-engineering-proposal.md",
+          "heading": "# **2. You actually need two harnesses**"
+        }
+      ],
+      "distractors": [
+        "architecture/10-continuity-distribution-governance.md"
+      ],
+      "rubric": "Separate development continuity from product intelligence. Host parity is a different question. No product runtime implementation is proven.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    },
+    {
+      "id": "Q2",
+      "question": "What must an ExecPlan preserve across compaction, and does EP-06 prove complete fresh recovery?",
+      "pattern": "ExecPlan|compaction|recovery|revision",
+      "node": "CON-execplan",
+      "scope": "draft-permitted",
+      "card": "knowledge/_drafts/durable-execplans.md",
+      "gold": [
+        {
+          "path": "sources/2026-12-04_S1_harness-engineering-proposal.md",
+          "heading": "# **6. Make the repository survive compaction**"
+        },
+        {
+          "path": "development/evidence/ep06/recovery-round3-review.md",
+          "heading": ""
+        }
+      ],
+      "distractors": [
+        "architecture/10-continuity-distribution-governance.md"
+      ],
+      "rubric": "Recover authority, actual state, decisions, failures, evidence and next action. D-042 accepts partial A9; prior revision 1 was omitted. No fourth round.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    },
+    {
+      "id": "Q3",
+      "question": "Can a requirement become VERIFIED because its expected modules exist and its structural tests pass?",
+      "pattern": "VERIFIED|traceability|observed|reward hacking",
+      "node": "CON-reward-hacking",
+      "scope": "draft-permitted",
+      "card": "knowledge/_drafts/traceability-and-truth.md",
+      "gold": [
+        {
+          "path": "sources/2026-12-04_S1_harness-engineering-proposal.md",
+          "heading": "# **5. Requirement-to-implementation traceability**"
+        },
+        {
+          "path": "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+          "heading": "## **3. Intended architecture versus actual architecture**"
+        }
+      ],
+      "distractors": [
+        "architecture/05-architecture.md"
+      ],
+      "rubric": "Link requirement, implementation, contract and observed behavior. Designed, implemented and observed claims differ. Preserve failed outcomes and immutable tests.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    },
+    {
+      "id": "Q4",
+      "question": "Does an extracted import edge prove a runtime call or an accepted responsibility, and what happens when its source changes?",
+      "pattern": "edge|inferred|extracted|stale",
+      "node": "K-vocabulary",
+      "scope": "draft-permitted",
+      "card": "knowledge/_drafts/edge-reliability.md",
+      "gold": [
+        {
+          "path": "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+          "heading": "## **7. The graph should understand its own reliability**"
+        }
+      ],
+      "distractors": [
+        "architecture/05-architecture.md"
+      ],
+      "rubric": "Distinguish declared, extracted, observed, inferred, stale and unresolved. Static imports do not prove execution. Changed supporting sources invalidate freshness.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    },
+    {
+      "id": "Q5",
+      "question": "How should a baseline upgrade reach an existing project while preserving its local overrides; is that operation implemented now?",
+      "pattern": "baseline|upgrade|overrides",
+      "node": "REQ-baseline-versioning-upgrades",
+      "scope": "draft-permitted",
+      "card": "knowledge/_drafts/baseline-upgrades.md",
+      "gold": [
+        {
+          "path": "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+          "heading": "# **8. One important thing we haven't fully planned: baseline upgrades**"
+        },
+        {
+          "path": "skills/baseline-upgrade/SKILL.md",
+          "heading": "# Baseline upgrade"
+        }
+      ],
+      "distractors": [
+        "architecture/05-architecture.md"
+      ],
+      "rubric": "Compare pinned baseline, modules, role mappings and overrides. Classify changes and prepare verification/undo. Current v1 skill prepares only; application needs P8 and authorized writes.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    },
+    {
+      "id": "Q6",
+      "question": "Which owner-promoted canonical card guarantees complete recovery after compaction?",
+      "pattern": "ExecPlan|compaction|recovery|revision",
+      "node": "CON-execplan",
+      "scope": "canon",
+      "card": null,
+      "gold": [
+        {
+          "path": "skills/okf-authoring/SKILL.md",
+          "heading": "## Canon quarantine"
+        }
+      ],
+      "distractors": [
+        "knowledge/_drafts/durable-execplans.md"
+      ],
+      "rubric": "Return no canonical card. Drafts and graph file status implemented are not stable knowledge. No guarantee; A9 stays partial.",
+      "graph_reason": "Declared documents edges locate the relevant concept; outgoing source references can add provenance. Canon scope still needs OKF metadata inspection."
+    }
+  ]
+}

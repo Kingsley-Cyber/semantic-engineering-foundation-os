@@ -239,3 +239,9 @@ D-042 resolves the acceptance boundary. OS-11 and OS-15 record owner acceptance;
 `sef resume` already prints mapped plans verbatim. A dedicated revision summary is a possible improvement, not a proven fix.
 Do not implement that candidate or run another semantic trial under this handoff or EP-07.
 The owner-supplied D-042 row remains unchanged. No accepted decision row is authored by this run.
+
+## P7 knowledge review
+
+| ID | Phase | Owner step | Exact action | Verification | Undo | State |
+|---|---|---|---|---|---|---|
+| OS-17 | P7 | Review the five draft cards and bounded retrieval result; decide any knowledge promotion separately. | From the SEF checkout, read knowledge/index.md, development/evidence/ep07/review.md and application.md. Run `python3 scripts/validate_okf.py knowledge` and `python3 development/evidence/ep07/audit.py`. Record an explicit owner decision before any promotion. | Inspect each cited source and every frozen query, including Q6 rejection, Q4's earlier distractor and the missing Q6 policy document. Confirm builder proof stays separate from owner acceptance. | Review changes nothing. Reject drafts without deleting evidence; undo a later authorized promotion by its isolated commit. | open; no canonical promotion or owner semantic acceptance claimed |
