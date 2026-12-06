@@ -10775,3 +10775,55 @@ evidence:
 
 
     OK'
+- id: EV-ep09-learning
+  title: Failure-derived check rejects false VERIFIED claims; historical replay only
+  validates:
+  - OP-check
+  - A12
+  cmd: env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with pyyaml python -m unittest tools.test_observed_check
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:08:29+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+    tools/test_observed_check.py: ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6
+    development/FAILURES.md: 849af34977b87e1aba393d01a3d1f96a33876cb1b503077a7b96e1202606e4b9
+    knowledge/_drafts/observed-launch-failures.md: 4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729
+    development/evidence/ep09/recovery-launch.json: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
+    development/evidence/ep06/recovery/receipt.json: 0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978
+    development/evidence/ep06/recovery-retry/receipt.json: f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979
+    development/evidence/ep06/recovery-permitted/receipt.json: 136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f
+  output_tail: '..
+
+    ----------------------------------------------------------------------
+
+    Ran 2 tests in 1.218s
+
+
+    OK'
+- id: EV-ep09-replay
+  title: Archived real receipt provenance and public command replay; no later recurrence
+  validates:
+  - A12
+  - OP-flow
+  - OP-drift
+  cmd: python3 development/evidence/ep09/verify_replay.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:08:31+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/verify_replay.py: c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303
+    development/evidence/ep09/integrity.py: bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540
+    development/evidence/ep09/capture.py: 3299bab4b9a0320bf9d46c0cab392f2bf3ac8f9cf33598cee5ff2f7112bb75e4
+    development/evidence/ep09/replay/commands.json: 3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8
+    development/evidence/ep09/replay/comparisons.json: 5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/observed.py: 93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf
+  output_tail: 'PASS: 473 original paths and all frozen EP-09 inputs retain their bytes
+
+    PASS: original receipts, immutable archives, three-view comparisons and VERIFIED rejection agree
+
+    OPEN: later natural recurrence and live deployment remain unobserved; replay is detector proof only'

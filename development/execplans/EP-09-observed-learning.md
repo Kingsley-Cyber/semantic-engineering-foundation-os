@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Enforce the failure-derived Observed run check and exercise its real receipt contrasts"
+next_action: "Run final gates, review A12 evidence, deliver one PR and preserve OS-20 as an open real-use outcome"
 ---
 
 # EP-09: Observed execution and learning
@@ -36,7 +36,7 @@ Live use over time remains a separate owner outcome under D-026 when it cannot o
 
 - [x] 2026-12-06T01:58:02.250007+00:00 Inspect existing execution paths and failure records; freeze the behavior contract and learning case.
 - [x] 2026-12-06T02:04:53.919672+00:00 Implement immutable ingestion, public flow/drift and source-backed observed graph relationships.
-- [ ] Implement and exercise the admitted lesson-derived check, preserving negative and failed observations.
+- [x] 2026-12-06T02:09:01.636280+00:00 Exercise failure-derived VERIFIED enforcement and archive actual receipt replay; queue later use as OS-20.
 - [ ] Run gates, review A12 and learning evidence, deliver one PR, and record any remaining owner outcomes.
 
 ## Surprises & Discoveries
@@ -51,6 +51,10 @@ Live adoption, live A5 and weekly scheduling remain unobserved under OS-7, OS-18
 A9 remains partial under D-042. P9 does not authorize another language recovery evaluation.
 
 ## Decision Log
+
+D-047 implementation uses an explicit Observed runs table column. Each referenced run must match before VERIFIED passes.
+Rows without that column retain their existing checks. No semantic answer grading or graph dependency enters sef check.
+OS-20 preserves later natural use under D-026. Historical replay cannot close that acceptance.
 
 D-047 admits contract.md, recovery-launch.json and cases.json before implementation. Original identities are frozen in originals.json.
 The selected recurring failure is EP-06 app-server startup refusal. The successful contrast establishes only process completion.

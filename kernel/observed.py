@@ -262,6 +262,20 @@ def graph_records(root):
     return nodes, edges
 
 
+def check_runs(root, runs):
+    errors = []
+    if not runs:
+        errors.append("Observed runs is empty")
+    for run in runs:
+        try:
+            result = flow(root, run)
+            if result["comparison"] != "match":
+                errors.append(f"Observed run {run}: {result['comparison']}; inspect sef drift {run}")
+        except (KernelError, OSError, ValueError) as exc:
+            errors.append(f"Observed run {run}: invalid evidence: {exc}")
+    return errors
+
+
 def register(subs):
     for command in COMMANDS:
         parser = subs.add_parser(command, help="Source-backed command receipt " + command)

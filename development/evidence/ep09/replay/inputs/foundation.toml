@@ -1,0 +1,6 @@
+version = 1
+[roles]
+state = "state.md"
+traceability = ["trace.md"]
+[check]
+required_sections = ["Next action"]

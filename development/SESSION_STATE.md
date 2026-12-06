@@ -1,5 +1,15 @@
 # Session state
 
+EP-09 remains active on codex/EP-09. Observed ingestion and flow/drift are committed as 6a17662.
+The failure-derived check now rejects VERIFIED rows referencing mismatching, unknown, stale or corrupt runs.
+Both real startup failures fail the check; the permitted launch passes only the mechanical contract.
+F-001 links original failures to an unpromoted lesson and the exercised check. Public command results are archived in ep09/replay.
+OS-20 retains later natural recurrence and live use. No new provider execution or semantic recovery evaluation occurred.
+Next: run all required gates, inspect review leads, deliver the PR and close the final roadmap phase with explicit limits.
+All 473 original frozen paths and frozen EP-09 contracts remain unchanged. A9 remains partial.
+
+## Earlier session record
+
 EP-09 remains active on codex/EP-09. Immutable observation ingestion and public flow/drift are implemented.
 Ten public observation and existing graph tests pass; EV-ep09-observed retains the executed proof.
 Both real failed launches mismatch. The permitted launch matches only the frozen mechanical expectation.

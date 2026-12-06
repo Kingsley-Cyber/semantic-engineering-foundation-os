@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2326,
-   "edges": 10564
+   "nodes": 2364,
+   "edges": 10611
   }
  },
  "nodes": [
@@ -10169,8 +10169,11 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53"
    },
    "ran_at": "2026-12-06T01:07:16+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "knowledge/index.md",
+    "knowledge/log.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10307,6 +10310,30 @@
    "evidence_kind": "check"
   },
   {
+   "id": "EV-ep09-learning",
+   "kind": "Evidence",
+   "title": "Failure-derived check rejects false VERIFIED claims; historical replay only",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with pyyaml python -m unittest tools.test_observed_check",
+   "exit": 0,
+   "subjects": {
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf",
+    "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
+    "development/FAILURES.md": "849af34977b87e1aba393d01a3d1f96a33876cb1b503077a7b96e1202606e4b9",
+    "knowledge/_drafts/observed-launch-failures.md": "4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729",
+    "development/evidence/ep09/recovery-launch.json": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd",
+    "development/evidence/ep06/recovery/receipt.json": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978",
+    "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
+    "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+   },
+   "ran_at": "2026-12-06T02:08:29+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-ep09-observed",
    "kind": "Evidence",
    "title": "Public receipt ingestion and three-view mechanical contrasts",
@@ -10329,6 +10356,31 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T02:04:31+00:00",
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/observed.py",
+    "kernel/sef.py"
+   ],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-replay",
+   "kind": "Evidence",
+   "title": "Archived real receipt provenance and public command replay; no later recurrence",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep09/verify_replay.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep09/verify_replay.py": "c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303",
+    "development/evidence/ep09/integrity.py": "bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540",
+    "development/evidence/ep09/capture.py": "3299bab4b9a0320bf9d46c0cab392f2bf3ac8f9cf33598cee5ff2f7112bb75e4",
+    "development/evidence/ep09/replay/commands.json": "3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8",
+    "development/evidence/ep09/replay/comparisons.json": "5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/observed.py": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf"
+   },
+   "ran_at": "2026-12-06T02:08:31+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -11335,7 +11387,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "212b45f078431efc58a7bb133888c2d9b0d4597bc8687886ffdcd9313a680f1a"
+   "sha256": "5053ab7a8ff02c0e8996e1c12cb725a2f0d4ee9206289d8cd4dcc43a8dc266e0"
   },
   {
    "id": "F:AGENTS.md",
@@ -11551,7 +11603,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "86323ba55e38b022e473320f66b4bc848472458e7257d22391d6bd942eed6b19"
+   "sha256": "08ccdf9c1053238c6d4b6100ade2db7c6421766cc781cbdc31a378837f106ed9"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11806,6 +11858,15 @@
    "sha256": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a"
   },
   {
+   "id": "F:development/FAILURES.md",
+   "kind": "Doc",
+   "title": "development/FAILURES.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/FAILURES.md",
+   "sha256": "849af34977b87e1aba393d01a3d1f96a33876cb1b503077a7b96e1202606e4b9"
+  },
+  {
    "id": "F:development/IDEAS.md",
    "kind": "Doc",
    "title": "development/IDEAS.md",
@@ -11821,7 +11882,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "0cca72a88fa28b238293f3ab02f6eded6587fc0ea597e4276211f8eaadca5196"
+   "sha256": "01a7856652eb3b7c866cd7a5a0cc950db669a01b861290faafda3ad753f7445e"
   },
   {
    "id": "F:development/PLANS.md",
@@ -11839,7 +11900,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "05280b36fd1b8e777df781965b1bdb09612dffb7e842f2b4c92f700fac08c10d"
+   "sha256": "c2de9850f21064ed5019f1d7249953085337eeae748ed6ec4ada60b3b67bf889"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -13444,6 +13505,24 @@
    "sha256": "6c85942c0a669300687a639a9a22c11aa8ee3e5d4cfaafe9f69a1526c87bf22b"
   },
   {
+   "id": "F:development/evidence/ep09/OWNER_PROCEDURE.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/OWNER_PROCEDURE.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/OWNER_PROCEDURE.md",
+   "sha256": "f0ad2f8bf2d132736b7b66d14e1b010732a410ccb3adb95644e392b26bd8a87e"
+  },
+  {
+   "id": "F:development/evidence/ep09/capture.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/capture.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/capture.py",
+   "sha256": "3299bab4b9a0320bf9d46c0cab392f2bf3ac8f9cf33598cee5ff2f7112bb75e4"
+  },
+  {
    "id": "F:development/evidence/ep09/cases.json",
    "kind": "Data",
    "title": "development/evidence/ep09/cases.json",
@@ -13477,7 +13556,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep09/intent-gap.md",
-   "sha256": "50cc1c4e321eb4f9acce23b1b03b505365900d810fe548fda0dbc9594cff05c2"
+   "sha256": "b8faa18731373bd6d954347a89c30433e69c1afddf0d134466197ae8334a760d"
   },
   {
    "id": "F:development/evidence/ep09/originals.json",
@@ -13496,6 +13575,213 @@
    "origin": "extracted",
    "path": "development/evidence/ep09/recovery-launch.json",
    "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/commands.json",
+   "sha256": "3a70c0062f43f95423a531aa60f240b156ed9b5ba05fde30ca5e3aa2e2ba23c8"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/comparisons.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/comparisons.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/comparisons.json",
+   "sha256": "5e67d765f681e34aea93b60321071812915207a3ac220177026a63585eedc704"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/corrected-launch-trace.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/replay/corrected-launch-trace.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/corrected-launch-trace.md",
+   "sha256": "06ba99b17a3aa55dc48da3e0a3735b9849d6d26388f484dce51c5c648f0ff51e"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/failed-launch-trace.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/replay/failed-launch-trace.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/failed-launch-trace.md",
+   "sha256": "c19b12c4ba1e35d320e5454b0a53177176cd3a4a2b15e5b6a9a9ae10d45e9910"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py",
+   "sha256": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-permitted/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-permitted/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-permitted/receipt.json",
+   "sha256": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-retry/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-retry/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery-retry/receipt.json",
+   "sha256": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recovery/receipt.json",
+   "sha256": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/evidence/ep09/recovery-launch.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/inputs/development/evidence/ep09/recovery-launch.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep09/recovery-launch.json",
+   "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/development/execplans/EP-09-observed-learning.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/replay/inputs/development/execplans/EP-09-observed-learning.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/execplans/EP-09-observed-learning.md",
+   "sha256": "f83a681e4a83d799c14ebcdbef247de6b3233c3328c7e483ddb684405523b083"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/foundation.toml",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/inputs/foundation.toml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/foundation.toml",
+   "sha256": "b845222c20a27f36b89723401f17dcdab2061282d1cef292bbad1c503f74b6cf"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/inputs/state.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/replay/inputs/state.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/state.md",
+   "sha256": "19049a127063fb17542c60ac6c65241e848f3ff0e5f5e5a78f86f8b56e5a8925"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/corrected-launch/136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f.json",
+   "sha256": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/corrected-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/corrected-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/corrected-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/corrected-launch/manifest.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/corrected-launch/manifest.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/corrected-launch/manifest.json",
+   "sha256": "869edab348d5ba1ba612147f8bcac756b311e010735064f278b11265a90313f1"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/failed-launch/0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978.json",
+   "sha256": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/failed-launch/manifest.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/failed-launch/manifest.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/failed-launch/manifest.json",
+   "sha256": "9b23761fb5381b907a8bf62964d26d28e36e436bd7ceb838d9ca9d760b29549c"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/repeated-failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/repeated-failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/repeated-failed-launch/31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd.json",
+   "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/repeated-failed-launch/f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979.json",
+   "sha256": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/observations/repeated-failed-launch/manifest.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/replay/observations/repeated-failed-launch/manifest.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/observations/repeated-failed-launch/manifest.json",
+   "sha256": "5a2b363bc630d02de77525d4008b7d65d33b1f237b6f8fbe2b4dfbda6f01f84d"
+  },
+  {
+   "id": "F:development/evidence/ep09/replay/repeated-failed-launch-trace.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep09/replay/repeated-failed-launch-trace.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/repeated-failed-launch-trace.md",
+   "sha256": "368217de494b123e582af34121f614308a08f0150017ef8108ae0ddb24d59d69"
+  },
+  {
+   "id": "F:development/evidence/ep09/verify_replay.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/verify_replay.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/verify_replay.py",
+   "sha256": "c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -13585,7 +13871,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-09-observed-learning.md",
-   "sha256": "f83a681e4a83d799c14ebcdbef247de6b3233c3328c7e483ddb684405523b083"
+   "sha256": "94ee09c6d2acf456d8ed909e2ebeb1670ad831f14dd83ac1c785c2c928103e4d"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -13639,7 +13925,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "f1eb3887f43e8de41643df983cfde4c9b767c9d560bb518fdb0dd42c56f59293"
+   "sha256": "5cab754ca4959e4493b2ad46e7b3dc6eaccfbc07e0dc09d2c0f2825e75679d6c"
   },
   {
    "id": "F:kernel/change.py",
@@ -13702,7 +13988,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "sha256": "a90ab96cf9145ff2f63eb213d80304a0316b04c112fd84fd67496ec6a4b678ad"
+   "sha256": "93bcfaccce47f34f9f3411c930c60e4dea67ee72a2002327b03dd14d4c0372cf"
   },
   {
    "id": "F:kernel/sef.py",
@@ -13711,7 +13997,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "0b91cd03815f53614a260a9f1dc3590972cc3959f998719a6c807a07e441fd80"
+   "sha256": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d"
   },
   {
    "id": "F:knowledge/_drafts/baseline-upgrades.md",
@@ -13750,6 +14036,15 @@
    "sha256": "0a232b542e2dbb878b58ad9e27af3bb9af0f6541ed14d4e0f13debde434f1d98"
   },
   {
+   "id": "F:knowledge/_drafts/observed-launch-failures.md",
+   "kind": "Doc",
+   "title": "knowledge/_drafts/observed-launch-failures.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "knowledge/_drafts/observed-launch-failures.md",
+   "sha256": "4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729"
+  },
+  {
    "id": "F:knowledge/_drafts/traceability-and-truth.md",
    "kind": "Doc",
    "title": "knowledge/_drafts/traceability-and-truth.md",
@@ -13765,7 +14060,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/index.md",
-   "sha256": "6837553581c27a3cda08bc3df5c53c1c3c0736a1b2076bb8a48dd63295af8b1f"
+   "sha256": "3fe32a8d20dd523192b173399a055076e86b3241d32e35b44e8a1b84d5ad8418"
   },
   {
    "id": "F:knowledge/log.md",
@@ -13774,7 +14069,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/log.md",
-   "sha256": "4f79fa1927e208c4685cec420c24ace1aaf42e3dd496b71ccf74217b3058abe7"
+   "sha256": "3e9f0f47b577ac1e3b704b3f5efbf05843c6bfecbad494a6be0b2a2fa2235441"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -15926,6 +16221,15 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "sha256": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14"
+  },
+  {
+   "id": "F:tools/test_observed_check.py",
+   "kind": "Code",
+   "title": "tools/test_observed_check.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "sha256": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6"
   },
   {
    "id": "F:tools/test_observed_cli.py",
@@ -20667,6 +20971,24 @@
    "line": 22
   },
   {
+   "id": "PY:development/evidence/ep09/capture.py::capture",
+   "kind": "Function",
+   "title": "capture (development/evidence/ep09/capture.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/capture.py",
+   "line": 14
+  },
+  {
+   "id": "PY:development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py::recover",
+   "kind": "Function",
+   "title": "recover (development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py:12)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py",
+   "line": 12
+  },
+  {
    "id": "PY:development/test_codex_build.py::LauncherTests",
    "kind": "Function",
    "title": "LauncherTests (development/test_codex_build.py:62)",
@@ -21270,6 +21592,15 @@
    "line": 215
   },
   {
+   "id": "PY:kernel/observed.py::check_runs",
+   "kind": "Function",
+   "title": "check_runs (kernel/observed.py:265)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 265
+  },
+  {
    "id": "PY:kernel/observed.py::contract_from",
    "kind": "Function",
    "title": "contract_from (kernel/observed.py:47)",
@@ -21290,11 +21621,11 @@
   {
    "id": "PY:kernel/observed.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/observed.py:275)",
+   "title": "dispatch (kernel/observed.py:289)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 275
+   "line": 289
   },
   {
    "id": "PY:kernel/observed.py::flow",
@@ -21353,11 +21684,11 @@
   {
    "id": "PY:kernel/observed.py::register",
    "kind": "Function",
-   "title": "register (kernel/observed.py:265)",
+   "title": "register (kernel/observed.py:279)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/observed.py",
-   "line": 265
+   "line": 279
   },
   {
    "id": "PY:kernel/observed.py::source_bytes",
@@ -21443,11 +21774,11 @@
   {
    "id": "PY:kernel/sef.py::file_identities",
    "kind": "Function",
-   "title": "file_identities (kernel/sef.py:401)",
+   "title": "file_identities (kernel/sef.py:405)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 401
+   "line": 405
   },
   {
    "id": "PY:kernel/sef.py::git",
@@ -21461,20 +21792,20 @@
   {
    "id": "PY:kernel/sef.py::hook",
    "kind": "Function",
-   "title": "hook (kernel/sef.py:440)",
+   "title": "hook (kernel/sef.py:444)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 440
+   "line": 444
   },
   {
    "id": "PY:kernel/sef.py::hook_configuration",
    "kind": "Function",
-   "title": "hook_configuration (kernel/sef.py:499)",
+   "title": "hook_configuration (kernel/sef.py:503)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 499
+   "line": 503
   },
   {
    "id": "PY:kernel/sef.py::init",
@@ -21506,20 +21837,20 @@
   {
    "id": "PY:kernel/sef.py::main",
    "kind": "Function",
-   "title": "main (kernel/sef.py:512)",
+   "title": "main (kernel/sef.py:516)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 512
+   "line": 516
   },
   {
    "id": "PY:kernel/sef.py::observe_changes",
    "kind": "Function",
-   "title": "observe_changes (kernel/sef.py:421)",
+   "title": "observe_changes (kernel/sef.py:425)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 421
+   "line": 425
   },
   {
    "id": "PY:kernel/sef.py::project_path",
@@ -25984,6 +26315,51 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "line": 55
+  },
+  {
+   "id": "PY:tools/test_observed_check.py::ObservedCheck",
+   "kind": "Function",
+   "title": "ObservedCheck (tools/test_observed_check.py:8)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "line": 8
+  },
+  {
+   "id": "PY:tools/test_observed_check.py::ObservedCheck.setUp",
+   "kind": "Function",
+   "title": "ObservedCheck.setUp (tools/test_observed_check.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_observed_check.py::ObservedCheck.test_real_recurrence_replay_rejects_false_verified_with_existing_module",
+   "kind": "Function",
+   "title": "ObservedCheck.test_real_recurrence_replay_rejects_false_verified_with_existing_module (tools/test_observed_check.py:25)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "line": 25
+  },
+  {
+   "id": "PY:tools/test_observed_check.py::ObservedCheck.test_unknown_stale_and_corrupt_evidence_block_verified",
+   "kind": "Function",
+   "title": "ObservedCheck.test_unknown_stale_and_corrupt_evidence_block_verified (tools/test_observed_check.py:38)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "line": 38
+  },
+  {
+   "id": "PY:tools/test_observed_check.py::ObservedCheck.trace",
+   "kind": "Function",
+   "title": "ObservedCheck.trace (tools/test_observed_check.py:20)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_check.py",
+   "line": 20
   },
   {
    "id": "PY:tools/test_observed_cli.py::ObservedCLI",
@@ -78780,6 +79156,83 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep09-learning",
+   "t": "F:development/FAILURES.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:development/evidence/ep06/recovery-retry/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:development/evidence/ep06/recovery/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:development/evidence/ep09/recovery-launch.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:knowledge/_drafts/observed-launch-failures.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "F:tools/test_observed_check.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "A12",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-learning",
+   "t": "OP-check",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep09-observed",
    "t": "F:development/evidence/ep06/recover.py",
    "type": "observes",
@@ -78880,6 +79333,76 @@
   {
    "s": "EV-ep09-observed",
    "t": "OP-observe",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:development/evidence/ep09/capture.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:development/evidence/ep09/integrity.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:development/evidence/ep09/replay/commands.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:development/evidence/ep09/replay/comparisons.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:development/evidence/ep09/verify_replay.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "A12",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-replay",
+   "t": "OP-flow",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"
@@ -86193,6 +86716,48 @@
    "origin": "extracted"
   },
   {
+   "s": "F:development/FAILURES.md",
+   "t": "OP-check",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/FAILURES.md",
+   "t": "OP-drift",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/FAILURES.md",
+   "t": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/FAILURES.md",
+   "t": "F:development/evidence/ep06/recovery-retry/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/FAILURES.md",
+   "t": "F:development/evidence/ep06/recovery/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/FAILURES.md",
+   "t": "F:knowledge/_drafts/observed-launch-failures.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:development/PLANS.md",
    "t": "F:development/CODEX_BUILD.md",
    "type": "references",
@@ -86321,6 +86886,13 @@
   {
    "s": "F:development/evidence/ep08/contract.md",
    "t": "W-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/evidence/ep09/replay/inputs/development/execplans/EP-09-observed-learning.md",
+   "t": "OP-drift",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
@@ -86677,6 +87249,13 @@
   },
   {
    "s": "F:kernel/sef.py",
+   "t": "F:kernel/observed.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/sef.py",
    "t": "C-kernel",
    "type": "implements",
    "status": "implemented",
@@ -86781,6 +87360,48 @@
    "origin": "extracted"
   },
   {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "OP-check",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "OP-drift",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "F:development/evidence/ep06/recovery-retry/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "F:development/evidence/ep06/recovery/receipt.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_drafts/observed-launch-failures.md",
+   "t": "F:development/evidence/ep09/recovery-launch.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:knowledge/_drafts/traceability-and-truth.md",
    "t": "CON-reward-hacking",
    "type": "documents",
@@ -86839,6 +87460,13 @@
   {
    "s": "F:knowledge/index.md",
    "t": "F:knowledge/_drafts/harness-separation.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/index.md",
+   "t": "F:knowledge/_drafts/observed-launch-failures.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -91016,6 +91644,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:development/evidence/ep09/capture.py::capture",
+   "t": "F:development/evidence/ep09/capture.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py::recover",
+   "t": "F:development/evidence/ep09/replay/inputs/development/evidence/ep06/recover.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:development/test_codex_build.py::LauncherTests",
    "t": "F:development/test_codex_build.py",
    "type": "part_of",
@@ -92053,6 +92695,20 @@
   },
   {
    "s": "PY:kernel/observed.py::archive_sources",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::check_runs",
+   "t": "PY:kernel/observed.py::flow",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::check_runs",
    "t": "F:kernel/observed.py",
    "type": "part_of",
    "status": "implemented",
@@ -100328,6 +100984,55 @@
   {
    "s": "PY:tools/test_kernel_hooks.py::HookTests.test_trivial_explanation_and_stale_nudge",
    "t": "F:tools/test_kernel_hooks.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck",
+   "t": "F:tools/test_observed_check.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.setUp",
+   "t": "F:tools/test_observed_check.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.test_real_recurrence_replay_rejects_false_verified_with_existing_module",
+   "t": "PY:tools/test_observed_check.py::ObservedCheck.trace",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.test_real_recurrence_replay_rejects_false_verified_with_existing_module",
+   "t": "F:tools/test_observed_check.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.test_unknown_stale_and_corrupt_evidence_block_verified",
+   "t": "PY:tools/test_observed_check.py::ObservedCheck.trace",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.test_unknown_stale_and_corrupt_evidence_block_verified",
+   "t": "F:tools/test_observed_check.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_check.py::ObservedCheck.trace",
+   "t": "F:tools/test_observed_check.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

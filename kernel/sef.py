@@ -371,6 +371,10 @@ def check(root: Path) -> list[str]:
             evidence = cell_paths(row.get("evidence", ""))
             if row.get("status", "").strip("`*") == "VERIFIED" and not evidence:
                 errors.append(f"{name}: VERIFIED row has no evidence: {cells[0]}")
+            if row.get("status", "").strip("`*") == "VERIFIED" and "observed runs" in row:
+                from kernel.observed import check_runs
+                errors.extend(f"{name}: VERIFIED {cells[0]}: {error}"
+                              for error in check_runs(root, cell_paths(row["observed runs"])))
             for column in ("implemented by (paths)", "contracts", "evidence"):
                 for target in cell_paths(row.get(column, "")):
                     target = target.split("#")[0]

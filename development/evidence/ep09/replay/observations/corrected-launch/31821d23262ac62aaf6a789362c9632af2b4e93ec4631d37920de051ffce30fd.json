@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "recovery-launch",
+  "authority": [
+    "development/evidence/ep06/recover.py",
+    "development/execplans/EP-09-observed-learning.md"
+  ],
+  "scope": "Process completion and answer presence only; no semantic recovery acceptance. Historical implementation identity is not established by ingestion.",
+  "steps": [
+    {
+      "id": "launch",
+      "argv_prefix": [
+        "codex",
+        "exec"
+      ],
+      "implementation": [
+        "development/evidence/ep06/recover.py"
+      ],
+      "expected": {
+        "exit": 0,
+        "answer_present": true
+      }
+    }
+  ]
+}

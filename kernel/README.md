@@ -48,6 +48,11 @@ Static references describe files at ingestion. They do not establish which histo
 Process completion cannot establish semantic answer correctness.
 `sef index` adds observed relationships to the existing optional graph. Rebuilds retain the same receipt identities.
 
+Add an `Observed runs` column to mapped traceability tables for requirements governed by an observed contract.
+List run IDs separated by commas or semicolons. `sef check` rejects VERIFIED rows unless every listed run matches.
+Empty, absent, mismatching, stale and invalid observations fail that check. Other traceability requirements retain their existing checks.
+This detector does not grade prose or promote a draft lesson.
+
 Snapshots preserve the actual index, branches, HEAD and working files. They capture working bytes through a temporary index.
 Snapshot metadata lists ignored and large-file exclusions. Git's `core.bigFileThreshold` defines large files, with its documented 512 MiB default.
 Twenty refs remain under `refs/sef/snapshots/`, as D-019 requires. Snapshot refs are never pushed.

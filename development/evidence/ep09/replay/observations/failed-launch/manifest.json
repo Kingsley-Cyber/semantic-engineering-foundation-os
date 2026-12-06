@@ -1,0 +1,18 @@
+{
+  "contract": {
+    "path": "development/evidence/ep09/recovery-launch.json",
+    "sha256": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd"
+  },
+  "format": 1,
+  "receipts": [
+    {
+      "path": "development/evidence/ep06/recovery/receipt.json",
+      "sha256": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978"
+    }
+  ],
+  "run": "failed-launch",
+  "static_at_ingestion": {
+    "development/evidence/ep06/recover.py": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616",
+    "development/execplans/EP-09-observed-learning.md": "f83a681e4a83d799c14ebcdbef247de6b3233c3328c7e483ddb684405523b083"
+  }
+}

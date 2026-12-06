@@ -30,11 +30,13 @@ verified: false
 | architecture/12-scenarios.md | W-bootstrap, W-adopt, W-idea-intake, W-change-capture, W-knowledge-integration, W-resume, W-review, W-tool-update, W-upgrade |
 | architecture/13-open-items-and-adversarial.md | RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extraction, RK-hook-noise, RK-upstream-churn, RK-host-dependence, RK-tool-overlap, RK-evidence-forgery, RK-fork-divergence, RK-e1-missing-source, RK-plan-size, RK-python-env, CQ-evidence-tamper, CQ-vocab-migration, CQ-evidence-subjects, RK-orchestration-creep, CQ-taskdb-no-autopush, CQ-taskdb-boundary, CQ-runner-restart-safe, OD-31, OD-32, OD-33, OD-34, RK-full-access-unattended, RK-agent-self-acceptance, RK-autonomous-drift, CQ-execplan-per-phase, CQ-ci-check-and-tests, CQ-secret-scan-before-push, CQ-codex-sandbox-per-run, CQ-owner-gates-in-runs, RK-git-write-escalation |
 | baseline/README.md | C-baseline, K-foundation, K-session-state, OP-init |
+| development/FAILURES.md | OP-drift, OP-check |
 | development/adoption/ep04/BEADS_BOUNDARY.md | CQ-taskdb-no-autopush, CQ-taskdb-boundary, W-adopt |
 | development/adoption/ep04/OWNER_PROCEDURE.md | W-adopt, C-kernel, K-foundation |
 | development/adoption/ep04/README.md | W-adopt, C-adapters, C-kernel |
 | development/evidence/ep08/OWNER_PROCEDURE.md | W-upgrade, OP-upgrade, OP-audit |
 | development/evidence/ep08/contract.md | W-upgrade, OP-upgrade, OP-audit |
+| development/evidence/ep09/replay/inputs/development/execplans/EP-09-observed-learning.md | OP-drift |
 | development/execplans/EP-01-harness-under-git.md | G4, REQ-evidence-verified-completion |
 | development/execplans/EP-02-kernel-v0.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, REQ-durable-state-on-disk, REQ-host-independent-authority, REQ-evidence-verified-completion |
 | development/execplans/EP-03-baseline-v1.md | C-baseline, K-foundation, K-session-state |
@@ -48,6 +50,7 @@ verified: false
 | knowledge/_drafts/durable-execplans.md | CON-execplan |
 | knowledge/_drafts/edge-reliability.md | K-vocabulary |
 | knowledge/_drafts/harness-separation.md | CON-two-harnesses |
+| knowledge/_drafts/observed-launch-failures.md | OP-check, OP-drift |
 | knowledge/_drafts/traceability-and-truth.md | CON-reward-hacking |
 
 An impact query on any node lists these documents as possibly stale when the node changes.
