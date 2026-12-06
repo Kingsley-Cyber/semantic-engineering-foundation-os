@@ -1,5 +1,5 @@
 ---
-x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-flow, OP-drift]
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-observe, OP-flow, OP-drift]
 ---
 # Continuity kernel
 
@@ -126,7 +126,7 @@ Graph commands never change role mappings or `resume` behavior.
 Changed sources make queries return a failing exit with explicit freshness metadata. Context requires a fresh index.
 Edges retain source paths, hashes, provider version and reliability. Changed supporting files qualify affected edges as stale.
 Source changes during building or packaging fail; failed rebuilds preserve the previous database.
-Graph use stays optional until the A11 planning comparison establishes its value.
+Graph use stays optional: the A11 planning comparison (EP-05) found no graph-assisted savings.
 
 ## Proposed changes
 

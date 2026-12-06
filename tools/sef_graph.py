@@ -234,9 +234,11 @@ class Graph:
         d = self.root / "development/DECISIONS.md"
         if d.is_file():
             self.track("development/DECISIONS.md")
-            for head, rows in md_tables(d.read_text(encoding="utf-8")):
+            text, seen = d.read_text(encoding="utf-8"), set()
+            for head, rows in md_tables(text):
                 for r in rows:
                     if re.fullmatch(r"D-\d+", r[0]):
+                        seen.add(r[0])
                         st = "accepted" if r[2] == "accepted" else "proposed"
                         self.add_node({"id": r[0], "kind": "Decision", "title": first_sentence(r[3], 140), "status": st,
                                        "origin": "extracted", "authority": "owner" if st == "accepted" else "assistant",
@@ -246,18 +248,29 @@ class Graph:
                         if st == "accepted":  # only an owner decision closes an open question
                             for od in settled_ids(r[3]):
                                 self.add_edge(r[0], od, "supersedes", "development/DECISIONS.md", origin="extracted")
+            self._rows_outside_tables("development/DECISIONS.md", text, r"D-\d+", seen)
         i = self.root / "development/IDEAS.md"
         if i.is_file():
             self.track("development/IDEAS.md")
             stmap = {"accepted": "accepted", "rejected": "rejected"}
-            for head, rows in md_tables(i.read_text(encoding="utf-8")):
+            text, seen = i.read_text(encoding="utf-8"), set()
+            for head, rows in md_tables(text):
                 for r in rows:
                     if re.fullmatch(r"I-\d+", r[0]):
+                        seen.add(r[0])
                         self.add_node({"id": r[0], "kind": "Idea", "title": first_sentence(r[3], 120),
-                                       "status": stmap.get(r[5], "proposed"), "origin": "extracted",
+                                       "status": stmap.get(r[5].split("(")[0].strip(), "proposed"), "origin": "extracted",
                                        "class": r[4], "plan": r[6]}, "development/IDEAS.md")
                         for s in source_ids(r[2]):
                             self.add_edge(r[0], f"S{s}", "derives_from", "development/IDEAS.md", origin="extracted")
+            self._rows_outside_tables("development/IDEAS.md", text, r"I-\d+", seen)
+
+    def _rows_outside_tables(self, rel: str, text: str, pattern: str, parsed: set) -> None:
+        """A ledger row that the table parser cannot see would vanish from the graph: fail closed."""
+        for rid in re.findall(r"^\|\s*(" + pattern + r")\s*\|", text, re.M):
+            if rid not in parsed:
+                self.errors.append(f"{rel}: row {rid} is outside its table (a blank line or a missing header "
+                                   "splits the table), so the graph would drop it")
 
     def _load_sources(self) -> None:
         m = self.root / "sources/MANIFEST.json"
@@ -433,7 +446,7 @@ class Graph:
                     trel = local[m].relative_to(self.root).as_posix()
                     self.add_edge(fid, f"F:{trel}", "calls", rel, status="implemented", origin="extracted")
 
-    HELP_HDR = re.compile(r"^(Commands|Available Commands|COMMANDS|Subcommands|[A-Z][\w &-]* Commands)\s*:?\s*$")
+    HELP_HDR = re.compile(r"^(Commands|Available Commands|COMMANDS|Subcommands|Sub-commands|[A-Z][\w &-]* Commands)\s*:?\s*$")
     HELP_CMD = re.compile(r"^ {2,4}([a-z][\w-]*)(?:\|[\w-]+)?(?:,\s*[\w-]+)*(?=\s|$)")
 
     @classmethod

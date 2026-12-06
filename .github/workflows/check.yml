@@ -23,6 +23,7 @@ jobs:
       - run: python -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
       - run: python scripts/validate_okf.py prompts
       - run: python scripts/validate_okf.py architecture
+      - run: python scripts/validate_okf.py knowledge
 
   kernel:
     runs-on: ubuntu-24.04
@@ -54,6 +55,7 @@ jobs:
           node-version: "22.20.0"
       - run: python -m unittest tools.test_change_cli
       - run: python -m unittest tools.test_graph_alias
+      - run: python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity
       - run: python sef index
       - run: python sef overview
 

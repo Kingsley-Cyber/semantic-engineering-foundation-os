@@ -196,6 +196,31 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(sef_graph.settled_ids("Mentions OD-5 only."), [])
         self.assertEqual(sef_graph.clean("as [S9]'s phases; ([S3] §4 rates it)"), "as S9's phases; (S3 §4 rates it)")
 
+    def test_ledger_row_outside_its_table_fails_check(self):
+        make_fixture(self.tmp)
+        (self.tmp / "development").mkdir()
+        (self.tmp / "development/DECISIONS.md").write_text(
+            "# Decisions\n\n| ID | Date | Status | Decision | Owner words | Notes |\n|---|---|---|---|---|---|\n"
+            "| D-1 | 2026-12-04 | assistant | Keep it small. | — | — |\n\n| D-2 | 2026-12-04 | assistant | Split off. | — | — |\n")
+        (self.tmp / "development/IDEAS.md").write_text(
+            "# Ideas\n\n| ID | Date | Source | Idea | Class | Status | Plan |\n|---|---|---|---|---|---|---|\n"
+            "| I-1 | 2026-12-04 | owner | One. | idea | proposed | — |\n\n| I-2 | 2026-12-04 | owner | Two. | idea | proposed | — |\n")
+        g = sef_graph.Graph(self.tmp).load()
+        self.assertIn("D-1", g.nodes)
+        self.assertIn("I-1", g.nodes)
+        self.assertNotIn("D-2", g.nodes)
+        self.assertEqual(sorted(e.split(": row ")[1].split()[0] for e in g.errors if ": row " in e), ["D-2", "I-2"])
+
+    def test_idea_status_reads_the_leading_word(self):
+        make_fixture(self.tmp)
+        (self.tmp / "development").mkdir()
+        (self.tmp / "development/IDEAS.md").write_text(
+            "# Ideas\n\n| ID | Date | Source | Idea | Class | Status | Plan |\n|---|---|---|---|---|---|---|\n"
+            "| I-1 | 2026-12-04 | owner | One. | idea | accepted (D-9) | — |\n"
+            "| I-2 | 2026-12-04 | owner | Two. | idea | planned | — |\n")
+        g = sef_graph.Graph(self.tmp).load()
+        self.assertEqual((g.nodes["I-1"]["status"], g.nodes["I-2"]["status"]), ("accepted", "proposed"))
+
     # --- evidence and the completion ladder
     def run_evidence(self, validates):
         make_fixture(self.tmp)
@@ -247,6 +272,13 @@ class GraphTests(unittest.TestCase):
     def test_help_parser(self):
         text = "Usage: x\n\nCommands:\n  build [options]   Build it\n  check|verify      Check\n    continuation line\n  help              Help\n\nOptions:\n  -h  help\n"
         self.assertEqual(sef_graph.Graph.parse_help(text, "x"), ["build", "check", "help"])
+
+    def test_help_parser_reads_sub_commands_header(self):
+        # plumbum CLIs such as Copier 9.19.1 print "Sub-commands:" with a 4-space indent
+        text = ("Usage:\n    x [SWITCHES]\n\nMeta-switches:\n    -h, --help    Help\n\nSub-commands:\n"
+                "    check-update    Check\n                    continuation update line\n    copy            Copy\n"
+                "    update          Update\n")
+        self.assertEqual(sef_graph.Graph.parse_help(text, "x"), ["check-update", "copy", "update"])
 
     def test_integrated_operation_missing_from_inventory(self):
         make_fixture(self.tmp)

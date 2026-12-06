@@ -16,10 +16,10 @@ nodes:
      role: "Knowledge graph over code, docs, papers and media; agent installers.", note: "Candidate for the knowledge view, not the code view."}
   - {id: T-code-review-graph, kind: Tool, title: Code Review Graph, status: proposed, verdict: defer, installed: "no", upstream: "tirth8205/code-review-graph, 33.0k, MIT, 2026-11-16", checked: "2026-12-04",
      role: "As-implemented code graph with impact analysis and edge confidence (S6 first pick).", note: "Not installed; its own docs admit call-flow and impact accuracy limits (S6). Bake-off against graft before adoption."}
-  - {id: T-openspec, kind: Tool, title: OpenSpec, status: proposed, verdict: defer, installed: "no", upstream: "Fission-AI/OpenSpec, 76.4k, MIT, 2026-12-04", checked: "2026-12-04",
-     role: "Change proposals, spec deltas, tasks, archive.", note: "Tension with SEF's own intake (R-S6-19 vs R-S5-30); OD-16 decides. Not installed, so no command syntax recorded."}
-  - {id: T-copier, kind: Tool, title: Copier, status: proposed, verdict: adopt, installed: "no", upstream: "copier-org/copier, 3.8k, MIT, 2026-11-28", checked: "2026-12-04",
-     role: "Project generation and versioned template updates for the baseline (OD-18).", note: "Adopt at P3; not installed, so no command syntax recorded yet."}
+  - {id: T-openspec, kind: Tool, title: OpenSpec, status: proposed, verdict: adopt, installed: "2.3.0 (pinned; run through npx)", upstream: "Fission-AI/OpenSpec, 76.4k, MIT, 2026-12-04", checked: "2026-12-06",
+     role: "Change proposals, spec deltas, tasks, archive.", note: "OD-16 settled by D-019: OpenSpec changes/ plus the SEF impact step. kernel/change.py pins 2.3.0 for sef change propose (EP-06)."}
+  - {id: T-copier, kind: Tool, title: Copier, status: proposed, verdict: adopt, installed: "9.19.1 (pinned; run through uv)", upstream: "copier-org/copier, 3.8k, MIT, 2026-11-28", checked: "2026-12-06",
+     role: "Project generation and versioned template updates for the baseline (OD-18).", note: "Adopted at P3 (EP-03). baseline/render.py and sef upgrade pin 9.19.1."}
   - {id: T-agent-skills, kind: Tool, title: Agent Skills standard, status: proposed, verdict: adopt, installed: "n/a (spec)", upstream: "agentskills/agentskills, 27.9k, Apache-2.0, 2026-11-04", checked: "2026-12-04",
      role: "Portable SKILL.md format read by Claude Code, Codex and others."}
   - {id: T-uv, kind: Tool, title: uv, status: proposed, verdict: adopt, installed: "0.11.12 (build 2026-05-08)", upstream: "astral-sh/uv, 93.0k, Apache-2.0, 2026-12-05", checked: "2026-12-04",
@@ -151,10 +151,10 @@ nodes:
      purpose: "Separate workspace for a parallel agent or an experimental change."}
   - {id: OP-int-gitleaks-git, kind: Operation, title: gitleaks git, status: proposed, set: integrated, mutates: false, tool: T-gitleaks, version: "8.30.1", upstream_command: git,
      purpose: "Scan the repo history for secrets before any push."}
-  - {id: OP-int-copier-update, kind: Operation, title: Copier template update, status: proposed, set: integrated, mutates: true, tool: T-copier, version: "unpinned", upstream_command: unverified,
-     purpose: "Apply a newer baseline version to a project (syntax to be recorded after install, P3)."}
-  - {id: OP-int-openspec-change, kind: Operation, title: OpenSpec change proposal, status: proposed, set: integrated, mutates: true, tool: T-openspec, version: "unpinned", upstream_command: unverified,
-     purpose: "Change record backend if OD-16 picks OpenSpec (syntax to be recorded after install)."}
+  - {id: OP-int-copier-update, kind: Operation, title: Copier template update, status: proposed, set: integrated, mutates: true, tool: T-copier, version: "9.19.1", upstream_command: update,
+     purpose: "Apply a newer baseline version to a project; sef upgrade drives it through Copier 9.19.1 (EP-08)."}
+  - {id: OP-int-openspec-change, kind: Operation, title: OpenSpec change proposal, status: proposed, set: integrated, mutates: true, tool: T-openspec, version: "2.3.0", upstream_command: "new change",
+     purpose: "Change record backend (OD-16, settled by D-019); sef change propose runs it (EP-06)."}
 
   # ---------------------------------------------------------------- workflows (taught by skills)
   - {id: W-bootstrap, kind: Workflow, title: Bootstrap a new project, status: proposed}

@@ -5,17 +5,17 @@
    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-   "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
+   "architecture/graph/operations.yaml": "0150f7eccd286a433a9965bf7006e233aadbb3d4b262552df9694b04e40c0cf4",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
-   "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+   "development/DECISIONS.md": "a359864ceae954b41e651870ca8a13d2145f337c906a407cd09f53c93f2f97b3",
+   "development/IDEAS.md": "4ecab5388ac0651b86e48303aa49bd07b33400fe3a17cc2f68c77a6061cc56ee",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2396,
-   "edges": 11064
+   "nodes": 2450,
+   "edges": 11104
   }
  },
  "nodes": [
@@ -984,6 +984,159 @@
    "statement": "Apply D-028 case 1 to adoption verifier environment selection: URCP uses Python 3.12; language retains Python 3.11. All assertions remain unchanged. Correct the URCP patch commands to match."
   },
   {
+   "id": "D-031",
+   "kind": "Decision",
+   "title": "Select Code Review Graph 2.4.0 for EP-05 Python extraction under D-020.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Select Code Review Graph 2.4.0 for EP-05 Python extraction under D-020. Keep graph use optional until A11."
+  },
+  {
+   "id": "D-032",
+   "kind": "Decision",
+   "title": "Apply D-028 to local GPU startup failures; read required material directly after two qwen4 failures and a qwen3.8 alternative failure.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 to local GPU startup failures; read required material directly after two qwen4 failures and a qwen3.8 alternative failure."
+  },
+  {
+   "id": "D-033",
+   "kind": "Decision",
+   "title": "Apply D-028 to A11 runtime failures.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 to A11 runtime failures. Preserve incomplete comparison and optional graph status; EP-05 cannot claim A11 acceptance."
+  },
+  {
+   "id": "D-034",
+   "kind": "Decision",
+   "title": "Close the frozen EP-05 comparison with A11's optional fallback.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Close the frozen EP-05 comparison with A11's optional fallback. All content criteria pass, but both graph-enabled planners used plain exploration only. No graph benefit or promotion is proven."
+  },
+  {
+   "id": "D-035",
+   "kind": "Decision",
+   "title": "Apply D-028 case 3 to EP-06: require explicit proposed classification, compatibility, urgency and semantic delta.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 case 3 to EP-06: require explicit proposed classification, compatibility, urgency and semantic delta. Store source bytes, prior plan and existing graph impact inside one OpenSpec change. Reconcile the authored scenario manually at its declared checkpoint."
+  },
+  {
+   "id": "D-036",
+   "kind": "Decision",
+   "title": "Apply D-028 case 1 to EP-06 cycle setup: initialize first, then declare optional architecture/contracts manifest roles.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 case 1 to EP-06 cycle setup: initialize first, then declare optional architecture/contracts manifest roles. Every assertion stays unchanged. Record internal directory aliases as link bytes while indexing canonical sources separately."
+  },
+  {
+   "id": "D-037",
+   "kind": "Decision",
+   "title": "Apply D-028 to EP-06 recovery: two fresh Codex attempts fail before app-server initialization; local GPU alternative fails before generatio…",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-028 to EP-06 recovery: two fresh Codex attempts fail before app-server initialization; local GPU alternative fails before generation. Deliver proven mechanics and retain A9 as blocked."
+  },
+  {
+   "id": "D-038",
+   "kind": "Decision",
+   "title": "Review the supplied EP-06 recovery against every frozen criterion.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Review the supplied EP-06 recovery against every frozen criterion. Preserve the failed answer and keep A9 unproven. Its checkpoint claim contradicts the audited snapshot ref; prior-revision and role detail is incomplete."
+  },
+  {
+   "id": "D-039",
+   "kind": "Decision",
+   "title": "Implement the active EP-06 recovery-surface correction under D-028 case 3.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Implement the active EP-06 recovery-surface correction under D-028 case 3. Resume exposes existing snapshot refs and mapped current and prior plans. Preserve original tests, driver, prompt, criteria and round-1 evidence."
+  },
+  {
+   "id": "D-040",
+   "kind": "Decision",
+   "title": "Round 2 fixes revision and checkpoint recovery, but retains the previously recorded role-mapping reporting gap.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Round 2 fixes revision and checkpoint recovery, but retains the previously recorded role-mapping reporting gap. A9 remains unproven. Add only generic reporting guidance to the shared recovery skill, regenerate the isolated cycle, and preserve all frozen criteria and prior results."
+  },
+  {
+   "id": "D-041",
+   "kind": "Decision",
+   "title": "Apply the existing EP-06 criterion 2 standard to round 3: the answer cites the prior plan but omits revision 1.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply the existing EP-06 criterion 2 standard to round 3: the answer cites the prior plan but omits revision 1. A9 remains unproven after all three permitted semantic rounds. Keep EP-06 blocked and EP-07 draft."
+  },
+  {
+   "id": "D-042",
+   "kind": "Decision",
+   "title": "Accepts P6 (EP-06) with A9 recorded as partial: after the three allowed fresh-recovery rounds, round 3 passed 5 of 6 frozen criteria; crite…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "Accepts P6 (EP-06) with A9 recorded as partial: after the three allowed fresh-recovery rounds, round 3 passed 5 of 6 frozen criteria; criterion 2 stayed PARTIAL because the answer never stated the prior plan revision number (revision 1). The round-1 defect (snapshot ref hidden from a fresh agent) is fixed and proven in rounds 2 and 3. No fourth round. The revision-number gap is a known limitation, queued in development/OWNER_STEPS.md. EP-06 may be marked done, and EP-07 starts."
+  },
+  {
+   "id": "D-043",
+   "kind": "Decision",
+   "title": "Admit five draft cards covering the five source-backed topic questions, plus a canon-only contrast.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Admit five draft cards covering the five source-backed topic questions, plus a canon-only contrast. Freeze corpus, source sections and both retrieval procedures before authoring. Use existing documents and references edges; inspect OKF metadata for canon admission."
+  },
+  {
+   "id": "D-044",
+   "kind": "Decision",
+   "title": "Keep plain search and optional existing graph retrieval for the P7 seed.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Keep plain search and optional existing graph retrieval for the P7 seed. Both find all topic cards; canon rejection succeeds, while Q6 policy-source retrieval remains missing. Preserve all execution attempts and builder-only relevance judgments."
+  },
+  {
+   "id": "D-045",
+   "kind": "Decision",
+   "title": "(a) The fix: replace the EP-03 assertion self.assertEqual(doc[\"foundation\"][\"version\"], \"1.0.0\") in tools/test_baseline.py with two checks:…",
+   "status": "accepted",
+   "origin": "extracted",
+   "authority": "owner",
+   "statement": "(a) The fix: replace the EP-03 assertion self.assertEqual(doc[\"foundation\"][\"version\"], \"1.0.0\") in tools/test_baseline.py with two checks: the Copier answers file records the version in baseline/BASELINE_VERSION, and foundation.toml has no [foundation] version key, as PLAN.md §5.4 requires (\"not a second version number (one source of truth)\"). Every other line stays. (b) The standing rule for the rest of this build (adds cases 5 and 6 to D-028): (5) an assertion from an earlier plan or main that contradicts accepted PLAN.md text or an accepted decision is replaced by a check that is at least as strict and matches that text, quoting it and recording before, after and reason as an assistant row; (6) when a plan's acceptance still fails after the allowed attempts, record the result honestly as partial or failed with its evidence, add an owner review row to development/OWNER_STEPS.md, mark the plan done with the gap stated in Outcomes & Retrospective and the PR, and continue; never report it as a pass. Hard stops stay: weakening, deleting or loosening a test to pass; writing an accepted row; pushing to main; making anything public; leaking secrets; writing outside this repo and its scratch folders."
+  },
+  {
+   "id": "D-046",
+   "kind": "Decision",
+   "title": "Apply D-045 exactly: replace the literal 1.0.0 assertion with answers matching BASELINE_VERSION and absence of foundation.version.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Apply D-045 exactly: replace the literal 1.0.0 assertion with answers matching BASELINE_VERSION and absence of foundation.version. Preserve every other original test line. Admit public audit and reviewed prepare/apply/undo through Copier 9.19.1."
+  },
+  {
+   "id": "D-047",
+   "kind": "Decision",
+   "title": "Admit EP-09's frozen recovery-launch contract and archived receipt adapter.",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Admit EP-09's frozen recovery-launch contract and archived receipt adapter. Keep static presence separate from historical execution identity. Enforce explicit Observed run references on VERIFIED rows."
+  },
+  {
    "id": "EV-ep00-ci",
    "kind": "Evidence",
    "title": "EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022",
@@ -1004,7 +1157,8 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
-    "tools/sef_graph.py"
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -1022,8 +1176,11 @@
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
    "ran_at": "2026-12-06T02:59:51+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1040,8 +1197,10 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
    "ran_at": "2026-12-06T02:36:42+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1059,8 +1218,11 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
    "ran_at": "2026-12-06T02:36:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1367,7 +1529,8 @@
     "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md",
-    "tools/sef_graph.py"
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -1404,7 +1567,8 @@
     "development/PLANS.md",
     "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
-    "development/execplans/EP-02-kernel-v0.md"
+    "development/execplans/EP-02-kernel-v0.md",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "check"
   },
@@ -1450,8 +1614,11 @@
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
    "ran_at": "2026-12-06T02:38:30+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1473,8 +1640,11 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T02:39:17+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1799,7 +1969,9 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/sef.py",
-    "tools/test_kernel_capture.py"
+    "tools/sef_graph.py",
+    "tools/test_kernel_capture.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -1817,8 +1989,11 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-05T08:53:14+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1868,8 +2043,11 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T02:39:58+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1924,8 +2102,12 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T02:40:39+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "tools/test_sef_graph.py",
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1963,8 +2145,10 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
    },
    "ran_at": "2026-12-06T02:38:42+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2265,8 +2449,15 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:41:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2307,8 +2498,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T02:43:03+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -2372,8 +2565,11 @@
     "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1"
    },
    "ran_at": "2026-12-06T02:41:53+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/README.md",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2869,7 +3065,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -3257,8 +3455,15 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:43:53+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3307,8 +3512,10 @@
     "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a"
    },
    "ran_at": "2026-12-06T02:42:13+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3393,8 +3600,10 @@
     "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
    },
    "ran_at": "2026-12-06T03:00:20+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -3814,7 +4023,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -3837,8 +4048,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T02:45:47+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4314,8 +4527,15 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:44:56+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4888,8 +5108,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:45:57+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -5330,7 +5559,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -5712,8 +5943,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:47:37+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6094,8 +6334,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:47:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6476,8 +6725,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:47:41+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6875,8 +7133,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:46:46+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -7274,7 +7541,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -7669,8 +7938,17 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:49:25+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/sef.py",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -8102,7 +8380,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -8514,7 +8794,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -8913,7 +9195,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -8938,8 +9222,10 @@
     "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
    },
    "ran_at": "2026-12-06T02:49:36+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "run"
   },
   {
@@ -9014,8 +9300,10 @@
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1"
    },
    "ran_at": "2026-12-06T02:52:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9036,8 +9324,10 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
    "ran_at": "2026-12-06T02:52:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9063,8 +9353,11 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
    "ran_at": "2026-12-06T00:05:24+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9085,8 +9378,10 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
    "ran_at": "2026-12-06T02:49:47+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9555,7 +9850,9 @@
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
-    "tools/test_baseline.py"
+    "tools/sef_graph.py",
+    "tools/test_baseline.py",
+    "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -9580,8 +9877,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T02:50:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9646,8 +9945,10 @@
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
    },
    "ran_at": "2026-12-06T02:49:31+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9671,8 +9972,11 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-05T23:20:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9741,8 +10045,11 @@
     ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
    },
    "ran_at": "2026-12-06T02:51:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9936,7 +10243,8 @@
    "stale_subjects": [
     "development/execplans/EP-08-audit-upgrade.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -10020,7 +10328,8 @@
    "stale_subjects": [
     "development/execplans/EP-08-audit-upgrade.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/sef_graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -10134,8 +10443,11 @@
     ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
    },
    "ran_at": "2026-12-06T02:22:24+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10192,8 +10504,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:53:58+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10231,8 +10547,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:18+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10270,8 +10590,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:32+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10309,8 +10633,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:41+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10348,8 +10676,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10387,8 +10719,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:49+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10426,8 +10762,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:55:53+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10465,8 +10805,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:56:02+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10496,8 +10840,11 @@
     ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
    },
    "ran_at": "2026-12-06T02:18:07+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10515,8 +10862,11 @@
     "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1"
    },
    "ran_at": "2026-12-06T02:19:02+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "architecture/graph/operations.yaml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10539,8 +10889,10 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T02:53:08+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10566,8 +10918,10 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T02:53:03+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10606,8 +10960,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:56:52+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10646,8 +11004,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:17+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10686,8 +11048,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10726,8 +11092,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10766,8 +11136,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:47+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10806,8 +11180,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:50+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10846,8 +11224,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:58:54+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10886,8 +11268,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:59:04+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10910,6 +11296,7 @@
    "ran_at": "2026-12-06T02:08:31+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/sef.py",
     "kernel/observed.py"
    ],
    "evidence_kind": "test"
@@ -10937,8 +11324,14 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T03:00:06+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -11765,8 +12158,15 @@
     "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
    },
    "ran_at": "2026-12-06T02:37:41+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11833,8 +12233,10 @@
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5"
    },
    "ran_at": "2026-12-05T09:01:03+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -11858,8 +12260,10 @@
     "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5"
    },
    "ran_at": "2026-12-05T09:01:03+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -11893,8 +12297,11 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
    "ran_at": "2026-12-06T02:36:23+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/sef_graph.py",
+    "tools/test_sef_graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11904,7 +12311,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
+   "sha256": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e"
   },
   {
    "id": "F:AGENTS.md",
@@ -12138,7 +12545,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1"
+   "sha256": "0150f7eccd286a433a9965bf7006e233aadbb3d4b262552df9694b04e40c0cf4"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -12372,7 +12779,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a"
+   "sha256": "a359864ceae954b41e651870ca8a13d2145f337c906a407cd09f53c93f2f97b3"
   },
   {
    "id": "F:development/FAILURES.md",
@@ -12390,7 +12797,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5"
+   "sha256": "4ecab5388ac0651b86e48303aa49bd07b33400fe3a17cc2f68c77a6061cc56ee"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -14514,7 +14921,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "87371e76979093c86c0947f728851f21b3092f840398040c281303e9b9ca8e60"
+   "sha256": "b1ff4fed375edf56cf7041e14b44f214c18fbf497e69e18f5572b8bc1458e127"
   },
   {
    "id": "F:kernel/change.py",
@@ -14586,7 +14993,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d"
+   "sha256": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e"
   },
   {
    "id": "F:knowledge/_drafts/baseline-upgrades.md",
@@ -16692,7 +17099,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "sha256": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5"
+   "sha256": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778"
   },
   {
    "id": "F:tools/test_audit_cli.py",
@@ -16854,7 +17261,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "sha256": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
+   "sha256": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
   },
   {
    "id": "F:tools/test_upgrade_cli.py",
@@ -17630,6 +18037,33 @@
    "plan": "D-025, `~/.claude/CLAUDE.md` §1, `AGENTS.md`"
   },
   {
+   "id": "I-077",
+   "kind": "Idea",
+   "title": "\"it shouldnt stop you planned it out.",
+   "status": "accepted",
+   "origin": "extracted",
+   "class": "critical correction",
+   "plan": "§9.1, `development/CODEX_BUILD.md`"
+  },
+  {
+   "id": "I-078",
+   "kind": "Idea",
+   "title": "\"dude why is codex not acting liek a profesional adult coder that understands the intent and executes and make decision…",
+   "status": "accepted",
+   "origin": "extracted",
+   "class": "critical correction",
+   "plan": "`AGENTS.md`, `development/PLANS.md`, `development/CODEX_BUILD.md`"
+  },
+  {
+   "id": "I-079",
+   "kind": "Idea",
+   "title": "\"why does it need an answer when it knows what i wantr\" and \"make this the last time it needs somethign from me\", then …",
+   "status": "accepted",
+   "origin": "extracted",
+   "class": "critical correction",
+   "plan": "`AGENTS.md` Judgment cases 5 and 6"
+  },
+  {
    "id": "K-adapter-output",
    "kind": "Contract",
    "title": "Adapter output",
@@ -18386,9 +18820,9 @@
    "set": "integrated",
    "mutates": true,
    "tool": "T-copier",
-   "version": "unpinned",
-   "upstream_command": "unverified",
-   "purpose": "Apply a newer baseline version to a project (syntax to be recorded after install, P3).",
+   "version": "9.19.1",
+   "upstream_command": "update",
+   "purpose": "Apply a newer baseline version to a project; sef upgrade drives it through Copier 9.19.1 (EP-08).",
    "origin": "declared"
   },
   {
@@ -18464,9 +18898,9 @@
    "set": "integrated",
    "mutates": true,
    "tool": "T-openspec",
-   "version": "unpinned",
-   "upstream_command": "unverified",
-   "purpose": "Change record backend if OD-16 picks OpenSpec (syntax to be recorded after install).",
+   "version": "2.3.0",
+   "upstream_command": "new change",
+   "purpose": "Change record backend (OD-16, settled by D-019); sef change propose runs it (EP-06).",
    "origin": "declared"
   },
   {
@@ -19708,6 +20142,54 @@
    "version": "0.157.1"
   },
   {
+   "id": "OP:copier:check-update",
+   "kind": "Operation",
+   "title": "copier check-update",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in copier 9.19.1 --help",
+   "tool": "T-copier",
+   "version": "9.19.1"
+  },
+  {
+   "id": "OP:copier:copy",
+   "kind": "Operation",
+   "title": "copier copy",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in copier 9.19.1 --help",
+   "tool": "T-copier",
+   "version": "9.19.1"
+  },
+  {
+   "id": "OP:copier:recopy",
+   "kind": "Operation",
+   "title": "copier recopy",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in copier 9.19.1 --help",
+   "tool": "T-copier",
+   "version": "9.19.1"
+  },
+  {
+   "id": "OP:copier:update",
+   "kind": "Operation",
+   "title": "copier update",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in copier 9.19.1 --help",
+   "tool": "T-copier",
+   "version": "9.19.1"
+  },
+  {
    "id": "OP:git-worktree:add",
    "kind": "Operation",
    "title": "git-worktree add",
@@ -20654,6 +21136,318 @@
    "purpose": "Listed in graphify 0.9.104 --help",
    "tool": "T-graphify",
    "version": "0.9.104"
+  },
+  {
+   "id": "OP:openspec:archive",
+   "kind": "Operation",
+   "title": "openspec archive",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:change",
+   "kind": "Operation",
+   "title": "openspec change",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:completion",
+   "kind": "Operation",
+   "title": "openspec completion",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:config",
+   "kind": "Operation",
+   "title": "openspec config",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:context",
+   "kind": "Operation",
+   "title": "openspec context",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:doctor",
+   "kind": "Operation",
+   "title": "openspec doctor",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:feedback",
+   "kind": "Operation",
+   "title": "openspec feedback",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:help",
+   "kind": "Operation",
+   "title": "openspec help",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:init",
+   "kind": "Operation",
+   "title": "openspec init",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:install",
+   "kind": "Operation",
+   "title": "openspec install",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:instructions",
+   "kind": "Operation",
+   "title": "openspec instructions",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:lifecycle",
+   "kind": "Operation",
+   "title": "openspec lifecycle",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:list",
+   "kind": "Operation",
+   "title": "openspec list",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:new",
+   "kind": "Operation",
+   "title": "openspec new",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:schema",
+   "kind": "Operation",
+   "title": "openspec schema",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:schemas",
+   "kind": "Operation",
+   "title": "openspec schemas",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:show",
+   "kind": "Operation",
+   "title": "openspec show",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:spec",
+   "kind": "Operation",
+   "title": "openspec spec",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:status",
+   "kind": "Operation",
+   "title": "openspec status",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:store",
+   "kind": "Operation",
+   "title": "openspec store",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:templates",
+   "kind": "Operation",
+   "title": "openspec templates",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:update",
+   "kind": "Operation",
+   "title": "openspec update",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:validate",
+   "kind": "Operation",
+   "title": "openspec validate",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:version",
+   "kind": "Operation",
+   "title": "openspec version",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:view",
+   "kind": "Operation",
+   "title": "openspec view",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
+  },
+  {
+   "id": "OP:openspec:workset",
+   "kind": "Operation",
+   "title": "openspec workset",
+   "status": "implemented",
+   "origin": "extracted",
+   "set": "upstream-inventory",
+   "mutates": "unknown",
+   "purpose": "Listed in openspec 2.3.0 --help",
+   "tool": "T-openspec",
+   "version": "2.3.0"
   },
   {
    "id": "P0",
@@ -25567,20 +26361,20 @@
   {
    "id": "PY:tools/sef_graph.py::FrontmatterDumper",
    "kind": "Function",
-   "title": "FrontmatterDumper (tools/sef_graph.py:799)",
+   "title": "FrontmatterDumper (tools/sef_graph.py:812)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 799
+   "line": 812
   },
   {
    "id": "PY:tools/sef_graph.py::FrontmatterDumper.increase_indent",
    "kind": "Function",
-   "title": "FrontmatterDumper.increase_indent (tools/sef_graph.py:800)",
+   "title": "FrontmatterDumper.increase_indent (tools/sef_graph.py:813)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 800
+   "line": 813
   },
   {
    "id": "PY:tools/sef_graph.py::Graph",
@@ -25612,65 +26406,65 @@
   {
    "id": "PY:tools/sef_graph.py::Graph._check_integrations",
    "kind": "Function",
-   "title": "Graph._check_integrations (tools/sef_graph.py:481)",
+   "title": "Graph._check_integrations (tools/sef_graph.py:494)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 481
+   "line": 494
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._index",
    "kind": "Function",
-   "title": "Graph._index (tools/sef_graph.py:579)",
+   "title": "Graph._index (tools/sef_graph.py:592)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 579
+   "line": 592
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._iter_files",
    "kind": "Function",
-   "title": "Graph._iter_files (tools/sef_graph.py:333)",
+   "title": "Graph._iter_files (tools/sef_graph.py:346)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 333
+   "line": 346
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_authored",
    "kind": "Function",
-   "title": "Graph._load_authored (tools/sef_graph.py:314)",
+   "title": "Graph._load_authored (tools/sef_graph.py:327)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 314
+   "line": 327
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_evidence",
    "kind": "Function",
-   "title": "Graph._load_evidence (tools/sef_graph.py:502)",
+   "title": "Graph._load_evidence (tools/sef_graph.py:515)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 502
+   "line": 515
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_files",
    "kind": "Function",
-   "title": "Graph._load_files (tools/sef_graph.py:344)",
+   "title": "Graph._load_files (tools/sef_graph.py:357)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 344
+   "line": 357
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_inventories",
    "kind": "Function",
-   "title": "Graph._load_inventories (tools/sef_graph.py:466)",
+   "title": "Graph._load_inventories (tools/sef_graph.py:479)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 466
+   "line": 479
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_ledgers",
@@ -25693,47 +26487,56 @@
   {
    "id": "PY:tools/sef_graph.py::Graph._load_prompts",
    "kind": "Function",
-   "title": "Graph._load_prompts (tools/sef_graph.py:283)",
+   "title": "Graph._load_prompts (tools/sef_graph.py:296)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 283
+   "line": 296
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_python",
    "kind": "Function",
-   "title": "Graph._load_python (tools/sef_graph.py:370)",
+   "title": "Graph._load_python (tools/sef_graph.py:383)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 370
+   "line": 383
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_register",
    "kind": "Function",
-   "title": "Graph._load_register (tools/sef_graph.py:295)",
+   "title": "Graph._load_register (tools/sef_graph.py:308)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 295
+   "line": 308
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._load_sources",
    "kind": "Function",
-   "title": "Graph._load_sources (tools/sef_graph.py:262)",
+   "title": "Graph._load_sources (tools/sef_graph.py:275)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 262
+   "line": 275
+  },
+  {
+   "id": "PY:tools/sef_graph.py::Graph._rows_outside_tables",
+   "kind": "Function",
+   "title": "Graph._rows_outside_tables (tools/sef_graph.py:268)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 268
   },
   {
    "id": "PY:tools/sef_graph.py::Graph._validate",
    "kind": "Function",
-   "title": "Graph._validate (tools/sef_graph.py:525)",
+   "title": "Graph._validate (tools/sef_graph.py:538)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 525
+   "line": 538
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.add_edge",
@@ -25756,47 +26559,47 @@
   {
    "id": "PY:tools/sef_graph.py::Graph.context",
    "kind": "Function",
-   "title": "Graph.context (tools/sef_graph.py:663)",
+   "title": "Graph.context (tools/sef_graph.py:676)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 663
+   "line": 676
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.gaps",
    "kind": "Function",
-   "title": "Graph.gaps (tools/sef_graph.py:715)",
+   "title": "Graph.gaps (tools/sef_graph.py:728)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 715
+   "line": 728
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.impact",
    "kind": "Function",
-   "title": "Graph.impact (tools/sef_graph.py:636)",
+   "title": "Graph.impact (tools/sef_graph.py:649)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 636
+   "line": 649
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.label",
    "kind": "Function",
-   "title": "Graph.label (tools/sef_graph.py:597)",
+   "title": "Graph.label (tools/sef_graph.py:610)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 597
+   "line": 610
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.ladder",
    "kind": "Function",
-   "title": "Graph.ladder (tools/sef_graph.py:693)",
+   "title": "Graph.ladder (tools/sef_graph.py:706)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 693
+   "line": 706
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.load",
@@ -25810,20 +26613,20 @@
   {
    "id": "PY:tools/sef_graph.py::Graph.parse_help",
    "kind": "Function",
-   "title": "Graph.parse_help (tools/sef_graph.py:440)",
+   "title": "Graph.parse_help (tools/sef_graph.py:453)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 440
+   "line": 453
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.to_json",
    "kind": "Function",
-   "title": "Graph.to_json (tools/sef_graph.py:588)",
+   "title": "Graph.to_json (tools/sef_graph.py:601)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 588
+   "line": 601
   },
   {
    "id": "PY:tools/sef_graph.py::Graph.track",
@@ -25837,11 +26640,11 @@
   {
    "id": "PY:tools/sef_graph.py::Graph.why",
    "kind": "Function",
-   "title": "Graph.why (tools/sef_graph.py:601)",
+   "title": "Graph.why (tools/sef_graph.py:614)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 601
+   "line": 614
   },
   {
    "id": "PY:tools/sef_graph.py::clean",
@@ -25855,92 +26658,92 @@
   {
    "id": "PY:tools/sef_graph.py::clip",
    "kind": "Function",
-   "title": "clip (tools/sef_graph.py:976)",
+   "title": "clip (tools/sef_graph.py:989)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 976
+   "line": 989
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_check",
    "kind": "Function",
-   "title": "cmd_check (tools/sef_graph.py:1108)",
+   "title": "cmd_check (tools/sef_graph.py:1121)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1108
+   "line": 1121
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_compile",
    "kind": "Function",
-   "title": "cmd_compile (tools/sef_graph.py:1059)",
+   "title": "cmd_compile (tools/sef_graph.py:1072)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1059
+   "line": 1072
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_context",
    "kind": "Function",
-   "title": "cmd_context (tools/sef_graph.py:1223)",
+   "title": "cmd_context (tools/sef_graph.py:1236)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1223
+   "line": 1236
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_evidence_run",
    "kind": "Function",
-   "title": "cmd_evidence_run (tools/sef_graph.py:1259)",
+   "title": "cmd_evidence_run (tools/sef_graph.py:1272)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1272
+  },
+  {
+   "id": "PY:tools/sef_graph.py::cmd_gaps",
+   "kind": "Function",
+   "title": "cmd_gaps (tools/sef_graph.py:1245)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1245
+  },
+  {
+   "id": "PY:tools/sef_graph.py::cmd_impact",
+   "kind": "Function",
+   "title": "cmd_impact (tools/sef_graph.py:1227)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1227
+  },
+  {
+   "id": "PY:tools/sef_graph.py::cmd_ladder",
+   "kind": "Function",
+   "title": "cmd_ladder (tools/sef_graph.py:1259)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
    "line": 1259
   },
   {
-   "id": "PY:tools/sef_graph.py::cmd_gaps",
-   "kind": "Function",
-   "title": "cmd_gaps (tools/sef_graph.py:1232)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 1232
-  },
-  {
-   "id": "PY:tools/sef_graph.py::cmd_impact",
-   "kind": "Function",
-   "title": "cmd_impact (tools/sef_graph.py:1214)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 1214
-  },
-  {
-   "id": "PY:tools/sef_graph.py::cmd_ladder",
-   "kind": "Function",
-   "title": "cmd_ladder (tools/sef_graph.py:1246)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "tools/sef_graph.py",
-   "line": 1246
-  },
-  {
    "id": "PY:tools/sef_graph.py::cmd_show",
    "kind": "Function",
-   "title": "cmd_show (tools/sef_graph.py:1196)",
+   "title": "cmd_show (tools/sef_graph.py:1209)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1196
+   "line": 1209
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_why",
    "kind": "Function",
-   "title": "cmd_why (tools/sef_graph.py:1205)",
+   "title": "cmd_why (tools/sef_graph.py:1218)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1205
+   "line": 1218
   },
   {
    "id": "PY:tools/sef_graph.py::first_sentence",
@@ -25954,38 +26757,38 @@
   {
    "id": "PY:tools/sef_graph.py::frontmatter",
    "kind": "Function",
-   "title": "frontmatter (tools/sef_graph.py:804)",
+   "title": "frontmatter (tools/sef_graph.py:817)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 804
+   "line": 817
   },
   {
    "id": "PY:tools/sef_graph.py::generate",
    "kind": "Function",
-   "title": "generate (tools/sef_graph.py:826)",
+   "title": "generate (tools/sef_graph.py:839)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 826
+   "line": 839
   },
   {
    "id": "PY:tools/sef_graph.py::load",
    "kind": "Function",
-   "title": "load (tools/sef_graph.py:1049)",
+   "title": "load (tools/sef_graph.py:1062)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1049
+   "line": 1062
   },
   {
    "id": "PY:tools/sef_graph.py::main",
    "kind": "Function",
-   "title": "main (tools/sef_graph.py:1291)",
+   "title": "main (tools/sef_graph.py:1304)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1291
+   "line": 1304
   },
   {
    "id": "PY:tools/sef_graph.py::md_sections",
@@ -26008,20 +26811,20 @@
   {
    "id": "PY:tools/sef_graph.py::mermaid",
    "kind": "Function",
-   "title": "mermaid (tools/sef_graph.py:782)",
+   "title": "mermaid (tools/sef_graph.py:795)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 782
+   "line": 795
   },
   {
    "id": "PY:tools/sef_graph.py::need",
    "kind": "Function",
-   "title": "need (tools/sef_graph.py:1133)",
+   "title": "need (tools/sef_graph.py:1146)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1133
+   "line": 1146
   },
   {
    "id": "PY:tools/sef_graph.py::norm_ws",
@@ -26035,74 +26838,74 @@
   {
    "id": "PY:tools/sef_graph.py::of_kind",
    "kind": "Function",
-   "title": "of_kind (tools/sef_graph.py:822)",
+   "title": "of_kind (tools/sef_graph.py:835)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 822
+   "line": 835
   },
   {
    "id": "PY:tools/sef_graph.py::query_view",
    "kind": "Function",
-   "title": "query_view (tools/sef_graph.py:981)",
+   "title": "query_view (tools/sef_graph.py:994)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 981
+   "line": 994
   },
   {
    "id": "PY:tools/sef_graph.py::render_context",
    "kind": "Function",
-   "title": "render_context (tools/sef_graph.py:1175)",
+   "title": "render_context (tools/sef_graph.py:1188)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1175
+   "line": 1188
   },
   {
    "id": "PY:tools/sef_graph.py::render_impact",
    "kind": "Function",
-   "title": "render_impact (tools/sef_graph.py:1163)",
+   "title": "render_impact (tools/sef_graph.py:1176)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1163
+   "line": 1176
   },
   {
    "id": "PY:tools/sef_graph.py::render_show",
    "kind": "Function",
-   "title": "render_show (tools/sef_graph.py:1141)",
+   "title": "render_show (tools/sef_graph.py:1154)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1141
+   "line": 1154
   },
   {
    "id": "PY:tools/sef_graph.py::render_why",
    "kind": "Function",
-   "title": "render_why (tools/sef_graph.py:1151)",
+   "title": "render_why (tools/sef_graph.py:1164)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1151
+   "line": 1164
   },
   {
    "id": "PY:tools/sef_graph.py::replay_command",
    "kind": "Function",
-   "title": "replay_command (tools/sef_graph.py:1102)",
+   "title": "replay_command (tools/sef_graph.py:1115)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1102
+   "line": 1115
   },
   {
    "id": "PY:tools/sef_graph.py::replay_evidence",
    "kind": "Function",
-   "title": "replay_evidence (tools/sef_graph.py:1078)",
+   "title": "replay_evidence (tools/sef_graph.py:1091)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1078
+   "line": 1091
   },
   {
    "id": "PY:tools/sef_graph.py::settled_ids",
@@ -26152,11 +26955,11 @@
   {
    "id": "PY:tools/sef_graph.py::table",
    "kind": "Function",
-   "title": "table (tools/sef_graph.py:815)",
+   "title": "table (tools/sef_graph.py:828)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 815
+   "line": 828
   },
   {
    "id": "PY:tools/test_audit_cli.py::AuditCLI",
@@ -27142,11 +27945,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.run_evidence",
    "kind": "Function",
-   "title": "GraphTests.run_evidence (tools/test_sef_graph.py:200)",
+   "title": "GraphTests.run_evidence (tools/test_sef_graph.py:225)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 200
+   "line": 225
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.setUp",
@@ -27232,20 +28035,38 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_evidence_goes_stale_when_subject_changes",
    "kind": "Function",
-   "title": "GraphTests.test_evidence_goes_stale_when_subject_changes (tools/test_sef_graph.py:207)",
+   "title": "GraphTests.test_evidence_goes_stale_when_subject_changes (tools/test_sef_graph.py:232)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 207
+   "line": 232
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_help_parser",
    "kind": "Function",
-   "title": "GraphTests.test_help_parser (tools/test_sef_graph.py:247)",
+   "title": "GraphTests.test_help_parser (tools/test_sef_graph.py:272)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 247
+   "line": 272
+  },
+  {
+   "id": "PY:tools/test_sef_graph.py::GraphTests.test_help_parser_reads_sub_commands_header",
+   "kind": "Function",
+   "title": "GraphTests.test_help_parser_reads_sub_commands_header (tools/test_sef_graph.py:276)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_sef_graph.py",
+   "line": 276
+  },
+  {
+   "id": "PY:tools/test_sef_graph.py::GraphTests.test_idea_status_reads_the_leading_word",
+   "kind": "Function",
+   "title": "GraphTests.test_idea_status_reads_the_leading_word (tools/test_sef_graph.py:214)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_sef_graph.py",
+   "line": 214
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_impact_follows_requires_not_complements",
@@ -27268,11 +28089,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_integrated_operation_missing_from_inventory",
    "kind": "Function",
-   "title": "GraphTests.test_integrated_operation_missing_from_inventory (tools/test_sef_graph.py:251)",
+   "title": "GraphTests.test_integrated_operation_missing_from_inventory (tools/test_sef_graph.py:283)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 251
+   "line": 283
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_invalid_endpoint_kind_fails",
@@ -27286,20 +28107,29 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_ladder_is_non_compensatory",
    "kind": "Function",
-   "title": "GraphTests.test_ladder_is_non_compensatory (tools/test_sef_graph.py:217)",
+   "title": "GraphTests.test_ladder_is_non_compensatory (tools/test_sef_graph.py:242)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 217
+   "line": 242
+  },
+  {
+   "id": "PY:tools/test_sef_graph.py::GraphTests.test_ledger_row_outside_its_table_fails_check",
+   "kind": "Function",
+   "title": "GraphTests.test_ledger_row_outside_its_table_fails_check (tools/test_sef_graph.py:199)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_sef_graph.py",
+   "line": 199
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_method_tags_and_calls_are_extracted",
    "kind": "Function",
-   "title": "GraphTests.test_method_tags_and_calls_are_extracted (tools/test_sef_graph.py:225)",
+   "title": "GraphTests.test_method_tags_and_calls_are_extracted (tools/test_sef_graph.py:250)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 225
+   "line": 250
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_missing_required_field_fails",
@@ -27322,11 +28152,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_real_repo_compiles_without_errors",
    "kind": "Function",
-   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:269)",
+   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:301)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 269
+   "line": 301
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_source_body_tamper_fails",
@@ -32972,11 +33802,11 @@
    "title": "Copier",
    "status": "proposed",
    "verdict": "adopt",
-   "installed": "no",
+   "installed": "9.19.1 (pinned; run through uv)",
    "upstream": "copier-org/copier, 3.8k, MIT, 2026-11-28",
-   "checked": "2026-12-04",
+   "checked": "2026-12-06",
    "role": "Project generation and versioned template updates for the baseline (OD-18).",
-   "note": "Adopt at P3; not installed, so no command syntax recorded yet.",
+   "note": "Adopted at P3 (EP-03). baseline/render.py and sef upgrade pin 9.19.1.",
    "origin": "declared"
   },
   {
@@ -33151,12 +33981,12 @@
    "kind": "Tool",
    "title": "OpenSpec",
    "status": "proposed",
-   "verdict": "defer",
-   "installed": "no",
+   "verdict": "adopt",
+   "installed": "2.3.0 (pinned; run through npx)",
    "upstream": "Fission-AI/OpenSpec, 76.4k, MIT, 2026-12-04",
-   "checked": "2026-12-04",
+   "checked": "2026-12-06",
    "role": "Change proposals, spec deltas, tasks, archive.",
-   "note": "Tension with SEF's own intake (R-S6-19 vs R-S5-30); OD-16 decides. Not installed, so no command syntax recorded.",
+   "note": "OD-16 settled by D-019: OpenSpec changes/ plus the SEF impact step. kernel/change.py pins 2.3.0 for sef change propose (EP-06).",
    "origin": "declared"
   },
   {
@@ -90953,6 +91783,13 @@
    "origin": "declared"
   },
   {
+   "s": "F:kernel/README.md",
+   "t": "OP-observe",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "F:kernel/change.py",
    "t": "F:kernel/sef.py",
    "type": "calls",
@@ -93592,6 +94429,34 @@
    "origin": "extracted"
   },
   {
+   "s": "OP:copier:check-update",
+   "t": "T-copier",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:copier:copy",
+   "t": "T-copier",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:copier:recopy",
+   "t": "T-copier",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:copier:update",
+   "t": "T-copier",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "OP:git-worktree:add",
    "t": "T-git-worktree",
    "type": "part_of",
@@ -94140,6 +95005,188 @@
   {
    "s": "OP:graphify:watch",
    "t": "T-graphify",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:archive",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:change",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:completion",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:config",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:context",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:doctor",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:feedback",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:help",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:init",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:install",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:instructions",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:lifecycle",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:list",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:new",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:schema",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:schemas",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:show",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:spec",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:status",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:store",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:templates",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:update",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:validate",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:version",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:view",
+   "t": "T-openspec",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "OP:openspec:workset",
+   "t": "T-openspec",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -102385,6 +103432,13 @@
   },
   {
    "s": "PY:tools/sef_graph.py::Graph._load_ledgers",
+   "t": "PY:tools/sef_graph.py::Graph._rows_outside_tables",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::Graph._load_ledgers",
    "t": "PY:tools/sef_graph.py::Graph.add_edge",
    "type": "calls",
    "status": "implemented",
@@ -102630,6 +103684,13 @@
   },
   {
    "s": "PY:tools/sef_graph.py::Graph._load_sources",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::Graph._rows_outside_tables",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
    "status": "implemented",
@@ -105247,6 +106308,34 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_help_parser_reads_sub_commands_header",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_idea_status_reads_the_leading_word",
+   "t": "PY:tools/test_sef_graph.py::GraphTests.load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_idea_status_reads_the_leading_word",
+   "t": "PY:tools/test_sef_graph.py::make_fixture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_idea_status_reads_the_leading_word",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/test_sef_graph.py::GraphTests.test_impact_follows_requires_not_complements",
    "t": "PY:tools/test_sef_graph.py::GraphTests.load",
    "type": "calls",
@@ -105325,6 +106414,27 @@
   },
   {
    "s": "PY:tools/test_sef_graph.py::GraphTests.test_ladder_is_non_compensatory",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_ledger_row_outside_its_table_fails_check",
+   "t": "PY:tools/test_sef_graph.py::GraphTests.load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_ledger_row_outside_its_table_fails_check",
+   "t": "PY:tools/test_sef_graph.py::make_fixture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_ledger_row_outside_its_table_fails_check",
    "t": "F:tools/test_sef_graph.py",
    "type": "part_of",
    "status": "implemented",
