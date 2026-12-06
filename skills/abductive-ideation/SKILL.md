@@ -50,7 +50,7 @@ A run folder (put it where the project keeps proposals or drafts, never in its c
 |---|---|---|
 | `topology.md`, `topology.json` | `got.py audit` | Clusters, distant pairs, oppositions, patterns, holes, open slots |
 | `facets.yaml` | you, when needed | The mechanism vocabulary and one label set per node |
-| `ideas.yaml` | you | Target, baseline, branches, ideas with traces, rejected ideas |
+| `ideas.yaml` | you | Target, baseline, branches, ideas with traces, findings, rejected ideas |
 | `ideas.judgments.json` | `got.py judge --ingest` | The independent verdict on each idea |
 | `ideas.report.md` | `got.py report` | The pitches, the trace diagrams, the verification checklists |
 
@@ -185,6 +185,10 @@ What a failed verdict means:
 | Not testable | Rewrite the falsifier as an observation, or drop the idea. |
 
 A changed idea needs a fresh verdict (the checker detects a stale one by hash). Re-roll an idea at most twice. After that, move it to `rejected` with the judge's reason and say so in the report. A judge can be wrong; the user can rescue a rejected idea, but you do not overrule the judge yourself.
+
+Use two different judges when you can. One judge can be lenient and pass everything. Ingest each judge's file with its own `--by`: the script keeps the worst verdict as the record and the other beside it, so an idea is clean only when every judge passes it.
+
+A rejected idea often still exposes a fact about the source: a gap, an orphan pair, one pattern written several times. Keep that fact in `findings` (id, title, claim, status, plus any lists). A finding is a statement about the source, not a new concept, so it needs no trace and no judge. Say in `status` why the idea behind it failed.
 
 With no independent judge available, run without `--require-judge`. The report then marks each idea "not judged". Say that plainly.
 

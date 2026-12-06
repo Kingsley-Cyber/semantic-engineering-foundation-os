@@ -10,7 +10,7 @@ The model owns the meaning (which collision is worth an idea).
 
   uv run got.py audit   GRAPH [--facets F] [--cluster-by ATTR] [--type-attr ATTR] [--out DIR] [--top N]
   uv run got.py check   IDEAS [--graph GRAPH] [--facets F] [--cluster-by ATTR] [--type-attr ATTR]
-  uv run got.py judge   IDEAS --emit-solve FILE | --emit-judge FILE --answers FILE | --ingest FILE --by WHO
+  uv run got.py judge   IDEAS --emit-solve FILE | --emit-judge FILE --answers FILE | --ingest FILE --by WHO   (ingest once per judge: the worst verdict is the record)
   uv run got.py report  IDEAS [-o REPORT.md] [same graph options as check]
   uv run got.py selftest
 
@@ -613,6 +613,34 @@ Judge four things. Return JSON only, with these keys:
 "why": at most 40 words"""
 
 
+def verdict_faults(v: dict) -> list:
+    """The faults a judge's verdict names. An empty list means the idea passed this judge."""
+    bad = []
+    if v.get("explains") is not True:
+        bad.append("does not explain the surprising fact")
+    if v.get("contradiction"):
+        bad.append(f"contradiction: {v['contradiction']}")
+    if v.get("equivalent") is not True:
+        bad.append("a blind solver given only q_next did not reach the same mechanism (answer equivalence lost)")
+    if v.get("cliche") is True:
+        bad.append("judged a cliche or a banned obvious answer")
+    if v.get("testable") is False:
+        bad.append("the falsifier is not an observation")
+    return bad
+
+
+def merge_verdict(old: dict | None, new: dict) -> dict:
+    """Several judges, one record: an idea is clean only when every judge passes it.
+    A verdict from another judge on the same state of the idea is kept beside the record, and the worst one is the record."""
+    if not old or old.get("hash") != new.get("hash") or old.get("by") == new.get("by"):
+        return new                                       # a fresh state, or the same judge again: the new verdict replaces
+    others = [o for o in old.get("others") or [] if o.get("by") != new.get("by")]
+    old_flat = {k: v for k, v in old.items() if k != "others"}
+    keep_old = bool(verdict_faults(old.get("verdict") or {})) or not verdict_faults(new.get("verdict") or {})
+    rec, other = (old_flat, new) if keep_old else (new, old_flat)
+    return {**rec, "others": others + [other]}
+
+
 def run_judge(args) -> int:
     ip = Path(args.ideas)
     doc = read_struct(ip)
@@ -676,8 +704,8 @@ def run_judge(args) -> int:
                 print(f"judge: verdict for {key} is not JSON; skipped")
                 continue
             blind = answers.get(key)
-            store[iid] = {"hash": h, "by": args.by, "verdict": v,
-                          "blind_answer": blind if isinstance(blind, str) or blind is None else json.dumps(blind, ensure_ascii=False)}
+            store[iid] = merge_verdict(store.get(iid), {"hash": h, "by": args.by, "verdict": v,
+                          "blind_answer": blind if isinstance(blind, str) or blind is None else json.dumps(blind, ensure_ascii=False)})
             n += 1
         jp.write_text(json.dumps(store, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"judge: stored {n} verdicts by {args.by} in {jp}")
@@ -887,18 +915,7 @@ def check(w: World, doc: dict, min_ideas: int = 3, judgments: dict | None = None
         elif j.get("hash") != idea_hash(it):
             add("K9", iid, "fail" if require_judge else "warn", "the verdict on record is stale: the idea changed after it was judged")
         else:
-            v = j.get("verdict") or {}
-            bad = []
-            if v.get("explains") is not True:
-                bad.append("does not explain the surprising fact")
-            if v.get("contradiction"):
-                bad.append(f"contradiction: {v['contradiction']}")
-            if v.get("equivalent") is not True:
-                bad.append("a blind solver given only q_next did not reach the same mechanism (answer equivalence lost)")
-            if v.get("cliche") is True:
-                bad.append("judged a cliche or a banned obvious answer")
-            if v.get("testable") is False:
-                bad.append("the falsifier is not an observation")
+            bad = verdict_faults(j.get("verdict") or {})
             if bad:
                 add("K9", iid, "fail", f"judge ({j.get('by')}): " + "; ".join(bad) + ". Re-roll or drop the idea.")
             else:
@@ -1058,8 +1075,24 @@ def run_report(args) -> int:
         j = (args._judgments or {}).get(str(iid)) or {}
         if j.get("blind_answer"):
             L.append(f"**What a blind solver made of Q_next** ({j.get('by')}): {str(j['blind_answer']).strip()}\n")
+        for o in j.get("others") or []:
+            of = verdict_faults(o.get("verdict") or {})
+            L.append(f"**Another judge** ({o.get('by')}): " + ("passed it." if not of else "; ".join(of) + ".") + "\n")
         L.append("**Verification checklist:**\n\n" + md_table(["Check", "Result", "Detail"], [
             [r["check"], r["level"], r["msg"]] for r in res if r["idea"] == str(iid) and r["check"] != "OK"]))
+    if doc.get("findings"):
+        L.append("\n## Findings\n\nA finding is a fact about the source that the run exposed. It is not a new concept. "
+                 "Most findings are what was left of an idea that failed the judge.\n")
+        for f in doc["findings"]:
+            L.append(f"### {f.get('id')}. {f.get('title')}\n\n{f.get('claim', '')}\n\n**Standing:** {f.get('status', '')}\n")
+            for k, v in f.items():
+                if k in ("id", "title", "claim", "status") or v in (None, "", []):
+                    continue
+                if isinstance(v, list):
+                    L.append(f"**{k.replace('_', ' ').capitalize()}:**\n\n" + "\n".join(
+                        "- " + ("; ".join(f"{a}: {b}" for a, b in x.items()) if isinstance(x, dict) else str(x)) for x in v) + "\n")
+                else:
+                    L.append(f"**{k.replace('_', ' ').capitalize()}:** {v}\n")
     if doc.get("rejected"):
         L.append("\n## Rejected ideas (kept on file)\n\n" + md_table(["Id", "Title", "Operator", "Why rejected"], [
             [r.get("id"), r.get("title"), r.get("operator"), r.get("reason")] for r in doc["rejected"]]))
@@ -1163,7 +1196,13 @@ def selftest() -> int:
                   ("judge calls it a cliche", fails_on(J({**okv, "cliche": True}))),
                   ("verdict is stale after the idea changed", fails_on(J(okv, h="000000000000"), True)),
                   ("missing verdict fails when a judge is required", fails_on({}, True)),
-                  ("missing verdict only warns by default", not fails_on({}))]
+                  ("missing verdict only warns by default", not fails_on({})),
+                  ("a second judge's failure replaces a pass on record", fails_on({good["ideas"][0]["id"]: merge_verdict(
+                      J(okv)[good["ideas"][0]["id"]], {**J({**okv, "cliche": True})[good["ideas"][0]["id"]], "by": "strict-model"})})),
+                  ("a second judge's pass does not erase a failure", fails_on({good["ideas"][0]["id"]: merge_verdict(
+                      J({**okv, "explains": False})[good["ideas"][0]["id"]], {**J(okv)[good["ideas"][0]["id"]], "by": "lenient-model"})})),
+                  ("the other judge's verdict is kept beside the record", len(merge_verdict(
+                      J(okv)[good["ideas"][0]["id"]], {**J(okv)[good["ideas"][0]["id"]], "by": "second-model"}).get("others", [])) == 1)]
         (td / "t.csv").write_text("subject,predicate,object\nA,causes,B\nB,blocks,C\n", encoding="utf-8")
         (td / "t.mmd").write_text("flowchart LR\n  A[Alpha] -->|causes| B[Beta]\n  B -- blocks --> C\n", encoding="utf-8")
         extra.append(("CSV triples load", len(load_graph(td / "t.csv").edges) == 2))

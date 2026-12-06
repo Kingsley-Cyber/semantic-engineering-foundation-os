@@ -57,6 +57,10 @@ Then check, in this order:
 2. **Distribution:** a value that takes more than 40 percent of a type is too broad; a value used once may be noise or a real endemic. Read both.
 3. **By reading:** read a sample (about 10 percent, and every label whose `why` does not quote the text). Fix by hand and record that you did.
 
+**Speed rule: a closed-vocabulary label needs no reasoning.** Send it to the fastest model with thinking off. Reasoning adds time and no accuracy here. Measured on one run of 147 concepts: about 13 s per item with thinking on low, about 0.8 s per item with thinking off, on the same box. Run a pilot of five items first and read the seconds per item before the full batch.
+
+4. **By a second model:** label a sample of about 30 again with a different model and count the agreement. Report the number. Agreement under about 75 percent on a facet means its values overlap: sharpen the definitions.
+
 Model labels are provenance `inferred`. Say so in the report.
 
 ## Two ways to store it

@@ -68,6 +68,7 @@ branches:
   - {id: B, lens: ecology,   claim: ..., status: killed, kill_reason: ...}
 not_done: [what was skipped or left unchecked]
 rejected: [{id: X1, title: ..., operator: ..., reason: killed in scoring, or the judge's reason}]
+findings: [{id: F1, title: ..., claim: a fact about the source, status: why it is not a new concept, members: [...]}]   # optional
 ideas:
   - id: I1
     operator: aggregation            # aggregation | triangulation | isomorphism

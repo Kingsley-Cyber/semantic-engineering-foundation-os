@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2563,
-   "edges": 11359
+   "nodes": 2566,
+   "edges": 11447
   }
  },
  "nodes": [
@@ -1190,14 +1190,12 @@
    "exit": 0,
    "subjects": {
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-06T03:55:42+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:37:08+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -1209,15 +1207,13 @@
    "cmd": "gitleaks git --no-banner --redact .",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
-   "ran_at": "2026-12-06T03:24:52+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:28:49+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -1642,16 +1638,14 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
-   "ran_at": "2026-12-06T04:01:05+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:40:54+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -2198,8 +2192,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -2209,7 +2203,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -2223,17 +2217,17 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -2486,20 +2480,9 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:33:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:42:08+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -2685,14 +2668,12 @@
    "exit": 0,
    "subjects": {
     "prompts/index.md": "0be9db925d58644803c6a7a8bce46b62c8dcfd327153f40a720d1db4c50eb0cb",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "development/evidence/ep03/intent-gap.md": "df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7"
    },
-   "ran_at": "2026-12-06T03:32:40+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "architecture/index.md"
-   ],
+   "ran_at": "2026-12-06T05:28:58+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -3223,8 +3204,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -3234,7 +3215,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -3248,17 +3229,17 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -3513,20 +3494,9 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:34:30+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:43:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "compatibility"
   },
   {
@@ -3590,12 +3560,12 @@
    "subjects": {
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/10-continuity-distribution-governance.md": "22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/01-premise.md": "dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/12-scenarios.md": "42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7",
     "architecture/13-open-items-and-adversarial.md": "d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -3605,12 +3575,9 @@
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
-   "ran_at": "2026-12-06T03:56:49+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "architecture/05-architecture.md",
-    "architecture/index.md"
-   ],
+   "ran_at": "2026-12-06T05:37:24+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -4317,8 +4284,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -4328,7 +4295,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -4342,17 +4309,17 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -4607,20 +4574,9 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:35:23+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:43:55+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -4824,9 +4780,9 @@
    "cmd": "/tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -4836,7 +4792,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -4850,7 +4806,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -4884,8 +4840,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -4915,11 +4871,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/evidence/ep05/run_a11.py": "c1033753e57f388a16e56319564171728c2f7ae03ef002e33e076abcb049776c",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -5192,21 +5148,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:35:37+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:44:09+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -5683,9 +5627,9 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep05-uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -5695,7 +5639,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -5709,7 +5653,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -5743,8 +5687,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -5774,11 +5718,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/evidence/ep05/run_a11.py": "c1033753e57f388a16e56319564171728c2f7ae03ef002e33e076abcb049776c",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -6051,21 +5995,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:37:19+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:45:53+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -6077,9 +6009,9 @@
    "cmd": "python3 scripts/validate_okf.py architecture",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -6089,7 +6021,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6103,7 +6035,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -6137,8 +6069,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -6168,11 +6100,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/evidence/ep05/run_a11.py": "c1033753e57f388a16e56319564171728c2f7ae03ef002e33e076abcb049776c",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -6445,21 +6377,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:37:35+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:46:09+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -6471,9 +6391,9 @@
    "cmd": "python3 scripts/validate_okf.py prompts",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -6483,7 +6403,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6497,7 +6417,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -6531,8 +6451,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -6562,11 +6482,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/evidence/ep05/run_a11.py": "c1033753e57f388a16e56319564171728c2f7ae03ef002e33e076abcb049776c",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -6839,21 +6759,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:37:27+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:46:01+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -6882,9 +6790,9 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -6894,7 +6802,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6908,7 +6816,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -6942,8 +6850,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -6973,11 +6881,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/evidence/ep05/run_a11.py": "c1033753e57f388a16e56319564171728c2f7ae03ef002e33e076abcb049776c",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -7250,21 +7158,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:36:30+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:45:03+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -7698,10 +7594,10 @@
    "cmd": "sh -c 'python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay && env UV_CACHE_DIR=/tmp/sef-ep05-uv uv run --python 3.11 --with copier==9.19.1 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_graph_cli'",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     ".gitignore": "c8ff5e4bb832014dc79dc0b4490edeb7bbbea37d777514d32eda0790e707edc5",
-    "AGENTS.md": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    "AGENTS.md": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -7711,7 +7607,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -7725,7 +7621,7 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
     "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
@@ -7759,8 +7655,8 @@
     "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
     "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
     "development/CODEX_BUILD.md": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/PLANS.md": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667",
     "development/adoption/ep04/BEADS_BOUNDARY.md": "2c51d92f228ae3cad898e7468bb9076b3ae1e9ab312ea8bbd22d57336d4876ef",
     "development/adoption/ep04/OWNER_PROCEDURE.md": "03bc3e24414c50f4384af499557a459fda7b6c2964f907dd19803d78dfa438e1",
@@ -7802,11 +7698,11 @@
     "development/evidence/ep05/upstreams.json": "9bead844769ae4d5df41902a7df6a57d55ba822ad589a16948b18568533154b7",
     "development/evidence/ep05/verify_bakeoff.py": "74fa3827ca4540cad3074950791cf0831d6085cd4821675ca9f31f30ea3cd958",
     "development/evidence/ep05/verify_public.py": "4dc02aeda615ab3026dc44e2b59134a1a75558cd99f7939195c5a062c0814aa6",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/README.md": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/hooks/continuity.py": "f45a907e2e998852c650e5302c8dfacf8b64f69f912e7843c7cc873512c89586",
@@ -8079,21 +7975,9 @@
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:39:15+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "AGENTS.md",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:47:49+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -9544,7 +9428,7 @@
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -9554,11 +9438,9 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
-   "ran_at": "2026-12-06T03:58:38+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:38:18+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10255,13 +10137,11 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
     "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e"
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be"
    },
-   "ran_at": "2026-12-06T03:41:34+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:29:52+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10672,16 +10552,13 @@
    "exit": 0,
    "subjects": {
     "development/execplans/EP-09-observed-learning.md": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d",
-    "development/SESSION_STATE.md": "c10dbe7aebd231d091e607d4a50a5c75c0bdf13f8b1e9699d0f88c51856fce8c",
-    "development/OWNER_STEPS.md": "56121bf09bd04fac8efc2a595ef29a4f507207d4dd84fc7d5eeba24181abf421",
+    "development/SESSION_STATE.md": "6a8c4d5cdd9dfa0f29bf158da4188aca1695e2b9c37df3e3ddff518f847a959f",
+    "development/OWNER_STEPS.md": "28686e55b603403224a139cb6aef6cd43f7ace33159e941a3f518cfd4e3706f9",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T04:31:50+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "development/SESSION_STATE.md",
-    "development/OWNER_STEPS.md"
-   ],
+   "ran_at": "2026-12-06T05:41:15+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10696,7 +10573,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10718,11 +10595,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T04:11:29+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:30:46+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10737,7 +10612,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10759,11 +10634,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T04:13:10+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:32:12+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10778,7 +10651,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10800,11 +10673,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T04:13:33+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:32:31+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10819,7 +10690,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10841,11 +10712,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:51:02+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:32:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10860,7 +10729,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10882,11 +10751,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:51:10+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:32:54+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10901,7 +10768,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10923,11 +10790,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:51:19+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:33:03+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10942,7 +10807,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10964,11 +10829,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:51:28+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:33:11+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10983,7 +10846,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11005,11 +10868,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:51:44+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:33:26+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11128,7 +10989,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11151,11 +11012,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:52:38+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:34:20+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11170,7 +11029,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11193,11 +11052,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:54:10+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:35:43+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11212,7 +11069,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11235,11 +11092,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:54:30+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:01+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11254,7 +11109,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11277,11 +11132,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:54:45+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:16+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11296,7 +11149,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11319,11 +11172,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:54:54+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:24+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11338,7 +11189,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11361,11 +11212,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:55:02+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:33+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11380,7 +11229,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11403,11 +11252,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:55:11+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:41+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11422,7 +11269,7 @@
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11445,11 +11292,9 @@
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:55:28+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T05:36:55+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11493,19 +11338,15 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:31:42+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "PLAN.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md"
-   ],
+   "ran_at": "2026-12-06T05:41:07+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -11517,15 +11358,15 @@
    "cmd": "python3 tools/harness_inventory.py verify-copies",
    "exit": 0,
    "subjects": {
-    "tools/harness_inventory.py": "efe4fd739f88b4644a364a3d0577bb9eb9668b1edb4faf102b2738602d2b8f17",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "tools/harness_inventory.py": "181e7e6523df64f7d21f0f41f8c244bb8fd251b81bb5118005445c40f9f8feb2",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
     "agents/oss-scout.md": "7b871f7a37ece18e929be2d2212dc040835b9f41d4f7557dc56c05240339ca64",
     "agents/verifier.md": "2356ef8acd2d44fa66f104a48f75ec84376c2fedf17299defb1b2c4dc5cef757",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -11535,11 +11376,38 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/bootstrap.py": "9d171280a972d17a2579e6f77b54207b7d4b85be2b61e725183fb8db3ce8d0e9",
+    "scripts/md_reader.py": "566803b291ab000c79d79a267711038608fb826b688f66ac15c9abdd19135171",
     "scripts/migrate_global.py": "fe4f861f5d5adcf6dd3f35bf813c8f3cddc430b897d257b23ada534c90beb5fd",
     "scripts/new_session.py": "53fc03351bb8c17e8127090ef2dbe0d6655b30cc74f71fb68fe6129d10c7bc1e",
     "scripts/snapshot_graph.py": "62e5189bc2a8cf7ca8be0229c06f702720eda16f6d5a9e81507b6d66740e1b65",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
+    "skills/abductive-ideation/SKILL.md": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55",
+    "skills/abductive-ideation/assets/facets.template.yaml": "ca4a9965c2cbdde96a764ecda8c50d071e9d335472cc7c55801f98a2f28f1321",
+    "skills/abductive-ideation/assets/ideas.template.yaml": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml": "f445275a8f3284e0bc815e218bc34a61fcb900bc315618b618ec1762f6e69fe3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json": "3106fed1d36c98105d92c3f9bac713d20529ff706a8c484a8e7a5024764fc5ba",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md": "6c3bd11ba82d6c09454370e20519be20289b1bd6e80a79ee0d4d93621151c3c4",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md": "fca73b4621050bec8af6a35c043713b1580c843a8a38fc32b0bf91818de1499e",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md": "8e36d15005aec63198ef0409f2ddf6c0d509f2e8c5dedf9b58cedbb8f80ee9f5",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md": "b998f7b598bdc06fa21af819fc77eb3d36ebd6aec878b5577b25fa7b65a19b13",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md": "f68d5641bb9c82581fad8cd024f6465263c968efaad83f0404c44c8b463edec3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md": "3a3ffcade39ba69dfdad763621a18c9a03d52fec6244c8d792f6ad8409eef2a5",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml": "d311147eedd6f2733986b05eb23ce60c2356dcee85260d644b2391b1846df4da",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json": "44136d1ea1936d296519378ecd339fba4ba16334a7dcf35a6493c968d60702d8",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md": "9415f371044c5cd34eb35b6e9f4bf17e7fb52ff3cf816c8d7bbc906fa3505166",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md": "c96e59b039f7f9edb9723cc83e9a0d08fa4b5d62eafbc1d881c9255ffcb84bee",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md": "eaf6ae0cbb66827cf700b3d1e9e0e815f728039ed4443b435a9c7e3858e3c793",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md": "c2f5a1af80a6d2ec3a577660d112b22fa3b78ef0a7e718210674b9e29b29d358",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md": "1ec12c91fe1ce75f2b3a2e5071f6f6da1a47c55852eb3b25c01f18f46ed11d8b",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md": "7baffc7dfa30aeede2c778f7c098be4e21e745f2828bdf0db1ba6118cd89eeb1",
+    "skills/abductive-ideation/references/facet-layer.md": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82",
+    "skills/abductive-ideation/references/formats.md": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73",
+    "skills/abductive-ideation/references/method.md": "54b68dab8df0a62ad49c798d60842c37fb69b9754f9006159ec912bc58b47426",
+    "skills/abductive-ideation/references/operators.md": "98bcd16f9866ed06b1cbf5cc6d3d69c9bfa0c1af626264af40512cd1d43fcdda",
+    "skills/abductive-ideation/scripts/got.py": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
     "skills/agent-reach/SKILL.md": "621796ede32bbac680dcbc9f15110cdb9b569ebffc3de27ed9aafda9e0f9fbcf",
     "skills/agent-reach/references/career.md": "8e7894fd241c0c6698731698958ce9bf8256a1f250a3089235c7c4c511a4057b",
     "skills/agent-reach/references/dev.md": "f6f91107557eacf1d28a023d597eb5a61353a8a6ede286c3c0a4888d274df9fe",
@@ -11765,14 +11633,28 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca"
    },
-   "ran_at": "2026-12-05T06:45:43+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/harness_inventory.py",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md"
-   ],
+   "ran_at": "2026-12-06T05:48:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-harness-hub",
+   "kind": "Evidence",
+   "title": "Skill hub (D-049): status, add, sync and save; install links later bindings; links into other repositories stay",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -m unittest tools.test_harness_hub",
+   "exit": 0,
+   "subjects": {
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
+    "tools/harness_inventory.py": "181e7e6523df64f7d21f0f41f8c244bb8fd251b81bb5118005445c40f9f8feb2",
+    "tools/test_harness_hub.py": "710cf10d4a1b8e735e8504503f3f158908ea4346cc5f105e8142a5a2a5ead182"
+   },
+   "ran_at": "2026-12-06T05:49:21+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11789,10 +11671,10 @@
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
     "agents/oss-scout.md": "7b871f7a37ece18e929be2d2212dc040835b9f41d4f7557dc56c05240339ca64",
     "agents/verifier.md": "2356ef8acd2d44fa66f104a48f75ec84376c2fedf17299defb1b2c4dc5cef757",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -11802,11 +11684,38 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/bootstrap.py": "9d171280a972d17a2579e6f77b54207b7d4b85be2b61e725183fb8db3ce8d0e9",
+    "scripts/md_reader.py": "566803b291ab000c79d79a267711038608fb826b688f66ac15c9abdd19135171",
     "scripts/migrate_global.py": "fe4f861f5d5adcf6dd3f35bf813c8f3cddc430b897d257b23ada534c90beb5fd",
     "scripts/new_session.py": "53fc03351bb8c17e8127090ef2dbe0d6655b30cc74f71fb68fe6129d10c7bc1e",
     "scripts/snapshot_graph.py": "62e5189bc2a8cf7ca8be0229c06f702720eda16f6d5a9e81507b6d66740e1b65",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
+    "skills/abductive-ideation/SKILL.md": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55",
+    "skills/abductive-ideation/assets/facets.template.yaml": "ca4a9965c2cbdde96a764ecda8c50d071e9d335472cc7c55801f98a2f28f1321",
+    "skills/abductive-ideation/assets/ideas.template.yaml": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml": "f445275a8f3284e0bc815e218bc34a61fcb900bc315618b618ec1762f6e69fe3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json": "3106fed1d36c98105d92c3f9bac713d20529ff706a8c484a8e7a5024764fc5ba",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md": "6c3bd11ba82d6c09454370e20519be20289b1bd6e80a79ee0d4d93621151c3c4",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md": "fca73b4621050bec8af6a35c043713b1580c843a8a38fc32b0bf91818de1499e",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md": "8e36d15005aec63198ef0409f2ddf6c0d509f2e8c5dedf9b58cedbb8f80ee9f5",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md": "b998f7b598bdc06fa21af819fc77eb3d36ebd6aec878b5577b25fa7b65a19b13",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md": "f68d5641bb9c82581fad8cd024f6465263c968efaad83f0404c44c8b463edec3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md": "3a3ffcade39ba69dfdad763621a18c9a03d52fec6244c8d792f6ad8409eef2a5",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml": "d311147eedd6f2733986b05eb23ce60c2356dcee85260d644b2391b1846df4da",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json": "44136d1ea1936d296519378ecd339fba4ba16334a7dcf35a6493c968d60702d8",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md": "9415f371044c5cd34eb35b6e9f4bf17e7fb52ff3cf816c8d7bbc906fa3505166",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md": "c96e59b039f7f9edb9723cc83e9a0d08fa4b5d62eafbc1d881c9255ffcb84bee",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md": "eaf6ae0cbb66827cf700b3d1e9e0e815f728039ed4443b435a9c7e3858e3c793",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md": "c2f5a1af80a6d2ec3a577660d112b22fa3b78ef0a7e718210674b9e29b29d358",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md": "1ec12c91fe1ce75f2b3a2e5071f6f6da1a47c55852eb3b25c01f18f46ed11d8b",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md": "7baffc7dfa30aeede2c778f7c098be4e21e745f2828bdf0db1ba6118cd89eeb1",
+    "skills/abductive-ideation/references/facet-layer.md": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82",
+    "skills/abductive-ideation/references/formats.md": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73",
+    "skills/abductive-ideation/references/method.md": "54b68dab8df0a62ad49c798d60842c37fb69b9754f9006159ec912bc58b47426",
+    "skills/abductive-ideation/references/operators.md": "98bcd16f9866ed06b1cbf5cc6d3d69c9bfa0c1af626264af40512cd1d43fcdda",
+    "skills/abductive-ideation/scripts/got.py": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
     "skills/agent-reach/SKILL.md": "621796ede32bbac680dcbc9f15110cdb9b569ebffc3de27ed9aafda9e0f9fbcf",
     "skills/agent-reach/references/career.md": "8e7894fd241c0c6698731698958ce9bf8256a1f250a3089235c7c4c511a4057b",
     "skills/agent-reach/references/dev.md": "f6f91107557eacf1d28a023d597eb5a61353a8a6ede286c3c0a4888d274df9fe",
@@ -12034,14 +11943,9 @@
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46"
    },
-   "ran_at": "2026-12-05T06:45:45+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:48:14+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -12053,8 +11957,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
-    "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
+    "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -12064,7 +11968,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12078,17 +11982,17 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+    "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203",
+    "development/harness-inventory.json": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
-    "global/AGENTS.md": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
-    "global/CLAUDE.md": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
-    "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
+    "global/AGENTS.md": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+    "global/CLAUDE.md": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+    "install.py": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45",
     "kernel/hooks/graft-statusline.cjs": "16bbc9e1900e549a5253c4c43da505524aebc9a78ad019feda0866d3ac4a879a",
     "kernel/hooks/graft/graft-hooks.cjs": "b37689943b12374f731be77140f51c30fd310af466c2f8a2792d82b8c8d7d538",
     "kernel/hooks/laban-notation-trigger.sh": "3bc0e999e47b4ac970d3453fb9c9abd053c9fa35191bcf81fd404ad8877bc65c",
@@ -12104,11 +12008,38 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/bootstrap.py": "9d171280a972d17a2579e6f77b54207b7d4b85be2b61e725183fb8db3ce8d0e9",
+    "scripts/md_reader.py": "566803b291ab000c79d79a267711038608fb826b688f66ac15c9abdd19135171",
     "scripts/migrate_global.py": "fe4f861f5d5adcf6dd3f35bf813c8f3cddc430b897d257b23ada534c90beb5fd",
     "scripts/new_session.py": "53fc03351bb8c17e8127090ef2dbe0d6655b30cc74f71fb68fe6129d10c7bc1e",
     "scripts/snapshot_graph.py": "62e5189bc2a8cf7ca8be0229c06f702720eda16f6d5a9e81507b6d66740e1b65",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
+    "skills/abductive-ideation/SKILL.md": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55",
+    "skills/abductive-ideation/assets/facets.template.yaml": "ca4a9965c2cbdde96a764ecda8c50d071e9d335472cc7c55801f98a2f28f1321",
+    "skills/abductive-ideation/assets/ideas.template.yaml": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml": "f445275a8f3284e0bc815e218bc34a61fcb900bc315618b618ec1762f6e69fe3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json": "3106fed1d36c98105d92c3f9bac713d20529ff706a8c484a8e7a5024764fc5ba",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md": "6c3bd11ba82d6c09454370e20519be20289b1bd6e80a79ee0d4d93621151c3c4",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md": "fca73b4621050bec8af6a35c043713b1580c843a8a38fc32b0bf91818de1499e",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md": "8e36d15005aec63198ef0409f2ddf6c0d509f2e8c5dedf9b58cedbb8f80ee9f5",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md": "b998f7b598bdc06fa21af819fc77eb3d36ebd6aec878b5577b25fa7b65a19b13",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md": "f68d5641bb9c82581fad8cd024f6465263c968efaad83f0404c44c8b463edec3",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md": "3a3ffcade39ba69dfdad763621a18c9a03d52fec6244c8d792f6ad8409eef2a5",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml": "d311147eedd6f2733986b05eb23ce60c2356dcee85260d644b2391b1846df4da",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json": "44136d1ea1936d296519378ecd339fba4ba16334a7dcf35a6493c968d60702d8",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md": "9415f371044c5cd34eb35b6e9f4bf17e7fb52ff3cf816c8d7bbc906fa3505166",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md": "c96e59b039f7f9edb9723cc83e9a0d08fa4b5d62eafbc1d881c9255ffcb84bee",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md": "eaf6ae0cbb66827cf700b3d1e9e0e815f728039ed4443b435a9c7e3858e3c793",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md": "c2f5a1af80a6d2ec3a577660d112b22fa3b78ef0a7e718210674b9e29b29d358",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md": "1ec12c91fe1ce75f2b3a2e5071f6f6da1a47c55852eb3b25c01f18f46ed11d8b",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+    "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md": "7baffc7dfa30aeede2c778f7c098be4e21e745f2828bdf0db1ba6118cd89eeb1",
+    "skills/abductive-ideation/references/facet-layer.md": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82",
+    "skills/abductive-ideation/references/formats.md": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73",
+    "skills/abductive-ideation/references/method.md": "54b68dab8df0a62ad49c798d60842c37fb69b9754f9006159ec912bc58b47426",
+    "skills/abductive-ideation/references/operators.md": "98bcd16f9866ed06b1cbf5cc6d3d69c9bfa0c1af626264af40512cd1d43fcdda",
+    "skills/abductive-ideation/scripts/got.py": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
     "skills/agent-reach/SKILL.md": "621796ede32bbac680dcbc9f15110cdb9b569ebffc3de27ed9aafda9e0f9fbcf",
     "skills/agent-reach/references/career.md": "8e7894fd241c0c6698731698958ce9bf8256a1f250a3089235c7c4c511a4057b",
     "skills/agent-reach/references/dev.md": "f6f91107557eacf1d28a023d597eb5a61353a8a6ede286c3c0a4888d274df9fe",
@@ -12341,20 +12272,9 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T04:32:44+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    ".github/workflows/check.yml",
-    "PLAN.md",
-    "architecture/05-architecture.md",
-    "architecture/index.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "development/harness-inventory.json",
-    "global/AGENTS.md",
-    "global/CLAUDE.md",
-    "install.py"
-   ],
+   "ran_at": "2026-12-06T05:49:09+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -12407,7 +12327,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
+    "architecture/05-architecture.md": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12416,19 +12336,16 @@
     "architecture/11-roadmap.md": "a947ceaabe254b889912439f50f1df01d77fe727224f7918c860ddf28953aad2",
     "architecture/12-scenarios.md": "42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7",
     "architecture/13-open-items-and-adversarial.md": "d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435",
-    "architecture/index.md": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64",
+    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
     "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
-   "ran_at": "2026-12-06T03:56:31+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "architecture/05-architecture.md",
-    "architecture/index.md"
-   ],
+   "ran_at": "2026-12-06T05:37:16+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -12714,7 +12631,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "8c2ed6e7f4d86e2d58d0665fe196fdb77c23bd131e2cf9021c360cb66dde8b4c"
+   "sha256": "262618c99bcc0a953c6cf9f25ec2381dcba26ac917a4be192231985ea5ce69d6"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -13011,7 +12928,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/REPO_AUDIT.md",
-   "sha256": "86f7a19184c97d2b90bb1fcf9947307df044e5c585a1f613368a5c1ce83dba71"
+   "sha256": "e677616f2d603293380695e9d22d6bdd73050dda239979c5511f234538045d25"
   },
   {
    "id": "F:development/SESSION_LOG.md",
@@ -15081,7 +14998,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/harness-inventory.json",
-   "sha256": "d263a28eaa4c6b3cb08988c2df72068f4bcd851b5186a7a648bbda0bd8c7d1d9"
+   "sha256": "0c9687dceea8e3e6a03168c3deff885ef952cae3bed1154bfe1af21a1571e23d"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -15423,7 +15340,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/SKILL.md",
-   "sha256": "786c086aa533125a829229659d503c3d1aba14b95dbf3fd2b6add4b9b5117082"
+   "sha256": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55"
   },
   {
    "id": "F:skills/abductive-ideation/assets/facets.template.yaml",
@@ -15441,7 +15358,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/assets/ideas.template.yaml",
-   "sha256": "9982ed01ca34313b37b848419e050d63800b6b1561f5ef20c999a0003f9d30e9"
+   "sha256": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef"
   },
   {
    "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
@@ -15594,7 +15511,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/references/facet-layer.md",
-   "sha256": "87a757cd14d4c4e1da48cc79e4242cc09014a1b3ebf2c734561491ea70c461f1"
+   "sha256": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82"
   },
   {
    "id": "F:skills/abductive-ideation/references/formats.md",
@@ -15603,7 +15520,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/references/formats.md",
-   "sha256": "98524b4902a15b7ba9eb19b07016150334f9b84adbcc4ce28832a17c900c48e6"
+   "sha256": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73"
   },
   {
    "id": "F:skills/abductive-ideation/references/method.md",
@@ -15630,7 +15547,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "sha256": "0c1ec3abae3a8e50e1f7d648e143aa11ebd1944d2ee73686b43a39e01665df40"
+   "sha256": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34"
   },
   {
    "id": "F:skills/agent-reach/SKILL.md",
@@ -24754,11 +24671,11 @@
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::check",
    "kind": "Function",
-   "title": "check (skills/abductive-ideation/scripts/got.py:693)",
+   "title": "check (skills/abductive-ideation/scripts/got.py:721)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 693
+   "line": 721
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::dtxt",
@@ -24799,11 +24716,11 @@
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::main",
    "kind": "Function",
-   "title": "main (skills/abductive-ideation/scripts/got.py:1182)",
+   "title": "main (skills/abductive-ideation/scripts/got.py:1221)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 1182
+   "line": 1221
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::make_world",
@@ -24824,13 +24741,22 @@
    "line": 487
   },
   {
-   "id": "PY:skills/abductive-ideation/scripts/got.py::mm",
+   "id": "PY:skills/abductive-ideation/scripts/got.py::merge_verdict",
    "kind": "Function",
-   "title": "mm (skills/abductive-ideation/scripts/got.py:953)",
+   "title": "merge_verdict (skills/abductive-ideation/scripts/got.py:632)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 953
+   "line": 632
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::mm",
+   "kind": "Function",
+   "title": "mm (skills/abductive-ideation/scripts/got.py:970)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 970
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::norm",
@@ -24853,47 +24779,56 @@
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::run_check",
    "kind": "Function",
-   "title": "run_check (skills/abductive-ideation/scripts/got.py:924)",
+   "title": "run_check (skills/abductive-ideation/scripts/got.py:941)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 924
+   "line": 941
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
    "kind": "Function",
-   "title": "run_judge (skills/abductive-ideation/scripts/got.py:616)",
+   "title": "run_judge (skills/abductive-ideation/scripts/got.py:644)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 616
+   "line": 644
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::run_report",
    "kind": "Function",
-   "title": "run_report (skills/abductive-ideation/scripts/got.py:1001)",
+   "title": "run_report (skills/abductive-ideation/scripts/got.py:1018)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 1001
+   "line": 1018
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::selftest",
    "kind": "Function",
-   "title": "selftest (skills/abductive-ideation/scripts/got.py:1076)",
+   "title": "selftest (skills/abductive-ideation/scripts/got.py:1109)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 1076
+   "line": 1109
   },
   {
    "id": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
    "kind": "Function",
-   "title": "trace_block (skills/abductive-ideation/scripts/got.py:957)",
+   "title": "trace_block (skills/abductive-ideation/scripts/got.py:974)",
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/abductive-ideation/scripts/got.py",
-   "line": 957
+   "line": 974
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::verdict_faults",
+   "kind": "Function",
+   "title": "verdict_faults (skills/abductive-ideation/scripts/got.py:616)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 616
   },
   {
    "id": "PY:skills/codebase-intent-gap-analysis/scripts/inventory.py::build_inventory",
@@ -85388,6 +85323,13 @@
   },
   {
    "s": "EV-harness-copy",
+   "t": "F:scripts/md_reader.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
    "t": "F:scripts/migrate_global.py",
    "type": "observes",
    "status": "recorded",
@@ -85417,6 +85359,174 @@
   {
    "s": "EV-harness-copy",
    "t": "F:scripts/validate_okf.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/assets/facets.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/assets/ideas.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/references/facet-layer.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/references/formats.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/references/method.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/references/operators.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-copy",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "observes",
    "status": "recorded",
    "origin": "observed"
@@ -86752,6 +86862,48 @@
    "origin": "observed"
   },
   {
+   "s": "EV-harness-hub",
+   "t": "F:development/harness-inventory.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-hub",
+   "t": "F:install.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-hub",
+   "t": "F:tools/harness_inventory.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-hub",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-hub",
+   "t": "G4",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-hub",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-harness-install",
    "t": "F:agents/builder.md",
    "type": "observes",
@@ -86858,6 +87010,13 @@
   },
   {
    "s": "EV-harness-install",
+   "t": "F:scripts/md_reader.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
    "t": "F:scripts/migrate_global.py",
    "type": "observes",
    "status": "recorded",
@@ -86887,6 +87046,174 @@
   {
    "s": "EV-harness-install",
    "t": "F:scripts/validate_okf.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/assets/facets.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/assets/ideas.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/references/facet-layer.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/references/formats.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/references/method.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/references/operators.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-install",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "observes",
    "status": "recorded",
    "origin": "observed"
@@ -88566,6 +88893,13 @@
   },
   {
    "s": "EV-harness-integration",
+   "t": "F:scripts/md_reader.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
    "t": "F:scripts/migrate_global.py",
    "type": "observes",
    "status": "recorded",
@@ -88595,6 +88929,174 @@
   {
    "s": "EV-harness-integration",
    "t": "F:scripts/validate_okf.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/SKILL.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/assets/facets.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/assets/ideas.template.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/references/facet-layer.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/references/formats.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/references/method.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/references/operators.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-harness-integration",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "observes",
    "status": "recorded",
    "origin": "observed"
@@ -101376,6 +101878,13 @@
   },
   {
    "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::verdict_faults",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
    "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "part_of",
    "status": "implemented",
@@ -101529,6 +102038,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::merge_verdict",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::verdict_faults",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::merge_verdict",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:skills/abductive-ideation/scripts/got.py::mm",
    "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "part_of",
@@ -101600,6 +102123,13 @@
   },
   {
    "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::merge_verdict",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
    "t": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
    "type": "calls",
    "status": "implemented",
@@ -101629,6 +102159,13 @@
   {
    "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
    "t": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::verdict_faults",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -101677,6 +102214,13 @@
   },
   {
    "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::merge_verdict",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
    "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "part_of",
    "status": "implemented",
@@ -101705,6 +102249,13 @@
   },
   {
    "s": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::verdict_faults",
    "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "part_of",
    "status": "implemented",

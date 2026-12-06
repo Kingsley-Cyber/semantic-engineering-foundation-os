@@ -16,7 +16,7 @@
       "source": "/Users/king/.claude/skills/abductive-ideation/SKILL.md",
       "canonical_source": "/Users/king/.claude/skills/abductive-ideation/SKILL.md",
       "destination": "skills/abductive-ideation/SKILL.md",
-      "sha256": "786c086aa533125a829229659d503c3d1aba14b95dbf3fd2b6add4b9b5117082",
+      "sha256": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -42,7 +42,7 @@
       "source": "/Users/king/.claude/skills/abductive-ideation/assets/ideas.template.yaml",
       "canonical_source": "/Users/king/.claude/skills/abductive-ideation/assets/ideas.template.yaml",
       "destination": "skills/abductive-ideation/assets/ideas.template.yaml",
-      "sha256": "9982ed01ca34313b37b848419e050d63800b6b1561f5ef20c999a0003f9d30e9",
+      "sha256": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -289,7 +289,7 @@
       "source": "/Users/king/.claude/skills/abductive-ideation/references/facet-layer.md",
       "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/facet-layer.md",
       "destination": "skills/abductive-ideation/references/facet-layer.md",
-      "sha256": "87a757cd14d4c4e1da48cc79e4242cc09014a1b3ebf2c734561491ea70c461f1",
+      "sha256": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -302,7 +302,7 @@
       "source": "/Users/king/.claude/skills/abductive-ideation/references/formats.md",
       "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/formats.md",
       "destination": "skills/abductive-ideation/references/formats.md",
-      "sha256": "98524b4902a15b7ba9eb19b07016150334f9b84adbcc4ce28832a17c900c48e6",
+      "sha256": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -341,7 +341,7 @@
       "source": "/Users/king/.claude/skills/abductive-ideation/scripts/got.py",
       "canonical_source": "/Users/king/.claude/skills/abductive-ideation/scripts/got.py",
       "destination": "skills/abductive-ideation/scripts/got.py",
-      "sha256": "0c1ec3abae3a8e50e1f7d648e143aa11ebd1944d2ee73686b43a39e01665df40",
+      "sha256": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -5994,6 +5994,41 @@
       "destination": "global/AGENTS.md",
       "previous_sha256": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
       "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "skills/abductive-ideation/SKILL.md",
+      "previous_sha256": "786c086aa533125a829229659d503c3d1aba14b95dbf3fd2b6add4b9b5117082",
+      "sha256": "5c0ad33a7a9ddd2927f25e97befbb13175b7f9d77a875dd5802f4c01aa9a6e55",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "skills/abductive-ideation/assets/ideas.template.yaml",
+      "previous_sha256": "9982ed01ca34313b37b848419e050d63800b6b1561f5ef20c999a0003f9d30e9",
+      "sha256": "c4c6e59c811e9df115aa754063954b23446ca5764d064af600a03407b092b2ef",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "skills/abductive-ideation/references/facet-layer.md",
+      "previous_sha256": "87a757cd14d4c4e1da48cc79e4242cc09014a1b3ebf2c734561491ea70c461f1",
+      "sha256": "40015e77b9abb3e688ded745fd005ec1f531a79d0015422e84820955c6990a82",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "skills/abductive-ideation/references/formats.md",
+      "previous_sha256": "98524b4902a15b7ba9eb19b07016150334f9b84adbcc4ce28832a17c900c48e6",
+      "sha256": "2758458a4b15f21a10739408a6ce95a02b0b6c46d452620bafb116ffb977be73",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "skills/abductive-ideation/scripts/got.py",
+      "previous_sha256": "0c1ec3abae3a8e50e1f7d648e143aa11ebd1944d2ee73686b43a39e01665df40",
+      "sha256": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
       "authority": "D-049",
       "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
     }

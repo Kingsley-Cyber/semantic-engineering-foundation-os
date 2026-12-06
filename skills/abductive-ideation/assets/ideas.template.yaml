@@ -21,6 +21,7 @@ branches:
   - {id: D, lens: <field>, claim: <...>, predicts: <...>, status: kept}
 not_done: []
 rejected: []
+findings: []   # facts about the source that a rejected idea exposed; not new concepts
 ideas:
   - id: I1
     operator: aggregation
