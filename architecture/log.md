@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 ---
 
 # Log
@@ -37,3 +37,8 @@ updated: "2026-12-04"
   D-020), and the private repo (D-021). All source tensions settled; 15 decisions open, none blocking a phase.
 - 2026-12-05 — EP-00's first Codex run blocked by the read-only `.git`; D-022: `.git` writable for build runs, launcher
   `development/codex_build.py` (tested against a fake Codex), RK-git-write-escalation.
+- 2026-12-06 — Repo-completion pass (I-080, D-048): an *As built* banner on documents 01–13 and a note
+  wherever the build changed a present-tense statement; as-built map in `index.md`. Copier 9.19.1 and OpenSpec
+  2.3.0 inventories added, so all 8 integrated operations verify. Six built public operations marked
+  `implemented`; Code Review Graph recorded as adopted (D-031). `check` now fails when a ledger row sits
+  outside its table: 20 DECISIONS and IDEAS rows had been dropped from the graph.

@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -26,6 +26,10 @@ x-documents: [RG-tools, RG-integrations, T-beads, T-dolt, T-symphony, T-gh-aw, T
 ---
 
 # Upstream tool integration matrix
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §18 asks for the upstream ecosystem to be researched and reconciled, not assumed. [^S6]
 proposed adopting four tools at once; [^S1] warned against adopting a large framework. The verdicts
@@ -60,7 +64,7 @@ below follow one rule: **reuse per responsibility, connect through SEF contracts
 | PyYAML | the prototype's only dependency | adopt | 6.0.3 | not checked | — |
 | Agent Skills | portable `SKILL.md` format | adopt | spec | agentskills/agentskills, 27.9k, Apache-2.0 | Skills point at records; they hold no project truth. |
 | git worktree | parallel agent workspaces | adopt | git 2.50.1 | builtin | `add` found in inventory. |
-| Copier | baseline generation and template updates | adopt (P3) | no | copier-org/copier, 3.8k, MIT | Not installed: no command syntax recorded yet. |
+| Copier | baseline generation and template updates | adopt (P3) | 9.19.1 (pinned) | copier-org/copier, 3.8k, MIT | *As built:* pinned in `baseline/render.py` (EP-03); inventory recorded (I-080). |
 | graft | as-implemented code graph, blast radius, freshness | integrate | 0.18.0 | trailhq/Trail-Code, 11.6k, MIT (nanonets/graft redirects) | 12 minor versions behind (0.30.1). Has a `telemetry` command. `init` writes hooks into agent configs. Its hook injected another repo's results into this session. |
 | Gitleaks | secret scanning before push | integrate | 8.30.1 | gitleaks/gitleaks, 31.6k, MIT | Lists `git`, `dir`, `stdin`; no `detect`. |
 | Ruff | lint and format SEF's Python | integrate | no | astral-sh/ruff, 51.8k, MIT | Not installed yet. |
@@ -69,8 +73,8 @@ below follow one rule: **reuse per responsibility, connect through SEF contracts
 | Codex CLI | agent host | existing | 0.157.1 | openai/codex, 137k, Apache-2.0 | `goals` and `hooks` flags report stable; PreCompact and PostCompact appear only as strings in the binary (inferred, not exercised). |
 | OKF validator | closed-world OKF checks | existing | owner's script | not on GitHub | Moves under git in P1. |
 | Local GPU offload | bulk model work (register extraction, clustering) | existing | qwen4-35b-a3b | owner's own | Output is `inferred` until code or Claude checks it. |
-| Code Review Graph | code graph with impact and edge confidence (S6 first pick) | defer | no | tirth8205/code-review-graph, 33.0k, MIT | Bake-off against graft before adoption. |
-| OpenSpec | change proposals and spec deltas | defer | no | Fission-AI/OpenSpec, 76.4k, MIT | Tension with SEF intake; `OD-16`. |
+| Code Review Graph | code graph with impact and edge confidence (S6 first pick) | adopt (D-031) | 2.4.0 (optional) | tirth8205/code-review-graph, 33.0k, MIT | *As built:* the EP-05 bake-off picked it for the optional project graph; A11 found no savings. |
+| OpenSpec | change proposals and spec deltas | adopt (D-019) | 2.3.0 (pinned) | Fission-AI/OpenSpec, 76.4k, MIT | *As built:* D-019 settled `OD-16`; `sef change propose` runs it (EP-06). |
 | graphify | knowledge graph over code, docs, media | defer | 0.9.104 | Graphify-Labs/graphify, 157k, Apache-2.0 (redirect) | Candidate for the knowledge view, not the code view. |
 | Beads | operational task state: ready queue, atomic claims, dependencies | defer (accepted, D-009) | 1.3.0 | gastownhall/beads, 29.4k, MIT | Backed by Dolt, not SQLite. Every command S9 names exists in `bd` 1.3.0. Has Dolt auto-push (off with `--sandbox`) and `--readonly`. Trial in P4 (`OD-19`). |
 | Dolt | the SQL store behind Beads | defer | 2.3.5 | dolthub/dolt, 25.1k, Apache-2.0 | Comes with Beads only. |

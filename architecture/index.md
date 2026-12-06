@@ -8,7 +8,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S7
     title: "Master mission"
@@ -20,6 +20,25 @@ sources:
 This bundle answers the master mission [^S7]: one architecture package with a machine-readable
 graph, human-readable documents and generated views. It is phase P0b of `PLAN.md`. Everything here
 is `proposed` unless an accepted decision in `development/DECISIONS.md` says otherwise.
+
+## As built (2026-12-06)
+
+Codex built P0–P9 through ExecPlans EP-00…EP-09 (`PLAN.md` §9.2). Chapters 01–13 stay the P0b design record of
+2026-12-04. Where the build changed a present-tense statement, the chapter carries an *As built* note. Status
+fields stay `proposed`: only the owner accepts a design.
+
+| Design part | Built as | ExecPlan |
+|---|---|---|
+| `C-records`, `C-vocab`, `C-compiler`, `C-query`, `C-evidence` for SEF itself | `tools/sef_graph.py` and `architecture/graph/` | P0b prototype; CI since EP-00 |
+| `C-kernel` | `kernel/sef.py`, `kernel/hooks/continuity.py` | EP-02 |
+| `C-cli` | `sef` and the `kernel/` modules | EP-02…EP-09 |
+| `C-skills` and harness distribution | `skills/`, `agents/`, `global/`, `scripts/`, `install.py` | EP-01, EP-03 |
+| `C-baseline` | `baseline/`: Copier template 1.1.0, `audit.py`, `upgrade.py` | EP-03, EP-08 |
+| `C-adapters` (code graph) | `kernel/graph.py` on code-review-graph 2.4.0 (optional) | EP-05 |
+| `C-intake` | `kernel/change.py`: `sef change propose` with OpenSpec 2.3.0 | EP-06 |
+| Observed view for projects | `kernel/observed.py`: `sef observe`, `flow`, `drift` | EP-09 |
+| Knowledge seed | `knowledge/_drafts/`: five draft cards | EP-07 |
+| Adoption of other repos | `development/adoption/`: patches, not applied | EP-04 |
 
 ## Read in this order
 

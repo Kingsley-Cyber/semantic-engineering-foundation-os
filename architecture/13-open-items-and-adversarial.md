@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -23,6 +23,10 @@ x-documents: [RK-agents-ignore, RK-complexity, RK-record-rot, RK-model-extractio
 ---
 
 # Open items and adversarial pass
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §25: "Do not conceal unresolved questions behind architectural sophistication." Everything
 below is also queryable: `python3 tools/sef_graph.py gaps` lists open decisions, risks, uncovered
@@ -85,12 +89,12 @@ authority and are extracted, not moved). The plan's change log records each chan
 | Gap | Effect |
 |---|---|
 | E-1: conversation turns cited by S7 are missing from `sources/` | some claims cannot be traced to a quote |
-| No run on Linux or Windows | portability is design only |
-| SEF hooks not built; Codex hooks not exercised | continuity claims are design only |
-| A11 (graph earns its place) not measured | the graph stays optional until it is |
-| graft vs Code Review Graph not compared | `OD-17` open |
-| Copier and OpenSpec not installed | their integrated commands are unverified gaps |
-| Evidence covers the prototype only | see the [evidence view](views/evidence.md) |
+| No run on Linux or Windows | portability is design only. *As built:* CI runs the suites on Linux; the live host proofs ran on macOS; Windows is untested. |
+| SEF hooks not built; Codex hooks not exercised | continuity claims are design only. *As built:* EP-02 built the hooks; Codex live proofs pass; Claude live proofs are open (OS-3). |
+| A11 (graph earns its place) not measured | the graph stays optional until it is. *As built:* EP-05 measured it: no graph-assisted savings, so the graph stays optional. |
+| graft vs Code Review Graph not compared | `OD-17` open. *As built:* the EP-05 bake-off picked Code Review Graph 2.4.0 (D-031 under D-020). |
+| Copier and OpenSpec not installed | their integrated commands are unverified gaps. *As built:* both are pinned, and their integrated commands verify against inventories (I-080). |
+| Evidence covers the prototype only | see the [evidence view](views/evidence.md). *As built:* evidence covers every ExecPlan. |
 
 ## Limitations of SEF (S7 §12)
 
@@ -99,7 +103,8 @@ authority and are extracted, not moved). The plan's change log records each chan
 - **Evidence can be forged** by editing `evidence.yaml` by hand (`CQ-evidence-tamper`, `OD-26`).
 - **Evidence covers only the subjects listed when it ran.** A test that depends on an unlisted file
   does not go stale when that file changes (`CQ-evidence-subjects`, new).
-- **Nothing is enforced yet.** The rules are checks you run; hooks that run them come in P2.
+- **Nothing is enforced yet.** The rules are checks you run; hooks that run them come in P2. *As built:* the
+  P2 hooks (EP-02) run the continuity checks in projects that adopt the kernel; this repo runs its checks in CI.
 - **Wrong intent is not detected by code.** Code finds disagreement between intent, design,
   implementation and evidence, and contradictions between sources. Whether the intent itself is
   right stays with the owner.

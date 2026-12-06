@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -35,6 +35,10 @@ x-documents: [W-plan, W-implement, W-idea-intake, W-knowledge-integration, C-int
 ---
 
 # Deliverable 14: architectural code planning
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 Workflow `W-plan` uses `OP-context` and `OP-impact` before any code is written ([^S7] §14).
 
@@ -147,7 +151,8 @@ model judges whether they are right:
 | Evidence | `sources` and footnotes; `validates` edges from evidence |
 | Maintenance implications | `x-maintenance` (optional) |
 
-These field names are proposed for P7; no knowledge unit uses them yet. Known relations speed up
+These field names were proposed for P7. *As built:* the five P7 draft cards use `x-applies-when`,
+`x-applies-where` and `x-representations`; none uses `x-maintenance` yet. Known relations speed up
 discovery but never limit the model: a new relation the model proposes is recorded as `inferred`
 until checked.
 

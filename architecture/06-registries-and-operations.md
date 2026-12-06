@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S6
     title: "Upstream reuse proposal"
@@ -20,6 +20,10 @@ x-documents: [RG-capabilities, RG-changes, RG-commands, RG-compatibility, RG-com
 ---
 
 # Registry architecture
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §10 lists the registries an engineering system needs. Each one maintained by hand would be
 one more file to keep in sync. The rule here: **a registry is authored only when no other record
@@ -67,8 +71,8 @@ set:
 | Set | Meaning | Today |
 |---|---|---|
 | `upstream-inventory` | every command a pinned tool version lists, extracted from its `--help` | 174 commands across 8 tools |
-| `integrated` | commands SEF officially uses, each pinned to a tool version | 8 (6 checked against inventory, 2 unverified) |
-| `public` | the `sef` interface a person or agent calls | 20 proposed |
+| `integrated` | commands SEF officially uses, each pinned to a tool version | 8, all checked against their inventories (6 at P0b; Copier and OpenSpec since I-080) |
+| `public` | the `sef` interface a person or agent calls | 22 records on 2026-12-06: 11 implemented, 11 proposed |
 | `internal` | operations SEF runs for itself | 9 implemented |
 | `experimental` | unsupported or trial operations | 0 |
 
@@ -115,8 +119,9 @@ What running this found:
   (`CQ-tool-parser-per-cli`). Beads' custom headers are still only partly parsed.
 - Gitleaks 8.30.1 lists `git`, `dir` and `stdin`; the older `detect` and `protect` are not listed.
   An integration written from memory would have called a command that is not there.
-- Copier and OpenSpec are not installed, so their integrated operations are marked
-  `upstream_command: unverified` and appear as gaps until inventories exist.
+- Copier and OpenSpec were not installed at P0b, so their integrated operations were marked
+  `upstream_command: unverified`. *As built:* both are pinned (Copier 9.19.1, OpenSpec 2.3.0), their
+  inventories exist, and both operations verify (I-080).
 
 [^S6]: S6, upstream reuse proposal: which tools to adopt.
 [^S7]: S7 §9 command and operation intelligence, §10 registry architecture.

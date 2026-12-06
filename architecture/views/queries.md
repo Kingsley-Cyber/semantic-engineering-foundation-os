@@ -117,8 +117,8 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 131 nodes are 
     [1] OP-graph-compile — Compile the graph [Operation, implemented]   via OP-graph-compile --consumes--> K-vocabulary
     [3] C-kernel — Continuity kernel [Component, proposed]   via C-kernel --consumes--> K-context-package
     [3] C-skills — Skills library [Component, proposed]   via C-skills --consumes--> K-context-package
-    [3] OP-change-propose — sef change propose [Operation, proposed]   via OP-change-propose --consumes--> K-graph
-    [3] OP-resume — sef resume [Operation, proposed]   via OP-resume --consumes--> K-context-package
+    [3] OP-change-propose — sef change propose [Operation, implemented]   via OP-change-propose --consumes--> K-graph
+    [3] OP-resume — sef resume [Operation, implemented]   via OP-resume --consumes--> K-context-package
   dependent affected:
     [2] C-cli — sef command-line front end [Component, proposed]   via C-cli --requires--> C-query
     [2] C-docs — Documentation sync [Component, proposed]   via C-docs --requires--> C-query
@@ -352,5 +352,5 @@ failing evidence: 17  e.g. EV-ep01-owner-acceptance
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 98  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
+stale evidence (subject changed since it ran): 101  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
 ```

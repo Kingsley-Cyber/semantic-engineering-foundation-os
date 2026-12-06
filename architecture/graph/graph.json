@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
+   "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-   "architecture/graph/operations.yaml": "0150f7eccd286a433a9965bf7006e233aadbb3d4b262552df9694b04e40c0cf4",
+   "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "a359864ceae954b41e651870ca8a13d2145f337c906a407cd09f53c93f2f97b3",
-   "development/IDEAS.md": "4ecab5388ac0651b86e48303aa49bd07b33400fe3a17cc2f68c77a6061cc56ee",
+   "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
+   "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2450,
-   "edges": 11104
+   "nodes": 2454,
+   "edges": 11137
   }
  },
  "nodes": [
@@ -1137,6 +1137,15 @@
    "statement": "Admit EP-09's frozen recovery-launch contract and archived receipt adapter. Keep static presence separate from historical execution identity. Enforce explicit Observed run references on VERIFIED rows."
   },
   {
+   "id": "D-048",
+   "kind": "Decision",
+   "title": "Repo-completion pass (I-080): move the session history verbatim from SESSION_STATE.md to SESSION_LOG.md; mark the planning-era architecture…",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Repo-completion pass (I-080): move the session history verbatim from SESSION_STATE.md to SESSION_LOG.md; mark the planning-era architecture chapters with dated as-built notes instead of rewriting them; keep every component proposed; make a ledger row outside its table a check error."
+  },
+  {
    "id": "EV-ep00-ci",
    "kind": "Evidence",
    "title": "EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022",
@@ -1526,7 +1535,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py",
@@ -1965,7 +1990,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/sef.py",
@@ -2452,7 +2493,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py",
@@ -2652,8 +2709,10 @@
     "development/evidence/ep03/intent-gap.md": "df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7"
    },
    "ran_at": "2026-12-06T02:43:57+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/index.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -3054,7 +3113,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
@@ -3458,7 +3533,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py",
@@ -3545,8 +3636,24 @@
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
    "ran_at": "2026-12-05T22:03:11+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/03-graph.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/05-architecture.md",
+    "architecture/01-premise.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/02-register.md",
+    "architecture/log.md",
+    "architecture/index.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/11-roadmap.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/07-upstream-matrix.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4011,11 +4118,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -4530,7 +4654,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py",
@@ -5111,9 +5251,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -5546,11 +5705,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -5946,9 +6122,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -6337,9 +6532,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -6728,9 +6942,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -7136,9 +7369,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -7528,11 +7780,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -7941,9 +8210,28 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
     "tools/sef_graph.py",
@@ -8367,11 +8655,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -8781,11 +9086,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -9182,11 +9504,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -9837,11 +10176,28 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "baseline/BASELINE_VERSION",
     "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
+    "development/CODEX_BUILD.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
@@ -10465,8 +10821,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T02:23:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/SESSION_STATE.md",
+    "development/OWNER_STEPS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11328,6 +11687,7 @@
    "stale_subjects": [
     "tools/sef_graph.py",
     "architecture/graph/operations.yaml",
+    "PLAN.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/test_sef_graph.py"
@@ -12161,7 +12521,23 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
     "architecture/graph/operations.yaml",
+    "architecture/index.md",
+    "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py",
@@ -12235,6 +12611,21 @@
    "ran_at": "2026-12-05T09:01:03+00:00",
    "fresh": false,
    "stale_subjects": [
+    "architecture/01-premise.md",
+    "architecture/02-register.md",
+    "architecture/03-graph.md",
+    "architecture/04-gap-analysis.md",
+    "architecture/05-architecture.md",
+    "architecture/06-registries-and-operations.md",
+    "architecture/07-upstream-matrix.md",
+    "architecture/08-adoption-documentation-change.md",
+    "architecture/09-planning-ideation-knowledge-context.md",
+    "architecture/10-continuity-distribution-governance.md",
+    "architecture/11-roadmap.md",
+    "architecture/12-scenarios.md",
+    "architecture/13-open-items-and-adversarial.md",
+    "architecture/index.md",
+    "architecture/log.md",
     "tools/sef_graph.py"
    ],
    "evidence_kind": "check"
@@ -12320,7 +12711,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "d5324d7521645c5dc5111294c656e85445af828664ebbe1f6daaad0c62e5d915"
+   "sha256": "21be02e69ba90058b682becf21951183db76cc249b8f3f4827833c54d7d3b0fa"
   },
   {
    "id": "F:CLAUDE.md",
@@ -12338,7 +12729,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa"
+   "sha256": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17"
   },
   {
    "id": "F:README.md",
@@ -12347,7 +12738,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "5b8e560a93a89e2f63bcf5b45bc25de1aec41f18c0a1091d9919b73c3ef3629b"
+   "sha256": "836d23fcc1f7d3d525b66ef406b3f6db9438b540999c57d44323a07948d7cb75"
   },
   {
    "id": "F:agents/builder.md",
@@ -12401,7 +12792,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/01-premise.md",
-   "sha256": "7346f1c17c51820502dc78822175ef977a8eb255c67195793f2b3f87c5395b89"
+   "sha256": "dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0"
   },
   {
    "id": "F:architecture/02-register.md",
@@ -12410,7 +12801,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/02-register.md",
-   "sha256": "8f9fa06f6ef800ac62809442f5ad5668dedd32a99c0686b63d065bfc8b418de7"
+   "sha256": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b"
   },
   {
    "id": "F:architecture/03-graph.md",
@@ -12419,7 +12810,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/03-graph.md",
-   "sha256": "afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1"
+   "sha256": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb"
   },
   {
    "id": "F:architecture/04-gap-analysis.md",
@@ -12428,7 +12819,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/04-gap-analysis.md",
-   "sha256": "d96e551fb082f4d5c4e8f3fe0cf58b37421615299bed71b88ae7c5390c501598"
+   "sha256": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02"
   },
   {
    "id": "F:architecture/05-architecture.md",
@@ -12437,7 +12828,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/05-architecture.md",
-   "sha256": "2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32"
+   "sha256": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5"
   },
   {
    "id": "F:architecture/06-registries-and-operations.md",
@@ -12446,7 +12837,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/06-registries-and-operations.md",
-   "sha256": "ddd2de89e53ab4cc9c8700eb818f84c8ce3b9914b5587aa23614c48bec6fadaf"
+   "sha256": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e"
   },
   {
    "id": "F:architecture/07-upstream-matrix.md",
@@ -12455,7 +12846,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/07-upstream-matrix.md",
-   "sha256": "b0bd3446e8945a459a256a9c1afc21d9d53a96c1aecff1f214a9fdae88feebb4"
+   "sha256": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196"
   },
   {
    "id": "F:architecture/08-adoption-documentation-change.md",
@@ -12464,7 +12855,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/08-adoption-documentation-change.md",
-   "sha256": "63a8eafffe9b3dc8df98426bf71cb4d6259d6e8bf1f516231b89e505b64262c9"
+   "sha256": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2"
   },
   {
    "id": "F:architecture/09-planning-ideation-knowledge-context.md",
@@ -12473,7 +12864,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/09-planning-ideation-knowledge-context.md",
-   "sha256": "6090e3274bad1d7819ab7247c6c40b9009dee7686add702084058d32f86aa649"
+   "sha256": "cc7bb2919304e340d41c745b694590f0d68288b9c7ae05d8b2c70449b4beeb12"
   },
   {
    "id": "F:architecture/10-continuity-distribution-governance.md",
@@ -12482,7 +12873,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/10-continuity-distribution-governance.md",
-   "sha256": "f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b"
+   "sha256": "22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9"
   },
   {
    "id": "F:architecture/11-roadmap.md",
@@ -12491,7 +12882,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/11-roadmap.md",
-   "sha256": "fa580a2e8872b0a2eac995e28ec974b2cf6c917c441282e2b217b6cf9738550e"
+   "sha256": "a947ceaabe254b889912439f50f1df01d77fe727224f7918c860ddf28953aad2"
   },
   {
    "id": "F:architecture/12-scenarios.md",
@@ -12500,7 +12891,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/12-scenarios.md",
-   "sha256": "2b075fc0f12facc78ff4ef1162360c083c7bb8908f199c456dc099b87b0e4ecd"
+   "sha256": "42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7"
   },
   {
    "id": "F:architecture/13-open-items-and-adversarial.md",
@@ -12509,7 +12900,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/13-open-items-and-adversarial.md",
-   "sha256": "8252b1a2ecf2d25932b7e2b6355b0302fd5639d7b6166df6cded3cc415ffbbae"
+   "sha256": "d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435"
   },
   {
    "id": "F:architecture/graph/architecture.yaml",
@@ -12545,7 +12936,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "0150f7eccd286a433a9965bf7006e233aadbb3d4b262552df9694b04e40c0cf4"
+   "sha256": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -12572,7 +12963,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/index.md",
-   "sha256": "bfe056697554c30f6db0552675bb1958fdd5d0a719114968a1f383ef8c6d3ced"
+   "sha256": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64"
   },
   {
    "id": "F:architecture/log.md",
@@ -12581,7 +12972,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/log.md",
-   "sha256": "eb0ed0b2c6a266447434b06c81e55267833b919543eee109cacaa12d74bdfe27"
+   "sha256": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4"
   },
   {
    "id": "F:architecture/register/register.yaml",
@@ -12770,7 +13161,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/CODEX_BUILD.md",
-   "sha256": "bdee830d5b981ea267354d96fc605a27d98fd031b5d406301e86bc61773b8a28"
+   "sha256": "56cec7ecc096f43fb858379516c6457cbd47234fc63fdabdb958783a11d06fa7"
   },
   {
    "id": "F:development/DECISIONS.md",
@@ -12779,7 +13170,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "a359864ceae954b41e651870ca8a13d2145f337c906a407cd09f53c93f2f97b3"
+   "sha256": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8"
   },
   {
    "id": "F:development/FAILURES.md",
@@ -12797,7 +13188,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "4ecab5388ac0651b86e48303aa49bd07b33400fe3a17cc2f68c77a6061cc56ee"
+   "sha256": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -12806,7 +13197,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "01a7856652eb3b7c866cd7a5a0cc950db669a01b861290faafda3ad753f7445e"
+   "sha256": "645c89c992ede9ae746179df0175ce6b23d94597293531bd1a1a895581760b07"
   },
   {
    "id": "F:development/PLANS.md",
@@ -12815,7 +13206,25 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/PLANS.md",
-   "sha256": "9773abdafa8c63355dc0e654be9208e86b96fb9fed146b512cb93eca71207d96"
+   "sha256": "035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667"
+  },
+  {
+   "id": "F:development/REPO_AUDIT.md",
+   "kind": "Doc",
+   "title": "development/REPO_AUDIT.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/REPO_AUDIT.md",
+   "sha256": "1a24983cc769738e21c8a87050d85dff52ae83d463ae11e1b26a851cf839329b"
+  },
+  {
+   "id": "F:development/SESSION_LOG.md",
+   "kind": "Doc",
+   "title": "development/SESSION_LOG.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/SESSION_LOG.md",
+   "sha256": "e2e80e2b3505ff68adafb219bb8827e71a91cbe7f99e1b53d605b0b10bcacda4"
   },
   {
    "id": "F:development/SESSION_STATE.md",
@@ -12824,7 +13233,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "7d86af4a6f06114ec5ef54067b15098af1bc637fa267c2234f4ce6fa179e739c"
+   "sha256": "7bf4695dfc61d3357cbc66f6508232684e4d59bfd60c43ad5b58f3b8c747f23f"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -14921,7 +15330,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "b1ff4fed375edf56cf7041e14b44f214c18fbf497e69e18f5572b8bc1458e127"
+   "sha256": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb"
   },
   {
    "id": "F:kernel/change.py",
@@ -18064,6 +18473,15 @@
    "plan": "`AGENTS.md` Judgment cases 5 and 6"
   },
   {
+   "id": "I-080",
+   "kind": "Idea",
+   "title": "\"hey when codex is done analyze it e2e and document and fix and ensure documentatiosn ont he repo is doens.",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§9.2, `development/REPO_AUDIT.md`, `README.md`"
+  },
+  {
    "id": "K-adapter-output",
    "kind": "Contract",
    "title": "Adapter output",
@@ -18577,22 +18995,24 @@
    "id": "OP-change-propose",
    "kind": "Operation",
    "title": "sef change propose",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": true,
-   "command": "sef change propose <idea>",
+   "command": "sef change propose LABEL --repo PATH --source FILE --plan FILE --target PATH [--target PATH] --classification TEXT --delta TEXT --compatibility TEXT --urgency TEXT",
    "purpose": "Run impact analysis on an idea and prepare a plan revision for the owner.",
+   "note": "Built in EP-06 (kernel/change.py): an OpenSpec 2.3.0 change plus the SEF impact step.",
    "origin": "declared"
   },
   {
    "id": "OP-check",
    "kind": "Operation",
    "title": "sef check",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": false,
-   "command": "sef check",
+   "command": "sef check --repo PATH",
    "purpose": "All deterministic checks: records, graph, links, evidence freshness, generated files.",
+   "note": "Built scope (EP-02): required state sections, mapped role paths and traceability rows. Graph, link, evidence-freshness and generated-file checks run only in tools/sef_graph.py check for this repo.",
    "origin": "declared"
   },
   {
@@ -18671,11 +19091,12 @@
    "id": "OP-gaps",
    "kind": "Operation",
    "title": "sef gaps",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": false,
-   "command": "sef gaps",
+   "command": "sef gaps --repo PATH",
    "purpose": "Public form of the gaps query.",
+   "note": "Built in EP-05 as an optional graph command; it needs sef index (code-review-graph 2.4.0).",
    "origin": "declared"
   },
   {
@@ -18792,11 +19213,12 @@
    "id": "OP-init",
    "kind": "Operation",
    "title": "sef init",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": true,
-   "command": "sef init <project>",
+   "command": "sef init --repo PATH [--modules M] [--role ROLE=PATH] [--override TEXT] [--state PATH]",
    "purpose": "Create a project from the pinned baseline with chosen modules.",
+   "note": "Built in EP-02 and EP-03 (kernel/sef.py, baseline/render.py).",
    "origin": "declared"
   },
   {
@@ -18922,11 +19344,12 @@
    "id": "OP-resume",
    "kind": "Operation",
    "title": "sef resume",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": false,
-   "command": "sef resume",
+   "command": "sef resume --repo PATH",
    "purpose": "Rebuild the agent's working picture: plan revision, state, next action, context package, stale evidence.",
+   "note": "Built scope (EP-02): next action, state age, changes since the state write, role pointers, latest snapshot and mapped plans. Not built: the context package and stale evidence.",
    "origin": "declared"
   },
   {
@@ -18944,11 +19367,12 @@
    "id": "OP-snapshot",
    "kind": "Operation",
    "title": "sef snapshot",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": true,
-   "command": "sef snapshot",
+   "command": "sef snapshot --repo PATH",
    "purpose": "Write a snapshot ref (refs/sef/snapshots/<stamp>) through a temporary index; no branch commit.",
+   "note": "Built in EP-02 (kernel/sef.py).",
    "origin": "declared"
   },
   {
@@ -21456,7 +21880,7 @@
    "status": "proposed",
    "origin": "extracted",
    "work": "This repo: plan, verbatim sources, ideas log, decisions, state.",
-   "done_when": "Owner has reviewed; ideas keep arriving through IDEAS.md. In progress."
+   "done_when": "Owner has reviewed; ideas keep arriving through IDEAS.md. Done: the owner accepted the build contract (D-015…D-018); ideas still arrive."
   },
   {
    "id": "P0b",
@@ -21465,7 +21889,7 @@
    "status": "proposed",
    "origin": "extracted",
    "work": "Work through S7's 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs.",
-   "done_when": "A14 passes; every deliverable is either written or listed as a gap with a reason. Written 2026-12-04 (v0.5.0); awaiting owner review."
+   "done_when": "A14 passes; every deliverable is either written or listed as a gap with a reason. Written 2026-12-04 (v0.5.0); the build followed it; component acceptance stays with the owner."
   },
   {
    "id": "P1",
@@ -33748,12 +34172,12 @@
    "kind": "Tool",
    "title": "Code Review Graph",
    "status": "proposed",
-   "verdict": "defer",
-   "installed": "no",
+   "verdict": "adopt",
+   "installed": "2.4.0 (optional; run through uv)",
    "upstream": "tirth8205/code-review-graph, 33.0k, MIT, 2026-11-16",
-   "checked": "2026-12-04",
+   "checked": "2026-12-06",
    "role": "As-implemented code graph with impact analysis and edge confidence (S6 first pick).",
-   "note": "Not installed; its own docs admit call-flow and impact accuracy limits (S6). Bake-off against graft before adoption.",
+   "note": "The EP-05 bake-off picked it for the optional project graph (D-031 under D-020). Its own docs admit call-flow and impact accuracy limits (S6); A11 found no graph-assisted savings, so graph use stays optional.",
    "origin": "declared"
   },
   {
@@ -89145,6 +89569,13 @@
   },
   {
    "s": "F:PLAN.md",
+   "t": "F:README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
    "t": "F:architecture/index.md",
    "type": "references",
    "status": "implemented",
@@ -89208,6 +89639,13 @@
   },
   {
    "s": "F:PLAN.md",
+   "t": "F:development/REPO_AUDIT.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:PLAN.md",
    "t": "F:prompts/index.md",
    "type": "references",
    "status": "implemented",
@@ -89223,6 +89661,13 @@
   {
    "s": "F:PLAN.md",
    "t": "F:sources/INDEX.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
+   "t": "F:.github/workflows/check.yml",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -89257,7 +89702,14 @@
   },
   {
    "s": "F:README.md",
-   "t": "F:architecture/index.md",
+   "t": "F:baseline/README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
+   "t": "F:baseline/README.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -89271,7 +89723,28 @@
   },
   {
    "s": "F:README.md",
-   "t": "F:development/IDEAS.md",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
+   "t": "F:development/REPO_AUDIT.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
+   "t": "F:development/REPO_AUDIT.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -89285,21 +89758,14 @@
   },
   {
    "s": "F:README.md",
-   "t": "F:prompts/index.md",
+   "t": "F:kernel/README.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
    "s": "F:README.md",
-   "t": "F:sources/INDEX.md",
-   "type": "references",
-   "status": "implemented",
-   "origin": "extracted"
-  },
-  {
-   "s": "F:README.md",
-   "t": "F:tools/sef_graph.py",
+   "t": "F:kernel/README.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -89389,6 +89855,13 @@
    "origin": "declared"
   },
   {
+   "s": "F:architecture/01-premise.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/02-register.md",
    "t": "CQ-owner-text-curation",
    "type": "documents",
@@ -89429,6 +89902,13 @@
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
+  },
+  {
+   "s": "F:architecture/02-register.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
   },
   {
    "s": "F:architecture/03-graph.md",
@@ -89529,6 +90009,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:architecture/03-graph.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/04-gap-analysis.md",
    "t": "CON-consequence",
    "type": "documents",
@@ -89559,6 +90046,13 @@
   {
    "s": "F:architecture/04-gap-analysis.md",
    "t": "F:architecture/13-open-items-and-adversarial.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/04-gap-analysis.md",
+   "t": "F:architecture/index.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -89747,7 +90241,21 @@
   },
   {
    "s": "F:architecture/05-architecture.md",
+   "t": "F:README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/05-architecture.md",
    "t": "F:architecture/13-open-items-and-adversarial.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/05-architecture.md",
+   "t": "F:architecture/index.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -90019,6 +90527,13 @@
    "origin": "declared"
   },
   {
+   "s": "F:architecture/06-registries-and-operations.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/07-upstream-matrix.md",
    "t": "CQ-tool-installer-review",
    "type": "documents",
@@ -90201,6 +90716,13 @@
    "origin": "declared"
   },
   {
+   "s": "F:architecture/07-upstream-matrix.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/08-adoption-documentation-change.md",
    "t": "C-adapters",
    "type": "documents",
@@ -90269,6 +90791,13 @@
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
+  },
+  {
+   "s": "F:architecture/08-adoption-documentation-change.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
   },
   {
    "s": "F:architecture/09-planning-ideation-knowledge-context.md",
@@ -90409,6 +90938,13 @@
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
+  },
+  {
+   "s": "F:architecture/09-planning-ideation-knowledge-context.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
   },
   {
    "s": "F:architecture/10-continuity-distribution-governance.md",
@@ -90593,6 +91129,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:architecture/10-continuity-distribution-governance.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/11-roadmap.md",
    "t": "CQ-execplan-per-phase",
    "type": "documents",
@@ -90698,6 +91241,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:architecture/11-roadmap.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/12-scenarios.md",
    "t": "W-adopt",
    "type": "documents",
@@ -90759,6 +91309,13 @@
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
+  },
+  {
+   "s": "F:architecture/12-scenarios.md",
+   "t": "F:architecture/index.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
   },
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
@@ -91008,6 +91565,13 @@
   {
    "s": "F:architecture/13-open-items-and-adversarial.md",
    "t": "F:architecture/10-continuity-distribution-governance.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/13-open-items-and-adversarial.md",
+   "t": "F:architecture/index.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -91287,6 +91851,13 @@
   },
   {
    "s": "F:development/CODEX_BUILD.md",
+   "t": "F:README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
    "t": "F:development/DECISIONS.md",
    "type": "references",
    "status": "implemented",
@@ -91294,7 +91865,7 @@
   },
   {
    "s": "F:development/CODEX_BUILD.md",
-   "t": "F:development/PLANS.md",
+   "t": "F:development/OWNER_STEPS.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -91309,6 +91880,20 @@
   {
    "s": "F:development/CODEX_BUILD.md",
    "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/PLANS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/CODEX_BUILD.md",
+   "t": "F:development/REPO_AUDIT.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -91358,6 +91943,69 @@
   {
    "s": "F:development/PLANS.md",
    "t": "F:development/CODEX_BUILD.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/REPO_AUDIT.md",
+   "t": "F:README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/REPO_AUDIT.md",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_LOG.md",
+   "t": "F:development/SESSION_STATE.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:README.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:development/CODEX_BUILD.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:development/DECISIONS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:development/REPO_AUDIT.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:development/SESSION_STATE.md",
+   "t": "F:development/SESSION_LOG.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -91778,6 +92426,13 @@
   {
    "s": "F:kernel/README.md",
    "t": "OP-flow",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:kernel/README.md",
+   "t": "OP-gaps",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"

@@ -1,5 +1,5 @@
 ---
-x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-observe, OP-flow, OP-drift]
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-gaps, OP-observe, OP-flow, OP-drift]
 ---
 # Continuity kernel
 

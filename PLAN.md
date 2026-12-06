@@ -2,15 +2,16 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.12.0
-updated: 2026-12-05
+plan_version: 0.13.0
+updated: 2026-12-06
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
 
 # Semantic Engineering Foundation OS (SEF-OS) — Plan
 
-> **Status: PLANNING.** Nothing in this plan is built yet. Only entries marked `accepted` in
-> [development/DECISIONS.md](development/DECISIONS.md) are owner decisions. Everything else here is a
+> **Status: BUILT, NOT MERGED (2026-12-06).** Codex built P0–P9 through ExecPlans EP-00…EP-09; §9.2 gives the
+> outcome. Nothing is merged to `main` yet: the owner merges (`development/OWNER_STEPS.md`, OS-1). Only entries marked
+> `accepted` in [development/DECISIONS.md](development/DECISIONS.md) are owner decisions. Everything else here is a
 > proposal until the owner accepts it. More ideas are coming; they enter through
 > [development/IDEAS.md](development/IDEAS.md) (see §12).
 
@@ -856,8 +857,8 @@ loops (3/10) and one massive implementation prompt (2/10).
 
 | Phase | Work | Done when (evidence) |
 |---|---|---|
-| **P0** Plan | This repo: plan, verbatim sources, ideas log, decisions, state. | Owner has reviewed; ideas keep arriving through `IDEAS.md`. **In progress.** |
-| **P0b** Architecture package | Work through [S7]'s 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs. | A14 passes; every deliverable is either written or listed as a gap with a reason. **Written 2026-12-04 (v0.5.0); awaiting owner review.** |
+| **P0** Plan | This repo: plan, verbatim sources, ideas log, decisions, state. | Owner has reviewed; ideas keep arriving through `IDEAS.md`. **Done: the owner accepted the build contract (D-015…D-018); ideas still arrive.** |
+| **P0b** Architecture package | Work through [S7]'s 24 deliverables in the order in §13; graph of SEF itself compiled from OKF records; ideas and decisions moved to records (OD-22). Planning only, no installs. | A14 passes; every deliverable is either written or listed as a gap with a reason. **Written 2026-12-04 (v0.5.0); the build followed it; component acceptance stays with the owner.** |
 | **P1** Harness under git | Move skills, agents, hooks, scripts and global instructions into this repo; `install.py` links them back. | New Claude Code and Codex sessions start normally; `git log` tracks harness changes; uninstall restores the old layout. |
 | **P2** Kernel v0 | `sef` (preflight, init, checkpoint, check, snapshot) + hooks for both hosts. | On a scratch repo: (a) 3+ edits → `Stop` blocks once; (b) forced compaction → `SessionStart` restores the next action; (c) a fresh session with no chat names the correct next action; (d) the same in Codex. |
 | **P3** Baseline v1.0.0 | `baseline/` as a Copier template (OD-18), `foundation.toml`, governance templates, universal skills v0 in Agent Skills format; OpenSpec in the baseline if OD-16 is accepted. Pin every validated tool version. | A new repo initialized from Claude Code and from Codex with "Initialize this project using my foundation"; `sef check` passes; a fresh agent explains the repo correctly. |
@@ -880,13 +881,33 @@ github for me". This plan is the spec and Codex is the builder. The contract is 
 - It stops at any failed gate. A step only the owner can do goes into `development/OWNER_STEPS.md` and never
   stops the build (D-026).
 
-Nine blockers stand between today's plan and an unattended run. The largest: every phase stops for the owner
-by rule; 9 of the open decisions block phases; no ExecPlans exist; P1, P4 and P8 write outside this repo;
-and the global Codex config gives full access with no approvals. This builds SEF and ships nothing into it:
-D-012 and NG-3 still hold for SEF itself. Decisions: OD-31…OD-34, accepted as D-015…D-018. The phase-blocking decisions are settled by
-D-019 and D-020, so P2, P3 and P5 can run without waiting for the owner. The owner wants the build finished
-today (I-074); P1's link step, P4, P8 and P9 still need the owner or real time. Those steps are queued in
-`development/OWNER_STEPS.md` and never stop the build (D-026, I-077).
+Nine blockers stood between the plan and an unattended run; `development/CODEX_BUILD.md` keeps the table as
+history. The largest: every phase stopped for the owner by rule; 9 of the open decisions blocked phases; no
+ExecPlans existed; P1, P4 and P8 write outside this repo; and the global Codex config gives full access with no
+approvals, so each run used `-s workspace-write` (D-018). This builds SEF and ships nothing into it: D-012 and NG-3
+still hold for SEF itself. Decisions: OD-31…OD-34, accepted as D-015…D-018. D-019 and D-020 settled the
+phase-blocking decisions. The owner wanted the build finished in one day (I-074). P1's link step, P4, P8 and P9
+still need the owner or real time: those steps are queued in `development/OWNER_STEPS.md` and never stopped the
+build (D-026, I-077).
+
+### 9.2 Build outcome (2026-12-06)
+
+Codex finished all ten ExecPlans, EP-00…EP-09 (PRs #1–#10), in 23 bounded launcher runs. The launcher recorded no
+security stop, and its restart test passed in all 7 launcher starts. Per-phase results are in
+[README.md](README.md#what-each-phase-delivered). The end-to-end audit is
+[development/REPO_AUDIT.md](development/REPO_AUDIT.md) (I-080).
+
+| Proof | Result | Owner step |
+|---|---|---|
+| P2 kernel proofs (a)–(d) | Codex host passes; Claude host open | OS-3 |
+| P3 initialization on both hosts | scratch initialization passes; real initialization open | OS-5 |
+| P4 resume in `language` | patches prepared and checked on captured copies; not applied | OS-7, OS-8 |
+| A9 complete cycle | partial: 5 of 6 frozen criteria; accepted by D-042 | OS-16 |
+| A10 change during implementation | mechanical reconciliation and preservation proof | — |
+| A11 graph earns its place | no graph-assisted savings: both graph-enabled planners chose plain exploration; graph use stays optional | — |
+| P7 retrieval | the five draft cards validate; Q4 returns a graph distractor; Q6 misses the policy source | OS-17 |
+| A5 upgrade without overwrite | in-repo upgrade, preservation and undo verified; live upgrade not observed | OS-18 |
+| A12 three views of truth | passes for the frozen mechanical contract; a later natural recurrence is still needed | OS-20 |
 
 ---
 
@@ -1097,3 +1118,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.10.0 | 2026-12-05 | EP-00's first Codex run was blocked: `workspace-write` keeps `.git` read-only (Codex protects hooks on purpose). Owner chose "auto by codex" (D-022, I-075): `--add-dir <repo>/.git` (write access verified), and the launcher `development/codex_build.py` runs ExecPlans one after another with integrity, check, progress and push safeguards, plus the restart test (7 tests against a fake Codex). Branches stack, so the build never waits for a merge. | D-022, I-075 |
 | 0.11.0 | 2026-12-05 | EP-00 done (PR #1, CI passing; restart test passed in EP-01). EP-01 stopped on its own test bug; owner approved the fix and the rule (D-024). Owner writing format made a hard rule (D-025, I-076). | D-024, D-025, I-076 |
 | 0.12.0 | 2026-12-05 | EP-01 delivered its in-repo work (PR #2), then the build stopped at P1's owner-only link step because P2 required all of P1. Owner: owner steps must not stop the build (D-026): they go into `development/OWNER_STEPS.md`, and each phase needs only the previous phase's in-repo deliverables. | D-026, I-077 |
+| 0.13.0 | 2026-12-06 | The build finished: EP-00…EP-09 are done (PRs #1–#10). Owner: analyze the repo end to end, fix it and finish its documentation (I-080). Updated the status block, the P0 and P0b status, §9.1 tense, and added §9.2 build outcome. No goal, acceptance criterion or decision changed. | I-080, D-048 |

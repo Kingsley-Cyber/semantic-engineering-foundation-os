@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -29,6 +29,10 @@ x-documents: [C-kernel, K-session-state, K-foundation, C-baseline, C-evidence, K
 ---
 
 # Deliverable 18: agent continuity and autonomy contracts
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S1] requires that a fresh agent resume authorized work from repository state alone, without
 another agent's private reasoning. [^S7] §20 asks for the contracts that make this hold.
@@ -81,13 +85,13 @@ inherits them exactly, and no more.
 | Language | Python, `pathlib`, no shell-specific code in the core | prototype follows it |
 | Python version | `uv run` with a pinned Python; prototype kept 3.9-compatible | system Python here is 3.9.6 |
 | Dependencies | PyYAML only, declared in a PEP 723 header | yes |
-| Tests | stdlib `unittest` | 23 tests |
-| Hooks | one Python script per hook; thin per-host config (Claude Code settings, Codex `hooks.json`) | P2 |
-| Skills | Agent Skills format read by both hosts (Codex skill location: `OD-11`) | existing skills, reorganized in P1 |
-| Project template | Copier candidate (`OD-18`), manifest `K-foundation` (`OD-4`) | P3 |
-| Install | `OD-6` | open |
-| Upgrades | semantic versions; `OP-upgrade` applies a reviewed diff and keeps local overrides | P8 |
-| Fleet audit | `OP-audit` across registered repos: staleness, drift, baseline version | P8 |
+| Tests | stdlib `unittest` | 23 tests at P0b; *as built:* a suite per phase in `tools/test_*.py` |
+| Hooks | one Python script per hook; thin per-host config (Claude Code settings, Codex `hooks.json`) | built (EP-02): `kernel/hooks/continuity.py` |
+| Skills | Agent Skills format read by both hosts (Codex skill location: `OD-11`) | under git (EP-01); universal skills added (EP-03) |
+| Project template | Copier (`OD-18`), manifest `K-foundation` (`OD-4`); both settled by D-019 | built (EP-03): `baseline/`, Copier 9.19.1 |
+| Install | `OD-6` | open; EP-01 built symlinks with backups, its recommended pick (D-023, assistant) |
+| Upgrades | semantic versions; `OP-upgrade` applies a reviewed diff and keeps local overrides | built (EP-08); the live upgrade is open (OS-18) |
+| Fleet audit | `OP-audit` across registered repos: staleness, drift, baseline version | built (EP-08); the weekly scheduler is not installed (OS-19) |
 
 ### The rest of S7 §19's list
 

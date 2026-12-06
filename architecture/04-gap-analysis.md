@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -32,6 +32,10 @@ x-documents: [CON-consequence]
 ---
 
 # Architectural gap analysis
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 Each earlier proposal solved part of the problem. This table lists what each one left open, how the
 gap was found, and where the package now addresses it. "Found by" says whether the gap came from
@@ -63,9 +67,12 @@ reading the proposals or from running something this session.
 These are not closed. They are listed so the design does not hide them.
 
 - `evidence.yaml` can still be edited by hand; only convention stops it (`CQ-evidence-tamper`).
-- No hook enforces any of this yet; the kernel is phase P2.
-- The graph prototype is one Python file. It has not run on Linux or Windows.
+- No hook enforces any of this yet; the kernel is phase P2. *As built:* EP-02 built the kernel hooks for
+  projects. This repo has no `foundation.toml`, so CI runs its checks instead.
+- The graph prototype is one Python file. It has not run on Linux or Windows. *As built:* CI runs it on
+  Linux (Python 3.9 and 3.11); Windows is untested.
 - Whether agents actually read and follow context packages has not been measured (`RK-agents-ignore`).
+  *As built:* in the A11 comparison (EP-05) both graph-enabled planners chose plain exploration, so the risk stands.
 - Conversation turns cited by S7 are missing from `sources/` (evidence gap E-1).
 
 The full list, with risks and assumptions, is in [open items](13-open-items-and-adversarial.md).

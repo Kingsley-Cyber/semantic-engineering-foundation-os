@@ -1,20 +1,24 @@
 # AGENTS.md — Semantic Engineering Foundation OS
 
-Status: the plan is complete enough to build. Codex builds it through ExecPlans under the accepted build contract
-(D-015…D-018). The architecture package and a graph prototype exist; nothing is installed or enforced yet.
+Status: built, not merged (2026-12-06). Codex built phases P0–P9 through ExecPlans EP-00…EP-09 under the accepted
+build contract (D-015…D-018, D-022); all ten are `done`. Nothing is merged to `main` and the harness is not linked
+into the live home folders: those are owner steps in `development/OWNER_STEPS.md` (OS-1, OS-2).
 
 ## Read in this order
 
 1. `development/SESSION_STATE.md` — where things stand and the next action.
-2. `PLAN.md` — the plan. Claims cite sources `[S1]`–`[S9]`.
-3. `development/IDEAS.md` — every idea and its status.
-4. `development/DECISIONS.md` — only `accepted` rows are owner decisions.
-5. `sources/INDEX.md` — verbatim inputs.
-6. `prompts/index.md` — prompts that steer the work (OKF bundle; validate with `validate_okf.py prompts`).
-7. `architecture/index.md` — the S7 architecture package: design, graph, views, open items (OKF bundle).
-8. `tools/sef_graph.py` — run `check` before and `compile` after editing anything under `architecture/graph/`, `PLAN.md` tables, `DECISIONS.md` or `IDEAS.md`.
-9. `development/CODEX_BUILD.md` — the build contract (accepted). `development/PLANS.md` — ExecPlan rules.
-10. `development/execplans/` — the active ExecPlan is the work of the current run.
+2. `development/OWNER_STEPS.md` — steps only the owner can do, with commands, checks and undo steps.
+3. `PLAN.md` — the plan. Claims cite sources `[S1]`–`[S9]`. §9.2 records the build outcome.
+4. `development/IDEAS.md` — every idea and its status.
+5. `development/DECISIONS.md` — only `accepted` rows are owner decisions.
+6. `sources/INDEX.md` — verbatim inputs.
+7. `prompts/index.md` — prompts that steer the work (OKF bundle; validate with `validate_okf.py prompts`).
+8. `architecture/index.md` — the S7 architecture package: design, graph, views, open items and the as-built map (OKF bundle).
+9. `tools/sef_graph.py` — run `check` before and `compile` after editing anything under `architecture/graph/`, `PLAN.md` tables, `DECISIONS.md` or `IDEAS.md`.
+10. `development/CODEX_BUILD.md` — the build contract (accepted). `development/PLANS.md` — ExecPlan rules.
+11. `development/execplans/` — EP-00…EP-09, all `done`. In a build run, the active ExecPlan is the work of that run.
+12. `kernel/README.md` and `baseline/README.md` — the built `sef` CLI and the project baseline.
+13. `development/REPO_AUDIT.md` — the end-to-end audit of the built repo and its open findings.
 
 ## Rules
 

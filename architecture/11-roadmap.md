@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -23,6 +23,10 @@ x-documents: [P0, P0b, P1, P2, P3, P4, P5, P6, P7, P8, P9, OD-31, CQ-execplan-pe
 ---
 
 # Implementation sequence
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 The phases are extracted from `PLAN.md` §9, which stays the authority. Their prerequisites are
 edges in `architecture/graph/planning.yaml`; the [planning view](views/planning.md) draws the order
@@ -64,17 +68,24 @@ once their blocking decisions are made. P1's link step, P4 and P8 write outside 
 real use over time, so those stop for the owner (`OD-31`). The first run is the EP-00 smoke test: CI, a
 pushed branch, a PR and a kill-and-restart check.
 
+*As built:* D-026 changed the owner gates: owner steps went into `development/OWNER_STEPS.md` and
+never stopped the build. Codex ran EP-00…EP-09 to `done` in 23 launcher runs (`PLAN.md` §9.2).
+
 ## Milestone rule
 
 Each phase ends with proof, recorded through `evidence run`, not with a status word. [^S1] A phase
 whose acceptance evidence is stale is not done.
 
-## Next three actions
+## Next three actions (2026-12-04)
 
 1. Owner reviews this package and the open decisions listed in
    [open items](13-open-items-and-adversarial.md), most urgently `OD-16`, `OD-17`, `OD-7`, `OD-8`.
 2. P1: move the harness under git (needs the owner's go-ahead: it changes files outside this repo).
 3. P2: kernel hooks on a scratch repo, with the four P2 proofs.
+
+*As built:* all three happened. The owner settled the blocking decisions (D-019, D-020); EP-01 moved the
+harness under git (the live link is OS-2); EP-02 built the hooks. The current next action is in
+`development/SESSION_STATE.md`.
 
 [^S1]: S1: evidence over assertions; compare against the original workflow before promoting.
 [^S5]: S5 §11: one proven complete cycle proves more than many schemas and skills.
