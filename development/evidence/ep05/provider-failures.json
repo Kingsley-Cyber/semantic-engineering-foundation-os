@@ -1,0 +1,19 @@
+{
+  "local_probe": {
+    "argv": [
+      "offload",
+      "ask",
+      "-m",
+      "ornith-1.5-35b-a3b",
+      "Return the word ready."
+    ],
+    "exit": 2,
+    "stderr": "[offload] ERROR: HTTP 500 from /v1/chat/completions: {\"src\":\"llama-swap\",\"error\":{\"message\":\"unspecific error: upstream command exited prematurely\",\"type\":\"server_error\",\"param\":null,\"code\":\"internal_error\"}}\n"
+  },
+  "codex_read_probe": {
+    "exit": 1,
+    "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)\nReading additional input from stdin...\nError: failed to initialize in-process app-server client: Operation not permitted (os error 1)\n",
+    "events": ""
+  },
+  "scope": "Environment failures only; no generated planning answers or successful tool use."
+}

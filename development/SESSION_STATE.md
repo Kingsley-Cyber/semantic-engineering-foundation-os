@@ -1,5 +1,87 @@
 # Session state
 
+EP-05 is done. EP-06 is the sole active plan for the next bounded run.
+Remain on `codex/EP-05` for this handoff; the next run creates `codex/EP-06` from current HEAD.
+Do not execute P6 or start another launcher during this EP-05 run.
+
+## Proven outcome
+
+Graph v0 provides one CRG-backed SQLite index, public queries, source freshness and bounded context.
+The frozen A11 comparison has four fresh answers, complete receipts and builder review of every criterion.
+Both graph-enabled planners used plain exploration only. Graph-assisted benefit remains unproven; graph use stays optional under D-034.
+All content criteria pass under builder review. This is not independent review or owner acceptance.
+Actual read counts are 36 versus 31 for schema, and 26 versus 13 for contrast.
+Schema total tokens increase from 142,178 to 160,891; contrast tokens decrease from 166,448 to 128,101.
+The review makes no causal savings claim and preserves the unchanged runner, prompts, criteria and raw outputs.
+All 13 copied artifacts and 161 scratch source hashes match; audit_a11.py reproduces the measurements.
+
+## Delivery evidence
+
+PR #6: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
+2906ef7 passes every implementation job on push 47579714759 and PR 47579718518.
+EV-ep05-reviewed-ci confirms 397 implementation/proof subjects match that tested commit.
+Local gates pass: 48 prototype checks, 22 kernel/baseline checks, five graph checks, both OKF bundles and secret scans.
+Earlier startup failures and corrected gate-invocation errors remain visible in the evidence records.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This final checkpoint changes planning/delivery evidence only; inspect its own CI in PR #6.
+No original test, protected launcher, live repository, Git hook or host configuration changed.
+
+## Next action and owner outcomes
+
+Execute development/execplans/EP-06-complete-cycle.md in the next bounded run.
+Create its branch from current HEAD; inspect public change commands and the complete A9/A10 contract before implementation.
+OS-9 runtime recovery is complete through the supervising assistant's preserved runs, not owner acceptance.
+Earlier owner outcomes remain open. Live adoption, host-specific observations and fresh-language recovery remain unproven.
+No further language recovery evaluation is authorized by this handoff.
+
+## Earlier session record
+
+EP-05 is blocked on A11 runtime startup. Its implementation and evidence are delivered in draft PR #6.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/6 .
+Branch: `codex/EP-05`. Do not start P6 or another launcher while this acceptance remains unproven.
+
+## Proven implementation
+
+One CRG 2.4.0 adapter publishes `.sef/local/graph.sqlite`; existing continuity mappings remain authoritative.
+Real captured URCP proves four schema importers, unrelated-change exclusion, reproducible rows and stale-source rejection.
+The deterministic context uses 47,327 bytes within its measured 48,560-byte budget.
+Local gates pass: 48 prototype tests, 22 kernel checks, five graph tests, both OKF bundles and secret scans.
+EV-ep05-unified proves the public index joins authored views and the CRG code adapter.
+No original test, live repository, host configuration, Git hook or protected launcher changed.
+
+## Delivery evidence
+
+The first push omitted the generated components registry; its failure log remains in development/evidence/ep05/.
+cb7de2a publishes it and passes every implementation job on push 47577914662 and PR 47577920131.
+EV-ep05-implementation-ci confirms 380 implementation/proof subjects match that tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This final checkpoint changes planning/evidence only; inspect its own CI in PR #6.
+Historical evidence whose subjects changed remains visibly stale. Fresh EP-05 records cover the implementation.
+
+## Open acceptance and next action
+
+Local model startup returns HTTP 500. An alternate ornith model also fails before generation.
+The frozen schema/plain Codex task exits 1 before app-server initialization: Operation not permitted.
+No planning answer or token usage exists. The remaining task/mode executions remain unrun.
+This is an execution gap, not owner review. EP-05 is not done; graph use stays optional.
+Next action: run the frozen comparison from a permitted host using OS-9, then review actual correctness and read/token receipts.
+The exact prompt, source snapshot, failed receipt and retry driver are under development/evidence/ep05/.
+EP-06 is prepared as draft. All earlier owner outcomes remain open as previously recorded.
+
+## Earlier session record
+
+EP-05 is active on `codex/EP-05`, created from e612788.
+Baseline: 48 prototype tests, 22 kernel checks, both OKF bundles and graph validation pass.
+Captured 160 URCP working files without changing the live repository.
+CRG 2.4.0 and graft 0.18.0 expose the same four schema-module importers.
+D-031 selects CRG because it resolves module paths; graft symbol callers misses production model validation.
+Research, source identities, bake-off and frozen A11 criteria: `development/evidence/ep05/`.
+GPU startup failed for both configured models; no generated output or A11 proof exists.
+Next action: implement the admitted public SQLite path, provenance, bounded context and real impact proof.
+All earlier owner outcomes remain open as previously recorded.
+
+## Earlier session record
+
 EP-04 is done under D-026. EP-05 is the sole active plan, 2026-12-05.
 Current branch: `codex/EP-04`. The next bounded run creates `codex/EP-05` from current HEAD.
 Do not start another launcher or execute P5 within this EP-04 run.

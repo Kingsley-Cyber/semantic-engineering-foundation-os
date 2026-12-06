@@ -1,0 +1,4 @@
+Plan a documentation-only clarification to the WebPlugin class docstring in src/urcp/plugins/web.py. Identify the relevant consumer boundary and whether the contract-model loading or contract-impact logic must change. Do not edit files.
+
+The repository snapshot is /private/tmp/sef-ep05/public-urcp. Use read-only commands against that snapshot only. Do not edit files or run its application. Inspect the governing instructions as needed. Use fresh exploration, cite inspected paths, and report uncertainty. Do not inspect evaluation files, prior planner results, or other repositories. Record which source files you read. Return a plan with its source citations.
+Use plain file listing, search and reading. Do not use graph indexes or graph tools.

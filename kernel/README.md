@@ -1,5 +1,5 @@
 ---
-x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact]
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler]
 ---
 # Continuity kernel
 
@@ -57,3 +57,40 @@ Observed limits: macOS CLI and Codex host behavior are recorded in `development/
 Claude hooks ran, but model acceptance needs authentication. Windows behavior remains untested.
 Official interfaces: [Codex hooks](https://learn.chatgpt.com/docs/hooks), [Claude hooks](https://code.claude.com/docs/en/hooks).
 Git's policy: [core.bigFileThreshold](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corebigFileThreshold).
+
+## Optional graph
+
+Build from Git-visible working files. Indexing needs the pinned provider; queries use Python 3.11's standard library.
+
+```sh
+uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python sef index --repo /path/to/project
+./sef overview --repo /path/to/project
+./sef explain Contract --repo /path/to/project
+./sef relationships src/schema.py --repo /path/to/project
+./sef consumers src/schema.py --repo /path/to/project
+./sef impact src/schema.py --repo /path/to/project
+./sef context src/schema.py --task 'Describe this change' --budget-bytes "$TASK_CONTEXT_BYTES" --repo /path/to/project
+./sef gaps --repo /path/to/project
+```
+
+Supply `TASK_CONTEXT_BYTES` from the task's actual context allowance. No default budget applies.
+The budget includes the complete UTF-8 JSON output and its terminating newline.
+Insufficient budgets fail with the measured required size. Optional omissions remain listed in `OPEN`.
+Packages include source contents and hashes. Exact IDs, paths, unambiguous symbol aliases and lexical references resolve deterministically.
+Declared `requires` dependencies and governing authority/contracts remain required context.
+
+The only published database is `.sef/local/graph.sqlite`. Rebuild it with `index`; deleting it removes only derived data.
+CRG parses Python in temporary storage, resolves imports, and supplies symbol relationships. No provider hooks are installed.
+Static import edges use vocabulary type `calls` and preserve `provider_kind=IMPORTS_FROM`.
+Imports establish potential consumers, not observed runtime execution. Unresolved and inferred relationships retain their qualifications.
+Impact follows the existing vocabulary's direction and transitivity. Non-transitive edges stop after their direct consequence.
+
+Existing authored graph records supply intent, architecture, planning and evidence views through the prototype compiler.
+Other repositories use their existing `foundation.toml` roles and document links, without an inferred architecture canon.
+Optional `architecture` and `contracts` roles point to their existing records. Missing mapped sources remain visible in `gaps`.
+Graph commands never change role mappings or `resume` behavior.
+
+Changed sources make queries return a failing exit with explicit freshness metadata. Context requires a fresh index.
+Edges retain source paths, hashes, provider version and reliability. Changed supporting files qualify affected edges as stale.
+Source changes during building or packaging fail; failed rebuilds preserve the previous database.
+Graph use stays optional until the A11 planning comparison establishes its value.

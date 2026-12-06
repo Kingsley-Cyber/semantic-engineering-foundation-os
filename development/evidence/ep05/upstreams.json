@@ -1,0 +1,72 @@
+[
+  {
+    "full_name": "trailhq/Trail-Code",
+    "html_url": "https://github.com/trailhq/Trail-Code",
+    "pushed_at": "2026-12-03T06:05:48Z",
+    "archived": false,
+    "open_issues_count": 288,
+    "size": 78611,
+    "license": "MIT",
+    "published_security_advisories": 0
+  },
+  {
+    "full_name": "tirth8205/code-review-graph",
+    "html_url": "https://github.com/tirth8205/code-review-graph",
+    "pushed_at": "2026-11-16T21:54:55Z",
+    "archived": false,
+    "open_issues_count": 81,
+    "size": 27372,
+    "license": "MIT",
+    "published_security_advisories": 0
+  },
+  {
+    "full_name": "optave/ops-codegraph-tool",
+    "html_url": "https://github.com/optave/ops-codegraph-tool",
+    "pushed_at": "2026-11-13T12:09:56Z",
+    "archived": false,
+    "open_issues_count": 95,
+    "size": 22951,
+    "license": "Apache-2.0",
+    "published_security_advisories": 0
+  },
+  {
+    "full_name": "scip-code/scip",
+    "html_url": "https://github.com/scip-code/scip",
+    "pushed_at": "2026-12-03T14:01:11Z",
+    "archived": false,
+    "open_issues_count": 31,
+    "size": 3222,
+    "license": "Apache-2.0",
+    "published_security_advisories": 0
+  },
+  {
+    "full_name": "tree-sitter/tree-sitter",
+    "html_url": "https://github.com/tree-sitter/tree-sitter",
+    "pushed_at": "2026-12-05T19:55:29Z",
+    "archived": false,
+    "open_issues_count": 111,
+    "size": 24811,
+    "license": "MIT",
+    "published_security_advisories": 0
+  },
+  {
+    "full_name": "Aider-AI/aider",
+    "html_url": "https://github.com/Aider-AI/aider",
+    "pushed_at": "2026-05-22T14:02:20Z",
+    "archived": false,
+    "open_issues_count": 2023,
+    "size": 140356,
+    "license": "Apache-2.0",
+    "published_security_advisories": 0
+  },
+  {
+    "archived": false,
+    "full_name": "Graphify-Labs/graphify",
+    "html_url": "https://github.com/Graphify-Labs/graphify",
+    "license": "Apache-2.0",
+    "open_issues_count": 1811,
+    "pushed_at": "2026-12-05T17:45:45Z",
+    "size": 39863,
+    "published_security_advisories": 2
+  }
+]

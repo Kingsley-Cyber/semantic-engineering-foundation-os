@@ -1,0 +1,294 @@
+{
+  "result": "PASS",
+  "source_receipt_sha256": "d812e39ec09e291739eeaaced23a6260da2ff4e85c07ce7c7e8354fa309bbb02",
+  "adoption_patch_sha256": "7e2f4b2088b60bb1bd90ffca124985a69c08bd30ec7392da3c34af993bcc8cc5",
+  "schema_importers": [
+    "src/urcp/contracts/registry.py",
+    "src/urcp/impact/semantic.py",
+    "tests/integration/test_l1_1_contract_dirty.py",
+    "tests/unit/test_l1_1_contracts.py"
+  ],
+  "context_bytes": 47327,
+  "context_budget_bytes": 48560,
+  "budget_derivation": {
+    "required_package_bytes": 23801,
+    "serialized_consumer_bytes": 14471,
+    "relationship_output_bytes": 10288
+  },
+  "context_sources": [
+    ".control/control-plane.yaml",
+    "AGENTS.md",
+    "bootstrap/ARCHITECTURE-PIN.md",
+    "foundation.toml",
+    "src/urcp/contracts/models.py",
+    "src/urcp/contracts/registry.py",
+    "src/urcp/core/models.py",
+    "src/urcp/impact/semantic.py",
+    "tests/integration/test_l1_1_contract_dirty.py",
+    "tests/unit/test_l1_1_contracts.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "index",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3c3c8a2c4a73f4870a519624e32870802bf015a687db579ae85c74f1ba854ba7",
+      "stdout_bytes": 149,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "index",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3c3c8a2c4a73f4870a519624e32870802bf015a687db579ae85c74f1ba854ba7",
+      "stdout_bytes": 149,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "overview",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "be1bbcba06747bf1f097b63eefc054f39c2a2de19e3ad4b179f4beaed0aa91b9",
+      "stdout_bytes": 566,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "impact",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "80b4da63ba37bc9e876579a456e106938ab3a6745211f53f52c4de82d7c037db",
+      "stdout_bytes": 4620,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "impact",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/plugins/web.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7678237b2e62adcb337ef4c62569db5263287abe8b20892914e0b136858a9524",
+      "stdout_bytes": 2372,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "consumers",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ecb5ba4f231b93f42eaf23d8cec9607c2510af361d9fb69e983d63e839052dbb",
+      "stdout_bytes": 2715,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "explain",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "Contract"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e45d6bee3760706f6d9946a255d49e953f925721d61e6a8a2d20ceaf3d1a4431",
+      "stdout_bytes": 5574,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "relationships",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0953bb44bc849c4daaed3292c9859da2a98ae05d7fa11416e5e406face606b32",
+      "stdout_bytes": 10288,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "resume",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ebc34845f4fe199f58afbb057e11082f5a74d05f891ac1a193ec912e1884fb32",
+      "stdout_bytes": 16478,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "gaps",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "21b88d5d44f79780a983d1b28166183dfc6d844683478d7e50de9f30b020d51c",
+      "stdout_bytes": 1683682,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "context",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py",
+        "--task",
+        "Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.",
+        "--budget-bytes",
+        "0"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "sef: Budget cannot fit required context: budget_bytes=0, required_bytes=23801\n"
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "context",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py",
+        "--task",
+        "Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.",
+        "--budget-bytes",
+        "48560"
+      ],
+      "exit": 0,
+      "stdout_sha256": "dfa87510d0f5247c9e1dfabd693fe16ce1514e7167ae693ab102e6ef7b81eed1",
+      "stdout_bytes": 47327,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "context",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py",
+        "--task",
+        "Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.",
+        "--budget-bytes",
+        "48560"
+      ],
+      "exit": 0,
+      "stdout_sha256": "dfa87510d0f5247c9e1dfabd693fe16ce1514e7167ae693ab102e6ef7b81eed1",
+      "stdout_bytes": 47327,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "impact",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py"
+      ],
+      "exit": 1,
+      "stdout_sha256": "4afb4db10f871dd788a9ceb8f31a9252b743ccf070c114309ae875d7740ab56d",
+      "stdout_bytes": 4635,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "context",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py",
+        "--task",
+        "Plan adding an optional owners: list[str] field to the Contract schema with an empty default. Existing contract YAML must keep loading. Identify affected production consumers, useful tests, compatibility risks and the smallest implementation steps. Do not edit files.",
+        "--budget-bytes",
+        "48560"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "sef: Graph is stale; rebuild before context: {\"adapter_changed\":false,\"changed_sources\":[\"src/urcp/contracts/models.py\"],\"fresh\":false,\"optional\":true}\n"
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "index",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3c3c8a2c4a73f4870a519624e32870802bf015a687db579ae85c74f1ba854ba7",
+      "stdout_bytes": 149,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "impact",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3",
+        "src/urcp/contracts/models.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e0c7e95326e42237f8051cdf5220d00f432e34aff66019cdf6fe7a1d7ab8ae3c",
+      "stdout_bytes": 4620,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/sef-ep05/crg-env/bin/python",
+        "/Users/king/Documents/semantic-engineering-foundation-os/sef",
+        "index",
+        "--repo",
+        "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/sef-ep05-public-fhra05m3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3c3c8a2c4a73f4870a519624e32870802bf015a687db579ae85c74f1ba854ba7",
+      "stdout_bytes": 149,
+      "stderr": ""
+    }
+  ],
+  "scope": "Static dependency, public integration, reproducibility and freshness; no runtime or A11 planning claim"
+}

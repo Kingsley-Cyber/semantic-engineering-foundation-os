@@ -1,0 +1,128 @@
+{
+  "graft-build": {
+    "argv": [
+      "graft",
+      "build",
+      "/tmp/sef-ep05/urcp",
+      "--no-reuse",
+      "--no-gitignore",
+      "--no-ignore"
+    ],
+    "exit": 0,
+    "seconds": 0.685807125,
+    "stdout": "\u2713 wiring: 705 nodes (371 function, 120 file, 118 method, 96 class), 1948 edges, 120 cards [python]\n  parsed: 120 of 120 files (0 replayed from cache)\n  \u2192 /tmp/sef-ep05/urcp/graft\n  ../../../../tmp/sef-ep05/urcp/graft/ is a local cache \u2014 add it to your gitignore if you want it untracked.\n",
+    "stderr": "\u2b06 graft 0.18.0 \u2192 0.30.1 available: run `npm i -g @nanonets/graft@latest` (restart your agent after).\n\nparsing 1/120: src/urcp/__init__.py                              \nparsing 2/120: src/urcp/adapters/__init__.py                     \nparsing 3/120: src/urcp/adapters/agents_md.py                    \nparsing 4/120: src/urcp/adapters/setup.py                        \nparsing 5/120: src/urcp/cli/__init__.py                          \nparsing 6/120: src/urcp/cli/main.py                              \nparsing 7/120: src/urcp/cli/map_cmd.py                           \nparsing 8/120: src/urcp/cli/proof_cmd.py                         \nparsing 9/120: src/urcp/context/__init__.py                      \nparsing 10/120: src/urcp/context/authority.py                     \nparsing 11/120: src/urcp/context/benchmark.py                     \nparsing 12/120: src/urcp/context/cache.py                         \nparsing 13/120: src/urcp/context/compiler.py                      \nparsing 14/120: src/urcp/contracts/__init__.py                    \nparsing 15/120: src/urcp/contracts/models.py                      \nparsing 16/120: src/urcp/contracts/registry.py                    \nparsing 17/120: src/urcp/control_map/__init__.py                  \nparsing 18/120: src/urcp/control_map/explain.py                   \nparsing 19/120: src/urcp/control_map/loader.py                    \nparsing 20/120: src/urcp/control_map/schema.py                    \nparsing 21/120: src/urcp/control_map/validate.py                  \nparsing 22/120: src/urcp/core/__init__.py                         \nparsing 23/120: src/urcp/core/adopt.py                            \nparsing 24/120: src/urcp/core/build_state.py                      \nparsing 25/120: src/urcp/core/checkpoint.py                       \nparsing 26/120: src/urcp/core/doctor.py                           \nparsing 27/120: src/urcp/core/enums.py                            \nparsing 28/120: src/urcp/core/errors.py                           \nparsing 29/120: src/urcp/core/jsonio.py                           \nparsing 30/120: src/urcp/core/lifecycle.py                        \nparsing 31/120: src/urcp/core/models.py                           \nparsing 32/120: src/urcp/core/seed.py                             \nparsing 33/120: src/urcp/environment/__init__.py                  \nparsing 34/120: src/urcp/environment/mise_provider.py             \nparsing 35/120: src/urcp/events/__init__.py                       \nparsing 36/120: src/urcp/events/actions.py                        \nparsing 37/120: src/urcp/events/engine.py                         \nparsing 38/120: src/urcp/impact/__init__.py                       \nparsing 39/120: src/urcp/impact/aggregator.py                     \nparsing 40/120: src/urcp/impact/semantic.py                       \nparsing 41/120: src/urcp/plugins/__init__.py                      \nparsing 42/120: src/urcp/plugins/base.py                          \nparsing 43/120: src/urcp/plugins/generic.py                       \nparsing 44/120: src/urcp/plugins/graphdata.py                     \nparsing 45/120: src/urcp/plugins/powerapps.py                     \nparsing 46/120: src/urcp/plugins/python.py                        \nparsing 47/120: src/urcp/plugins/rag.py                           \nparsing 48/120: src/urcp/plugins/registry.py                      \nparsing 49/120: src/urcp/plugins/web.py                           \nparsing 50/120: src/urcp/proof/__init__.py                        \nparsing 51/120: src/urcp/proof/invalidation.py                    \nparsing 52/120: src/urcp/proof/ledger.py                          \nparsing 53/120: src/urcp/providers/__init__.py                    \nparsing 54/120: src/urcp/providers/base.py                        \nparsing 55/120: src/urcp/providers/codegraph.py                   \nparsing 56/120: src/urcp/providers/gitnexus.py                    \nparsing 57/120: src/urcp/providers/graft.py                       \nparsing 58/120: src/urcp/providers/graphify.py                    \nparsing 59/120: src/urcp/providers/health.py                      \nparsing 60/120: src/urcp/providers/serena.py                      \nparsing 61/120: src/urcp/repository/__init__.py                   \nparsing 62/120: src/urcp/repository/git_state.py                  \nparsing 63/120: src/urcp/storage/__init__.py                      \nparsing 64/120: src/urcp/storage/paths.py                         \nparsing 65/120: src/urcp/tasks/__init__.py                        \nparsing 66/120: src/urcp/tasks/beads_provider.py                  \nparsing 67/120: src/urcp/validation/__init__.py                   \nparsing 68/120: src/urcp/validation/planner.py                    \nparsing 69/120: src/urcp/validation/runner.py                     \nparsing 70/120: src/urcp/workers/__init__.py                      \nparsing 71/120: tests/__init__.py                                 \nparsing 72/120: tests/benchmarks/__init__.py                      \nparsing 73/120: tests/benchmarks/test_l2_9_economy.py             \nparsing 74/120: tests/conftest.py                                 \nparsing 75/120: tests/e2e/__init__.py                             \nparsing 76/120: tests/e2e/test_l0_8_bootstrap.py                  \nparsing 77/120: tests/e2e/test_l0_global_gates.py                 \nparsing 78/120: tests/e2e/test_l1_10_context.py                   \nparsing 79/120: tests/e2e/test_l1_13_resume.py                    \nparsing 80/120: tests/e2e/test_l1_8_invalidation.py               \nparsing 81/120: tests/e2e/test_l1_9_checkpoint.py                 \nparsing 82/120: tests/e2e/test_l2_cache_expand.py                 \nparsing 83/120: tests/e2e/test_l2_context_v2.py                   \nparsing 84/120: tests/e2e/test_l3_0_adopt.py                      \nparsing 85/120: tests/e2e/test_l3_10_universal.py                 \nparsing 86/120: tests/e2e/test_l3_6_powerapps.py                  \nparsing 87/120: tests/e2e/test_release_adoption_safety.py         \nparsing 88/120: tests/e2e/test_release_proof_adversarial.py       \nparsing 89/120: tests/integration/__init__.py                     \nparsing 90/120: tests/integration/test_l0_2_mise_tasks.py         \nparsing 91/120: tests/integration/test_l0_4_git_state.py          \nparsing 92/120: tests/integration/test_l0_5_environment.py        \nparsing 93/120: tests/integration/test_l0_7_doctor.py             \nparsing 94/120: tests/integration/test_l1_0_beads.py              \nparsing 95/120: tests/integration/test_l1_12_adapters.py          \nparsing 96/120: tests/integration/test_l1_1_contract_dirty.py     \nparsing 97/120: tests/integration/test_l1_3_codegraph.py          \nparsing 98/120: tests/integration/test_l1_4_serena.py             \nparsing 99/120: tests/integration/test_l1_5_impact_aggregator.py  \nparsing 100/120: tests/integration/test_l1_6_validate_run.py       \nparsing 101/120: tests/integration/test_l1_7_proof_ledger.py       \nparsing 102/120: tests/integration/test_l2_engines.py              \nparsing 103/120: tests/integration/test_l3_2_adapter_matrix.py     \nparsing 104/120: tests/integration/test_l3_domain_plugins.py       \nparsing 105/120: tests/integration/test_l3_plugins.py              \nparsing 106/120: tests/integration/test_provider_freshness.py      \nparsing 107/120: tests/unit/__init__.py                            \nparsing 108/120: tests/unit/test_l0_0_bootstrap_seed.py            \nparsing 109/120: tests/unit/test_l0_0_cli.py                       \nparsing 110/120: tests/unit/test_l0_1_schemas.py                   \nparsing 111/120: tests/unit/test_l0_2_control_map.py               \nparsing 112/120: tests/unit/test_l0_3_map_cli.py                   \nparsing 113/120: tests/unit/test_l0_3_map_semantics.py             \nparsing 114/120: tests/unit/test_l0_6_events.py                    \nparsing 115/120: tests/unit/test_l1_11_agents_md.py                \nparsing 116/120: tests/unit/test_l1_1_contracts.py                 \nparsing 117/120: tests/unit/test_l1_2_semantic_impact.py           \nparsing 118/120: tests/unit/test_l1_6_validation_planner.py        \nparsing 119/120: tests/unit/test_l1_7_proof.py                     \nparsing 120/120: tests/unit/test_l2_authority.py                   \n"
+  },
+  "graft-contract": {
+    "argv": [
+      "graft",
+      "callers",
+      "Contract",
+      "/tmp/sef-ep05/urcp",
+      "--json",
+      "--no-refresh"
+    ],
+    "exit": 0,
+    "seconds": 0.18276595799999995,
+    "stdout": "{\n  \"query\": \"Contract\",\n  \"matches\": [\n    {\n      \"symbol\": {\n        \"id\": \"src/urcp/contracts/models.py#Contract\",\n        \"name\": \"Contract\",\n        \"kind\": \"class\",\n        \"path\": \"src/urcp/contracts/models.py\",\n        \"span\": \"L27-L41\"\n      },\n      \"hits\": [\n        {\n          \"id\": \"tests/unit/test_l1_1_contracts.py#test_cycles_surfaced\",\n          \"relation\": \"calls\",\n          \"depth\": 1,\n          \"name\": \"test_cycles_surfaced\",\n          \"kind\": \"function\",\n          \"path\": \"tests/unit/test_l1_1_contracts.py\",\n          \"span\": \"L58-L70\"\n        }\n      ]\n    }\n  ],\n  \"saved\": {\n    \"files\": 2,\n    \"baselineChars\": 3859\n  }\n}\n",
+    "stderr": "\u2b06 graft 0.18.0 \u2192 0.30.1 available: run `npm i -g @nanonets/graft@latest` (restart your agent after).\n"
+  },
+  "crg-build": {
+    "argv": [
+      "/tmp/sef-ep05/crg-env/bin/code-review-graph",
+      "build",
+      "--repo",
+      "/tmp/sef-ep05/urcp"
+    ],
+    "exit": 0,
+    "seconds": 1.386752917,
+    "stdout": "Full build: 137 files, 1858 nodes, 5825 edges (postprocess=full)\n",
+    "stderr": "INFO: Progress: 137/137 files parsed\nINFO: Python import resolution: {'files_indexed': 120, 'imports_updated': 343, 'imports_resolved': 150, 'imports_ambiguous': 0}\nINFO: Spring event resolver: indexed 0 events and emitted 0 CALLS edges\nINFO: Resolved 434 evidence-backed bare CALLS targets\nINFO: Resolved 333 evidence-backed bare TESTED_BY sources\nINFO: FTS index rebuilt: 1858 rows indexed\nINFO: Loaded 1721 unique nodes, 5757 edges\nINFO: igraph not available, using file-based community detection\n"
+  },
+  "crg-schema": {
+    "argv": [
+      "/tmp/sef-ep05/crg-env/bin/code-review-graph",
+      "query",
+      "importers_of",
+      "src/urcp/contracts/models.py",
+      "--repo",
+      "/tmp/sef-ep05/urcp"
+    ],
+    "exit": 0,
+    "seconds": 0.3253815000000002,
+    "stdout": "{\n  \"status\": \"ok\",\n  \"pattern\": \"importers_of\",\n  \"target\": \"src/urcp/contracts/models.py\",\n  \"description\": \"Find all files that import a given file or module\",\n  \"summary\": \"Found 4 result(s) for importers_of('src/urcp/contracts/models.py')\",\n  \"result_count\": 4,\n  \"results_omitted\": 0,\n  \"results\": [\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/tests/unit/test_l1_1_contracts.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/tests/unit/test_l1_1_contracts.py\"\n    },\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l1_1_contract_dirty.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l1_1_contract_dirty.py\"\n    },\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/registry.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/registry.py\"\n    },\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/src/urcp/impact/semantic.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/src/urcp/impact/semantic.py\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": 6653,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/tests/unit/test_l1_1_contracts.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/models.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/tests/unit/test_l1_1_contracts.py\",\n      \"line\": 15,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    },\n    {\n      \"id\": 7487,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l1_1_contract_dirty.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/models.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l1_1_contract_dirty.py\",\n      \"line\": 14,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    },\n    {\n      \"id\": 10297,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/registry.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/models.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/registry.py\",\n      \"line\": 18,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    },\n    {\n      \"id\": 11382,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/src/urcp/impact/semantic.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/contracts/models.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/src/urcp/impact/semantic.py\",\n      \"line\": 19,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "crg-unrelated": {
+    "argv": [
+      "/tmp/sef-ep05/crg-env/bin/code-review-graph",
+      "query",
+      "importers_of",
+      "src/urcp/plugins/web.py",
+      "--repo",
+      "/tmp/sef-ep05/urcp"
+    ],
+    "exit": 0,
+    "seconds": 0.31943470900000026,
+    "stdout": "{\n  \"status\": \"ok\",\n  \"pattern\": \"importers_of\",\n  \"target\": \"src/urcp/plugins/web.py\",\n  \"description\": \"Find all files that import a given file or module\",\n  \"summary\": \"Found 2 result(s) for importers_of('src/urcp/plugins/web.py')\",\n  \"result_count\": 2,\n  \"results_omitted\": 0,\n  \"results\": [\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l3_domain_plugins.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l3_domain_plugins.py\"\n    },\n    {\n      \"importer\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/registry.py\",\n      \"file\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/registry.py\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": 7530,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l3_domain_plugins.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/web.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/tests/integration/test_l3_domain_plugins.py\",\n      \"line\": 19,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    },\n    {\n      \"id\": 10169,\n      \"kind\": \"IMPORTS_FROM\",\n      \"source\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/registry.py\",\n      \"target\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/web.py\",\n      \"file_path\": \"/private/tmp/sef-ep05/urcp/src/urcp/plugins/registry.py\",\n      \"line\": 17,\n      \"confidence\": 1.0,\n      \"confidence_tier\": \"EXTRACTED\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "grep-schema": {
+    "argv": [
+      "rg",
+      "-n",
+      "from urcp.contracts.models import",
+      "/tmp/sef-ep05/urcp/src",
+      "/tmp/sef-ep05/urcp/tests"
+    ],
+    "exit": 0,
+    "seconds": 0.011189874999999905,
+    "stdout": "/tmp/sef-ep05/urcp/src/urcp/impact/semantic.py:19:from urcp.contracts.models import ContractStatus\n/tmp/sef-ep05/urcp/tests/integration/test_l1_1_contract_dirty.py:14:from urcp.contracts.models import ContractStatus\n/tmp/sef-ep05/urcp/src/urcp/contracts/registry.py:18:from urcp.contracts.models import Contract, ContractStatus\n/tmp/sef-ep05/urcp/tests/unit/test_l1_1_contracts.py:15:from urcp.contracts.models import Contract, ContractStatus\n",
+    "stderr": ""
+  },
+  "graft-schema-raw": [
+    {
+      "source": "src/urcp/contracts/registry.py",
+      "target": "urcp.contracts.models",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/urcp/impact/semantic.py",
+      "target": "urcp.contracts.models",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/integration/test_l1_1_contract_dirty.py",
+      "target": "urcp.contracts.models",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/unit/test_l1_1_contracts.py",
+      "target": "urcp.contracts.models",
+      "relation": "imports",
+      "confidence": "extracted"
+    }
+  ],
+  "graft-unrelated-raw": [
+    {
+      "source": "src/urcp/plugins/registry.py",
+      "target": "urcp.plugins.web",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/integration/test_l3_domain_plugins.py",
+      "target": "urcp.plugins.web",
+      "relation": "imports",
+      "confidence": "extracted"
+    }
+  ],
+  "versions": {
+    "graft": "0.18.0",
+    "code-review-graph": "2.4.0"
+  },
+  "source_receipt_sha256": "d812e39ec09e291739eeaaced23a6260da2ff4e85c07ce7c7e8354fa309bbb02"
+}
