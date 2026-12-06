@@ -3,7 +3,7 @@ id: EP-09
 phase: P9
 x-documents: [OP-drift]
 objective: "Connect intended behavior to observed execution and turn a documented recurring failure into an exercised check"
-state: draft
+state: active
 requirements: [G7, G9, A12, REQ-evidence-verified-completion]
 authority: [D-010, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042, D-045]
 blocked_by: []

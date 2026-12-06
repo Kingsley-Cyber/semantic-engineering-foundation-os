@@ -115,6 +115,7 @@ verified: false
 | EV-ep07-knowledge | python3 scripts/validate_okf.py knowledge | 0 | fresh | REQ-knowledge-authoring-contracts | 2026-12-06T01:07:16+00:00 |
 | EV-ep07-retrieval-integrity | python3 development/evidence/ep07/audit.py | 0 | STALE: development/execplans/EP-08-audit-upgrade.md, kernel/sef.py | REQ-knowledge-authoring-contracts, REQ-single-source-integration | 2026-12-06T01:07:18+00:00 |
 | EV-ep08-audit-upgrade | python3 development/evidence/ep08/verify_receipts.py | 0 | fresh | REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion | 2026-12-06T01:45:36+00:00 |
+| EV-ep08-implementation-ci | python3 development/evidence/ep08/verify_ci.py | 0 | fresh | REQ-evidence-verified-completion | 2026-12-06T01:52:02+00:00 |
 | EV-ep08-preflight | python3 development/evidence/ep08/integrity.py | 0 | fresh | REQ-evidence-verified-completion | 2026-12-06T01:33:59+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | STALE: architecture/graph/operations.yaml, development/DECISIONS.md, development/IDEAS.md | C-compiler | 2026-12-05T09:04:31+00:00 |
 | EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |

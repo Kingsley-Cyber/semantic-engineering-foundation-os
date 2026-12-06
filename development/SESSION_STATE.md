@@ -1,5 +1,31 @@
 # Session state
 
+EP-08 is done under D-026. EP-09 is the sole active plan for the next bounded run.
+Remain on codex/EP-08 for this handoff. The next run creates codex/EP-09 from current HEAD.
+Do not execute P9 or start another launcher during this run.
+
+Audit reports actual repository state and upstream versions without project writes.
+The reviewed Copier bridge applies baseline 1.1.0 and preserves roles, modules, overrides and unrelated work.
+Public source-drift, override-conflict, merge-conflict and undo checks pass. Original test changes match D-045 exactly.
+Captured language retains 24 native passes before and after application. Undo restores its prior file identities.
+All local suites pass: 48 prototype, 28 kernel/audit/upgrade and seven graph/proposal tests. All three OKF bundles pass.
+verify_receipts.py binds the archived execution to current template identities and preserves failed attempts.
+
+Implementation commit 65f0602 passes all implementation jobs on push 47595073908 and PR 47595077415.
+verify_ci.py binds 109 unchanged behavior/proof paths to that commit. Gitleaks reports no findings.
+The separate owner-acceptance job flags D-022, D-024 through D-028, D-042 and supplied D-045; OS-1 retains merging.
+Draft PR #9: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/9 .
+This final checkpoint records delivery and planning; inspect its own CI in PR #9.
+
+OS-7 remains a prerequisite for live language application. OS-18 includes the guarded baseline prerequisite and unapplied upgrade bundle.
+OS-19 queues weekly scheduling; its command was exercised, but no scheduler was installed.
+A5 live application and Windows behavior remain unobserved. A9 stays partial under D-042; all earlier owner outcomes remain open.
+The supported migration is only 1.0.0 to 1.1.0. Interrupted applications retain snapshots for manual reconciliation.
+No source, protected launcher, host configuration or live project changed. The supplied accepted D-045 row is byte-identical.
+Next: execute EP-09 in its next bounded run; freeze real observed-behavior and learning cases before implementing them.
+
+## Earlier session record
+
 EP-08 remains active on codex/EP-08. In-repository audit and the reviewed 1.0.0 to 1.1.0 transition are verified.
 Public tests prove identity drift, read-only audit, source/override conflict refusal, application and actual guarded undo.
 All suites pass: 48 prototype, 28 kernel/audit/upgrade and seven graph/proposal tests. All three OKF bundles pass.

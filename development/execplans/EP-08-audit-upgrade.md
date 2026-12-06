@@ -3,9 +3,9 @@ id: EP-08
 phase: P8
 x-documents: [W-upgrade, OP-upgrade, OP-audit]
 objective: "Audit registered repositories and apply a reviewed baseline 1.1.0 upgrade while preserving local overrides"
-state: active
+state: done
 requirements: [REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion]
-authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
+authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042, D-045]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Deliver verified P8 implementation and captured owner procedure, inspect CI, then prepare P9"
+next_action: "EP-09 is active for the next bounded run; OS-18 and OS-19 retain live outcomes"
 ---
 
 # EP-08: Audit and upgrade
@@ -37,7 +37,7 @@ Live application outside this repository remains an owner step under D-026. Repo
 - [x] 2026-12-06 UTC: Inspected provenance and live adoption; froze contract.md and original identities. D-045 correction passes.
 - [x] 2026-12-06 UTC: Public audit proves identity drift, missing paths, check failures and read-only inspection. Weekly invocation ran.
 - [x] 2026-12-06 UTC: Public migration/undo tests pass. Captured language retains 24 passing native tests and exact undo identities.
-- [ ] Prepare source-guarded live application, record owner steps, run gates, deliver one PR and prepare P9.
+- [x] 2026-12-06 UTC: Delivered PR #9; every implementation job passes on push and PR. OS-18/19 retain live outcomes; P9 is active.
 
 ## Surprises & Discoveries
 
@@ -94,7 +94,12 @@ OS-19 records weekly installation and undo. Direct weekly invocation reports the
 Failed Copier preflight, public round 1 and captured round 1 remain archived. No failed result is relabelled as success.
 The local model summarized governing constraints; targeted source reads confirmed the applicable decisions.
 A9 remains partial under D-042. Earlier owner outcomes remain open. No live project or host configuration changed.
-Delivery and CI results will be recorded before handoff.
+Commit 65f0602 passes every implementation job on push 47595073908 and PR 47595077415.
+The separate owner-acceptance job flags D-022, D-024 through D-028, D-042 and supplied D-045.
+verify_ci.py binds 109 implementation and proof subjects to that tested commit. No accepted row was authored.
+Draft PR #9: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/9 .
+EP-08 is done under D-026. EP-09 is active for the next bounded run; remain on codex/EP-08 for this handoff.
+The final checkpoint records delivery and planning only. Its own CI remains visible in PR #9.
 
 ## Context and Orientation
 

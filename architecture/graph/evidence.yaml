@@ -10709,3 +10709,21 @@ evidence:
     PASS: captured migration/undo, unchanged native checks, all suites, actual audit reports and current template identities
 
     LIMIT: scratch execution; live application, weekly installation and independent acceptance remain unobserved'
+- id: EV-ep08-implementation-ci
+  title: python3 development/evidence/ep08/verify_ci.py
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: python3 development/evidence/ep08/verify_ci.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T01:52:02+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep08/verify_ci.py: 39453ff130bf96a252d05d66543020091bb8d97c98e145ba2df83a6c3145d698
+    development/evidence/ep08/ci-subjects.json: 3f6b2f1f51de73731fd2b64e8dae00fe0cb7ca35d1a5c532dde22ed8d29817e2
+    development/evidence/ep08/ci-push.json: fda4c4f8a0df042c68e9a5353e3d38f5c420ad64a9ce56022d779744b00d8720
+    development/evidence/ep08/ci-pr.json: b1596b5f301cc42be262296a906f2dbfb27e33cab7b913e5e1046f90edaf3a8c
+    development/evidence/ep08/ci-owner-acceptance.log: 8af80a8f84ce81f0f329e258475ea1a56f60ae61f7b85de471dbb1d6338667fe
+  output_tail: 'PASS: push and PR implementation jobs; all 109 delivered subjects retain their tested bytes
+
+    OWNER GAP: separate accepted-decision review fails; its actual log is retained'
