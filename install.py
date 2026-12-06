@@ -12,6 +12,8 @@ import sys
 
 REPO = Path(__file__).resolve().parent
 STATE_DIR = ".sef-install"
+# A home path that links outside these host folders, and outside this checkout, belongs to another repository.
+HOST_DIRS = (".claude", ".codex", ".agents")
 
 
 def present(path):
@@ -48,17 +50,51 @@ def installed(path, target):
     return path.is_symlink() and os.readlink(path) == target
 
 
+def inside(path, parent):
+    try:
+        path.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def external_owner(home, dest):
+    """The real path of a home link that points outside the host folders and this checkout, else None.
+    Another repository keeps such a path, so the installer leaves it alone (D-049)."""
+    if not dest.is_symlink():
+        return None
+    try:
+        target = dest.resolve()
+    except (OSError, RuntimeError):
+        return None
+    if inside(target, REPO) or any(inside(target, (home / name).resolve()) for name in HOST_DIRS):
+        return None
+    return str(target)
+
+
+def depth(relative):
+    return (len(Path(relative).parts), relative)
+
+
 def save(state_dir, record):
     temporary = state_dir / "state.json.tmp"
     temporary.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     temporary.replace(state_dir / "state.json")
 
 
-def plan(home):
+def plan(home, known=()):
+    """Entries for the inventory bindings not in known. A binding whose home path links into another repository
+    is skipped and reported, never recorded."""
     manifest = json.loads((REPO / "development/harness-inventory.json").read_text())
-    entries, parents = [], set()
+    entries, parents, skipped = [], set(), []
     for binding in manifest["bindings"]:
+        if binding["home_path"] in known:
+            continue
         dest = safe_path(home, binding["home_path"])
+        owner = external_owner(home, dest)
+        if owner is not None:
+            skipped.append((binding["home_path"], owner))
+            continue
         target = REPO / binding["destination"]
         if not target.exists():
             raise ValueError("Missing harness source: " + str(target))
@@ -69,9 +105,9 @@ def plan(home):
                 break
             if not parent.exists():
                 parents.add(parent.relative_to(home).as_posix())
-    return {"version": 1, "repo": str(REPO), "operation": "install", "entries": entries,
-            "created_dirs": sorted(parents, key=lambda p: (len(Path(p).parts), p)),
-            "created_home": not home.exists()}
+    record = {"version": 1, "repo": str(REPO), "operation": "install", "entries": entries,
+              "created_dirs": sorted(parents, key=depth), "created_home": not home.exists()}
+    return record, skipped
 
 
 def verify_state(home, state_dir, record, uninstall):
@@ -172,14 +208,24 @@ def main(argv=None):
             if backups.exists():
                 backups.rmdir()
             state_dir.rmdir()
+        new, skipped = [], []
         if state_dir.exists():
             record = json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
             verify_state(home, state_dir, record, args.uninstall)
+            if not args.uninstall:
+                # Bindings added to the inventory after this installation are linked without an uninstall.
+                extra, skipped = plan(home, known={entry["path"] for entry in record["entries"]})
+                new = extra["entries"]
+                record["entries"].extend(new)
+                record["created_dirs"] = sorted(set(record["created_dirs"]) | set(extra["created_dirs"]), key=depth)
         elif args.uninstall:
             print("No installation record; nothing changed")
             return 0
         else:
-            record = plan(home)
+            record, skipped = plan(home)
+            new = record["entries"]
+        for path, owner in skipped:
+            print("Skipped {}: it links to {}, so that repository keeps it".format(home / path, owner))
         if args.dry_run:
             for entry in record["entries"]:
                 print("{} -> {}".format(home / entry["path"], entry["target"]))
@@ -192,6 +238,8 @@ def main(argv=None):
                 state_dir.mkdir(mode=0o700)
                 (state_dir / "backups").mkdir()
                 save(state_dir, record)
+            elif new:
+                save(state_dir, record)  # Journal the new entries before any original moves.
             apply_install(home, state_dir, record)
         return 0
     except (OSError, ValueError, KeyError) as exc:

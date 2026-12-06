@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install pyyaml
       - run: python tools/sef_graph.py check
-      - run: python -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+      - run: python -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub
       - run: python scripts/validate_okf.py prompts
       - run: python scripts/validate_okf.py architecture
       - run: python scripts/validate_okf.py knowledge

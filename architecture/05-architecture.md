@@ -56,7 +56,7 @@ completion level, generated from `architecture/graph/architecture.yaml`.
 | `C-opreg` | Keeps curated operation records apart from extracted upstream inventories; generates help; detects upstream drift. | Wrap every upstream command (`CQ-cli-wrap-all` is unnecessary). | `C-adapters` | partial (records + inventory check) |
 | `C-docs` | Tracks what each document explains; lists documents a change makes possibly stale; regenerates generated docs. | Rewrite authored intent to match code (`PR-intent-is-not-rewritten-to-fit-code`). | `C-query` | partial (`x-documents`, impact) |
 | `C-cli` | One thin public `sef` interface; every command has an operation record before it exists. | Hold logic of its own. | `C-query`, `C-opreg` | partial: `sef` built (EP-02…EP-09); 8 commands have no operation record, and `impact` and `context` differ from theirs ([REPO_AUDIT](../development/REPO_AUDIT.md) O1, O2) |
-| `C-skills` | Agent Skills that teach the workflows; skills point at records. | Hold project truth. | — | under git (EP-01); universal skills added (EP-03) |
+| `C-skills` | Agent Skills that teach the workflows; skills point at records. | Hold project truth. | — | under git (EP-01); universal skills added (EP-03); grows through `tools/harness_inventory.py` (D-049) |
 | `C-baseline` | Versioned project template, manifest, install on macOS, Linux and Windows, reviewed upgrades, fleet audit. | Overwrite project decisions on upgrade. | `C-kernel`, `C-skills` | built (EP-03, EP-08: `baseline/` 1.1.0); Windows untested |
 
 *As built (2026-12-06):* the State column shows the built state. Every component stays `proposed` until the

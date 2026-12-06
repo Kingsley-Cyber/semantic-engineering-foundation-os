@@ -13,6 +13,344 @@
   ],
   "files": [
     {
+      "source": "/Users/king/.claude/skills/abductive-ideation/SKILL.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/SKILL.md",
+      "destination": "skills/abductive-ideation/SKILL.md",
+      "sha256": "786c086aa533125a829229659d503c3d1aba14b95dbf3fd2b6add4b9b5117082",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/assets/facets.template.yaml",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/assets/facets.template.yaml",
+      "destination": "skills/abductive-ideation/assets/facets.template.yaml",
+      "sha256": "ca4a9965c2cbdde96a764ecda8c50d071e9d335472cc7c55801f98a2f28f1321",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/assets/ideas.template.yaml",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/assets/ideas.template.yaml",
+      "destination": "skills/abductive-ideation/assets/ideas.template.yaml",
+      "sha256": "9982ed01ca34313b37b848419e050d63800b6b1561f5ef20c999a0003f9d30e9",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+      "sha256": "f445275a8f3284e0bc815e218bc34a61fcb900bc315618b618ec1762f6e69fe3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+      "sha256": "3106fed1d36c98105d92c3f9bac713d20529ff706a8c484a8e7a5024764fc5ba",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+      "sha256": "6c3bd11ba82d6c09454370e20519be20289b1bd6e80a79ee0d4d93621151c3c4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+      "sha256": "fca73b4621050bec8af6a35c043713b1580c843a8a38fc32b0bf91818de1499e",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+      "sha256": "8e36d15005aec63198ef0409f2ddf6c0d509f2e8c5dedf9b58cedbb8f80ee9f5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+      "sha256": "b998f7b598bdc06fa21af819fc77eb3d36ebd6aec878b5577b25fa7b65a19b13",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+      "sha256": "f68d5641bb9c82581fad8cd024f6465263c968efaad83f0404c44c8b463edec3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/place-files.sh",
+      "sha256": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+      "mode": 493,
+      "executable": true,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+      "destination": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+      "sha256": "3a3ffcade39ba69dfdad763621a18c9a03d52fec6244c8d792f6ad8409eef2a5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+      "sha256": "d311147eedd6f2733986b05eb23ce60c2356dcee85260d644b2391b1846df4da",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+      "sha256": "44136d1ea1936d296519378ecd339fba4ba16334a7dcf35a6493c968d60702d8",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+      "sha256": "9415f371044c5cd34eb35b6e9f4bf17e7fb52ff3cf816c8d7bbc906fa3505166",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+      "sha256": "c96e59b039f7f9edb9723cc83e9a0d08fa4b5d62eafbc1d881c9255ffcb84bee",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+      "sha256": "eaf6ae0cbb66827cf700b3d1e9e0e815f728039ed4443b435a9c7e3858e3c793",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+      "sha256": "c2f5a1af80a6d2ec3a577660d112b22fa3b78ef0a7e718210674b9e29b29d358",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+      "sha256": "1ec12c91fe1ce75f2b3a2e5071f6f6da1a47c55852eb3b25c01f18f46ed11d8b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/place-files.sh",
+      "sha256": "841ddfa163cad7bfb1217717eca171b8464dea243cf19f3cf449d9a60b01251d",
+      "mode": 493,
+      "executable": true,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+      "destination": "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+      "sha256": "7baffc7dfa30aeede2c778f7c098be4e21e745f2828bdf0db1ba6118cd89eeb1",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/references/facet-layer.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/facet-layer.md",
+      "destination": "skills/abductive-ideation/references/facet-layer.md",
+      "sha256": "87a757cd14d4c4e1da48cc79e4242cc09014a1b3ebf2c734561491ea70c461f1",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/references/formats.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/formats.md",
+      "destination": "skills/abductive-ideation/references/formats.md",
+      "sha256": "98524b4902a15b7ba9eb19b07016150334f9b84adbcc4ce28832a17c900c48e6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/references/method.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/method.md",
+      "destination": "skills/abductive-ideation/references/method.md",
+      "sha256": "54b68dab8df0a62ad49c798d60842c37fb69b9754f9006159ec912bc58b47426",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/references/operators.md",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/references/operators.md",
+      "destination": "skills/abductive-ideation/references/operators.md",
+      "sha256": "98bcd16f9866ed06b1cbf5cc6d3d69c9bfa0c1af626264af40512cd1d43fcdda",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
+      "source": "/Users/king/.claude/skills/abductive-ideation/scripts/got.py",
+      "canonical_source": "/Users/king/.claude/skills/abductive-ideation/scripts/got.py",
+      "destination": "skills/abductive-ideation/scripts/got.py",
+      "sha256": "0c1ec3abae3a8e50e1f7d648e143aa11ebd1944d2ee73686b43a39e01665df40",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/abductive-ideation"
+    },
+    {
       "source": "/Users/king/.claude/skills/agent-reach/SKILL.md",
       "canonical_source": "/Users/king/.claude/skills/agent-reach/SKILL.md",
       "destination": "skills/agent-reach/SKILL.md",
@@ -3341,6 +3679,19 @@
       "binding": ".claude/scripts/bootstrap.py"
     },
     {
+      "source": "/Users/king/.claude/scripts/md_reader.py",
+      "canonical_source": "/Users/king/.claude/scripts/md_reader.py",
+      "destination": "scripts/md_reader.py",
+      "sha256": "566803b291ab000c79d79a267711038608fb826b688f66ac15c9abdd19135171",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/scripts/md_reader.py"
+    },
+    {
       "source": "/Users/king/.claude/scripts/migrate_global.py",
       "canonical_source": "/Users/king/.claude/scripts/migrate_global.py",
       "destination": "scripts/migrate_global.py",
@@ -3435,7 +3786,7 @@
       "source": "/Users/king/.claude/CLAUDE.md",
       "canonical_source": "/Users/king/.claude/CLAUDE.md",
       "destination": "global/CLAUDE.md",
-      "sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
+      "sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3448,7 +3799,7 @@
       "source": "/Users/king/.codex/AGENTS.md",
       "canonical_source": "/Users/king/.codex/AGENTS.md",
       "destination": "global/AGENTS.md",
-      "sha256": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
+      "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -3459,6 +3810,15 @@
     }
   ],
   "bindings": [
+    {
+      "home_path": ".claude/skills/abductive-ideation",
+      "destination": "skills/abductive-ideation",
+      "host_consumers": [
+        "claude"
+      ],
+      "source_symlink": null,
+      "kind": "directory"
+    },
     {
       "home_path": ".claude/skills/agent-reach",
       "destination": "skills/agent-reach",
@@ -3876,6 +4236,15 @@
     {
       "home_path": ".claude/scripts/bootstrap.py",
       "destination": "scripts/bootstrap.py",
+      "host_consumers": [
+        "claude"
+      ],
+      "source_symlink": null,
+      "kind": "file"
+    },
+    {
+      "home_path": ".claude/scripts/md_reader.py",
+      "destination": "scripts/md_reader.py",
       "host_consumers": [
         "claude"
       ],
@@ -5613,6 +5982,20 @@
       "sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
       "authority": "D-025",
       "reason": "Refresh the owner-edited writing format from the original source before installation."
+    },
+    {
+      "destination": "global/CLAUDE.md",
+      "previous_sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721",
+      "sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "global/AGENTS.md",
+      "previous_sha256": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47",
+      "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+      "authority": "D-049",
+      "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
     }
   ]
 }

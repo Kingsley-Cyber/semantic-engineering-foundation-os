@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adds-facet-layer-on-islands
+expected_outcome: |
+  The run audits customer_touchpoints.json, reports that the clusters are islands (no cross-cluster edges), and adds a facet layer before ideating: a facets file with a closed vocabulary of mechanisms and a label for every node, then a second audit with that file. The ideas use nodes from different teams. `got.py check` prints 0 failures. The answer says that facet labels and ideas are inferred, not facts of the source map.
+context:
+  scaffold_script: place-files.sh

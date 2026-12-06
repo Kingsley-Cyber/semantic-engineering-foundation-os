@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce",
+   "PLAN.md": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
-   "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
+   "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
+   "development/IDEAS.md": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2457,
-   "edges": 11147
+   "nodes": 2563,
+   "edges": 11359
   }
  },
  "nodes": [
@@ -1146,6 +1146,15 @@
    "statement": "Repo-completion pass (I-080): move the session history verbatim from SESSION_STATE.md to SESSION_LOG.md; mark the planning-era architecture chapters with dated as-built notes instead of rewriting them; keep every component proposed; make a ledger row outside its table a check error."
   },
   {
+   "id": "D-049",
+   "kind": "Decision",
+   "title": "Skill hub (I-081).",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Skill hub (I-081). tools/harness_inventory.py gains status, add, sync and save. install.py links bindings added after an installation without an uninstall. A home path that links outside the host folders (.claude, .codex, .agents) and outside the checkout stays with its own repository: the installer skips it. The live links point at a dedicated main worktree, ~/.sef-hub. Gemini and OpenCode files wait for a later pass."
+  },
+  {
    "id": "EV-ep00-ci",
    "kind": "Evidence",
    "title": "EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022",
@@ -1185,8 +1194,10 @@
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
    "ran_at": "2026-12-06T03:55:42+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1203,8 +1214,10 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
    "ran_at": "2026-12-06T03:24:52+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1546,6 +1559,10 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "tools/sef_graph.py",
     "tools/test_sef_graph.py"
    ],
@@ -1631,8 +1648,10 @@
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
    "ran_at": "2026-12-06T04:01:05+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -1995,6 +2014,10 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/sef.py",
     "tools/sef_graph.py",
     "tools/test_kernel_capture.py",
@@ -2464,8 +2487,19 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:33:37+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2655,8 +2689,10 @@
     "development/evidence/ep03/intent-gap.md": "df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7"
    },
    "ran_at": "2026-12-06T03:32:40+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/index.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -3080,6 +3116,10 @@
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
@@ -3474,8 +3514,19 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:34:30+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3555,8 +3606,11 @@
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
    "ran_at": "2026-12-06T03:56:49+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/05-architecture.md",
+    "architecture/index.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4044,6 +4098,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
@@ -4550,8 +4608,19 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:35:23+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -5124,8 +5193,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:35:37+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -5578,6 +5659,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -5967,8 +6052,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:37:19+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6349,8 +6446,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:37:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6731,8 +6840,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:37:27+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -7130,8 +7251,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:36:30+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -7541,6 +7674,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -7943,8 +8080,20 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:39:15+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -8388,6 +8537,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -8819,6 +8972,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -9237,6 +9394,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -9394,8 +9555,10 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
    "ran_at": "2026-12-06T03:58:38+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9898,6 +10061,10 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -10091,8 +10258,10 @@
     ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e"
    },
    "ran_at": "2026-12-06T03:41:34+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10508,8 +10677,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T04:31:50+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/SESSION_STATE.md",
+    "development/OWNER_STEPS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10547,8 +10719,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T04:11:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10586,8 +10760,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T04:13:10+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10625,8 +10801,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T04:13:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10664,8 +10842,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:51:02+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10703,8 +10883,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:51:10+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10742,8 +10924,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:51:19+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10781,8 +10965,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:51:28+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10820,8 +11006,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:51:44+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10964,8 +11152,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:52:38+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11004,8 +11194,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:54:10+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11044,8 +11236,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:54:30+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11084,8 +11278,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:54:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11124,8 +11320,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:54:54+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11164,8 +11362,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:55:02+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11204,8 +11404,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:55:11+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11244,8 +11446,10 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T03:55:28+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11296,8 +11500,12 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:31:42+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "PLAN.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -11558,8 +11766,13 @@
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca"
    },
    "ran_at": "2026-12-05T06:45:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/harness_inventory.py",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11822,8 +12035,13 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46"
    },
    "ran_at": "2026-12-05T06:45:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -12124,8 +12342,19 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T04:32:44+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/05-architecture.md",
+    "architecture/index.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
+    "install.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -12141,8 +12370,11 @@
     "development/harness-inventory.json": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203"
    },
    "ran_at": "2026-12-05T06:45:42+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "tools/harness_inventory.py",
+    "development/harness-inventory.json"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -12192,8 +12424,11 @@
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
    "ran_at": "2026-12-06T03:56:31+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/05-architecture.md",
+    "architecture/index.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -12263,7 +12498,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e"
+   "sha256": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be"
   },
   {
    "id": "F:AGENTS.md",
@@ -12272,7 +12507,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "AGENTS.md",
-   "sha256": "701f4540c836a78ad9a6498859f7591fda7042f236be560990ac21cb388cefeb"
+   "sha256": "cbadae131d0cde7f9cb9c0cdc9f2759d23e404428b5fafbe1bc259fce9949353"
   },
   {
    "id": "F:CLAUDE.md",
@@ -12290,7 +12525,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "7b98408fcb1d2a0c6816950da119815cc94ec71e9192781f18dcb3c0554bb6ce"
+   "sha256": "156a6ec0a7074f5d11bd074e8f20eec51e40222dd5331d198eb7df238e4aa3c7"
   },
   {
    "id": "F:README.md",
@@ -12299,7 +12534,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "af74443ba5f40d215abe078139375aa760545a35af04c15b5275af174d7f13e2"
+   "sha256": "c48f2c6715cb8f883ca2678e0ce48f69b9588746ded976ed31e0c67e3f5e3f28"
   },
   {
    "id": "F:agents/builder.md",
@@ -12389,7 +12624,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/05-architecture.md",
-   "sha256": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29"
+   "sha256": "20eb0d117963eb53132b0938ddbc24f8c8a00922ba79f50c4a0975909784329a"
   },
   {
    "id": "F:architecture/06-registries-and-operations.md",
@@ -12524,7 +12759,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/index.md",
-   "sha256": "586d36a408c04c167a3f98553921078b0a5b508a9cca3a0ee004b2b98d7e5d64"
+   "sha256": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36"
   },
   {
    "id": "F:architecture/log.md",
@@ -12731,7 +12966,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8"
+   "sha256": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612"
   },
   {
    "id": "F:development/FAILURES.md",
@@ -12749,7 +12984,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8"
+   "sha256": "3c9166a00dab3aed9a27b963ee33a6862abf2d8f147b02aa59325d4a69feb68d"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -12758,7 +12993,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "56121bf09bd04fac8efc2a595ef29a4f507207d4dd84fc7d5eeba24181abf421"
+   "sha256": "28686e55b603403224a139cb6aef6cd43f7ace33159e941a3f518cfd4e3706f9"
   },
   {
    "id": "F:development/PLANS.md",
@@ -12794,7 +13029,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "c10dbe7aebd231d091e607d4a50a5c75c0bdf13f8b1e9699d0f88c51856fce8c"
+   "sha256": "6a8c4d5cdd9dfa0f29bf158da4188aca1695e2b9c37df3e3ddff518f847a959f"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -14846,7 +15081,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/harness-inventory.json",
-   "sha256": "12cffc0703e0d00bf5ac41a8e2a1f1e6b8d0f481296cc126fc20de8852297203"
+   "sha256": "d263a28eaa4c6b3cb08988c2df72068f4bcd851b5186a7a648bbda0bd8c7d1d9"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -14864,7 +15099,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "global/AGENTS.md",
-   "sha256": "0b2da3401dd131adc0f6179c869569b76ccfdf6c9a6156a7e7814eb056f4eb47"
+   "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768"
   },
   {
    "id": "F:global/CLAUDE.md",
@@ -14873,7 +15108,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "global/CLAUDE.md",
-   "sha256": "1f3cfd0592441b488a656eb132439e446b39a3a02ad5800e802a9760bcfea721"
+   "sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90"
   },
   {
    "id": "F:install.py",
@@ -14882,7 +15117,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "sha256": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f"
+   "sha256": "aed94d9645fbf82a0ba6365f401148654c16bc162cb2cc62671a3b4bcea67d45"
   },
   {
    "id": "F:kernel/README.md",
@@ -15128,6 +15363,15 @@
    "sha256": "9d171280a972d17a2579e6f77b54207b7d4b85be2b61e725183fb8db3ce8d0e9"
   },
   {
+   "id": "F:scripts/md_reader.py",
+   "kind": "Code",
+   "title": "scripts/md_reader.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/md_reader.py",
+   "sha256": "566803b291ab000c79d79a267711038608fb826b688f66ac15c9abdd19135171"
+  },
+  {
    "id": "F:scripts/migrate_global.py",
    "kind": "Code",
    "title": "scripts/migrate_global.py",
@@ -15171,6 +15415,222 @@
    "origin": "extracted",
    "path": "scripts/validate_okf.py",
    "sha256": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
+  },
+  {
+   "id": "F:skills/abductive-ideation/SKILL.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/SKILL.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/SKILL.md",
+   "sha256": "786c086aa533125a829229659d503c3d1aba14b95dbf3fd2b6add4b9b5117082"
+  },
+  {
+   "id": "F:skills/abductive-ideation/assets/facets.template.yaml",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/assets/facets.template.yaml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/assets/facets.template.yaml",
+   "sha256": "ca4a9965c2cbdde96a764ecda8c50d071e9d335472cc7c55801f98a2f28f1321"
+  },
+  {
+   "id": "F:skills/abductive-ideation/assets/ideas.template.yaml",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/assets/ideas.template.yaml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/assets/ideas.template.yaml",
+   "sha256": "9982ed01ca34313b37b848419e050d63800b6b1561f5ef20c999a0003f9d30e9"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/case.yaml",
+   "sha256": "f445275a8f3284e0bc815e218bc34a61fcb900bc315618b618ec1762f6e69fe3"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/files/customer_touchpoints.json",
+   "sha256": "3106fed1d36c98105d92c3f9bac713d20529ff706a8c484a8e7a5024764fc5ba"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/01-the-run-states-that-the.md",
+   "sha256": "6c3bd11ba82d6c09454370e20519be20289b1bd6e80a79ee0d4d93621151c3c4"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/02-a-facets-file-with-a.md",
+   "sha256": "fca73b4621050bec8af6a35c043713b1580c843a8a38fc32b0bf91818de1499e"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/03-at-least-one-idea's-trace.md",
+   "sha256": "8e36d15005aec63198ef0409f2ddf6c0d509f2e8c5dedf9b58cedbb8f80ee9f5"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/04-gotpy-check-printed-0-failures.md",
+   "sha256": "b998f7b598bdc06fa21af819fc77eb3d36ebd6aec878b5577b25fa7b65a19b13"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/graders/05-the-answer-marks-the-ideas.md",
+   "sha256": "f68d5641bb9c82581fad8cd024f6465263c968efaad83f0404c44c8b463edec3"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/adds-facet-layer-on-islands/prompt.md",
+   "sha256": "3a3ffcade39ba69dfdad763621a18c9a03d52fec6244c8d792f6ad8409eef2a5"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/case.yaml",
+   "sha256": "d311147eedd6f2733986b05eb23ce60c2356dcee85260d644b2391b1846df4da"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "kind": "Data",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/files/makerspace.json",
+   "sha256": "44136d1ea1936d296519378ecd339fba4ba16334a7dcf35a6493c968d60702d8"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/01-gotpy-audit-was-run-on.md",
+   "sha256": "9415f371044c5cd34eb35b6e9f4bf17e7fb52ff3cf816c8d7bbc906fa3505166"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/02-gotpy-check-was-run-on.md",
+   "sha256": "c96e59b039f7f9edb9723cc83e9a0d08fa4b5d62eafbc1d881c9255ffcb84bee"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/03-the-final-answer-gives-at.md",
+   "sha256": "eaf6ae0cbb66827cf700b3d1e9e0e815f728039ed4443b435a9c7e3858e3c793"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/04-each-pitch-states-an-observation.md",
+   "sha256": "c2f5a1af80a6d2ec3a577660d112b22fa3b78ef0a7e718210674b9e29b29d358"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/graders/05-no-pitch-is-one-of.md",
+   "sha256": "1ec12c91fe1ce75f2b3a2e5071f6f6da1a47c55852eb3b25c01f18f46ed11d8b"
+  },
+  {
+   "id": "F:skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/evals/finds-three-verified-pitches/prompt.md",
+   "sha256": "7baffc7dfa30aeede2c778f7c098be4e21e745f2828bdf0db1ba6118cd89eeb1"
+  },
+  {
+   "id": "F:skills/abductive-ideation/references/facet-layer.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/references/facet-layer.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/references/facet-layer.md",
+   "sha256": "87a757cd14d4c4e1da48cc79e4242cc09014a1b3ebf2c734561491ea70c461f1"
+  },
+  {
+   "id": "F:skills/abductive-ideation/references/formats.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/references/formats.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/references/formats.md",
+   "sha256": "98524b4902a15b7ba9eb19b07016150334f9b84adbcc4ce28832a17c900c48e6"
+  },
+  {
+   "id": "F:skills/abductive-ideation/references/method.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/references/method.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/references/method.md",
+   "sha256": "54b68dab8df0a62ad49c798d60842c37fb69b9754f9006159ec912bc58b47426"
+  },
+  {
+   "id": "F:skills/abductive-ideation/references/operators.md",
+   "kind": "Doc",
+   "title": "skills/abductive-ideation/references/operators.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/references/operators.md",
+   "sha256": "98bcd16f9866ed06b1cbf5cc6d3d69c9bfa0c1af626264af40512cd1d43fcdda"
+  },
+  {
+   "id": "F:skills/abductive-ideation/scripts/got.py",
+   "kind": "Code",
+   "title": "skills/abductive-ideation/scripts/got.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "sha256": "0c1ec3abae3a8e50e1f7d648e143aa11ebd1944d2ee73686b43a39e01665df40"
   },
   {
    "id": "F:skills/agent-reach/SKILL.md",
@@ -17060,7 +17520,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "sha256": "efe4fd739f88b4644a364a3d0577bb9eb9668b1edb4faf102b2738602d2b8f17"
+   "sha256": "181e7e6523df64f7d21f0f41f8c244bb8fd251b81bb5118005445c40f9f8feb2"
   },
   {
    "id": "F:tools/sef_graph.py",
@@ -17133,6 +17593,15 @@
    "origin": "extracted",
    "path": "tools/test_graph_cli.py",
    "sha256": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a"
+  },
+  {
+   "id": "F:tools/test_harness_hub.py",
+   "kind": "Code",
+   "title": "tools/test_harness_hub.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "sha256": "710cf10d4a1b8e735e8504503f3f158908ea4346cc5f105e8142a5a2a5ead182"
   },
   {
    "id": "F:tools/test_harness_portability.py",
@@ -18041,6 +18510,15 @@
    "origin": "extracted",
    "class": "compatible extension",
    "plan": "§9.2, `development/REPO_AUDIT.md`, `README.md`"
+  },
+  {
+   "id": "I-081",
+   "kind": "Idea",
+   "title": "\"can this repo be my skill hub where i grow my skills files and etcs??\" then \"Yes, build and link\".",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§5.2, §5.4, `README.md` (The harness hub), `development/OWNER_STEPS.md` OS-2"
   },
   {
    "id": "K-adapter-output",
@@ -22476,92 +22954,119 @@
   {
    "id": "PY:install.py::apply_install",
    "kind": "Function",
-   "title": "apply_install (install.py:100)",
+   "title": "apply_install (install.py:136)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 100
+   "line": 136
   },
   {
    "id": "PY:install.py::apply_uninstall",
    "kind": "Function",
-   "title": "apply_uninstall (install.py:113)",
+   "title": "apply_uninstall (install.py:149)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 113
+   "line": 149
+  },
+  {
+   "id": "PY:install.py::depth",
+   "kind": "Function",
+   "title": "depth (install.py:75)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "install.py",
+   "line": 75
+  },
+  {
+   "id": "PY:install.py::external_owner",
+   "kind": "Function",
+   "title": "external_owner (install.py:61)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "install.py",
+   "line": 61
   },
   {
    "id": "PY:install.py::fingerprint",
    "kind": "Function",
-   "title": "fingerprint (install.py:21)",
+   "title": "fingerprint (install.py:23)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 21
+   "line": 23
+  },
+  {
+   "id": "PY:install.py::inside",
+   "kind": "Function",
+   "title": "inside (install.py:53)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "install.py",
+   "line": 53
   },
   {
    "id": "PY:install.py::installed",
    "kind": "Function",
-   "title": "installed (install.py:47)",
+   "title": "installed (install.py:49)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 47
+   "line": 49
   },
   {
    "id": "PY:install.py::main",
    "kind": "Function",
-   "title": "main (install.py:142)",
+   "title": "main (install.py:178)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 142
+   "line": 178
   },
   {
    "id": "PY:install.py::plan",
    "kind": "Function",
-   "title": "plan (install.py:57)",
+   "title": "plan (install.py:85)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 57
+   "line": 85
   },
   {
    "id": "PY:install.py::present",
    "kind": "Function",
-   "title": "present (install.py:17)",
+   "title": "present (install.py:19)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 17
+   "line": 19
   },
   {
    "id": "PY:install.py::safe_path",
    "kind": "Function",
-   "title": "safe_path (install.py:34)",
+   "title": "safe_path (install.py:36)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 34
+   "line": 36
   },
   {
    "id": "PY:install.py::save",
    "kind": "Function",
-   "title": "save (install.py:51)",
+   "title": "save (install.py:79)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 51
+   "line": 79
   },
   {
    "id": "PY:install.py::verify_state",
    "kind": "Function",
-   "title": "verify_state (install.py:77)",
+   "title": "verify_state (install.py:113)",
    "status": "implemented",
    "origin": "extracted",
    "path": "install.py",
-   "line": 77
+   "line": 113
   },
   {
    "id": "PY:kernel/change.py::propose",
@@ -23734,6 +24239,15 @@
    "line": 174
   },
   {
+   "id": "PY:scripts/md_reader.py::main",
+   "kind": "Function",
+   "title": "main (scripts/md_reader.py:148)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/md_reader.py",
+   "line": 148
+  },
+  {
    "id": "PY:scripts/migrate_global.py::build_global_hooks",
    "kind": "Function",
    "title": "build_global_hooks (scripts/migrate_global.py:31)",
@@ -24092,6 +24606,294 @@
    "origin": "extracted",
    "path": "scripts/validate_okf.py",
    "line": 37
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::Graph",
+   "kind": "Function",
+   "title": "Graph (skills/abductive-ideation/scripts/got.py:73)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 73
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::Graph.__init__",
+   "kind": "Function",
+   "title": "Graph.__init__ (skills/abductive-ideation/scripts/got.py:76)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 76
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_edge",
+   "kind": "Function",
+   "title": "Graph.add_edge (skills/abductive-ideation/scripts/got.py:89)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 89
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_node",
+   "kind": "Function",
+   "title": "Graph.add_node (skills/abductive-ideation/scripts/got.py:81)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 81
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World",
+   "kind": "Function",
+   "title": "World (skills/abductive-ideation/scripts/got.py:144)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 144
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.__init__",
+   "kind": "Function",
+   "title": "World.__init__ (skills/abductive-ideation/scripts/got.py:147)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 147
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.adjacent",
+   "kind": "Function",
+   "title": "World.adjacent (skills/abductive-ideation/scripts/got.py:235)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 235
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.dist",
+   "kind": "Function",
+   "title": "World.dist (skills/abductive-ideation/scripts/got.py:244)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 244
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.has_rel",
+   "kind": "Function",
+   "title": "World.has_rel (skills/abductive-ideation/scripts/got.py:238)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 238
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.lab",
+   "kind": "Function",
+   "title": "World.lab (skills/abductive-ideation/scripts/got.py:225)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 225
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.opposing",
+   "kind": "Function",
+   "title": "World.opposing (skills/abductive-ideation/scripts/got.py:253)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 253
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.profile",
+   "kind": "Function",
+   "title": "World.profile (skills/abductive-ideation/scripts/got.py:262)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 262
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.resolve",
+   "kind": "Function",
+   "title": "World.resolve (skills/abductive-ideation/scripts/got.py:228)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 228
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::World.sig",
+   "kind": "Function",
+   "title": "World.sig (skills/abductive-ideation/scripts/got.py:250)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 250
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "kind": "Function",
+   "title": "audit (skills/abductive-ideation/scripts/got.py:284)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 284
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::audit_md",
+   "kind": "Function",
+   "title": "audit_md (skills/abductive-ideation/scripts/got.py:500)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 500
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "kind": "Function",
+   "title": "check (skills/abductive-ideation/scripts/got.py:693)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 693
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::dtxt",
+   "kind": "Function",
+   "title": "dtxt (skills/abductive-ideation/scripts/got.py:496)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 496
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::idea_hash",
+   "kind": "Function",
+   "title": "idea_hash (skills/abductive-ideation/scripts/got.py:567)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 567
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::judgments_path",
+   "kind": "Function",
+   "title": "judgments_path (skills/abductive-ideation/scripts/got.py:572)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 572
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "kind": "Function",
+   "title": "load_graph (skills/abductive-ideation/scripts/got.py:95)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 95
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "kind": "Function",
+   "title": "main (skills/abductive-ideation/scripts/got.py:1182)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 1182
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "kind": "Function",
+   "title": "make_world (skills/abductive-ideation/scripts/got.py:273)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 273
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::md_table",
+   "kind": "Function",
+   "title": "md_table (skills/abductive-ideation/scripts/got.py:487)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 487
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::mm",
+   "kind": "Function",
+   "title": "mm (skills/abductive-ideation/scripts/got.py:953)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 953
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "kind": "Function",
+   "title": "norm (skills/abductive-ideation/scripts/got.py:53)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 53
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "kind": "Function",
+   "title": "read_struct (skills/abductive-ideation/scripts/got.py:58)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 58
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "kind": "Function",
+   "title": "run_check (skills/abductive-ideation/scripts/got.py:924)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 924
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "kind": "Function",
+   "title": "run_judge (skills/abductive-ideation/scripts/got.py:616)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 616
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "kind": "Function",
+   "title": "run_report (skills/abductive-ideation/scripts/got.py:1001)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 1001
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "kind": "Function",
+   "title": "selftest (skills/abductive-ideation/scripts/got.py:1076)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 1076
+  },
+  {
+   "id": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "kind": "Function",
+   "title": "trace_block (skills/abductive-ideation/scripts/got.py:957)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "skills/abductive-ideation/scripts/got.py",
+   "line": 957
   },
   {
    "id": "PY:skills/codebase-intent-gap-analysis/scripts/inventory.py::build_inventory",
@@ -26272,76 +27074,283 @@
    "line": 8
   },
   {
-   "id": "PY:tools/harness_inventory.py::capture",
+   "id": "PY:tools/harness_inventory.py::add",
    "kind": "Function",
-   "title": "capture (tools/harness_inventory.py:62)",
+   "title": "add (tools/harness_inventory.py:393)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 62
+   "line": 393
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::capture",
+   "kind": "Function",
+   "title": "capture (tools/harness_inventory.py:141)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 141
   },
   {
    "id": "PY:tools/harness_inventory.py::copy_files",
    "kind": "Function",
-   "title": "copy_files (tools/harness_inventory.py:148)",
+   "title": "copy_files (tools/harness_inventory.py:194)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 148
+   "line": 194
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::describe",
+   "kind": "Function",
+   "title": "describe (tools/harness_inventory.py:327)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 327
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::destination_for",
+   "kind": "Function",
+   "title": "destination_for (tools/harness_inventory.py:93)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 93
   },
   {
    "id": "PY:tools/harness_inventory.py::digest",
    "kind": "Function",
-   "title": "digest (tools/harness_inventory.py:27)",
+   "title": "digest (tools/harness_inventory.py:53)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 27
+   "line": 53
   },
   {
    "id": "PY:tools/harness_inventory.py::enumerate_tree",
    "kind": "Function",
-   "title": "enumerate_tree (tools/harness_inventory.py:35)",
+   "title": "enumerate_tree (tools/harness_inventory.py:71)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 35
+   "line": 71
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::excluded_reason",
+   "kind": "Function",
+   "title": "excluded_reason (tools/harness_inventory.py:61)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 61
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::git_paths",
+   "kind": "Function",
+   "title": "git_paths (tools/harness_inventory.py:522)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 522
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::inside",
+   "kind": "Function",
+   "title": "inside (tools/harness_inventory.py:241)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 241
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::installer",
+   "kind": "Function",
+   "title": "installer (tools/harness_inventory.py:228)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 228
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::live_payload",
+   "kind": "Function",
+   "title": "live_payload (tools/harness_inventory.py:306)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 306
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::load_manifest",
+   "kind": "Function",
+   "title": "load_manifest (tools/harness_inventory.py:220)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 220
   },
   {
    "id": "PY:tools/harness_inventory.py::main",
    "kind": "Function",
-   "title": "main (tools/harness_inventory.py:172)",
+   "title": "main (tools/harness_inventory.py:579)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 172
+   "line": 579
   },
   {
    "id": "PY:tools/harness_inventory.py::mode",
    "kind": "Function",
-   "title": "mode (tools/harness_inventory.py:31)",
+   "title": "mode (tools/harness_inventory.py:57)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 31
+   "line": 57
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::new_item",
+   "kind": "Function",
+   "title": "new_item (tools/harness_inventory.py:341)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 341
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::order_key",
+   "kind": "Function",
+   "title": "order_key (tools/harness_inventory.py:257)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 257
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::print_status",
+   "kind": "Function",
+   "title": "print_status (tools/harness_inventory.py:384)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 384
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::records_by_binding",
+   "kind": "Function",
+   "title": "records_by_binding (tools/harness_inventory.py:299)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 299
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::records_for",
+   "kind": "Function",
+   "title": "records_for (tools/harness_inventory.py:109)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 109
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::relative_item",
+   "kind": "Function",
+   "title": "relative_item (tools/harness_inventory.py:277)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 277
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::reorder",
+   "kind": "Function",
+   "title": "reorder (tools/harness_inventory.py:265)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 265
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::repo_payload",
+   "kind": "Function",
+   "title": "repo_payload (tools/harness_inventory.py:312)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 312
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::root_of",
+   "kind": "Function",
+   "title": "root_of (tools/harness_inventory.py:249)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 249
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::save",
+   "kind": "Function",
+   "title": "save (tools/harness_inventory.py:537)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 537
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::status",
+   "kind": "Function",
+   "title": "status (tools/harness_inventory.py:350)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 350
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::suffix_of",
+   "kind": "Function",
+   "title": "suffix_of (tools/harness_inventory.py:293)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 293
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::sync",
+   "kind": "Function",
+   "title": "sync (tools/harness_inventory.py:444)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 444
   },
   {
    "id": "PY:tools/harness_inventory.py::verify_copies",
    "kind": "Function",
-   "title": "verify_copies (tools/harness_inventory.py:162)",
+   "title": "verify_copies (tools/harness_inventory.py:208)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 162
+   "line": 208
   },
   {
    "id": "PY:tools/harness_inventory.py::verify_sources",
    "kind": "Function",
-   "title": "verify_sources (tools/harness_inventory.py:139)",
+   "title": "verify_sources (tools/harness_inventory.py:185)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/harness_inventory.py",
-   "line": 139
+   "line": 185
+  },
+  {
+   "id": "PY:tools/harness_inventory.py::write_manifest",
+   "kind": "Function",
+   "title": "write_manifest (tools/harness_inventory.py:224)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/harness_inventory.py",
+   "line": 224
   },
   {
    "id": "PY:tools/sef_graph.py::FrontmatterDumper",
@@ -27305,6 +28314,177 @@
    "origin": "extracted",
    "path": "tools/test_graph_cli.py",
    "line": 29
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests",
+   "kind": "Function",
+   "title": "HubTests (tools/test_harness_hub.py:73)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 73
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.frozen",
+   "kind": "Function",
+   "title": "HubTests.frozen (tools/test_harness_hub.py:112)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 112
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.git",
+   "kind": "Function",
+   "title": "HubTests.git (tools/test_harness_hub.py:115)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 115
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.install",
+   "kind": "Function",
+   "title": "HubTests.install (tools/test_harness_hub.py:103)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 103
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "kind": "Function",
+   "title": "HubTests.inventory (tools/test_harness_hub.py:97)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 97
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.manifest",
+   "kind": "Function",
+   "title": "HubTests.manifest (tools/test_harness_hub.py:109)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 109
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.setUp",
+   "kind": "Function",
+   "title": "HubTests.setUp (tools/test_harness_hub.py:74)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 74
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_add_refuses_what_the_hub_cannot_own",
+   "kind": "Function",
+   "title": "HubTests.test_add_refuses_what_the_hub_cannot_own (tools/test_harness_hub.py:163)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 163
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "kind": "Function",
+   "title": "HubTests.test_added_item_links_without_an_uninstall (tools/test_harness_hub.py:139)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 139
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_link_into_another_repository_stays_there",
+   "kind": "Function",
+   "title": "HubTests.test_link_into_another_repository_stays_there (tools/test_harness_hub.py:121)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 121
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_repository_inventory_keeps_capture_order",
+   "kind": "Function",
+   "title": "HubTests.test_repository_inventory_keeps_capture_order (tools/test_harness_hub.py:280)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 280
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_save_commits_only_the_harness_after_compile_and_check",
+   "kind": "Function",
+   "title": "HubTests.test_save_commits_only_the_harness_after_compile_and_check (tools/test_harness_hub.py:255)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 255
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_status_reports_missing_new_and_external_items",
+   "kind": "Function",
+   "title": "HubTests.test_status_reports_missing_new_and_external_items (tools/test_harness_hub.py:241)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 241
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "kind": "Function",
+   "title": "HubTests.test_sync_copies_and_records_newer_live_files (tools/test_harness_hub.py:185)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 185
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "kind": "Function",
+   "title": "HubTests.test_sync_writes_nothing_when_both_sides_changed (tools/test_harness_hub.py:215)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 215
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::load",
+   "kind": "Function",
+   "title": "load (tools/test_harness_hub.py:62)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 62
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::sha",
+   "kind": "Function",
+   "title": "sha (tools/test_harness_hub.py:43)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 43
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::snapshot",
+   "kind": "Function",
+   "title": "snapshot (tools/test_harness_hub.py:47)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 47
+  },
+  {
+   "id": "PY:tools/test_harness_hub.py::write",
+   "kind": "Function",
+   "title": "write (tools/test_harness_hub.py:37)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_harness_hub.py",
+   "line": 37
   },
   {
    "id": "PY:tools/test_harness_portability.py::PortabilityTests",
@@ -89346,6 +90526,13 @@
   },
   {
    "s": "F:README.md",
+   "t": "F:development/harness-inventory.json",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:README.md",
    "t": "F:kernel/README.md",
    "type": "references",
    "status": "implemented",
@@ -96919,6 +98106,27 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:install.py::depth",
+   "t": "F:install.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:install.py::external_owner",
+   "t": "PY:install.py::inside",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:install.py::external_owner",
+   "t": "F:install.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:install.py::fingerprint",
    "t": "PY:install.py::present",
    "type": "calls",
@@ -96927,6 +98135,13 @@
   },
   {
    "s": "PY:install.py::fingerprint",
+   "t": "F:install.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:install.py::inside",
    "t": "F:install.py",
    "type": "part_of",
    "status": "implemented",
@@ -96985,6 +98200,13 @@
    "s": "PY:install.py::main",
    "t": "F:install.py",
    "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:install.py::plan",
+   "t": "PY:install.py::external_owner",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -99348,6 +100570,13 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:scripts/md_reader.py::main",
+   "t": "F:scripts/md_reader.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:scripts/migrate_global.py::build_global_hooks",
    "t": "PY:scripts/migrate_global.py::quote_cmd_part",
    "type": "calls",
@@ -99875,6 +101104,608 @@
   {
    "s": "PY:scripts/validate_okf.py::main",
    "t": "F:scripts/validate_okf.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::Graph",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::Graph.__init__",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_edge",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_node",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_edge",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_node",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.__init__",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.__init__",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.__init__",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.adjacent",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.dist",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.has_rel",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.lab",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.opposing",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.profile",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.resolve",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.resolve",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::World.sig",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_edge",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.adjacent",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.lab",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.opposing",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.profile",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.sig",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit_md",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::dtxt",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit_md",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::md_table",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::audit_md",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.adjacent",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.dist",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.has_rel",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.lab",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.opposing",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.resolve",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::dtxt",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::idea_hash",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::dtxt",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::idea_hash",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::judgments_path",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::Graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_edge",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::Graph.add_node",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::audit_md",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::main",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::md_table",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::mm",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::norm",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::judgments_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::make_world",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::idea_hash",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::judgments_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::read_struct",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_judge",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::md_table",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::run_check",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::run_report",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::audit",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::check",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::idea_hash",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::load_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::selftest",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.lab",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::World.resolve",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "t": "PY:skills/abductive-ideation/scripts/got.py::mm",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:skills/abductive-ideation/scripts/got.py::trace_block",
+   "t": "F:skills/abductive-ideation/scripts/got.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -103310,9 +105141,86 @@
    "origin": "extracted"
   },
   {
-   "s": "PY:tools/harness_inventory.py::capture",
+   "s": "PY:tools/harness_inventory.py::add",
    "t": "PY:tools/harness_inventory.py::digest",
    "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::enumerate_tree",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::excluded_reason",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::inside",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::installer",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::records_by_binding",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::records_for",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::relative_item",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::reorder",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::root_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "PY:tools/harness_inventory.py::suffix_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::add",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -103325,7 +105233,7 @@
   },
   {
    "s": "PY:tools/harness_inventory.py::capture",
-   "t": "PY:tools/harness_inventory.py::mode",
+   "t": "PY:tools/harness_inventory.py::records_for",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -103373,9 +105281,30 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/harness_inventory.py::describe",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::destination_for",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/harness_inventory.py::digest",
    "t": "F:tools/harness_inventory.py",
    "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::enumerate_tree",
+   "t": "PY:tools/harness_inventory.py::excluded_reason",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -103387,8 +105316,113 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/harness_inventory.py::excluded_reason",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::git_paths",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::inside",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::installer",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::live_payload",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::live_payload",
+   "t": "PY:tools/harness_inventory.py::enumerate_tree",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::live_payload",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::live_payload",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::load_manifest",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::add",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/harness_inventory.py::main",
    "t": "PY:tools/harness_inventory.py::capture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::load_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::print_status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::save",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::sync",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -103402,6 +105436,13 @@
   },
   {
    "s": "PY:tools/harness_inventory.py::main",
+   "t": "PY:tools/harness_inventory.py::write_manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::main",
    "t": "F:tools/harness_inventory.py",
    "type": "part_of",
    "status": "implemented",
@@ -103409,6 +105450,279 @@
   },
   {
    "s": "PY:tools/harness_inventory.py::mode",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::new_item",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::order_key",
+   "t": "PY:tools/harness_inventory.py::root_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::order_key",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::print_status",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::records_by_binding",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::records_for",
+   "t": "PY:tools/harness_inventory.py::destination_for",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::records_for",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::records_for",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::records_for",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::relative_item",
+   "t": "PY:tools/harness_inventory.py::inside",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::relative_item",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::reorder",
+   "t": "PY:tools/harness_inventory.py::order_key",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::reorder",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::repo_payload",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::repo_payload",
+   "t": "PY:tools/harness_inventory.py::enumerate_tree",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::repo_payload",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::repo_payload",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::root_of",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::save",
+   "t": "PY:tools/harness_inventory.py::git_paths",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::save",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::describe",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::excluded_reason",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::installer",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::live_payload",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::new_item",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "PY:tools/harness_inventory.py::repo_payload",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::status",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::suffix_of",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::enumerate_tree",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::installer",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::mode",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::records_by_binding",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::records_for",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::relative_item",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::reorder",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::root_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
+   "t": "PY:tools/harness_inventory.py::suffix_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::sync",
    "t": "F:tools/harness_inventory.py",
    "type": "part_of",
    "status": "implemented",
@@ -103444,6 +105758,13 @@
   },
   {
    "s": "PY:tools/harness_inventory.py::verify_sources",
+   "t": "F:tools/harness_inventory.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/harness_inventory.py::write_manifest",
    "t": "F:tools/harness_inventory.py",
    "type": "part_of",
    "status": "implemented",
@@ -105468,6 +107789,349 @@
   {
    "s": "PY:tools/test_graph_cli.py::GraphCLI.write",
    "t": "F:tools/test_graph_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.frozen",
+   "t": "PY:tools/test_harness_hub.py::snapshot",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.frozen",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.git",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.install",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.manifest",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.setUp",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.setUp",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.setUp",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_add_refuses_what_the_hub_cannot_own",
+   "t": "PY:tools/test_harness_hub.py::HubTests.frozen",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_add_refuses_what_the_hub_cannot_own",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_add_refuses_what_the_hub_cannot_own",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_add_refuses_what_the_hub_cannot_own",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::HubTests.install",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::HubTests.manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::snapshot",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_added_item_links_without_an_uninstall",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_link_into_another_repository_stays_there",
+   "t": "PY:tools/test_harness_hub.py::HubTests.install",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_link_into_another_repository_stays_there",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_link_into_another_repository_stays_there",
+   "t": "PY:tools/test_harness_hub.py::snapshot",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_link_into_another_repository_stays_there",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_repository_inventory_keeps_capture_order",
+   "t": "PY:tools/test_harness_hub.py::load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_repository_inventory_keeps_capture_order",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_save_commits_only_the_harness_after_compile_and_check",
+   "t": "PY:tools/test_harness_hub.py::HubTests.git",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_save_commits_only_the_harness_after_compile_and_check",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_save_commits_only_the_harness_after_compile_and_check",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_save_commits_only_the_harness_after_compile_and_check",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_status_reports_missing_new_and_external_items",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_status_reports_missing_new_and_external_items",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_status_reports_missing_new_and_external_items",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "t": "PY:tools/test_harness_hub.py::HubTests.manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "t": "PY:tools/test_harness_hub.py::sha",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_copies_and_records_newer_live_files",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "PY:tools/test_harness_hub.py::HubTests.frozen",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "PY:tools/test_harness_hub.py::HubTests.inventory",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "PY:tools/test_harness_hub.py::HubTests.manifest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "PY:tools/test_harness_hub.py::sha",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "PY:tools/test_harness_hub.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::HubTests.test_sync_writes_nothing_when_both_sides_changed",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::load",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::sha",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::snapshot",
+   "t": "F:tools/test_harness_hub.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_harness_hub.py::write",
+   "t": "F:tools/test_harness_hub.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
