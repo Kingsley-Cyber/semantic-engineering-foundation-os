@@ -1,0 +1,9 @@
+Post-render timing & verification note (kept outside prompt.xml):
+
+1. Sub-Second Sakuga Edit Timing:
+   - Add a 2-frame hit-stop on the `2.5-5` first spark clash and a 3-frame hit-stop entering the `7.5-10` final X-lock, holding the locked blades on twos (`2s`) while rain and embers fall on ones (`1s`).
+
+2. Empirical Wan Verification Checks (`render-review`):
+   - Confirm API request duration is set to `10s` (since XML `duration` attributes alone do not override Wan's 5s default).
+   - Confirm screen axis holds across all 4 beats (`WHITE` stays screen-left at the stone gate steps; `CRIMSON` stays screen-right).
+   - Confirm `CRIMSON`'s katana remains drawn in her hands across `5-7.5` (no mid-fight re-sheath teleport on the wind-up).

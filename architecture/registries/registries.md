@@ -3,8 +3,8 @@ type: Registry
 title: Registry of registries (generated)
 description: Each S7 registry and where its truth lives.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

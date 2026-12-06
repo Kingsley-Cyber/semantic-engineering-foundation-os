@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fire TV Control"
+  short_description: "Drive Fire TV with reliable ADB and vision."
+  default_prompt: "Use $firetv-control to find and select an item on my connected Fire TV."

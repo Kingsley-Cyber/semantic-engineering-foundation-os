@@ -1,0 +1,80 @@
+# neon_alley_unified.vdl — Unified 4-Layer Prompt (Brief + Provider Style Lowering + VDL Motion Program + Inline Causal Graph)
+version: "1.0"
+format:
+  duration: "10 seconds"
+  aspect: "16:9"
+  style_lowered: >
+    Modern high-contrast digital-composited 2D anime: razor-sharp ink linework, shallow-DOF magenta-and-cyan neon storefront bokeh,
+    glossy rain-slicked asphalt with crisp puddle reflections, cool blue volumetric rim light, and bright orange ember sparks at blade contact.
+
+dramatic_arc:
+  premise: "Explosive rain-soaked alley ambush resolved in one unstoppable charge into an immovable bare-forearm iron guard."
+  tempo_curve: "coiled stillness (0s) -> blistering lateral sprint & mid-stride draw (1s-6s) -> dead-stop isometric spark bind (6s-10s)"
+
+entities:
+  swordsman:
+    anchor: "long straight silver-haired swordsman in a flowing matte-black trench coat and dark boots, carrying one single katana with a black-and-gold hilt (no hip scabbard once drawn)"
+    signature: "low-slung predatory sprint driving through the rear boot into a two-handed overhead downward cleave"
+    initial: {screen_pos: "screen-left", facing: "screen-right", support: "crouched_rear_boot_load", custody: "single katana gripped low in left hand"}
+  cloaked:
+    anchor: "heavily muscled masked fighter draped in a hooded tattered dark-crimson cloak with bare scarred muscular forearms (both hands empty)"
+    signature: "minimal grounded footwork, absorbing lethal force straight through a braced bare forearm and rear-curb anchor"
+    initial: {screen_pos: "screen-right", facing: "screen-left", support: "bilateral_curb_stance", custody: "empty_bare_hands"}
+
+invariants:
+  - "Screen axis locked throughout: swordsman stays screen-left facing right; cloaked stays screen-right facing left."
+  - "Contact before reaction and sparks; impulse from rear boot precedes forward launch; single katana only with zero extra hilt at the waist."
+
+# ---- Motion & Causal Program: 2 MD-budgeted beats (fits 10s cleanly without staccato rush) ----
+beats:
+  - id: B01
+    name: "Coiled Launch & Rain-Wake Charge"
+    span: "0s-6s"
+    motion_density: 2.0            # 1 full-body sprint/draw + 1 matching lateral track
+    camera:
+      framing: "wide profile"
+      height: "low street-level"
+      move: "fast lateral tracking pan left-to-right matching swordsman's sprint speed"
+      motivated_by: "streaks neon storefront reflections past in parallax while keeping full lower-body puddle wakes visible"
+    entry_state:
+      swordsman: {screen_pos: "screen-left", support: "deep_crouch_rear_left_boot", com: "lowered", weapon: "katana held horizontal at hip"}
+      cloaked: {screen_pos: "offscreen-right_ahead", support: "bilateral_grounded"}
+    phases:
+      anticipation_and_impulse:
+        kinetic_chain: [rear_boot, leg, hip, torso, arms]   # proximal -> distal launch
+        effort: {space: "direct", weight: "strong", time: "sudden", flow: "bound"}
+        action: "Crouched low in wet neon reflections, swordsman digs his rear boot hard into a shallow puddle—kicking up a white water wake—and explodes rightward down the rain-slicked alley."
+        causes: "mid_sprint_overhead_raise"
+      mid_sprint_overhead_raise:
+        requires: "anticipation_and_impulse"
+        support_chain: "alternating_puddle_strides -> final_right_boot_plant_launch"
+        action: "Coat tails and long silver hair streaming horizontally behind him, swordsman spots cloaked waiting at screen-right, sweeps his single katana clean overhead in a two-handed power grip (waist completely clear with no second hilt), and leaps forward into a committed downward cleave as cloaked shifts weight half a step onto his rear boot."
+        results_in: "katana descending toward cloaked's raised bare left forearm within close striking reach"
+    exit_state:
+      swordsman: {screen_pos: "center-left_close_reach", support: "planting_lead_foot", weapon: "two_handed_katana_descending"}
+      cloaked: {screen_pos: "screen-right_curb", support: "braced_rear_foot", guard: "bare_muscular_left_forearm_rising"}
+
+  - id: B02
+    name: "Dead-Stop Forearm Spark Bind"
+    span: "6s-10s"
+    motion_density: 1.5            # 1 high-force contact bind; camera yields completely to choreography
+    cut_motivated_by: "hard cut to tight static profile at impact so zero camera motion competes with the blade-on-forearm arrest"
+    camera:
+      framing: "medium-close profile"
+      height: "chest-level"
+      move: "static locked-off camera"   # camera yields to choreography
+    entry_state:
+      swordsman: {screen_pos: "screen-left", facing: "screen-right", support: "planted_wide_drive", grip: "two_handed_power_grip_on_katana_hilt"}
+      cloaked: {screen_pos: "screen-right", facing: "screen-left", support: "braced_heavy_stance", guard: "bare_flexed_left_forearm_vertical"}
+    phases:
+      impact_arrest:
+        effort: {space: "direct", weight: "strong", time: "sustained", flow: "bound"}  # isometric bound press
+        action: "Driving from planted boots through hips and shoulders into his two-handed hilt, swordsman's downward katana slash slams straight into the outer bone ridge of cloaked's bare flexed left forearm held vertical before his hood and stops dead with zero pass-through—unleashing a radial burst of orange sparks, drifting rain droplets, and glowing stress lines rippling across cloaked's braced forearm."
+        causes: "sustained_isometric_strain"
+      sustained_isometric_strain:
+        requires: "impact_arrest"
+        action: "Teeth grit and silver hair drifting forward from the sudden arrest, swordsman leans his full shoulder weight into the two-handed hilt while cloaked holds rock-steady without yielding an inch as orange embers drift down between their faces."
+        results_in: "living held bind pose with drifting embers, rain, and coat settle"
+    exit_state:
+      swordsman: {screen_pos: "screen-left", support: "planted_leaning_in", grip: "both_hands_locked_on_single_katana"}
+      cloaked: {screen_pos: "screen-right", support: "unmoved_braced_stance", guard: "bare_forearm_holding_blade_at_bay"}

@@ -3,8 +3,8 @@ type: View
 title: Tool and operation view (generated)
 description: Which component owns which operation.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

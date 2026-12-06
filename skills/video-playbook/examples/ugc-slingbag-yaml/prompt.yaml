@@ -1,0 +1,38 @@
+clip:
+  duration: "8 seconds"
+  aspect: "9:16"
+  take: "single continuous take"
+capture:
+  device: "chest-mounted smartphone pitched downward at 35 degrees toward a matte oak tabletop"
+  motion: "subtle gentle rise and fall with the wearer's quiet breathing; both hands remain completely free in frame"
+  optics: "natural 26mm phone lens; soft morning window light from screen-left reveals knuckle creases, fingernail edges, and waxed olive canvas weave"
+subject_hands:
+  LEFT_HAND: "wearer's left hand with a brushed steel watch on the left wrist"
+  RIGHT_HAND: "wearer's bare right hand with a thin silver ring on the index finger"
+object:
+  SLING_BAG:
+    look: "compact olive waxed-canvas everyday sling bag resting horizontally on the oak tabletop, zipper track facing upward"
+    parts:
+      zipper_pull: "matte black cord pull tab sitting closed at the screen-left end of the top track"
+      front_panel: "structured canvas front lip that stays flush even after the zipper teeth separate"
+      interior: "burnt-orange ripstop lining holding a small black film camera, hidden until the front panel is folded forward"
+    initial_state:
+      fastener: "zipped shut"
+      panel: "closed flush"
+      interior_visibility: "hidden"
+phases:
+  - span: "0s-3s"
+    phase: "brace_and_unfasten"
+    stabilizing_hand: "LEFT_HAND presses firmly onto the screen-left corner of SLING_BAG so the bag body stays planted on the oak table"
+    acting_hand: "RIGHT_HAND reaches in, pinches zipper_pull between thumb and index finger, and draws it smoothly to screen-right along the top track"
+    state_after: "only the metal teeth passed by the slider separate; front_panel remains closed flush and interior stays hidden"
+  - span: "3s-6s"
+    phase: "release_regrasp_and_open"
+    stabilizing_hand: "LEFT_HAND keeps its steady brace on the bag base"
+    acting_hand: "RIGHT_HAND releases zipper_pull, lifts cleanly across two inches of air to the center edge of front_panel, hooks two fingers under the canvas lip, and folds front_panel forward toward the tabletop edge"
+    capture_response: "as the burnt-orange interior opens toward the lens, phone autofocus settles once crisply on the black film camera inside while window brightness stays even"
+    state_after: "front_panel folded open; burnt-orange interior and black film camera clearly visible to the chest-mounted lens"
+  - span: "6s-8s"
+    phase: "inspect_and_hold"
+    acting_hand: "RIGHT_HAND rests fingertips lightly on the folded front_panel lip so it does not spring back, pausing naturally for a beat as if checking the packed gear"
+    end_state: "both hands keep normal five-finger proportions in frame; SLING_BAG remains open with its interior clearly visible"

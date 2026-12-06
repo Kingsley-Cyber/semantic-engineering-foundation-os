@@ -1,0 +1,26 @@
+<prompt>
+  <clip duration="10s" aspect="16:9" style="2D hand-drawn cel anime, crisp thin ink linework, flat warm cel shading, painted cedar floor"/>
+  <world>Sunlit wooden kendo hall: racked bamboo shinai along the screen-left wall, translucent shoji screens along screen-right, and a calligraphy scroll centered on the far background wall. Dust motes hang quietly in warm side daylight.</world>
+  <cast>
+    <fighter id="RED">lean striker in a sleeveless crimson gi top, black hakama trousers, white ankle wraps, bare feet</fighter>
+    <fighter id="BLUE">compact defender in an indigo gi jacket with rolled sleeves, grey trousers, bare feet, cropped dark hair</fighter>
+  </cast>
+  <shots>
+    <shot n="1" span="0s-5s">
+      <camera size="wide" angle="side-on" height="eye-level" move="locked"/>
+      <staging>RED stands screen-left facing screen-right in a loose guard; BLUE stands screen-right facing screen-left at kicking range, forearms raised.</staging>
+      <beat type="hold" actor="RED">Both fighters breathe once in stillness, hems of their trousers barely stirring.</beat>
+      <beat type="strike" initiator="RED" target="BLUE" limb="right_shin" outcome="blocked">RED plants his left support foot, whips his hips open first, and drives his right shin in a flat rising roundhouse arc aimed at BLUE's left ribs, eyes locked on the target.</beat>
+      <beat type="defense" incoming_from="RED" performer="BLUE" kind="forearm_block">BLUE tucks his own left elbow tight against his ribs and braces his right palm behind his left wrist, catching RED's incoming right shin squarely across the outside of BLUE's raised left forearm so the kick stops dead before reaching the torso.</beat>
+      <beat type="hold" actor="BLUE">Both figures hold the clear contact pose briefly while a small puff of floor dust drifts outward from BLUE's braced back heel.</beat>
+      <beat type="recovery" actor="RED">RED draws his right leg back down onto the cedar boards, resetting into a low stance.</beat>
+    </shot>
+    <shot n="2" span="5s-10s">
+      <camera size="medium" angle="three-quarter-front" subject="BLUE" height="low" move="locked"/>
+      <staging>From the exact spacing left by Shot 1, BLUE stands screen-right facing three-quarter toward screen-left, weight loaded into his rear foot opposite RED at screen-left.</staging>
+      <beat type="strike" initiator="BLUE" target="RED" limb="right_foot_ball" outcome="lands">BLUE chambers his right knee high and snaps the ball of his right foot straight through the center line into RED's solar plexus, hips driving his full weight behind the thrust.</beat>
+      <beat type="reaction" of="RED" cause="front_kick_contact">Only after the ball of BLUE's foot presses into the crimson gi top does RED fold sharp at the waist, exhaling as his bare heels slide one full step backward toward the shinai rack at screen-left.</beat>
+      <beat type="recovery" actor="BLUE">BLUE sets his right foot cleanly forward onto the floor and holds a balanced guard while RED steadies himself in a crouched stance across from him.</beat>
+    </shot>
+  </shots>
+</prompt>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE laban SYSTEM "labanxml-2006.dtd">
+<!-- LabanXML, annex-DTD vocabulary only (Nakamura & Hachimura 2006, pp.52-53). Performer A (LabanXML has no performer construct, so one document per performer). Time: beat 20 / beat-type 20 = tick 0.05 s (disclosed; the DTD carries no unit). -->
+<laban>
+ <attribute><beat>20</beat><beat-type>20</beat-type></attribute>
+ <notation>
+  <measure num="1"><!-- t=0 s, sprint: 18 ticks; root upright, 30 forward lean -->
+   <path><direction>forward</direction></path><!-- sprint path 0-0.9 s -->
+   <left>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- LA [0.87,0.5,0,0] = forward 60 -->
+    <body ticknum="0" duration="18"><bodypart>spine</bodypart><direction>forward</direction><level>high</level></body><!-- Sp [0.97,0.26,0,0] = pitched 30 forward -->
+    <leg ticknum="0" duration="18"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+   </left>
+   <support side="both" ticknum="0" duration="18"><bodypart>foot</bodypart><direction>place</direction><level>middle</level></support><!-- f:alt -->
+   <right>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>back</direction><level>middle</level></arm><!-- RA [0.87,-0.5,0,0] = back 60 -->
+    <leg ticknum="0" duration="18"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level></leg><!-- RUL [0.87,0.5,0,0] = forward 60 -->
+    <head ticknum="0" duration="18"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="2"><!-- t=0.9 s, skycart: 6 ticks; root cartwheel quarter: 90 about Z, body sideways (head toward the performer's right) -->
+   <left>
+    <arm ticknum="0" duration="6"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level></arm><!-- LA [0.09,1,0,0] = overhead 170 (via front) -->
+    <leg ticknum="0" duration="6"><bodypart>upper leg</bodypart><direction>forward</direction><level>low</level></leg><!-- LUL [0.92,0.38,0,0] = forward 45 -->
+   </left>
+   <support side="left" ticknum="0" duration="6"><bodypart>hand</bodypart><direction>place</direction><level>low</level><turn type="cartwheel">90</turn></support><!-- h:L -->
+   <right>
+    <arm ticknum="0" duration="6"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- RA [0.5,0.87,0,0] = forward 120 -->
+    <leg ticknum="0" duration="6"><bodypart>upper leg</bodypart><direction>back</direction><level>low</level></leg><!-- RUL [0.92,-0.38,0,0] = back 45 -->
+    <head ticknum="0" duration="6"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="3"><!-- t=1.2 s, skycart: 8 ticks; root cartwheel half: inverted (180 about Z) -->
+   <!-- STRIKE Rfoot&gt;kunai: NOT REPRESENTABLE in the annex DTD. <relationship> requires <others>, which the annex never declares (xmllint: No declaration for element others); there is no strike/accent symbol. LOST here; carried in the profile document. -->
+   <left>
+    <arm ticknum="0" duration="8"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level></arm><!-- LA [0.09,1,0,0] = overhead 170 (via front) -->
+    <body ticknum="0" duration="8"><bodypart>spine</bodypart><direction>right</direction><level>high</level></body><!-- Sp [0.97,0,0,0.26] = side-bent 30 (toward the performer's right under the +X=left decision) -->
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>back</direction><level>low</level></leg><!-- LUL [0.97,-0.26,0,0] = back 30 -->
+   </left>
+   <support side="both" ticknum="0" duration="8"><bodypart>hand</bodypart><direction>place</direction><level>low</level><turn type="cartwheel">90</turn></support><!-- h:both,Rfoot&gt;kunai -->
+   <right>
+    <arm ticknum="0" duration="8"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level></arm><!-- RA [0.09,1,0,0] = overhead 170 (via front) -->
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>0</contraction></leg><!-- RUL [0.71,0.71,0,0] = forward 90; RL [1,0,0,0] = straight; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <head ticknum="0" duration="8"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="4"><!-- t=1.6 s, skycart: 12 ticks; root cartwheel three-quarter: 270 about Z -->
+   <left>
+    <leg ticknum="0" duration="12"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level></leg><!-- LUL [0.71,0.71,0,0] = forward 90 -->
+   </left>
+   <support side="right" ticknum="0" duration="12"><bodypart>hand</bodypart><direction>place</direction><level>low</level><turn type="cartwheel">90</turn></support><!-- h:R -->
+   <right>
+    <arm ticknum="0" duration="12"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level></arm><!-- RA [0.09,1,0,0] = overhead 170 (via front) -->
+    <leg ticknum="0" duration="12"><bodypart>upper leg</bodypart><direction>forward</direction><level>low</level></leg><!-- RUL [0.92,0.38,0,0] = forward 45 -->
+    <head ticknum="0" duration="12"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="5"><!-- t=2.2 s, close: 12 ticks; root upright, facing +Z -->
+   <left>
+    <body ticknum="0" duration="12"><bodypart>spine</bodypart><direction>forward</direction><level>high</level></body><!-- Sp [0.97,0.26,0,0] = pitched 30 forward -->
+    <leg ticknum="0" duration="12"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.87,-0.5,0,0] = back 60 -->
+   </left>
+   <support side="both" ticknum="0" duration="12"><bodypart>foot</bodypart><direction>place</direction><level>middle</level></support><!-- f:alt -->
+   <right>
+    <leg ticknum="0" duration="12"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level></leg><!-- RUL [0.87,0.5,0,0] = forward 60 -->
+    <head ticknum="0" duration="12"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="6"><!-- t=2.8 s, upcut: 5 ticks; root upright, 30 forward lean -->
+   <left>
+    <arm ticknum="0" duration="5"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level><bodypart>forearm</bodypart><direction>place</direction><level>middle</level><contraction>4</contraction></arm><!-- LA [0.71,0.71,0,0] = forward 90; LFA [0.71,-0.71,0,0] = bent 90; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <body ticknum="0" duration="5"><bodypart>spine</bodypart><direction>forward</direction><level>high</level></body><!-- Sp [0.92,0.38,0,0] = pitched 45 forward -->
+    <leg ticknum="0" duration="5"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.87,-0.5,0,0] = back 60 -->
+   </left>
+   <support side="both" ticknum="0" duration="5"><bodypart>foot</bodypart><direction>place</direction><level>middle</level></support><!-- f:both -->
+   <right>
+    <head ticknum="0" duration="5"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="7"><!-- t=3.05 s, upcut: 11 ticks; root upright, 30 back arch -->
+   <!-- STRIKE Lfist&gt;Bchin: NOT REPRESENTABLE in the annex DTD. <relationship> requires <others>, which the annex never declares (xmllint: No declaration for element others); there is no strike/accent symbol. LOST here; carried in the profile document. -->
+   <left>
+    <arm ticknum="0" duration="11"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level><bodypart>forearm</bodypart><direction>place</direction><level>middle</level><contraction>2</contraction></arm><!-- LA [0.09,-1,0,0] = overhead 170 (driven up through the front); LFA [0.92,-0.38,0,0] = bent 45; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <body ticknum="0" duration="11"><bodypart>spine</bodypart><direction>back</direction><level>high</level></body><!-- Sp [0.97,-0.26,0,0] = arched 30 back -->
+   </left>
+   <support side="right" ticknum="0" duration="11"><bodypart>foot (toe-pad)</bodypart><direction>place</direction><level>middle</level></support><!-- f:Rtoes,Lfist&gt;Bchin -->
+   <right>
+    <arm ticknum="0" duration="11"><bodypart>upper arm</bodypart><direction>forward</direction><level>low</level></arm><!-- RA [0.92,0.38,0,0] = forward 45 -->
+    <head ticknum="0" duration="11"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="8"><!-- t=3.6 s, aircart: 8 ticks; root cartwheel quarter: 90 about Z, body sideways (head toward the performer's right) -->
+   <left>
+    <arm ticknum="0" duration="8"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- LA [0.71,0.71,0,0] = forward 90 -->
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.5,-0.87,0,0] = back 120 -->
+   </left>
+   <!-- airborne: NO <support> element = no support symbol = jump/lift (Labanotation reading, etd2344 3.5.1 footnote 2) -->
+   <right>
+    <arm ticknum="0" duration="8"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- RA [0.71,0.71,0,0] = forward 90 -->
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level></leg><!-- RUL [0.5,0.87,0,0] = forward 120 -->
+    <head ticknum="0" duration="8"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="9"><!-- t=4 s, aircart: 6 ticks; root cartwheel half: inverted (180 about Z) -->
+   <left>
+    <leg ticknum="0" duration="6"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>0</contraction></leg><!-- LUL [0.5,-0.87,0,0] = back 120; LL [1,0,0,0] = straight; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+   </left>
+   <!-- airborne: NO <support> element = no support symbol = jump/lift (Labanotation reading, etd2344 3.5.1 footnote 2) -->
+   <right>
+    <leg ticknum="0" duration="6"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>0</contraction></leg><!-- RUL [0.5,0.87,0,0] = forward 120; RL [1,0,0,0] = straight; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <head ticknum="0" duration="6"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="10"><!-- t=4.3 s, aircart: 24 ticks; root cartwheel three-quarter: 270 about Z -->
+   <!-- STRIKE Rheel&gt;Bjaw: NOT REPRESENTABLE in the annex DTD. <relationship> requires <others>, which the annex never declares (xmllint: No declaration for element others); there is no strike/accent symbol. LOST here; carried in the profile document. -->
+   <left>
+    <leg ticknum="0" duration="24"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+   </left>
+   <!-- airborne: NO <support> element = no support symbol = jump/lift (Labanotation reading, etd2344 3.5.1 footnote 2) -->
+   <right>
+    <leg ticknum="0" duration="24"><bodypart>upper leg</bodypart><direction>forward</direction><level>high</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>0</contraction></leg><!-- RUL [0.38,0.92,0,0] = forward 135; RL [1,0,0,0] = straight; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <head ticknum="0" duration="24"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="11"><!-- t=5.5 s, wallrun: 8 ticks; root 60 back lean (wall-run) -->
+   <left>
+    <body ticknum="0" duration="8"><bodypart>spine</bodypart><direction>back</direction><level>high</level></body><!-- Sp [0.92,-0.38,0,0] = arched 45 back -->
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+   </left>
+   <support side="both" ticknum="0" duration="8"><bodypart>foot on wall</bodypart><direction>place</direction><level>middle</level></support><!-- f:alt_on_wall -->
+   <right>
+    <leg ticknum="0" duration="8"><bodypart>upper leg</bodypart><direction>forward</direction><level>low</level></leg><!-- RUL [0.97,0.26,0,0] = forward 30 -->
+    <head ticknum="0" duration="8"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="12"><!-- t=5.9 s, wallrun: 14 ticks; root horizontal, back to floor (wall push-off) -->
+   <support side="right" ticknum="0" duration="14"><bodypart>foot on wall</bodypart><direction>place</direction><level>middle</level></support><!-- f:R_on_wall,pushoff -->
+   <right>
+    <leg ticknum="0" duration="14"><bodypart>upper leg</bodypart><direction>back</direction><level>middle</level></leg><!-- RUL [0.5,-0.87,0,0] = back 120 -->
+    <head ticknum="0" duration="14"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="13"><!-- t=6.6 s, dive: 18 ticks; root head-first dive, 120 forward pitch -->
+   <left>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- LA [0.87,0.5,0,0] = forward 60 -->
+    <body ticknum="0" duration="18"><bodypart>spine</bodypart><direction>place</direction><level>high</level></body><!-- Sp [1,0,0,0] = upright -->
+   </left>
+   <!-- airborne: NO <support> element = no support symbol = jump/lift (Labanotation reading, etd2344 3.5.1 footnote 2) -->
+   <right>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>forward</direction><level>middle</level></arm><!-- RA [0.5,0.87,0,0] = forward 120 -->
+    <head ticknum="0" duration="18"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="14"><!-- t=7.5 s, dive: 18 ticks; root head-first dive, 135 forward pitch -->
+   <!-- STRIKE Rfist+pommel&gt;ground by B: NOT REPRESENTABLE in the annex DTD. <relationship> requires <others>, which the annex never declares (xmllint: No declaration for element others); there is no strike/accent symbol. LOST here; carried in the profile document. -->
+   <left>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>back</direction><level>middle</level></arm><!-- LA [0.71,-0.71,0,0] = back 90 -->
+   </left>
+   <support side="both" ticknum="0" duration="18"><bodypart>foot</bodypart><direction>place</direction><level>middle</level></support><!-- Rfist+pommel&gt;ground by B -->
+   <right>
+    <arm ticknum="0" duration="18"><bodypart>upper arm</bodypart><direction>forward</direction><level>high</level><bodypart>forearm</bodypart><direction>place</direction><level>middle</level><contraction>0</contraction></arm><!-- RA [0.09,1,0,0] = overhead 170 (via front); RFA [1,0,0,0] = straight; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <head ticknum="0" duration="18"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="15"><!-- t=8.4 s, land: 32 ticks; root upright, 30 forward lean -->
+   <left>
+    <body ticknum="0" duration="32"><bodypart>spine</bodypart><direction>forward</direction><level>high</level></body><!-- Sp [0.92,0.38,0,0] = pitched 45 forward -->
+    <leg ticknum="0" duration="32"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>5</contraction></leg><!-- LUL [0.5,0.87,0,0] = forward 120; LL [0.5,-0.87,0,0] = bent 120; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+   </left>
+   <support side="both" ticknum="0" duration="32"><bodypart>foot</bodypart><direction>place</direction><level>low</level></support><!-- f:both,Rhand kunai reverse grip -->
+   <right>
+    <leg ticknum="0" duration="32"><bodypart>upper leg</bodypart><direction>forward</direction><level>middle</level><bodypart>lower leg</bodypart><direction>place</direction><level>middle</level><contraction>5</contraction></leg><!-- RUL [0.71,0.71,0,0] = forward 90; RL [0.5,-0.87,0,0] = bent 120; contraction is undocumented CDATA, value = fold degree (-7..7 scale) -->
+    <head ticknum="0" duration="32"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+  <measure num="16"><!-- t=10 s, land: 0 ticks; root upright, 30 forward lean -->
+   <support side="both" ticknum="0" duration="0"><bodypart>foot</bodypart><direction>place</direction><level>middle</level></support><!-- f:both -->
+   <right>
+    <head ticknum="0" duration="0"><direction>place</direction><level>middle</level></head><!-- REQUIRED by the annex: right (hand?, arm?, body?, leg?, head). No head data in the spec: filler, disclosed. -->
+   </right>
+  </measure>
+ </notation>
+</laban>

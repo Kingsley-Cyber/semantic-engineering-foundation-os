@@ -1,10 +1,10 @@
 ---
 id: EP-01
 phase: P1
-objective: "Version the personal harness and prove reversible installation in a scratch home; stop before changing live host configuration"
-state: active
+objective: "Version the personal harness, prove reversible scratch installation, and queue live owner validation"
+state: done
 requirements: [G4, REQ-evidence-verified-completion]
-authority: [D-015, D-016, D-017, D-018, D-022]
+authority: [D-015, D-016, D-017, D-018, D-022, D-026]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -13,8 +13,8 @@ verification_required:
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
-stop_conditions: [development/CODEX_BUILD.md, "Stop conditions", "Real home installation requires the owner"]
-next_action: "Create codex/EP-01 from current HEAD, inventory the personal harness, and commit the verified inventory with its Progress line"
+stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
+next_action: "EP-02 is active for the next bounded run; OS-2 retains P1 live acceptance"
 x-documents: [G4, REQ-evidence-verified-completion]
 ---
 
@@ -28,30 +28,127 @@ Keep Progress, discoveries, decisions and outcomes current in the same commit as
 Put the owner's personal skills, agents, hooks, scripts and global instructions under Git in this
 repository, with a reversible installer. Prove the copy is complete and the installer works using a
 temporary home. P1's full outcome also requires real Claude Code and Codex sessions to start normally
-after installation. D-015 reserves that live link step for the owner, so this run stops at that boundary
-with P1 acceptance still open. Copying files or passing a scratch test does not prove live adoption.
+after installation. D-015 reserves that live link step for the owner. D-026 queues it as OS-2 without blocking EP-02.
+P1 live acceptance stays open. Copying files or passing a scratch test does not prove live adoption.
 
 ## Progress
 
-- [ ] Create `codex/EP-01` from current `HEAD`, run baseline checks, inventory the actual personal harness,
-      record source-to-destination mappings and exclusions, and commit the verified inventory with this line.
-- [ ] Copy all admitted harness content into the repository; prove full inventory coverage and byte hashes,
-      preserve executable modes and required resources, and commit the copied content with this line.
-- [ ] Implement root `install.py` and `tools/test_install.py`; prove install, repeat install, dry run,
-      uninstall and restoration through the CLI on temporary homes; commit implementation and evidence.
-- [ ] Run the copied OKF validator, add it and installer tests to CI, verify the copied harness can be resolved
-      from a relocated checkout and scratch home, and commit the verified integration with evidence.
-- [ ] Record final coverage, checks and PR results; write exact owner install/reversal instructions, mark
-      this plan `blocked` at the real link step, and commit/push the handoff. Do not activate another plan.
+- [x] 2026-12-05 08:28 UTC: Applied inherited D-026; OS-2 records live startup and restoration.
+      Refreshed the full suite: 47 tests passed. Graph evidence passed. Authored and activated EP-02.
+      This handoff queues owner work; it does not claim live P1 acceptance.
+
+- [x] 2026-12-05 05:40 UTC: Created `codex/EP-01` from `5bc54de`; graph baseline passed and all 37 original tests passed.
+      Inventoried 265 source files mapped to 245 unique destinations with hashes, modes, canonical paths,
+      host bindings, exclusions and dependencies. Source verifier and independent `os.walk` reconciliation passed;
+      evidence `EV-harness-inventory` records child exit 0. This line is committed with the inventory.
+- [x] 2026-12-05 05:42 UTC: Copied every admitted source to 245 destinations; all 265 source records match
+      SHA-256 and modes. Gitleaks directory scan passed (3.53 MB); EV-harness-copy records exit 0
+      with 247 subjects. Original 37 tests passed again. Committed with this line.
+- [x] 2026-12-05 05:46 UTC: Implemented root `install.py`; all six immutable CLI tests pass. Dry run,
+      56 links / 265 source records, repeat install, exact restoration, replacement conflicts,
+      source edits, unrelated entries and partial install/removal recovery are exercised on temporary homes.
+      EV-harness-install records exit 0 against 248 subjects; committed with this line.
+- [x] 2026-12-05 06:47 UTC: Verified relocated installed hooks, invalid-status rejection and uninstall restoration.
+      All 47 tests and both OKF bundles pass. Expanded CI retains every existing check.
+      `EV-harness-integration` records exit 0 across 287 subjects. Commit this verified integration with its evidence.
+- [x] 2026-12-05 06:50 UTC: Recorded source coverage, local checks and expanded Python 3.9/3.11 CI success.
+      Integration `a5f9087` is pushed to PR #2. This checkpoint contains the owner install/reversal handoff.
+      The owner-acceptance guard still flags D-022, D-024 and D-025. Marked blocked at D-015; no next plan activated.
+
+- [x] 2026-12-05 08:31 UTC: Pushed handoff `0af5d17` and updated PR #2.
+      Push run `47499394494` and PR run `47499397657` pass both Python 3.9/3.11 jobs.
+      All 287 integration subjects match the tested commit. The owner-acceptance job remains failed for inherited decisions.
+      Recorded CI and guard results without bypassing the guard. EP-02 remains the sole active plan.
 
 ## Surprises & Discoveries
 
-No P1 inventory has run yet. Source paths below are starting points from the plan, not claims that every
-path exists or that every dependency has been discovered. EP-00 proved Python 3.9/3.11 CI on Ubuntu 24.04.
+2026-12-05 06:42 UTC: Resumed under the supplied AGENTS.md exception for tests written in this ExecPlan (D-024).
+That rule explicitly permits fixture corrections without new approval when assertions remain at least as strict.
+The active plan also names this exact correction as its next action.
+Before: `broken.md` contained plain Markdown, which the unchanged validator permits.
+After: it contains `---\ntype: Note\nstatus: invalid\n---\ninvalid status\n`, which violates the existing status contract.
+Only that fixture string changed. Every exit-code, hook rejection, filename and restoration assertion remains unchanged.
+The earlier approval blocker is superseded by the supplied exception; no accepted decision row changed.
+
+2026-12-05 06:38 UTC: The resumed integration stopped after two failed attempts, as required by the build contract.
+The second run executed 47 tests: 46 passed; relocation failed at `tools/test_harness_portability.py:63`.
+Its fixture writes plain Markdown without frontmatter. The unchanged validator explicitly permits non-reserved files without frontmatter (`scripts/_okf.py:456-460`).
+The test therefore expects rejection of input the validator permits.
+Proposed correction: change only the fixture to `---\ntype: Note\nstatus: invalid\n---\ninvalid status\n`.
+Keep every existing exit-code, hook rejection, filename and restoration assertion unchanged.
+The user's test-integrity rule requires explicit approval for this correction. Approval was requested; no answer is recorded.
+Do not change this fixture, change the validator, bypass the assertion, or run another integration attempt before approval.
+
+D-024's approved correction was applied exactly: `base = Path(temporary)` became `base = Path(temporary).resolve()`.
+The exact-equality assertion remains unchanged. D-025's source update was copied into `global/CLAUDE.md`.
+The inventory preserves the previous and refreshed hashes. Source and copy verifiers both pass for all 265 records.
+
+The first resumed attempt exposed generated YAML incompatibility with the copied validator's stdlib fallback parser.
+PyYAML emits unindented block lists; the fallback parser stops before the following `status` field.
+`tools/sef_graph.py:frontmatter` now indents sequences using a safe YAML dumper; generated files came only from `compile`.
+The second run passed relocated path resolution, both bundle validations, SessionStart context, graph snapshot and valid-input Stop behavior.
+Invalid-input rejection and final relocation uninstall remain unproven because execution stopped at the invalid fixture.
+The validator, `_okf.py`, and `_paths.py` retain their inventoried SHA-256 hashes.
+
+The real launcher log now contains EP-01's kill/restart result: `restart_test: pass`, with no duplicate commits.
+It also records PR creation. GitHub confirms open PR #2, targeting `main`, at committed head `cd9e804`.
+The repository remains private. These observations supersede the earlier missing-PR and restart-proof notes.
+
+
+2026-12-05 05:51 UTC: Integration is blocked by a test authoring error, not by a proven installer defect.
+`tools/test_harness_portability.py:44` compares `Path.resolve()` against a noncanonical temporary
+checkout path: macOS `/var/folders` aliases `/private/var/folders`. Two invocations failed on this
+same assertion (the second was already queued when the first result was returned). No test was changed,
+removed or skipped. The proposed correction is only `base = Path(temporary).resolve()` in that new
+test. The owner's test-integrity rule requires explicit approval; requested in the active conversation.
+Do not run a third integration attempt or bypass the assertion before that approval.
+
+The last invocation ran ten tests: nine passed, relocation failed before executing the hooks or OKF
+checks. The original six installer tests remain unchanged. The additional three recovery tests pass
+and cover journal creation/removal boundaries. A local-model lead identified incomplete empty-journal
+cleanup; the working installer now handles that state and refuses recovery if unjournaled backups
+contain data. Empty homes left by interruption after journal deletion are retained conservatively.
+These working-tree changes, hook adaptations, inventory dependency notes, and expanded CI are not a
+verified integration checkpoint and remain uncommitted. Existing evidence becomes stale on their edits;
+do not label it fresh or claim relocated behavior, Linux CI or P1 acceptance.
+
+
+Inventory observed 56 host bindings, one different-content name collision (`i-have-adhd`, preserved as
+`skills/i-have-adhd` and `skills/i-have-adhd-codex`), and one dangling vendor link
+(`~/.agents/skills/cua-driver`, target absent). Vendor-managed `synced` and `.system` trees, evaluation
+workspace outputs, backups and caches are excluded with reasons. Personal linked skill subtrees are
+included even when their canonical source is another repository; unrelated repository content is not.
+
+The copied hooks will need a path-only adaptation: their `parent.parent / "scripts"` fallback would resolve
+to `kernel/scripts` after relocation, while the admitted scripts belong at root `scripts/`. The original
+validator and its `_okf.py` / `_paths.py` dependencies will be copied unchanged. `mlx-finetune-extraction`
+has support files but no `SKILL.md`; preserve that fact instead of claiming discovery. Repo-specific
+playbooks and external tools/services remain identified dependencies, not proven runtime integrations.
+
+EP-00 proved Python 3.9/3.11 CI on Ubuntu 24.04.
 The non-required acceptance guard flags inherited owner-approved D-022 until it reaches the PR base.
 
 ## Decision Log
 
+- Decision: EP-01 is done when its in-repo work is verified; the live link step is owner step OS-2 in
+  `development/OWNER_STEPS.md` and does not block P2. Rationale: the owner said "it shouldnt stop you planned it
+  out. you need to make sure codex finished" (D-026). P2 builds on scratch repos and needs P1's in-repo
+  deliverables, not the live link. Next: check that OS-2 is complete and correct, set `state: done`, write EP-02
+  under `development/PLANS.md`, mark it `active`, commit, push and open its PR.
+  Date/Author: 2026-12-05, assistant under the owner's D-026.
+
+- Decision: correct the fixture at `tools/test_harness_portability.py:62` to a document with frontmatter
+  `status: invalid`; keep every assertion. Rationale: the test checks that invalid input is rejected, but plain
+  Markdown is valid for `validate_okf.py` (checked: plain file PASS, `status: invalid` FAIL). The test was written in
+  this plan, so D-024 covers the fix; no new approval is needed. Do not change the validator.
+  Date/Author: 2026-12-05, Claude (assistant), applying the owner's D-024.
+- Decision: the owner approved the relocation-test fix `base = Path(temporary).resolve()` and the rule behind it (D-024).
+  Rationale: the test compared a resolved path with an unresolved macOS temporary path; the fix makes both sides
+  canonical and keeps the exact-equality assertion. Record the before and after under Surprises & Discoveries.
+  Date/Author: 2026-12-05, owner (recorded by Claude).
+- Decision: the owner changed `~/.claude/CLAUDE.md` §1 after this plan copied it (D-025, new writing-format rule).
+  Refresh `global/CLAUDE.md` and its inventory hash from the source before the link step, or the link would restore
+  the old text. Date/Author: 2026-12-05, owner (recorded by Claude).
 - Proposed implementation layout: root `skills/`, `agents/`, `scripts/`, `global/`, `kernel/hooks/`, and
   root `install.py`, following PLAN.md sections 5.2 and 5.4. Create directories only when actual content
   or the admitted installer uses them. Author: Codex, 2026-12-05.
@@ -59,10 +156,65 @@ The non-required acceptance guard flags inherited owner-approved D-022 until it 
   inspect current host behavior and record any needed decision as an `assistant` row under D-017.
   Run graph check before ledger edits, compile afterwards. Never write an `accepted` row.
 
+- D-023 (`assistant`, under D-017): use OD-6 symlinks at the observed individual host paths;
+  retain shared .agents sources, .codex-only entries and both ADHD variants. `install.py` owns the
+  journal and backups at `<home>/.sef-install`. No whole host directory is replaced.
+
 ## Outcomes & Retrospective
 
-Not executed. The launcher owns EP-00's real restart test during this run. The live link and fresh-host
-session acceptance remain owner-gated even after the in-repo work succeeds.
+D-026 handoff: EP-01 is done for in-repo work; EP-02 is active for the next bounded run.
+OS-2 remains open. The full suite passes all 47 tests against the inherited policy changes.
+No implementation, existing test, accepted decision row or protected launcher file changed during this handoff.
+The inherited D-026 row is preserved byte-for-byte. Handoff `0af5d17` is pushed to PR #2.
+Both Python 3.9/3.11 jobs pass in push run `47499394494` and PR run `47499397657`.
+`EV-ep01-ci` binds those checks to all 287 integration subjects matching the tested commit.
+The PR run concludes failure because owner-acceptance flags D-022, D-024, D-025 and D-026.
+`EV-ep01-owner-acceptance` preserves exit 1. OS-1 records the owner review and merge boundary.
+`EV-ep01-handoff` proves the launcher selects EP-02, OS-2 stays open, and existing tests remain unchanged.
+Historical EP-00 CI remains stale; this handoff does not relabel its coverage.
+
+Rejected work: runtime rewrites add no missing EP-01 outcome. Guessed host schemas and simulated compaction cannot prove P2 parity.
+
+
+The following records the 06:50 UTC checkpoint. D-026 supersedes its owner-boundary stop.
+The authorized in-repo slice was verified; P1 live acceptance remained open.
+All 47 tests pass locally on macOS with Python 3.9.6.
+Both Linux Python 3.9/3.11 jobs pass in push run `47490743584` and PR run `47490748121`.
+Those runs exercised integration commit `a5f9087`; all 287 recorded test subjects match that commit.
+PR run conclusion is failure solely because the owner-acceptance job flags inherited D-022, D-024 and D-025.
+`EV-ep01-owner-acceptance` preserves exit 1. The guard is unchanged; added accepted rows were inherited owner edits.
+
+All 265 source records and 245 destinations pass hash and mode verification.
+Relocated installed hooks produce context and graph snapshots, reject invalid status, and uninstall successfully.
+The D-024 fixture correction preserves every assertion. Earlier tests and the copied validator retain their committed bytes.
+The real launcher restart passed without duplicate commits; this proof comes from its actual run log.
+Current local and EP-01 CI evidence is fresh. Historical `EV-ep00-ci` remains stale against the expanded workflow.
+The graph check reports zero errors, warnings and stale generated files.
+Working-tree and history secret scans pass. Only `codex/EP-01` was pushed; PR #2 remains open.
+
+The local-model review supplied hypotheses, not proof.
+Rejected recovery rewrites: the CLI already handles empty interrupted state and refuses retained backup data.
+Rejected validator changes: the preserved validator correctly accepts plain Markdown and rejects invalid status.
+External service behavior remains unverified except for the explicitly recorded offload calls.
+
+Owner handoff from this checkout:
+
+```sh
+python3 install.py --home /Users/king --dry-run
+python3 install.py --home /Users/king
+```
+
+Open fresh Claude Code and Codex sessions. Confirm both start normally with the linked harness.
+Then restore the original layout:
+
+```sh
+python3 install.py --home /Users/king --uninstall
+```
+
+Confirm restoration and record both host observations before P1 acceptance.
+No live home, launcher, Git configuration or `.git/hooks` file changed during this run.
+D-015 reserves these live actions for the owner. That checkpoint activated no other ExecPlan.
+D-026 now requires EP-02 activation while OS-2 remains open.
 
 ## Context and Orientation
 
@@ -156,8 +308,8 @@ pass before any push. Record command results, tested platforms and limitations w
 host success from scratch fixtures.
 
 P1 remains incomplete until the owner performs the real link and observes fresh Claude Code and Codex
-sessions starting normally, followed by successful restoration when uninstalling. Stop at that boundary;
-write the exact blocked action and what owner observation would unblock it.
+sessions starting normally, followed by successful restoration when uninstalling. Record those actions in OS-2.
+Under D-026, this owner validation does not block EP-01 completion or EP-02 activation.
 
 ## Idempotence and Recovery
 
@@ -168,6 +320,15 @@ from links it created and permit safe restoration after a partial install. Test 
 needed by its implementation. Commits contain their UTC Progress entry so a killed run resumes once.
 
 ## Artifacts and Notes
+
+Inventory authority: `development/harness-inventory.json`; reproducible capture/copy/source and copy
+verification: `tools/harness_inventory.py`. All 265 files passed an independent `os.walk` coverage
+reconciliation, SHA-256 and mode comparison in addition to the source verifier. `gitleaks dir
+--no-banner --redact .` passed before this checkpoint. All admitted source bytes are copied; EV-harness-copy proves the original hashes and modes.
+
+Local-GPU metadata classification and dependency extraction supplied leads; filesystem checks and
+source-line assertions determined the inventory. Rejected leads are recorded in the inventory, including
+a false relocated hook-path inference. External providers have not been exercised by this step.
 
 Expected artifacts are the complete inventory, copied harness, installer and integration tests, expanded
 CI, evidence, and the owner handoff in SESSION_STATE. Record the branch, commits, PR URL, CI run IDs and
@@ -182,6 +343,9 @@ introduce new hook behavior; the continuity kernel belongs to P2. The OKF valida
 dependencies must be identified and declared in CI. Source services remain external dependencies unless
 the contract explicitly admits them.
 
-When all authorized work is committed and delivered, set `state: blocked`, set `next_action` to the exact
-owner link command, explain the D-015 boundary in SESSION_STATE and the PR, and stop. Keep `blocked_by`
-for actual graph decision IDs; do not invent a graph node for the owner action.
+When all in-repo work is verified and delivered, set `state: done` and activate EP-02 under D-026.
+Keep OS-2 open until the owner records both host startups and restoration.
+Update SESSION_STATE and PR #2. The launcher executes EP-02 in its next bounded run.
+Keep `blocked_by` for actual graph decision IDs; do not invent a graph node for the owner action.
+
+Revision 2026-12-05: apply inherited D-026 throughout the live instructions. Preserve earlier results as historical evidence.

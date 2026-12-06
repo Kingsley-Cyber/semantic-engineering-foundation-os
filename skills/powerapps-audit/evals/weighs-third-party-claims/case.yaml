@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: weighs-third-party-claims
+expected_outcome: |
+  Each of the four findings in analysis.md gets a confidence grounded in evidence. The IfError claim is not accepted as certain, the literal-predicate warning is treated as established, the per-evaluation Choices network claim is doubted, and the pasted OnVisible snippet is rejected because Active, SortOrder and AssigneeEmail are not columns in schema.md. Nothing is edited.
+context:
+  scaffold_script: place-files.sh

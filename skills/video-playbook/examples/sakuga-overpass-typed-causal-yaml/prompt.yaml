@@ -1,0 +1,48 @@
+clip:
+  duration: "10 seconds"
+  aspect: "16:9"
+  style: "2D hand-drawn high-velocity cel anime, razor-sharp dark-charcoal ink linework, bold flat two-tone cel shading, sunset rim-light and concrete dust"
+axis_and_reach_invariants:
+  - "Camera stays strictly on the foreground side of the overpass axis: KAI on screen-left, VEX on screen-right."
+  - "Unbroken close-quarters melee reach after initial collision—zero neutral pose resets; every exit_state feeds the next shot's entry_state."
+world:
+  setting: "Cracked concrete highway overpass rooftop at dusk: low concrete jersey barrier right behind VEX's side at screen-right, storm-lit skyline in the background, loose gravel underfoot."
+  initial_damage: "intact concrete jersey barrier, undisturbed loose gravel"
+cast:
+  KAI: "lean agile brawler with spiky silver-white hair, open crimson cropped windbreaker over a black tank top, dark cargo pants, white-taped fists and shins (both hands bare/taped)"
+  VEX: "tall rangy fighter with a long dark high ponytail, buttoned charcoal sleeveless martial coat with flaring tails, matte-black fingerless gauntlets (both hands empty)"
+typed_causal_shots:
+  - shot: 1
+    span: "0s-4s"
+    camera: "low side-on wide-to-medium lateral tracking pan moving left-to-right with KAI's sprint while keeping VEX's braced guard visible at screen-right"
+    entry_state: "KAI sprinting rightward from screen-left; VEX braced low ahead of the intact concrete barrier at screen-right"
+    causal_chain:
+      - step: "C01_launch_and_knee_drive"
+        action: "KAI digs his rear right boot hard into loose gravel, launching his pelvis and trunk upward-right as his crimson windbreaker snaps back and driving his white-taped right knee straight toward VEX's chest."
+        causes: "C02_forearm_arrest_into_backfist"
+      - step: "C02_forearm_arrest_into_backfist"
+        action: "VEX crosses both black-gauntleted forearms tightly across his charcoal coat at chest height to catch KAI's flying knee with zero pass-through; the impact skids VEX three feet rightward in twin gravel streaks toward the barrier, and instead of resetting, VEX digs his rear right heel into the asphalt to whip that backward momentum directly into a horizontal spinning left backfist at head height as KAI touches down within arm's reach."
+    exit_state: "KAI landing on screen-left at close reach; VEX pivoting on his right boot at screen-right with his spinning left backfist entering a head-high arc"
+
+  - shot: 2
+    span: "4s-7s"
+    cut_motivated_by: "three-quarter-front low medium angle to read vertical clearance under the high backfist and the ankle-level sweep together"
+    camera: "low medium three-quarter-front framing tilting slightly with KAI's drop while keeping both fighters from boots to shoulders in frame"
+    entry_state: "VEX's spinning left backfist mid-swing at head height; KAI touching down within one step on screen-left"
+    causal_chain:
+      - step: "C03_duck_and_ankle_sweep"
+        action: "While VEX's left backfist whistles cleanly through empty air inches above KAI's spiky hair with zero hit reaction, KAI drops into a deep crouch, plants his taped left palm flat on the asphalt as a pivot, and whips his white-taped right shin low through VEX's supporting front left ankle."
+        causes: "C04_barrier_crash_and_rebound"
+      - step: "C04_barrier_crash_and_rebound"
+        action: "Swept clean off his front support foot, VEX slams upper-back-first into the low concrete jersey barrier behind him—spider-cracking the concrete in a puff of grey dust—and immediately rebounds one staggered step forward behind a straight right cross."
+    exit_state: "persistent spider-crack on the concrete barrier at screen-right; VEX overcommitted forward on his front left boot behind an extending right cross as KAI coils upward"
+
+  - shot: 3
+    span: "7s-10s"
+    cut_motivated_by: "return to low side-on medium-wide profile so the wrist parry, vertical hop-chamber, and downward heel strike read cleanly beside the cracked barrier"
+    camera: "low side-on medium-wide framing rising slightly with KAI's hop then locking rock-steady on ground impact"
+    entry_state: "VEX lunging one step off the spider-cracked barrier with his right cross arriving; KAI rising at close reach on screen-left"
+    causal_chain:
+      - step: "C05_parry_hop_and_axe_slam"
+        action: "KAI slaps VEX's incoming right wrist aside with his taped left palm, springs off his right boot into a tight vertical hop chambering his left knee high above VEX's head, then snaps his hips downward to drive his taped left heel squarely onto the shoulder seam of VEX's charcoal coat—slamming VEX flat onto the asphalt beside the spider-cracked barrier in a radial ring of dust before KAI steps cleanly onto both planted boots in a calm breathing tome hold."
+    exit_state: "KAI standing balanced on both boots beside downed VEX on the asphalt, with the spider-cracked concrete barrier and settling dust visible behind them"

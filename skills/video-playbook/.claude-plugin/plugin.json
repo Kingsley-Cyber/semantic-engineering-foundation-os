@@ -1,0 +1,7 @@
+{
+  "name": "video-playbook",
+  "description": "100% pure-Markdown context-driven creative direction and semantic representation-authoring skill for AI video prompts across Seedance (fal, API, Dreamina), Veo, Kling, and Wan.",
+  "version": "10.0.0",
+  "defaultEnabled": true,
+  "keywords": ["video", "prompt", "seedance", "fal", "sakuga", "cpcs", "ugc", "laban", "hoi", "causal"]
+}

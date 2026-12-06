@@ -3,8 +3,8 @@ type: Registry
 title: Consolidated register (generated)
 description: Every register claim with its verified quote.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false

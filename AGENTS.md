@@ -34,5 +34,15 @@ Status: the plan is complete enough to build. Codex builds it through ExecPlans 
   `development/codex_build.py`: the launcher stops the build if any of them changes (D-022).
 - Outside a build run: no commits or pushes without the owner's word.
 - No writes outside this repo and its scratch folders (`~/.claude`, `~/.codex`, other repositories) without the
-  owner's word. P1's link step, P4 and P8 stop for the owner.
-- Never weaken, skip or rewrite a test, threshold or check to pass. Stop after two failed attempts at a step.
+  owner's word. Steps only the owner can do (P1's link step, P4, P8, reviews) go into
+  `development/OWNER_STEPS.md` with exact commands and the undo. They never stop the build (D-026): finish the plan,
+  mark it `done`, and start the next one.
+- Never weaken, skip, xfail, hardcode or mock away a test, threshold or check to make it pass. A test written in
+  the current ExecPlan may be corrected when its assertion stays at least as strict; record the before, after and
+  reason under Surprises & Discoveries. This includes a fixture or expected value that does not match the
+  documented behavior. Such a correction needs no new approval: record it and continue. A test or check from an
+  earlier ExecPlan or from `main` changes only with the owner's word (D-024). Stop after two failed attempts at a step.
+- Use the `gh` CLI for GitHub. Do not use a GitHub connector tool: it needs approval, and build runs answer "never".
+- Write every report, PR description and ExecPlan narrative in the owner's format (D-025): bottom line first;
+  ASD-STE100 (sentences of 20 words or fewer, one idea each, active voice); one purpose (to understand or to act);
+  complex ideas split into atomic parts, built layer by layer; cause and effect told like a story; honest and concise.

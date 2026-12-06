@@ -31,7 +31,7 @@ objective: "Kernel v0: preflight, init, checkpoint, check, snapshot, and hooks f
 state: active            # draft | active | blocked | done
 requirements: [REQ-durable-state-on-disk]
 authority: [D-011]       # accepted decisions this plan relies on
-blocked_by: []           # open decisions the owner must answer first (OD-33)
+blocked_by: []           # open decisions the owner must answer first (OD-33); owner steps never block (D-026)
 verification_required:
   - python3 tools/sef_graph.py check
   - python3 -m unittest tools.test_sef_graph
@@ -49,7 +49,12 @@ next_action: "the next unchecked Progress item, in one line"
    done when its acceptance evidence is fresh, not when its Progress list is full.
 4. **Decisions.** An open decision that blocks a step follows `OD-33`. Codex writes only `assistant` rows in
    `DECISIONS.md` and lists them in the Decision Log; it never writes `accepted`.
-5. **No gaming.** A test, threshold or check is never weakened, skipped or rewritten to pass. Record the
-   failure under Surprises & Discoveries, and stop after two failed attempts at the same step.
-6. **Scope.** Writes stay inside this repo and its scratch folders. Steps outside it are written as
-   instructions for the owner and stop the run.
+5. **No gaming.** A test, threshold or check is never weakened, skipped, xfailed, hardcoded or mocked away to
+   pass. A test written in the current ExecPlan may be corrected when its assertion stays at least as strict;
+   record the before, after and reason under Surprises & Discoveries. This includes a fixture or expected value
+   that does not match the documented behavior, and it needs no new approval. Tests and checks from earlier plans or
+   from `main` change only with the owner's word (D-024). Stop after two failed attempts at the same step.
+6. **Scope.** Writes stay inside this repo and its scratch folders. A step outside it, or any step only the owner
+   can do, goes into `OWNER_STEPS.md` with exact commands, a check and the undo. It never stops the build (D-026):
+   when everything Codex can do is verified, mark the plan `done`, write the next ExecPlan and mark it `active`.
+   A phase needs the previous phase's in-repo deliverables, not its owner steps.

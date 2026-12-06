@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: triage-ranks-findings
+expected_outcome: |
+  The audit runs on Screen_Demo.yaml and the findings come back in the order to handle them, each with how likely it is to be a real problem. The ;; syntax error is first and must be fixed; the IfError(ClearCollect...) lead is described as a harmless fix whose bug status is unconfirmed; the CountRows(Filter(...)) > 0 style lead is near the bottom as optional. The file is not changed.
+context:
+  scaffold_script: place-files.sh

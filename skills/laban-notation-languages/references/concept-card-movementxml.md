@@ -1,0 +1,19 @@
+# Concept card: MovementXML (Hatol 2006, SFU MSc thesis)
+
+**What it is.** A *semantic* XML for human movement based on Labanotation: it stores what the symbols mean, not where they sit on the page. Object-oriented: stage objects are nouns, movements are verbs, descriptors are adverbs. Degrees replace the symbol grid. Props, performers, a stage with units and a 3-D frame exist. Chapter 3 is the definition; Appendix A is a schema sketch that rejects the thesis's own figures (see `lookup-movementxml-native-constructs.md`), so conformance is claimed to the prose vocabulary, never to the schema.
+
+**Structure.** `score @title @date-created` → `authors, categories, defined-movements, stage @width @depth @height @unit, staffs/staff @name, performers/define-performer @name @gender @staff (initial-location), stage-props/define-stage-prop @name @prop-type (initial-location)`. A `staff` = `base-measure` (starting pose, location, orientation) + `measure @number @beats @beat-type @beat-duration @meter` + `repeat @count @repeat-type @exclude-path`. A measure holds five channels: `support` (weight), `gesture` (non-weight), `location` (floor plan: set-location, set-orientation, set-path), `state` (set-cross-of-axes, set-focal-point), `complex` (defined multi-channel movements). Every timed element has `start` and `duration` in the measure's beats; `beat-type` may be `second`.
+
+**Movements.** `move @path (relative | start-direction | end-direction | final-spot)`, `shift`, `turn @direction (clockwise | counter-clockwise | any)`, `wheel`, `somersault @direction (forward | backward | any)`, `cartwheel @direction (left | right | any)`, `hold @type (body | space | spot)`, `return-to-normal`, `lift`, `contract`/`extend @axis (longitudinal | lateral | all)`, `fold`/`unfold`, `position` (relationship pins, with optional `reference`), `repeat-movement`, `continue`. Each has `parts` (one or more body areas) and `description` (descriptors).
+
+**Descriptors.** `direction` float −179.99..180 (forward 0, right 90, back 180, left −90; convenience elements `forward`, `backward`, `place`, …), `level` float (high 90, mid 0, low −90), `degree` −7..7 (extent; turn amount), `towards`/`away-from` (a stage object), `accent` 1–3, `follow` (passive, inclusion bow), `cross-of-axes`, `distance @unit`, `coordinate @x @y @z @unit` (origin centre of the floor, +x front, +y stage right, +z up).
+
+**Relationships.** `address`, `approach`, `touch`, `carry` with `parts`, `other-parts`, `@action (normal | surround | penetrate)`, `@action-part (primary | other | both | any)`; `duration="0"` = momentary (the double bow); `carry` = one part takes the weight of another, including a prop supporting a body part (Fig. 3.20).
+
+**Body areas.** Table 3.6 names (head … toe, center-of-gravity) with `@side (left | right | any | both)` and `@performer`; `foot @part` (toe-pad, full-heel, …); `finger`/`toe @number @part`; `body-part-range` (from-part, to-part) for the whole body; `body-part-surface` for facing surfaces.
+
+**What it cannot say.** Velocity, speed, camera, Effort (beyond accent), fps, a prop's own motion, roll about the facing axis (orientation is direction + level only), wall solidity. The thesis positions itself against quaternion playback data (p. 1).
+
+**Where an extension sits.** The channel elements, `description`, `other-parts`, `initial-location` are untyped in the printed schema (= anyType), so a namespaced child there is even schema-valid; `parts` and the `score` child sequence are closed. Label every `cpcs:` element as an extension.
+
+**How it was used.** Prompts P4 (full) and P4b (lean, Tier 2: support, contacts, strikes, kunai, root coordinates, no joint gestures). P4b rendered well (King, 2026-10-06). The archival document `assets/example-courtyard.movementxml.xml` uses 69 distinct native elements and zero undocumented names (`scripts/vocab_check.py`).

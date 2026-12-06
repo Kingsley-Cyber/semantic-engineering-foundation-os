@@ -1,0 +1,30 @@
+clip:
+  duration: "10 seconds"
+  aspect: "16:9"
+  style: "2D hand-drawn samurai anime, crisp sumi-ink outlines, muted twilight cel palette"
+world: "A lantern-lit stone bridge in light evening mist: carved stone balustrade along the background, wet flagstones underfoot, wooden bridge approach at screen-left and dark pine canopy at screen-right."
+light: "Warm amber paper-lantern glow from screen-left edges both fighters against cool slate mist."
+cast:
+  SPEAR: "tall warrior in a faded olive sleeveless coat, dark arm wraps, gripping an ash-wood yari spear with both hands (left hand forward on the shaft, right hand near the butt)"
+  BLADE: "compact duelist in a navy kimono tucked into black hakama, holding a drawn steel uchigatana in her right hand, left hand free at her hip"
+invariants:
+  - "SPEAR keeps both hands on the ash-wood spear shaft throughout both shots."
+  - "BLADE keeps the drawn uchigatana in her right hand throughout both shots."
+  - "Camera stays on the foreground side of the bridge axis so SPEAR remains screen-left and BLADE remains screen-right."
+shots: |
+  <shots>
+    <shot n="1" span="0s-5s">
+      <camera size="wide" angle="side-on" height="eye-level" move="locked"/>
+      <staging>SPEAR stands screen-left facing screen-right at weapon reach; BLADE stands screen-right facing screen-left in a low middle guard.</staging>
+      <thrust initiator="SPEAR" target="BLADE" weapon="yari_tip" outcome="parried">SPEAR drives off his rear boot and shoots the spear point in a straight level thrust at BLADE's sternum, front left hand guiding the shaft.</thrust>
+      <defense incoming_from="SPEAR" performer="BLADE" kind="stepping_parry">While the spear point is mid-flight, BLADE steps diagonally forward and slightly toward the foreground with her left foot, rotating her right wrist to sweep the flat of her katana outward against the side of the spearhead—deflecting the tip harmlessly past her left shoulder so the two weapons part cleanly.</defense>
+      <hold actor="BLADE">BLADE holds the deflected inside-line stance for a beat as mist curls around SPEAR's overextended front boot.</hold>
+    </shot>
+    <shot n="2" span="5s-10s">
+      <camera size="medium" angle="three-quarter-front" subject="BLADE" height="low" move="subtle push-in"/>
+      <staging>Inside SPEAR's extended spear reach, BLADE stands at close arm's length facing three-quarter toward screen-left while SPEAR braces at screen-left trying to draw the shaft back.</staging>
+      <strike initiator="BLADE" target="SPEAR" limb="right_katana_pommel" outcome="lands">Closing the last half-step, BLADE turns her hips sharply through and drives the steel pommel of her right-hand katana into the center of SPEAR's chest.</strike>
+      <reaction of="SPEAR" cause="pommel_impact">Only after the pommel meets his coat does SPEAR's breath break; his boots skid backward across the wet flagstones until his back shoulder checks against the wooden bridge post at screen-left, spear lifted across chest in recovery.</reaction>
+      <hold actor="BLADE">BLADE lowers her blade point toward the wet stone in a composed ready guard, holding the final pose.</hold>
+    </shot>
+  </shots>

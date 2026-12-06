@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MovementXML Schema, transcribed from Hatol (2006) Appendix A, pp. 56-70 of the SFU thesis etd2344.pdf.
+     Transcription note: OCR artefacts (~xs:, cxs:, I1, U, max0ccurs) normalised to well-formed XSD.
+     Nothing added: elements the appendix leaves untyped (support, gesture, location, state, complex,
+     description, defined-movements, initial-location, other-parts, side, target, movements, from-part,
+     to-part, part) stay untyped (= xs:anyType), exactly as printed. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:element name="score">
+  <xs:annotation><xs:documentation/></xs:annotation>
+  <xs:complexType>
+   <xs:sequence>
+    <xs:element name="authors">
+     <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+       <xs:element name="author">
+        <xs:complexType>
+         <xs:attribute name="last-name" type="xs:string" use="required"/>
+         <xs:attribute name="given-names" type="xs:string" use="required"/>
+        </xs:complexType>
+       </xs:element>
+      </xs:choice>
+     </xs:complexType>
+    </xs:element>
+    <xs:element name="categories">
+     <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+       <xs:element name="category">
+        <xs:complexType>
+         <xs:attribute name="name" type="xs:string" use="required"/>
+         <xs:attribute name="type" type="xs:string" use="required"/>
+        </xs:complexType>
+       </xs:element>
+      </xs:choice>
+     </xs:complexType>
+    </xs:element>
+    <xs:element name="defined-movements"/>
+    <xs:element name="stage">
+     <xs:complexType>
+      <xs:attribute name="width" type="xs:double" use="required"/>
+      <xs:attribute name="depth" type="xs:double" use="required"/>
+      <xs:attribute name="height" type="xs:double"/>
+      <xs:attribute name="unit" type="xs:string" use="required"/>
+     </xs:complexType>
+    </xs:element>
+    <xs:element name="staffs">
+     <xs:complexType>
+      <xs:sequence>
+       <xs:element name="staff">
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element name="base-measure" type="staff-segment"/>
+          <xs:element name="measure" maxOccurs="unbounded">
+           <xs:complexType>
+            <xs:complexContent>
+             <xs:extension base="staff-segment">
+              <xs:sequence>
+               <xs:element name="support"/>
+               <xs:element name="gesture"/>
+               <xs:element name="location"/>
+               <xs:element name="state"/>
+               <xs:element name="complex"/>
+              </xs:sequence>
+              <xs:attribute name="beats" type="xs:integer"/>
+              <xs:attribute name="beat-type" type="xs:string"/>
+              <xs:attribute name="beat-duration" type="xs:double"/>
+              <xs:attribute name="meter" type="xs:integer"/>
+             </xs:extension>
+            </xs:complexContent>
+           </xs:complexType>
+          </xs:element>
+          <xs:element name="repeat" maxOccurs="unbounded">
+           <xs:complexType>
+            <xs:complexContent>
+             <xs:extension base="staff-segment">
+              <xs:sequence/>
+              <xs:attribute name="count" type="xs:integer"/>
+              <xs:attribute name="repeat-type" type="xs:string"/>
+             </xs:extension>
+            </xs:complexContent>
+           </xs:complexType>
+          </xs:element>
+         </xs:sequence>
+         <xs:attribute name="name" type="xs:string" use="required"/>
+        </xs:complexType>
+       </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string"/>
+     </xs:complexType>
+    </xs:element>
+    <xs:element name="performers">
+     <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+       <xs:element name="define-performer">
+        <xs:complexType>
+         <xs:choice>
+          <xs:element ref="initial-location"/>
+         </xs:choice>
+         <xs:attribute name="name" type="xs:string"/>
+         <xs:attribute name="gender" type="xs:string"/>
+         <xs:attribute name="staff" type="xs:string"/>
+        </xs:complexType>
+       </xs:element>
+      </xs:choice>
+     </xs:complexType>
+    </xs:element>
+    <xs:element name="stage-props">
+     <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+       <xs:element name="define-stage-prop">
+        <xs:complexType>
+         <xs:choice>
+          <xs:element ref="initial-location"/>
+         </xs:choice>
+         <xs:attribute name="name" type="xs:string"/>
+         <xs:attribute name="prop-type" type="xs:string"/>
+        </xs:complexType>
+       </xs:element>
+      </xs:choice>
+     </xs:complexType>
+    </xs:element>
+   </xs:sequence>
+   <xs:attribute name="title" type="xs:string" use="required"/>
+   <xs:attribute name="date-created" type="xs:date" use="required"/>
+  </xs:complexType>
+ </xs:element>
+ <xs:complexType name="stage-object" abstract="true">
+  <xs:attribute name="name" type="xs:string" use="required"/>
+  <xs:attribute name="type" type="xs:string" use="required" form="unqualified"/>
+ </xs:complexType>
+ <xs:element name="performer">
+  <xs:complexType>
+   <xs:complexContent>
+    <xs:restriction base="stage-object">
+     <xs:attribute name="name" type="xs:string" use="required"/>
+     <xs:attribute name="type" type="xs:string" use="required" fixed="performer"/>
+    </xs:restriction>
+   </xs:complexContent>
+  </xs:complexType>
+ </xs:element>
+ <xs:element name="stage-prop">
+  <xs:complexType>
+   <xs:complexContent>
+    <xs:extension base="stage-object">
+     <xs:attribute name="prop-type" type="xs:string" use="required"/>
+    </xs:extension>
+   </xs:complexContent>
+  </xs:complexType>
+ </xs:element>
+ <xs:element name="initial-location"/>
+ <xs:complexType name="staff-segment"/>
+ <xs:complexType name="timed-element">
+  <xs:attribute name="start" type="xs:double" use="required"/>
+  <xs:attribute name="duration" type="xs:double"/>
+ </xs:complexType>
+ <xs:element name="move">
+  <xs:complexType>
+   <xs:complexContent>
+    <xs:extension base="movement">
+     <xs:attribute name="path" type="xs:string"/>
+    </xs:extension>
+   </xs:complexContent>
+  </xs:complexType>
+ </xs:element>
+ <xs:complexType name="movement">
+  <xs:complexContent>
+   <xs:extension base="timed-element">
+    <xs:sequence>
+     <xs:element name="parts">
+      <xs:complexType/>
+     </xs:element>
+     <xs:element name="description"/>
+    </xs:sequence>
+   </xs:extension>
+  </xs:complexContent>
+ </xs:complexType>
+ <xs:element name="turn">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="direction" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="wheel">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="direction" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="somersault">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="direction"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="cartwheel">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="direction" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="hold">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="type" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="return-to-normal" type="movement"/>
+ <xs:element name="lift" type="movement"/>
+ <xs:element name="contract">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="axis" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="extend">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="axis" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="fold" type="movement"/>
+ <xs:element name="unfold" type="movement"/>
+ <xs:element name="shift">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="path" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="position" type="movement"/>
+ <xs:element name="repeat-movement">
+  <xs:complexType><xs:complexContent><xs:extension base="movement">
+   <xs:attribute name="repeat-measure" type="xs:integer"/>
+   <xs:attribute name="repeat-start" type="xs:double"/>
+   <xs:attribute name="repeat-type" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="continue">
+  <xs:complexType><xs:complexContent><xs:extension base="movement"><xs:attribute name="repeat-type" type="xs:string"/></xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:complexType name="descriptor"/>
+ <xs:element name="direction" type="descriptor"/>
+ <xs:element name="level" type="descriptor"/>
+ <xs:element name="degree" type="descriptor"/>
+ <xs:element name="towards" type="descriptor"/>
+ <xs:element name="away" type="descriptor"/>
+ <xs:element name="accent" type="descriptor"/>
+ <xs:element name="follow" type="descriptor"/>
+ <xs:element name="cross-of-axes" type="descriptor"/>
+ <xs:element name="distance" type="descriptor"/>
+ <xs:element name="coordinate">
+  <xs:complexType><xs:complexContent><xs:extension base="descriptor">
+   <xs:attribute name="x" type="xs:double"/>
+   <xs:attribute name="y" type="xs:double"/>
+   <xs:attribute name="z" type="xs:double"/>
+   <xs:attribute name="unit" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:complexType name="relationship">
+  <xs:complexContent>
+   <xs:extension base="movement">
+    <xs:sequence>
+     <xs:element name="other-parts"/>
+    </xs:sequence>
+    <xs:attribute name="action" type="xs:string"/>
+    <xs:attribute name="action-part" type="xs:string"/>
+   </xs:extension>
+  </xs:complexContent>
+ </xs:complexType>
+ <xs:element name="address" type="relationship"/>
+ <xs:element name="approach" type="relationship"/>
+ <xs:element name="touch" type="relationship"/>
+ <xs:element name="carry" type="relationship"/>
+ <xs:complexType name="body-part">
+  <xs:complexContent>
+   <xs:extension base="stage-object">
+    <xs:attribute name="side" type="xs:string"/>
+    <xs:attribute name="performer" type="xs:string"/>
+   </xs:extension>
+  </xs:complexContent>
+ </xs:complexType>
+ <xs:element name="finger">
+  <xs:complexType><xs:complexContent><xs:extension base="body-part">
+   <xs:attribute name="number" type="xs:integer"/>
+   <xs:attribute name="part" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="toe">
+  <xs:complexType><xs:complexContent><xs:extension base="body-part">
+   <xs:attribute name="number" type="xs:integer"/>
+   <xs:attribute name="part" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="foot">
+  <xs:complexType><xs:complexContent><xs:extension base="body-part">
+   <xs:attribute name="part" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="head" type="body-part"/>
+ <xs:element name="neck" type="body-part"/>
+ <xs:element name="body" type="body-part"/>
+ <xs:element name="shoulder" type="body-part"/>
+ <xs:element name="chest" type="body-part"/>
+ <xs:element name="waist" type="body-part"/>
+ <xs:element name="pelvis" type="body-part"/>
+ <xs:element name="arm" type="body-part"/>
+ <xs:element name="upper-arm" type="body-part"/>
+ <xs:element name="lower-arm" type="body-part"/>
+ <xs:element name="elbow" type="body-part"/>
+ <xs:element name="wrist" type="body-part"/>
+ <xs:element name="hand" type="body-part"/>
+ <xs:element name="hip" type="body-part"/>
+ <xs:element name="leg" type="body-part"/>
+ <xs:element name="upper-leg" type="body-part"/>
+ <xs:element name="lower-leg" type="body-part"/>
+ <xs:element name="knee" type="body-part"/>
+ <xs:element name="ankle" type="body-part"/>
+ <xs:element name="center-of-gravity" type="body-part"/>
+ <xs:element name="body-part-range">
+  <xs:complexType><xs:complexContent><xs:extension base="body-part">
+   <xs:sequence><xs:element name="from-part"/><xs:element name="to-part"/></xs:sequence>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="body-part-surface">
+  <xs:complexType><xs:complexContent><xs:extension base="body-part">
+   <xs:sequence><xs:element name="part"/><xs:element name="description"/></xs:sequence>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="phrase">
+  <xs:complexType><xs:complexContent><xs:extension base="timed-element">
+   <xs:sequence><xs:element name="movements"/></xs:sequence>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="set-cross-of-axes" type="timed-element"/>
+ <xs:element name="set-focal-point" type="timed-element"/>
+ <xs:element name="set-location" type="timed-element"/>
+ <xs:element name="set-orientation">
+  <xs:complexType><xs:complexContent><xs:extension base="timed-element">
+   <xs:sequence><xs:element name="side"/><xs:element name="target"/></xs:sequence>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+ <xs:element name="set-path">
+  <xs:complexType><xs:complexContent><xs:extension base="timed-element">
+   <xs:sequence><xs:element name="movements"/><xs:element name="description"/></xs:sequence>
+   <xs:attribute name="type" type="xs:string"/>
+   <xs:attribute name="strict" type="xs:boolean"/>
+   <xs:attribute name="direction" type="xs:string"/>
+  </xs:extension></xs:complexContent></xs:complexType>
+ </xs:element>
+</xs:schema>

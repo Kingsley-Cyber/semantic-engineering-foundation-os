@@ -1,0 +1,326 @@
+# Claims this skill acts on, with the evidence for and against each one.
+# Edit this file (or use scripts/beliefs.py add/new); `beliefs.py render` regenerates powerfx-facts.md.
+# Evidence types and their likelihood ratios are in references/bayes.md. `against: true` inverts the ratio.
+# One fact counts once: entries sharing a `fact:` key are one observation (the strongest counts), and reasoning and
+# third_party_ai each count once per side however often they repeat (bayes.md, "One fact, one count").
+# scope: syntax | compiler | studio | sharepoint | export | tooling   (decides the weight of compiler_test)
+
+claims:
+- id: us-separators
+  scope: syntax
+  statement: pa.yaml formulas use US separators, whatever the maker's locale. `;` chains statements and `,` separates arguments.
+  use: Write and read pa.yaml with US separators.
+  evidence:
+  - {type: ms_docs, date: '2026-10-26', note: Power Apps YAML documentation}
+  - {type: export_observed, date: '2026-10-26', note: every screen King exported uses US separators}
+- id: double-semicolon-error
+  scope: syntax
+  statement: '`a;;b` is a syntax error ("Expected an operand").'
+  use: Treat `;;` as a hard error; recipe R10.
+  evidence:
+  - {type: compiler_test, date: '2026-10-27', note: Microsoft.PowerFx 1.8.1 parse fails}
+  - {type: fix_worked, date: '2026-10-27', note: act_submit_2 had `;;`; removing it cleared the parse error}
+- id: trailing-semicolon-ok
+  scope: syntax
+  statement: A trailing `;` before `)`, `,` or the end of a formula is accepted.
+  use: Not an error; remove it when touching the formula.
+  evidence:
+  - {type: compiler_test, date: '2026-10-27', note: parse succeeds}
+- id: datacard-placeholder-not-powerfx
+  scope: export
+  statement: 'Studio copies of form cards carry `MaxLength: =DataSourceInfo(%DATACARD_DATASOURCE_NAME.ID%, ...)` placeholders, which are not Power Fx.'
+  use: Stage 2 skips them. Drop them before pasting; Studio adds them back.
+  evidence:
+  - {type: compiler_test, date: '2026-10-27', note: 22 such formulas failed to parse in King's first export}
+  - {type: export_observed, date: '2026-10-29', note: 22 placeholders in King's Admin and Request export after my files (which had none) were pasted}
+- id: table-column-projection-deprecated
+  scope: compiler
+  statement: '`Table.Column` projection (`rows.Unit`) still works; the compiler marks it deprecated in favor of ShowColumns.'
+  use: Leave existing projections; prefer ShowColumns in new code.
+  evidence:
+  - {type: compiler_test, date: '2026-10-27', note: bind warning only}
+- id: select-queues
+  scope: studio
+  statement: '`Select(control)` queues the target''s OnSelect until the calling formula ends. It works only on the same screen, only on controls with OnSelect, and never on the caller itself.'
+  use: Recipe R1 preconditions; nothing after the Select may need the loaded data.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: function-select}
+- id: select-target-ungated
+  scope: studio
+  statement: A Select target with a DisplayMode or Visible condition may not run when that condition disables it; whether a disabled button runs is undocumented.
+  use: Keep Select targets free of DisplayMode/Visible conditions, or use an ungated hidden helper button.
+  evidence:
+  - {type: reasoning, date: '2026-10-27', note: undocumented in function-select; cheap to avoid}
+- id: patch-batch-pairs
+  scope: studio
+  statement: '`Patch(DataSource, BaseRecordsTable, ChangeRecordTable)` updates many records in one call, pairing records one-for-one.'
+  use: Recipe R3 instead of Patch inside ForAll.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: function-patch}
+- id: id-base-record
+  scope: sharepoint
+  statement: '`{ID: n}` works as a SharePoint base record in Patch.'
+  use: Recipe R3 base records.
+  evidence:
+  - {type: reasoning, date: '2026-10-27', note: common production pattern; not verified in Studio here}
+  - {type: third_party_ai, date: '2026-10-27', note: community examples}
+- id: iferror-third-arg
+  scope: studio
+  statement: '`IfError(value, fallback, default)`: the third argument is the result when nothing failed.'
+  use: Put success messages in the third argument so they never show after a failure.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: function-iferror}
+- id: iferror-table-boolean-rejected
+  scope: studio
+  statement: Studio rejects IfError when its value is a table (Collect, ClearCollect, table Patch) and a fallback is Boolean (Notify, Clear, Set), with "Invalid argument type (Boolean). Expecting a Table
+    value instead."
+  use: IFERROR-TYPE is a lead whose fix (`!IsEmpty(...)` around the table) is harmless; apply it, but do not call the original a confirmed bug.
+  evidence:
+  - {type: studio_observed, date: '2026-10-28', note: 'ADR Rev 1.1: King saw the error on IfError(Collect(...), Notify(...)) and IfError(ClearCollect(...), Clear(...)) in Screen_Admin'}
+  - {type: compiler_test, against: true, date: '2026-10-29', note: Microsoft.PowerFx 1.8.1 accepts both patterns and types the call as Void}
+  - {type: studio_indirect, against: true, date: '2026-10-29', note: 'King''s Admin works with IfError(ClearCollect(colTplLog, ...), Clear(colTplLog)) still unwrapped in btnAdminRosterSync, the screen''s
+      main loader'}
+  - {type: studio_indirect, against: true, date: '2026-10-28', note: 'the Approval App checker listed 20 items before the list migration, all warnings, with two such IfErrors on the screen'}
+  - {type: reasoning, date: '2026-10-29', note: 'Microsoft Learn function-iferror, Type compatibility (read 2026-10-29): ''the types of all arguments to IfError must be compatible currently'', and a replacement
+      ''is coerced to the type of the first argument''; a Boolean cannot become a table, which matches the 10-28 message. Counted as reasoning, not ms_docs, because the same note says the behavior is ''in
+      process for a change'', which fits Studio accepting the shape elsewhere.'}
+- id: iferror-patch-record-ok
+  scope: studio
+  statement: '`IfError(Patch(DS, record), Notify(...))` compiles in Studio.'
+  use: Not an IFERROR-TYPE lead.
+  evidence:
+  - {type: ms_docs, date: '2026-10-29', note: the IfError article's examples pair Patch with Notify}
+  - {type: studio_indirect, date: '2026-10-28', note: Approval's IfError(Patch(...)) formulas produced no App checker errors}
+- id: collect-single-record-returns-record
+  scope: compiler
+  statement: In Microsoft.PowerFx 1.8.1, ClearCollect(col, {record}) returns a record, so IsEmpty() of it fails; with a table argument it returns a table.
+  use: Only wrap table-argument Collect/ClearCollect in `!IsEmpty(...)`.
+  evidence:
+  - {type: compiler_test, date: '2026-10-29', note: 'IsEmpty(ClearCollect(col, {a:1})) -> Invalid argument type (Record)'}
+- id: collect-row-limit
+  scope: sharepoint
+  statement: Collect/ClearCollect from SharePoint keep at most the data row limit (500 by default, 2000 at most), even when the Filter delegates.
+  use: Recipe R5; surface possible truncation.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: delegation overview}
+- id: refresh-in-timer-iferror
+  scope: studio
+  statement: A Refresh inside a timer should be wrapped in IfError(..., false), or an offline user gets an error banner on every tick.
+  use: Recipe R4.
+  evidence:
+  - {type: reasoning, date: '2026-10-27', note: unhandled errors raise the notification banner}
+- id: with-no-sibling-refs
+  scope: compiler
+  statement: Fields of a With record cannot reference sibling fields of the same record; nest With calls instead.
+  use: Nest With when one helper needs another.
+  evidence:
+  - {type: compiler_test, date: '2026-10-27', note: name not found}
+  - {type: ms_docs, date: '2026-10-27', note: function-with}
+- id: coalesce-empty-string
+  scope: studio
+  statement: Coalesce treats "" as blank.
+  use: Coalesce(Trim(x), "fallback") works for empty text.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: function-isblank-isempty (Coalesce)}
+- id: reset-fires-onchange
+  scope: studio
+  statement: A Reset can fire the control's OnChange when its value changes.
+  use: Keep a corrective Set that follows a run of Resets (recipe R9).
+  evidence:
+  - {type: reasoning, date: '2026-10-27', note: observed in community reports; not checked here}
+- id: filter-false-literal-warning
+  scope: studio
+  statement: '`Filter(list, false)` raises the App checker warning "This predicate is a literal value and doesn''t reference the input table".'
+  use: Use `Blank()` (combo boxes) or `FirstN(list, 0)` (other tables) for an empty default.
+  evidence:
+  - {type: studio_observed, date: '2026-10-28', note: 'App checker listed 25 such warnings across Request, Trans_Move and Approval'}
+- id: firstn-zero-no-warning
+  scope: studio
+  statement: '`FirstN(list, 0)` returns the same empty table as `Filter(list, false)` without the literal-predicate warning.'
+  use: Empty tables that must keep their schema.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: FirstN has no predicate; not yet confirmed by an App checker run}
+- id: blank-default-selected-items
+  scope: studio
+  statement: '`DefaultSelectedItems: =Blank()` leaves a classic ComboBox empty, and Reset() clears it.'
+  use: Empty defaults on classic combo boxes.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: Blank is accepted for any table-typed property}
+  - {type: third_party_ai, date: '2026-10-29', note: recommended by the analysis King pasted}
+- id: combo-blank-rows-on-paste
+  scope: studio
+  statement: Classic combo boxes pasted from YAML can render blank rows until DisplayFields or Items is re-entered by hand.
+  use: Expect it after a paste; see combo-items-first-fix.
+  evidence:
+  - {type: studio_observed, date: '2026-10-29', note: 'King re-entered ["Value"] by hand on many Request combo boxes after each paste'}
+- id: combo-items-first-fix
+  scope: studio
+  statement: Listing Items before DisplayFields, writing DisplayFields on one line, and using Blank() for empty defaults stops pasted combo boxes from rendering blank rows.
+  use: Apply (harmless) and say it is unconfirmed until King reports the next paste.
+  evidence:
+  - {type: third_party_ai, date: '2026-10-29', note: cause proposed by the analysis King pasted}
+  - {type: reasoning, date: '2026-10-29', note: auto field binding when Items is assigned would overwrite an earlier DisplayFields}
+- id: person-multi-unwrap
+  scope: sharepoint
+  statement: 'A multi-person SharePoint column is a table of person records: Lower(col) or Trim(col) fails with "Invalid schema, expected a one-column table"; read First(col).Email.'
+  use: PERSON-AS-TEXT in the project check; First(x.Email).Email in ForAll, First(Email).Email in Filter.
+  evidence:
+  - {type: studio_observed, date: '2026-10-28', note: ADR Rev 1.1 error text on Final_Role_Access.Email}
+  - {type: fix_worked, date: '2026-10-29', note: King's Admin works after the First(r.Email).Email change}
+- id: person-multi-patch
+  scope: sharepoint
+  statement: A multi-person column is patched with a one-row Table of SPListExpandedUser records (Claims "i:0#.f|membership|" & mail, DisplayName, Email, Department, JobTitle, Picture).
+  use: Writes to person columns.
+  evidence:
+  - {type: fix_worked, date: '2026-10-29', note: King's btnAdminGrant saves roster rows this way}
+- id: tolerant-json-read-compiles
+  scope: studio
+  statement: Reading a column through ParseJSON(JSON(row)) and IfError(Text(j.Col), Blank()) compiles when the column is missing, while a direct row.Col read fails with "Name isn't valid".
+  use: Recipe R12; TOLERANT-READ-REMOVED.
+  evidence:
+  - {type: studio_observed, date: '2026-10-29', note: 'COP: direct reads of JTF_Cargo_Description and Origin_MGRS errored; the same COP''s direct reads of Justification, Sector and UIC compiled'}
+  - {type: reasoning, date: '2026-10-29', note: untyped member access is checked at run time}
+- id: choice-value-read
+  scope: sharepoint
+  statement: SharePoint Choice columns are read with .Value; multi-choice values are patched from ComboBox.SelectedItems; choice lists come from Choices([@List].Column).
+  use: Column reads and writes.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: SharePoint connector}
+- id: choice-rename-keeps-old-rows
+  scope: sharepoint
+  statement: Renaming a SharePoint choice value does not update existing rows.
+  use: Accept old spellings when reading (the JTF-prefix canonicalization).
+  evidence:
+  - {type: reasoning, date: '2026-10-27', note: SharePoint stores the text of the choice}
+- id: choice-fill-in
+  scope: sharepoint
+  statement: Patching a choice value that is not in the column's list fails unless fill-in choices are allowed.
+  use: Every value the app writes (REQUESTOR, TERMINATED, COMPLETE, Deny...) must be a choice.
+  evidence:
+  - {type: reasoning, date: '2026-10-26', note: choice validation on the SharePoint side}
+- id: classic-modern-props
+  scope: studio
+  statement: Classic controls use .Text, Color and Fill; modern controls use .Value, FontColor and BasePaletteColor.
+  use: Property names per control family.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: modern controls overview}
+- id: nondelegable-functions
+  scope: sharepoint
+  statement: Lower, Trim, Len, `in` against a local table, and string building on a column inside a SharePoint Filter predicate are not delegable; the app filters only the first row-limit rows.
+  use: NON-DELEGABLE-ON-SHAREPOINT; fine for small lists.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: SharePoint delegation}
+  - {type: studio_observed, date: '2026-10-28', note: App checker delegation warnings on Lower(...) filters}
+- id: choice-equality-delegable
+  scope: sharepoint
+  statement: '`ChoiceColumn.Value = "x"` is delegable to SharePoint, alone or ORed with date comparisons.'
+  use: Server-side filters on CurrentNode and similar.
+  evidence:
+  - {type: ms_docs, date: '2026-10-29', note: SharePoint delegation table}
+- id: note-column-nondelegable
+  scope: sharepoint
+  statement: Filtering a multi-line (Note) column is not delegable.
+  use: Keep such lists under the row limit or add a single-line copy of the key.
+  evidence:
+  - {type: ms_docs, date: '2026-10-27', note: SharePoint delegation}
+  - {type: owner_rule, date: '2026-10-28', note: ADR Rev 1.1 on ApprovalComments_New.RequestID_Auto}
+- id: or-filter-needs-indexes
+  scope: sharepoint
+  statement: Past 5,000 items, a SharePoint filter that ORs several columns needs every one of them indexed or it is throttled.
+  use: Recommend indexes on every column in a server-side OR before a list nears 5,000 items.
+  evidence:
+  - {type: third_party_ai, date: '2026-10-29', note: the tracker analysis King pasted}
+  - {type: reasoning, date: '2026-10-29', note: the list view threshold applies to the whole query}
+- id: choices-no-network
+  scope: sharepoint
+  statement: Choices([@List].Column) reads the column's cached definition and makes no network call per evaluation.
+  use: No need to cache Choices() in collections for speed.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: choice lists come with the data source schema}
+  - {type: third_party_ai, against: true, date: '2026-10-29', note: the tracker analysis claimed repeated metadata lookups}
+- id: name-not-valid-stale-schema
+  scope: studio
+  statement: '"Name isn''t valid" on a column that does exist usually means Studio''s copy of the data source is stale; refreshing the data source fixes it.'
+  use: Ask for a data source refresh before removing a column reference.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: Studio binds to the schema it last fetched}
+- id: export-drops-positions
+  scope: export
+  statement: A Studio export can drop X/Y formulas or flatten them to a constant on controls in manual-layout containers and gallery templates.
+  use: Diff an export against the last paste and restore lost positions before merging.
+  evidence:
+  - {type: export_observed, date: '2026-10-29', note: '85 positions lost across COP (64), Request (20) and Admin (1) in King''s export'}
+- id: export-drops-defaults
+  scope: export
+  statement: A Studio export omits properties left at their default value (FontWeight, Height, X=0, FillPortions=1...).
+  use: When diffing an export, ignore removals whose old value is a default.
+  evidence:
+  - {type: export_observed, date: '2026-10-29', note: hundreds of such removals in King's export}
+- id: delay-item-loading
+  scope: studio
+  statement: A gallery's DelayItemLoading defers building rows until the screen has painted.
+  use: Turn it on for galleries with heavy templates.
+  evidence:
+  - {type: ms_docs, date: '2026-10-29', note: gallery control properties}
+- id: flatten-row-values
+  scope: studio
+  statement: Values computed once per row in the source collection render faster than LookUp and ColorValue calls repeated in every gallery row.
+  use: Precompute row colors, glyphs and keys at load time.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: fewer formula evaluations per row}
+  - {type: third_party_ai, date: '2026-10-29', note: the tracker analysis King pasted}
+- id: stamp-before-load
+  scope: sharepoint
+  statement: For change polling, take the newest-Modified stamp with its own one-row query before the load. A stamp computed from the loaded rows stays behind once the load hits the row limit, so every
+    poll reloads.
+  use: Recipe R4.
+  evidence:
+  - {type: reasoning, date: '2026-10-29', note: truncated loads miss the newest rows}
+- id: compiler-bind-noise
+  scope: tooling
+  statement: The compiler's bind mode cannot see Studio-only functions or SharePoint and collection schemas, so its type errors are noise unless they are new in a before/after diff.
+  use: Use bind mode only through --baseline.
+  evidence:
+  - {type: tool_test, date: '2026-10-27', note: 'about 1,200 of 8,000 formulas show bind errors on a clean app'}
+- id: graph-tools-blind
+  scope: tooling
+  statement: Graphify and graft do not parse Power Fx; graft finds 0 files in pa.yaml.
+  use: Use this skill's scripts instead.
+  evidence:
+  - {type: tool_test, date: '2026-10-26', note: both run on King's screens}
+- id: third-party-ai-invents-names
+  scope: tooling
+  statement: AI analyses of pa.yaml often invent column, collection and control names, so every name they cite has to be checked against the files before acting on it.
+  use: Check names; enter their claims as third_party_ai evidence only.
+  evidence:
+  - {type: tool_test, date: '2026-10-29', note: 'one pasted ''fastest App.OnStart'' cited Active and SortOrder catalog columns, AssigneeEmail/RoleCode/Tier roster columns and wrong collection shapes, none
+      of which exist'}
+  - {type: tool_test, date: '2026-10-28', note: another analysis proposed ThisItem-based DefaultSelectedItems for combo boxes that are not inside a form}
+  - {type: tool_test, against: true, date: '2026-10-29', note: 'Screen_Request analysis King pasted 2026-10-29 (findings A-F): all 27 control and variable names it cited exist, and its line numbers matched.
+      Its errors were elsewhere: C assumed a ''JTF Maintenance Support'' choice the live list doesn''t have, and D blamed a slow Choices load for a lock that only happens if OTHER/OTHERS is missing.'}
+- id: power-cat-is-checklist
+  scope: tooling
+  statement: 'Microsoft''s Power CAT analyze-canvas-performance skill is a checklist for an agent: it needs a sync_canvas MCP tool and never edits files. This skill implements its checks as scripts.'
+  use: Cite it as the source of the stage 4 checks; nothing to install.
+  evidence:
+  - {type: tool_test, date: '2026-10-27', note: read github.com/microsoft/power-cat-skills on 2026-10-27}
+- id: no-public-pafx-linter
+  scope: tooling
+  statement: No public linter checks the Power Fx inside pa.yaml files.
+  use: Use this skill's scripts; re-check before claiming it again.
+  evidence:
+  - {type: tool_test, date: '2026-10-27', note: GitHub search for pa.yaml Power Fx linters found none}
+- id: chain-continues-after-error
+  scope: studio
+  statement: In a behavior chain `A; B`, B still runs when A fails, so a success Notify after an unguarded Patch shows even when the save failed.
+  use: 'S5 is real when a success message or a dependent write follows the data-source write: wrap the write in IfError so the chain stops on failure.'
+  evidence:
+  - {type: ms_docs, date: '2026-10-29', note: 'Microsoft Learn function-iferror, Stopping further processing (read 2026-10-29): ''The second Patch function to DS2 will be attempted even if the Patch to
+      DS1 fails. The scope of an error is limited to each formula that is chained.'''}
+- id: lane-keyword-in-substring
+  scope: compiler
+  statement: 'Text ''in'' is case-insensitive substring: a keyword gate like "ACTION" in RoleKey matches every ALn_Action_choices value, so ordered If lane detection misclassifies AL1/AL2 as AL3; an unmatched
+    default branch should be Blank, not the highest lane'
+  use: Treat as a hypothesis until evidence arrives.
+  evidence:
+  - {type: compiler_test, date: '2026-11-04', note: 'Power Fx 1.8.1 RecalcEngine eval on muleskinner Lane formula: level 1 + AL1_Action_choices -> 3; level 0/blank/''Select A Role'' -> 5'}

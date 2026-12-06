@@ -1,0 +1,3 @@
+Planned post-production timing notes (not sent in the generator prompt):
+- Hold 2 frames on the wooden rail fracture moment in Shot 1 before the planks separate (exact frame count open to editor).
+- Optional subtle speed-ramp into the boot touch-down in Shot 2, settling into real-time on the crouched breath recovery.

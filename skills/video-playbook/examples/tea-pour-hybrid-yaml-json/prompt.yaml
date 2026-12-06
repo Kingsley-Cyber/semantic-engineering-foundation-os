@@ -1,0 +1,38 @@
+clip:
+  duration: "8 seconds"
+  aspect: "16:9"
+  take: "single continuous take"
+  style: "quiet natural-light tabletop craft video, shallow background softness, crisp ceramic and water detail"
+capture:
+  rig: "camera locked on a tabletop stand at counter height, angled three-quarter down at 30 degrees"
+  light: "warm late-afternoon window light from screen-right catching rising tea steam and unglazed clay grain"
+world: "Dark walnut tea tray centered in frame; only CERAMICIST's two forearms and hands, TEAPOT, and CUP appear in frame."
+cast_hands:
+  LEFT_HAND: "bare left hand with a woven indigo thread bracelet at the wrist"
+  RIGHT_HAND: "bare right hand"
+props:
+  TEAPOT: "small round unglazed red-clay kyusu teapot with a side wooden handle pointing toward screen-right and a fitted clay lid"
+  CUP: "wide white porcelain teacup sitting empty on the walnut tray at screen-left"
+sequence: |
+  [
+    {
+      "span": "0s-2s",
+      "phase": "grip_and_lid_check",
+      "left_hand": "rests lightly at the rim of the walnut tray clear of CUP",
+      "right_hand": "wraps fingers around TEAPOT's wooden side handle while the right thumb presses gently onto the clay lid knob so the lid stays seated",
+      "visible_state": "TEAPOT rests on the tray at screen-right; CUP sits empty at screen-left"
+    },
+    {
+      "span": "2s-6s",
+      "phase": "lift_and_pour",
+      "left_hand": "braces the base edge of the walnut tray steadily",
+      "right_hand": "lifts TEAPOT smoothly two inches above the tray, carries its spout above CUP, and rotates the wrist forward so a thin, steady amber stream of hot tea arcs from the spout into the center of CUP",
+      "visible_state": "pale steam curls upward from CUP as the amber tea level rises two-thirds up the white porcelain wall without splashing"
+    },
+    {
+      "span": "6s-8s",
+      "phase": "level_and_set_down",
+      "right_hand": "rotates the wrist back level to cut off the last drop cleanly, lowers TEAPOT onto its spot at screen-right, and relaxes fingers off the wooden handle",
+      "visible_state": "amber tea shimmers gently inside CUP at screen-left while faint steam continues rising"
+    }
+  ]

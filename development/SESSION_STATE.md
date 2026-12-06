@@ -1,13 +1,38 @@
 # Session state
 
-EP-00 checkpoint, 2026-12-05 05:28 UTC: private PR #1 is open from `codex/EP-00`.
-Both Python 3.9 and 3.11 PR jobs pass on `19779fb` (run `47483826035`); all 37 local tests pass.
-The non-required owner-acceptance job correctly flags inherited, owner-approved D-022 and leaves the
-overall PR run red. The original tests, decisions and launcher are unchanged by this run.
-The initial Ubuntu 26.04 runtime failure was fixed by pinning the test matrix to Ubuntu 24.04, where
-the official manifest supplies both required Python versions. Evidence is recorded through `evidence run`.
-EP-00 in-run steps are committed; EP-01 is now the single active plan. Next: the launcher starts EP-01. The real kill/restart proof remains open until the
-launcher observes EP-01's first commit and restarts it; fake-Codex tests are not that proof.
+EP-01 is done under D-026; EP-02 is the sole active plan, 2026-12-05.
+Handoff commit `0af5d17` is pushed on `codex/EP-01`; this checkpoint records its CI results.
+The inherited owner decision supersedes the previous stop at P1 live installation.
+No runtime implementation changes are needed for this handoff.
+
+## Contract and current evidence
+
+Finish EP-01's verified in-repo work, preserve OS-2 for the owner, and activate a self-contained EP-02.
+P1 live acceptance still requires fresh Claude Code and Codex startup plus uninstall restoration.
+D-026 separates those owner observations from the next phase's in-repo dependencies.
+
+The full suite passed: 47 tests, macOS Python 3.9.6, recorded in `EV-harness-integration`.
+Existing coverage records account for 265 sources, 245 destinations and 56 installation bindings.
+The refresh preserves every existing test and assertion.
+
+The graph baseline passed with no errors, warnings or stale generated files.
+Inherited D-026 policy changes invalidated earlier integration, graph and CI evidence.
+Integration and graph evidence are refreshed. Both Python 3.9/3.11 jobs pass on push and PR.
+Push run `47499394494` and PR run `47499397657` tested `0af5d17`.
+All 287 integration subjects match that commit; `EV-ep01-ci` records the comparison.
+`EV-ep01-handoff` proves EP-02 is the launcher's sole active plan and OS-2 remains open.
+Historical `EV-ep00-ci` stays stale against the expanded workflow.
+The owner-acceptance job fails for inherited D-022, D-024, D-025 and D-026.
+`EV-ep01-owner-acceptance` preserves exit 1; OS-1 retains owner review and merging.
+
+## Delivery and owner actions
+
+PR #2: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/2 .
+The D-026 handoff is delivered as `0af5d17`; its evidence checkpoint follows on the same branch.
+`development/OWNER_STEPS.md` records OS-1 for merges and OS-2 for live installation, startup and restoration.
+No live home, protected launcher, Git configuration, Git hook or existing test changed during this handoff.
+
+## Historical planning context
 
 Updated 2026-12-04 (plan v0.9.0; v0.7.0–v0.9.0 committed and pushed to the private GitHub repo per D-021). Phases **P0 — Plan** and
 **P0b — Architecture package** (written, awaiting owner review). A graph prototype exists; nothing is installed or enforced. `PLAN.md` is the plan; this file is the
@@ -27,7 +52,7 @@ checkpoint a fresh session reads first after `AGENTS.md`.
 - Authorized: `.git` writable in build runs, and the launcher `development/codex_build.py` runs the build with no
   one driving (D-022).
 - Not authorized: pushing to `main` after D-021, writing `accepted` rows, or changing anything in `~/.claude`,
-  `~/.codex` or other repos (P1's link step, P4 and P8 stop for the owner).
+  `~/.codex` or other repos. D-026 queues those owner actions without blocking later in-repo phases.
 
 ## Done (with evidence)
 
@@ -105,20 +130,16 @@ in `sources/`.
 
 ## Next action
 
-EP-01 is active. It must branch from the current EP-00 HEAD, inventory the complete personal harness,
-and commit that verified checkpoint. The launcher kills and restarts it once for the real restart proof.
-EP-00 has not claimed that proof yet. EP-01 stops at the owner-only real link boundary.
+The next bounded run executes `development/execplans/EP-02-kernel-v0.md`.
+Create `codex/EP-02` from current HEAD and follow its first unchecked Progress item.
+The launcher starts the next bounded run after EP-01 returns. Do not start a second launcher.
+OS-2 remains open for live P1 acceptance; it does not block the build.
 
-1. The launcher (`python3 development/codex_build.py`, D-022) runs EP-00, then each next ExecPlan: EP-01 (P1, in-repo
-   part), P2, P3, P5, P6, P7. Its record: `/tmp/codex-build/runs.jsonl`.
-2. It stops by design at P1's link step, P4 and P8 (owner), at any failed gate, or at a security change.
-3. The owner merges the last PR of the stack when ready; P9 needs real use over time.
-
-Before editing anything under `architecture/graph/`, the plan's tables, `DECISIONS.md` or `IDEAS.md`:
-run `python3 tools/sef_graph.py check`; after: `compile`, then re-run any evidence `gaps` lists as stale.
+Before editing graph inputs or planning ledgers, run `python3 tools/sef_graph.py check`.
+Afterward, compile and refresh affected evidence.
 
 ## Stop conditions
 
-Codex build runs stop as listed in `development/CODEX_BUILD.md`. Any session stops and asks before: pushing to
-`main`, writing an `accepted` row, changing `~/.claude` or `~/.codex`, writing into another repository, or making
-anything public.
+Follow `development/CODEX_BUILD.md`. Stop after two failed attempts at the same step.
+Do not weaken checks, change protected launcher configuration, push main, or make anything public.
+Owner-only actions go into `development/OWNER_STEPS.md` under D-026.

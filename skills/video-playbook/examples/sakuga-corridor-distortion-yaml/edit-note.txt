@@ -1,0 +1,7 @@
+Planned post-production & verification notes (never sent to the video generator):
+- Cadence (planned in edit): keep the T0 loaded hold on 3s/still, step the T0->T1 punch extension onto 1s/2s, optional 2-frame monochrome impact accent cut in at exact glove-to-pad contact, then settle recovery on 2s.
+- Compression-loss priority if shortened: preserve REN's right-wrist white tape, T0->T1 foot support, camera locked beside pad P, connected wrist-elbow-shoulder chain during foreground enlargement, smear stop at contact, and full proportion recovery in guard; drop the floor dust crescent first if character budget tightens.
+- Verification checks:
+  1. Enlargement occurs only during B01 extension and returns to normal hand/arm scale in B02 guard (no permanent giant glove).
+  2. Trailing forearm smear stops at pad P contact and never passes through the pad or spawns a third arm.
+  3. REN's planted sole holds tile T0 until push-off and lands cleanly on T1 without sliding-puppet floor drift.

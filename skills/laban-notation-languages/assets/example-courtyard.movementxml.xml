@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MovementXML rendering of the layered-motion-spec courtyard example. Vocabulary follows Hatol (2006) chapter 3 prose and figures;
+     the printed Appendix A schema rejects the thesis's own figures, so schema validity is NOT claimed (see validation.log).
+     Everything in the cpcs: namespace is a CPCS extension, never native MovementXML. -->
+<score xmlns:cpcs="urn:cpcs:layered-motion-spec:1" title="Courtyard fight, 10 s (layered-motion-spec example)" date-created="2026-10-06">
+ <authors><author last-name="King" given-names="Kingsley"/></authors>
+ <categories><category name="anime fight" type="fight choreography"/></categories>
+ <defined-movements/>
+ <!-- stage: thesis 3.2, coordinate frame 3.8.9: origin centre of floor, +x front, +y stage right, +z up. -->
+ <!-- Spec frame (Y up, A faces +Z, +X = performer left; owner decision 2026-10-06) maps x_m = z_spec, y_m = -x_spec, z_m = y_spec. -->
+ <stage width="12" depth="12" height="8" unit="meter"/>
+ <staffs>
+  <staff name="A">
+   <!-- base-measure: starting pose/location/orientation (thesis 3.4.3). -->
+   <base-measure number="0" beats="1" beat-type="second" beat-duration="1" meter="60">
+    <support><move start="0" duration="0"><parts><foot side="both"/></parts><description><place/><level>0</level></description></move></support>
+    <gesture/>
+    <location><set-location start="0"><stage-part><coordinate x="0" y="0" z="0" unit="meter"/></stage-part></set-location>
+              <set-orientation start="0"><side><forward/></side><target><direction>0</direction></target></set-orientation></location>
+    <state><set-cross-of-axes start="0">standard</set-cross-of-axes><set-focal-point start="0"><performer name="B"/></set-focal-point></state>
+    <complex/>
+   </base-measure>
+   <!-- one measure of 10 beats, beat-type second (thesis 3.4.2 names "second" as a beat type), so start/duration are seconds. -->
+   <measure number="1" beats="10" beat-type="second" beat-duration="1" meter="60">
+    <support>
+    <!-- sprint 0-0.9: alternating steps; the spec ("f:alt") does not fix which foot leads, so side="any" (thesis 3.10.1). -->
+    <move start="0" duration="0.45" path="relative"><parts><foot side="any"/></parts><description><forward/><level>0</level></description></move>
+    <move start="0.45" duration="0.45" path="relative"><parts><foot side="any"/></parts><description><forward/><level>0</level></description></move>
+    <!-- sky cartwheel 0.9-2.2: a cartwheel is a rotation on the sagittal axis (thesis 3.7.2, p.25); whole body = body-part-range head..toe (Fig 3.21).
+         Direction "right" follows the root rotation sign under +X=left. CONFLICT: the contact order (left hand down first) implies a LEFT cartwheel; the rotation sign under +X=left implies RIGHT. direction follows the rotation data; support moves follow the contacts; flagged in README section 6. Check 2 = cartwheel element, NOT somersault. -->
+    <cartwheel start="0.9" duration="1.3" direction="right"><parts><body-part-range><from-part><head/></from-part><to-part><toe side="both"/></to-part></body-part-range></parts>
+      <description><direction>360</direction></description></cartwheel>
+    <!-- hand supports in sequence (weight on hands = support channel, thesis 3.5.1 + 5.4.1: every movement names its body part) -->
+    <move start="0.9" duration="0.3"><parts><hand side="left"/></parts><description><place/><level>-90</level></description></move>
+    <move start="1.2" duration="0.4"><parts><hand side="both"/></parts><description><place/><level>-90</level></description></move>
+    <move start="1.6" duration="0.6"><parts><hand side="right"/></parts><description><place/><level>-90</level></description></move>
+    <move start="2.2" duration="0.6"><parts><foot side="any"/></parts><description><forward/></description></move>
+    <move start="2.8" duration="0.25"><parts><foot side="both"/></parts><description><place/></description></move>
+    <!-- 3.05 uppercut: right toes only -->
+    <move start="3.05" duration="0.55"><parts><foot side="right" part="toe-pad"/></parts><description><place/><level>0</level></description></move>
+    <!-- 3.6-4.3 aerial leg-cartwheel kick: lift + cartwheel (aerial turn pattern, thesis 3.7.5 / Fig 3.12). Keys give 90/180/270 about Z at 3.6/4.0/4.3. -->
+    <lift start="3.6" duration="1.9"><parts><foot side="both"/></parts><description/></lift>
+    <cartwheel start="3.6" duration="1.9" direction="right"><parts><body-part-range><from-part><head/></from-part><to-part><toe side="both"/></to-part></body-part-range></parts>
+      <description><direction>360</direction></description></cartwheel>
+    <!-- 5.5-5.9 wall-run: feet supported by the wall. Native route = carry (thesis 3.9.4, Fig 3.20, bench supports knee): the wall prop carries the feet. -->
+    <carry start="5.5" duration="0.4"><parts><stage-prop name="wall"/></parts><other-parts><foot side="any"/></other-parts></carry>
+    <move start="5.5" duration="0.4" path="relative"><parts><foot side="any"/></parts><description><high/><distance unit="meter">1.1</distance></description></move>
+    <carry start="5.9" duration="0"><parts><stage-prop name="wall"/></parts><other-parts><foot side="right"/></other-parts></carry>
+    <!-- 5.9-8.4 push-off and dive: airborne -->
+    <lift start="5.9" duration="2.5"><parts><foot side="both"/></parts><description/></lift>
+    <!-- 8.4 land crouched, both feet -->
+    <move start="8.4" duration="1.6"><parts><foot side="both"/></parts><description><place/><level>-45</level></description></move>
+    </support>
+    <gesture>
+    <!-- Each key pose: one move per defining joint, direction/level in degrees (thesis 3.8.1-3.8.2, Tables 3.3-3.4), duration = time to the next key (the spec slerps). -->
+    <!-- The degree values are READ from the cookbook labels of each quaternion (disclosed interpretation); the exact quaternions ride in cpcs:keypose in the complex channel. -->
+    <!-- t=0 sprint: root upright, 30 forward lean -->
+    <move start="0" duration="0.9"><parts><body/></parts><description><direction>0</direction><level>60</level></description></move><!-- Sp [0.97,0.26,0,0] = pitched 30 forward -->
+    <move start="0" duration="0.9"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>0</level></description></move><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+    <move start="0" duration="0.9"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>-30</level></description></move><!-- RUL [0.87,0.5,0,0] = forward 60 -->
+    <move start="0" duration="0.9"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>-30</level></description></move><!-- LA [0.87,0.5,0,0] = forward 60 -->
+    <move start="0" duration="0.9"><parts><upper-arm side="right"/></parts><description><direction>180</direction><level>-30</level></description></move><!-- RA [0.87,-0.5,0,0] = back 60 -->
+    <!-- t=0.9 skycart: root cartwheel quarter: 90 about Z, body sideways (head toward the performer's right) -->
+    <move start="0.9" duration="0.3"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>80</level></description></move><!-- LA [0.09,1,0,0] = overhead 170 (via front) -->
+    <move start="0.9" duration="0.3"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>30</level></description></move><!-- RA [0.5,0.87,0,0] = forward 120 -->
+    <move start="0.9" duration="0.3"><parts><upper-leg side="left"/></parts><description><direction>0</direction><level>-45</level></description></move><!-- LUL [0.92,0.38,0,0] = forward 45 -->
+    <move start="0.9" duration="0.3"><parts><upper-leg side="right"/></parts><description><direction>180</direction><level>-45</level></description></move><!-- RUL [0.92,-0.38,0,0] = back 45 -->
+    <!-- t=1.2 skycart: root cartwheel half: inverted (180 about Z) -->
+    <move start="1.2" duration="0.4"><parts><body/></parts><description><direction>90</direction><level>60</level></description></move><!-- Sp [0.97,0,0,0.26] = side-bent 30 (toward the performer's right under the +X=left decision) -->
+    <move start="1.2" duration="0.4"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>-60</level></description></move><!-- LUL [0.97,-0.26,0,0] = back 30 -->
+    <move start="1.2" duration="0.4"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>0</level></description></move><!-- RUL [0.71,0.71,0,0] = forward 90 -->
+    <unfold start="1.2" duration="0.4"><parts><lower-leg side="right"/></parts><description><degree>7</degree></description></unfold><!-- RL [1,0,0,0] = straight -->
+    <move start="1.2" duration="0.4"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>80</level></description></move><!-- LA [0.09,1,0,0] = overhead 170 (via front) -->
+    <move start="1.2" duration="0.4"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>80</level></description></move><!-- RA [0.09,1,0,0] = overhead 170 (via front) -->
+    <!-- STRIKE Rfoot>kunai: Labanotation has no strike sign; reading = transient contact bow (touch, duration 0, thesis 3.9 double bow) + strongest accent (3.8.5). Disclosed interpretation. -->
+    <touch start="1.2" duration="0" action="normal" action-part="primary"><parts><foot side="right"/></parts><other-parts><stage-prop name="kunai"/></other-parts><description><accent>3</accent></description></touch>
+    <!-- t=1.6 skycart: root cartwheel three-quarter: 270 about Z -->
+    <move start="1.6" duration="0.6"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>80</level></description></move><!-- RA [0.09,1,0,0] = overhead 170 (via front) -->
+    <move start="1.6" duration="0.6"><parts><upper-leg side="left"/></parts><description><direction>0</direction><level>0</level></description></move><!-- LUL [0.71,0.71,0,0] = forward 90 -->
+    <move start="1.6" duration="0.6"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>-45</level></description></move><!-- RUL [0.92,0.38,0,0] = forward 45 -->
+    <!-- t=2.2 close: root upright, facing +Z -->
+    <move start="2.2" duration="0.6"><parts><body/></parts><description><direction>0</direction><level>60</level></description></move><!-- Sp [0.97,0.26,0,0] = pitched 30 forward -->
+    <move start="2.2" duration="0.6"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>-30</level></description></move><!-- LUL [0.87,-0.5,0,0] = back 60 -->
+    <move start="2.2" duration="0.6"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>-30</level></description></move><!-- RUL [0.87,0.5,0,0] = forward 60 -->
+    <!-- t=2.8 upcut: root upright, 30 forward lean -->
+    <move start="2.8" duration="0.25"><parts><body/></parts><description><direction>0</direction><level>45</level></description></move><!-- Sp [0.92,0.38,0,0] = pitched 45 forward -->
+    <move start="2.8" duration="0.25"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>0</level></description></move><!-- LA [0.71,0.71,0,0] = forward 90 -->
+    <fold start="2.8" duration="0.25"><parts><lower-arm side="left"/></parts><description><degree>4</degree></description></fold><!-- LFA [0.71,-0.71,0,0] = bent 90; degree = round(7*bend/180), exact angle in cpcs:keypose -->
+    <move start="2.8" duration="0.25"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>-30</level></description></move><!-- LUL [0.87,-0.5,0,0] = back 60 -->
+    <!-- t=3.05 upcut: root upright, 30 back arch -->
+    <move start="3.05" duration="0.55"><parts><body/></parts><description><direction>180</direction><level>60</level></description></move><!-- Sp [0.97,-0.26,0,0] = arched 30 back -->
+    <move start="3.05" duration="0.55"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>80</level></description></move><!-- LA [0.09,-1,0,0] = overhead 170 (driven up through the front) -->
+    <fold start="3.05" duration="0.55"><parts><lower-arm side="left"/></parts><description><degree>2</degree></description></fold><!-- LFA [0.92,-0.38,0,0] = bent 45; degree = round(7*bend/180), exact angle in cpcs:keypose -->
+    <move start="3.05" duration="0.55"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>-45</level></description></move><!-- RA [0.92,0.38,0,0] = forward 45 -->
+    <!-- STRIKE Lfist>Bchin: Labanotation has no strike sign; reading = transient contact bow (touch, duration 0, thesis 3.9 double bow) + strongest accent (3.8.5). Disclosed interpretation. -->
+    <touch start="3.05" duration="0" action="normal" action-part="primary"><parts><hand side="left"/></parts><other-parts><head side="any" performer="B"/></other-parts><description><accent>3</accent></description></touch>
+    <!-- t=3.6 aircart: root cartwheel quarter: 90 about Z, body sideways (head toward the performer's right) -->
+    <move start="3.6" duration="0.4"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>30</level></description></move><!-- LUL [0.5,-0.87,0,0] = back 120 -->
+    <move start="3.6" duration="0.4"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>30</level></description></move><!-- RUL [0.5,0.87,0,0] = forward 120 -->
+    <move start="3.6" duration="0.4"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>0</level></description></move><!-- LA [0.71,0.71,0,0] = forward 90 -->
+    <move start="3.6" duration="0.4"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>0</level></description></move><!-- RA [0.71,0.71,0,0] = forward 90 -->
+    <!-- t=4 aircart: root cartwheel half: inverted (180 about Z) -->
+    <move start="4" duration="0.3"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>30</level></description></move><!-- LUL [0.5,-0.87,0,0] = back 120 -->
+    <move start="4" duration="0.3"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>30</level></description></move><!-- RUL [0.5,0.87,0,0] = forward 120 -->
+    <unfold start="4" duration="0.3"><parts><lower-leg side="left"/></parts><description><degree>7</degree></description></unfold><!-- LL [1,0,0,0] = straight -->
+    <unfold start="4" duration="0.3"><parts><lower-leg side="right"/></parts><description><degree>7</degree></description></unfold><!-- RL [1,0,0,0] = straight -->
+    <!-- t=4.3 aircart: root cartwheel three-quarter: 270 about Z -->
+    <move start="4.3" duration="1.2"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>45</level></description></move><!-- RUL [0.38,0.92,0,0] = forward 135 -->
+    <unfold start="4.3" duration="1.2"><parts><lower-leg side="right"/></parts><description><degree>7</degree></description></unfold><!-- RL [1,0,0,0] = straight -->
+    <move start="4.3" duration="1.2"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>0</level></description></move><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+    <!-- STRIKE Rheel>Bjaw: Labanotation has no strike sign; reading = transient contact bow (touch, duration 0, thesis 3.9 double bow) + strongest accent (3.8.5). Disclosed interpretation. -->
+    <touch start="4.3" duration="0" action="normal" action-part="primary"><parts><foot side="right" part="full-heel"/></parts><other-parts><head side="any" performer="B"/></other-parts><description><accent>3</accent></description></touch>
+    <!-- t=5.5 wallrun: root 60 back lean (wall-run) -->
+    <move start="5.5" duration="0.4"><parts><body/></parts><description><direction>180</direction><level>45</level></description></move><!-- Sp [0.92,-0.38,0,0] = arched 45 back -->
+    <move start="5.5" duration="0.4"><parts><upper-leg side="left"/></parts><description><direction>180</direction><level>0</level></description></move><!-- LUL [0.71,-0.71,0,0] = back 90 -->
+    <move start="5.5" duration="0.4"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>-60</level></description></move><!-- RUL [0.97,0.26,0,0] = forward 30 -->
+    <!-- t=5.9 wallrun: root horizontal, back to floor (wall push-off) -->
+    <move start="5.9" duration="0.7"><parts><upper-leg side="right"/></parts><description><direction>180</direction><level>30</level></description></move><!-- RUL [0.5,-0.87,0,0] = back 120 -->
+    <!-- t=6.6 dive: root head-first dive, 120 forward pitch -->
+    <return-to-normal start="6.6" duration="0"><parts><body/></parts><description/></return-to-normal>
+    <move start="6.6" duration="0.9"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>30</level></description></move><!-- RA [0.5,0.87,0,0] = forward 120 -->
+    <move start="6.6" duration="0.9"><parts><upper-arm side="left"/></parts><description><direction>0</direction><level>-30</level></description></move><!-- LA [0.87,0.5,0,0] = forward 60 -->
+    <!-- catch: carry = one part takes weight of another (3.9.4); action="surround" = grasping (3.9) -->
+    <carry start="6.6" action="surround" action-part="primary"><parts><hand side="right"/></parts><other-parts><stage-prop name="kunai"/></other-parts></carry>
+    <!-- t=7.5 dive: root head-first dive, 135 forward pitch -->
+    <move start="7.5" duration="0.9"><parts><upper-arm side="right"/></parts><description><direction>0</direction><level>80</level></description></move><!-- RA [0.09,1,0,0] = overhead 170 (via front) -->
+    <unfold start="7.5" duration="0.9"><parts><lower-arm side="right"/></parts><description><degree>7</degree></description></unfold><!-- RFA [1,0,0,0] = straight -->
+    <move start="7.5" duration="0.9"><parts><upper-arm side="left"/></parts><description><direction>180</direction><level>0</level></description></move><!-- LA [0.71,-0.71,0,0] = back 90 -->
+    <!-- STRIKE Rfist+pommel>ground by B: Labanotation has no strike sign; reading = transient contact bow (touch, duration 0, thesis 3.9 double bow) + strongest accent (3.8.5). Disclosed interpretation. -->
+    <touch start="7.5" duration="0" action="normal" action-part="primary"><parts><hand side="right"/><stage-prop name="kunai"/></parts><other-parts><floor/></other-parts><description><accent>3</accent></description></touch>
+    <!-- t=8.4 land: root upright, 30 forward lean -->
+    <move start="8.4" duration="1.6"><parts><body/></parts><description><direction>0</direction><level>45</level></description></move><!-- Sp [0.92,0.38,0,0] = pitched 45 forward -->
+    <move start="8.4" duration="1.6"><parts><upper-leg side="left"/></parts><description><direction>0</direction><level>30</level></description></move><!-- LUL [0.5,0.87,0,0] = forward 120 -->
+    <move start="8.4" duration="1.6"><parts><upper-leg side="right"/></parts><description><direction>0</direction><level>0</level></description></move><!-- RUL [0.71,0.71,0,0] = forward 90 -->
+    <fold start="8.4" duration="1.6"><parts><lower-leg side="left"/></parts><description><degree>5</degree></description></fold><!-- LL [0.5,-0.87,0,0] = bent 120; degree = round(7*bend/180), exact angle in cpcs:keypose -->
+    <fold start="8.4" duration="1.6"><parts><lower-leg side="right"/></parts><description><degree>5</degree></description></fold><!-- RL [0.5,-0.87,0,0] = bent 120; degree = round(7*bend/180), exact angle in cpcs:keypose -->
+    <!-- reverse grip: no native grip-orientation vocabulary; the hold of the grasp is native (carry retained until cancelled, 3.9), the orientation is a cpcs extension. -->
+    <carry start="8.4" action="surround" action-part="primary"><parts><hand side="right"/></parts><other-parts><stage-prop name="kunai"/></other-parts><cpcs:grip orientation="reverse"/></carry>
+    <!-- t=10 land: root upright, 30 forward lean -->
+    </gesture>
+    <location>
+    <!-- Root position per key: set-location + coordinate (thesis 3.12.1, 3.8.9) is native and exact. x_m=z_spec, y_m=-x_spec, z_m=y_spec (metres). -->
+    <set-location start="0"><stage-part><coordinate x="0" y="0" z="1" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 1, 0] -->
+    <set-location start="0.9"><stage-part><coordinate x="1.6" y="0" z="1.1" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 1.1, 1.6] -->
+    <set-location start="1.2"><stage-part><coordinate x="2" y="0" z="1.3" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 1.3, 2] -->
+    <set-location start="1.6"><stage-part><coordinate x="2.5" y="0" z="1.1" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 1.1, 2.5] -->
+    <set-location start="2.2"><stage-part><coordinate x="3.2" y="0" z="0.95" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 0.95, 3.2] -->
+    <set-location start="2.8"><stage-part><coordinate x="3.9" y="0" z="0.8" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 0.8, 3.9] -->
+    <set-location start="3.05"><stage-part><coordinate x="4" y="0" z="1.15" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 1.15, 4] -->
+    <set-location start="3.6"><stage-part><coordinate x="4.1" y="0" z="2" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 2, 4.1] -->
+    <set-location start="4"><stage-part><coordinate x="4.2" y="0" z="2.4" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 2.4, 4.2] -->
+    <set-location start="4.3"><stage-part><coordinate x="4.4" y="0" z="2" unit="meter"/></stage-part></set-location><!-- spec root_pos [0, 2, 4.4] -->
+    <set-location start="5.5"><stage-part><coordinate x="6" y="-0.6" z="2.3" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.6, 2.3, 6] -->
+    <set-location start="5.9"><stage-part><coordinate x="6" y="-0.6" z="3.4" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.6, 3.4, 6] -->
+    <set-location start="6.6"><stage-part><coordinate x="4.8" y="-0.4" z="3.6" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.4, 3.6, 4.8] -->
+    <set-location start="7.5"><stage-part><coordinate x="3.6" y="-0.2" z="0.9" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.2, 0.9, 3.6] -->
+    <set-location start="8.4"><stage-part><coordinate x="3.5" y="-0.2" z="0.55" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.2, 0.55, 3.5] -->
+    <set-location start="10"><stage-part><coordinate x="3.5" y="-0.2" z="0.6" unit="meter"/></stage-part></set-location><!-- spec root_pos [0.2, 0.6, 3.5] -->
+    <!-- Facing: A faces +Z (= stage front, direction 0) throughout; set-orientation (3.12.2) carries facing (+ level for 3-D orientation, 5.4.9). -->
+    <set-orientation start="0"><side><forward/></side><target><direction>0</direction></target></set-orientation>
+    <!-- Inversion (handstand keys): front surface faces forward but the body is upside down -> side=top-of-head, target level -90 (down). Roll about the facing axis is NOT carried by direction+level (2 DoF vs 3): see cpcs:keypose. -->
+    <set-orientation start="1.2"><side><head side="any"/></side><target><direction>0</direction><level>-90</level></target></set-orientation>
+    <set-orientation start="2.2"><side><forward/></side><target><direction>0</direction></target></set-orientation>
+    <set-orientation start="4"><side><head side="any"/></side><target><direction>0</direction><level>-90</level></target></set-orientation>
+    <set-orientation start="5.5"><side><forward/></side><target><direction>0</direction><level>60</level></target></set-orientation><!-- 60 back lean on the wall -->
+    <set-orientation start="6.6"><side><head side="any"/></side><target><direction>0</direction><level>-30</level></target></set-orientation><!-- head-first dive -->
+    <set-orientation start="8.4"><side><forward/></side><target><direction>0</direction></target></set-orientation>
+    <set-path start="0" duration="0.9" type="straight" strict="true"><movements/><description><forward/><distance unit="meter">1.6</distance></description></set-path>
+    </location>
+    <state><set-cross-of-axes start="0">standard</set-cross-of-axes><set-focal-point start="0"><performer name="B"/></set-focal-point></state>
+    <complex>
+    <!-- CPCS EXTENSION (namespaced). The complex channel is the only slot whose printed schema type (xs:anyType) admits foreign elements; semantically it is for multi-channel movements (3.5.5), so this is an extension, not native meaning. -->
+    <cpcs:intent effort="strong,sudden,direct,free flow bound at impacts" chain="sprint&gt;sky cartwheel deflect&gt;rising uppercut&gt;aerial leg-cartwheel kick&gt;wallrun&gt;diving kunai punch&gt;crouch"/>
+    <cpcs:axes>Y_up,A faces +Z,wall z=6,quat[w,x,y,z]local,root world</cpcs:axes><cpcs:legend>Sp=Spine LUL/RUL=UpLeg LL/RL=LowLeg LA/RA=UpArm LFA/RFA=ForeArm h=hands f=feet air=airborne &gt;=strikes</cpcs:legend><cpcs:fps>24</cpcs:fps>
+    <cpcs:keypose t="0" beat="sprint" root_pos="0,1,0" root_q="0.97,0.26,0,0" contacts="f:alt" Sp="0.97,0.26,0,0" LUL="0.71,-0.71,0,0" RUL="0.87,0.5,0,0" LA="0.87,0.5,0,0" RA="0.87,-0.5,0,0"/>
+    <cpcs:keypose t="0.9" beat="skycart" root_pos="0,1.1,1.6" root_q="0.71,0,0,0.71" contacts="h:L" LA="0.09,1,0,0" RA="0.5,0.87,0,0" LUL="0.92,0.38,0,0" RUL="0.92,-0.38,0,0"/>
+    <cpcs:keypose t="1.2" beat="skycart" root_pos="0,1.3,2" root_q="0,0,0,1" contacts="h:both,Rfoot&gt;kunai" Sp="0.97,0,0,0.26" LUL="0.97,-0.26,0,0" RUL="0.71,0.71,0,0" RL="1,0,0,0" LA="0.09,1,0,0" RA="0.09,1,0,0"/>
+    <cpcs:keypose t="1.6" beat="skycart" root_pos="0,1.1,2.5" root_q="0.71,0,0,-0.71" contacts="h:R" RA="0.09,1,0,0" LUL="0.71,0.71,0,0" RUL="0.92,0.38,0,0"/>
+    <cpcs:keypose t="2.2" beat="close" root_pos="0,0.95,3.2" root_q="1,0,0,0" contacts="f:alt" Sp="0.97,0.26,0,0" LUL="0.87,-0.5,0,0" RUL="0.87,0.5,0,0"/>
+    <cpcs:keypose t="2.8" beat="upcut" root_pos="0,0.8,3.9" root_q="0.97,0.26,0,0" contacts="f:both" Sp="0.92,0.38,0,0" LA="0.71,0.71,0,0" LFA="0.71,-0.71,0,0" LUL="0.87,-0.5,0,0"/>
+    <cpcs:keypose t="3.05" beat="upcut" root_pos="0,1.15,4" root_q="0.97,-0.26,0,0" contacts="f:Rtoes,Lfist&gt;Bchin" Sp="0.97,-0.26,0,0" LA="0.09,-1,0,0" LFA="0.92,-0.38,0,0" RA="0.92,0.38,0,0"/>
+    <cpcs:keypose t="3.6" beat="aircart" root_pos="0,2,4.1" root_q="0.71,0,0,0.71" contacts="air" LUL="0.5,-0.87,0,0" RUL="0.5,0.87,0,0" LA="0.71,0.71,0,0" RA="0.71,0.71,0,0"/>
+    <cpcs:keypose t="4" beat="aircart" root_pos="0,2.4,4.2" root_q="0,0,0,1" contacts="air" LUL="0.5,-0.87,0,0" RUL="0.5,0.87,0,0" LL="1,0,0,0" RL="1,0,0,0"/>
+    <cpcs:keypose t="4.3" beat="aircart" root_pos="0,2,4.4" root_q="0.71,0,0,-0.71" contacts="air,Rheel&gt;Bjaw" RUL="0.38,0.92,0,0" RL="1,0,0,0" LUL="0.71,-0.71,0,0"/>
+    <cpcs:keypose t="5.5" beat="wallrun" root_pos="0.6,2.3,6" root_q="0.87,-0.5,0,0" contacts="f:alt_on_wall" Sp="0.92,-0.38,0,0" LUL="0.71,-0.71,0,0" RUL="0.97,0.26,0,0"/>
+    <cpcs:keypose t="5.9" beat="wallrun" root_pos="0.6,3.4,6" root_q="0.71,-0.71,0,0" contacts="f:R_on_wall,pushoff" RUL="0.5,-0.87,0,0"/>
+    <cpcs:keypose t="6.6" beat="dive" root_pos="0.4,3.6,4.8" root_q="0.5,0.87,0,0" contacts="air,Rhand catch kunai" Sp="1,0,0,0" RA="0.5,0.87,0,0" LA="0.87,0.5,0,0"/>
+    <cpcs:keypose t="7.5" beat="dive" root_pos="0.2,0.9,3.6" root_q="0.38,0.92,0,0" contacts="Rfist+pommel&gt;ground by B" RA="0.09,1,0,0" RFA="1,0,0,0" LA="0.71,-0.71,0,0"/>
+    <cpcs:keypose t="8.4" beat="land" root_pos="0.2,0.55,3.5" root_q="0.97,0.26,0,0" contacts="f:both,Rhand kunai reverse grip" Sp="0.92,0.38,0,0" LUL="0.5,0.87,0,0" RUL="0.71,0.71,0,0" LL="0.5,-0.87,0,0" RL="0.5,-0.87,0,0"/>
+    <cpcs:keypose t="10" beat="land" root_pos="0.2,0.6,3.5" root_q="0.97,0.26,0,0" contacts="f:both"/>
+    <cpcs:rules>slerp A joints;A root exact;ONE kunai,states in order,never dup/lost/in two hands;B never stands after 5;wall solid,feet contact on wallrun;hold impact poses</cpcs:rules>
+    </complex>
+   </measure>
+  </staff>
+  <staff name="B">
+   <base-measure number="0" beats="1" beat-type="second" beat-duration="1" meter="60">
+    <support><move start="0" duration="0"><parts><foot side="both"/></parts><description><place/></description></move></support><gesture/>
+    <location><set-location start="0"><stage-part><coordinate x="4.5" y="0" z="0" unit="meter"/></stage-part></set-location>
+              <set-orientation start="0"><side><forward/></side><target><direction>180</direction></target></set-orientation></location><!-- "z4.5 face-Z" -->
+    <state><set-cross-of-axes start="0">standard</set-cross-of-axes><set-focal-point start="0"><performer name="A"/></set-focal-point></state><complex/>
+   </base-measure>
+   <measure number="1" beats="10" beat-type="second" beat-duration="1" meter="60">
+    <support>
+     <move start="0" duration="3.05"><parts><foot side="both"/></parts><description><place/></description></move>
+     <!-- 3.05 "hit chin, head back, feet lift": check 3 = feet leave the ground -> lift (3.7.5) -->
+     <lift start="3.05" duration="1.95"><parts><foot side="both"/></parts><description/></lift>
+     <!-- 4.3 "launch" airborne until 5.0; 5.0 "slam wall base, stunned": support on the back/pelvis; 3.5.1: support on parts other than feet is retained, so B stays down (check 8) -->
+     <move start="5" duration="5"><parts><pelvis/><body/></parts><description><place/><level>-90</level></description></move>
+     <hold start="5" type="body"><parts><body-part-range><from-part><head/></from-part><to-part><toe side="both"/></to-part></body-part-range></parts><description/></hold>
+    </support>
+    <gesture>
+     <!-- 0 windup, 0.5 release: hand holds (carry) then releases the kunai toward A -->
+     <carry start="0" duration="0.5" action="surround" action-part="primary"><parts><hand side="right"/></parts><other-parts><stage-prop name="kunai"/></other-parts></carry>
+     <move start="0" duration="0.5"><parts><upper-arm side="right"/></parts><description><backward/><high/></description></move><!-- windup: direction/level READ from "windup", not from a quaternion (B has none) -->
+     <move start="0.5" duration="0.3" path="final-spot"><parts><arm side="right"/></parts><description><towards><performer name="A"/></towards></description></move><!-- "R arm to A" (towards descriptor, 3.8.4) -->
+     <move start="2.6" duration="0.45"><parts><arm side="both"/></parts><description><forward/><high/></description></move><!-- "brace high" -->
+     <move start="3.05" duration="1.25"><parts><head/></parts><description><backward/><high/></description></move><!-- "head back" -->
+     <touch start="5" duration="0" action="normal"><parts><body/></parts><other-parts><stage-prop name="wall"/></other-parts><description><accent>3</accent></description></touch><!-- slam wall base -->
+     <contract start="7.5" duration="0.2" axis="all"><parts><body/></parts><description><degree>3</degree></description></contract><!-- "flinch": 3-D contraction (3.7.6 axis="all"); degree is the only extent vocabulary (3.8.3) -->
+    </gesture>
+    <location>
+     <set-location start="0"><stage-part><coordinate x="4.5" y="0" z="0" unit="meter"/></stage-part></set-location>
+     <set-location start="5"><stage-part><coordinate x="6" y="0" z="0" unit="meter"/></stage-part></set-location><!-- wall base at z_spec=6 -->
+    </location>
+    <state><set-focal-point start="0"><performer name="A"/></set-focal-point></state>
+    <complex>
+     <cpcs:intent effort="heavy,sustained,bound" chain="throw kunai,brace,take uppercut,launched,slam wall base"/>
+     <cpcs:track t="0">z4.5 face-Z windup</cpcs:track>
+     <cpcs:track t="0.5">release kunai,R arm to A</cpcs:track>
+     <cpcs:track t="2.6">brace high</cpcs:track>
+     <cpcs:track t="3.05">hit chin,head back,feet lift</cpcs:track>
+     <cpcs:track t="4.3">hit jaw,launch v[0,1.5,3.5]</cpcs:track>
+     <cpcs:track t="5">slam wall base,stunned</cpcs:track>
+     <cpcs:track t="7.5">on ground,flinch</cpcs:track>
+     <cpcs:track t="10">down</cpcs:track>
+     <!-- launch velocity v[0,1.5,3.5] has no native carrier anywhere in the thesis (no velocity vocabulary: grep count 0) -->
+    </complex>
+   </measure>
+  </staff>
+ </staffs>
+ <performers>
+  <define-performer name="A" gender="neutral" staff="A"><initial-location><stage-part><coordinate x="0" y="0" z="0" unit="meter"/></stage-part></initial-location></define-performer>
+  <define-performer name="B" gender="neutral" staff="B"><initial-location><stage-part><coordinate x="4.5" y="0" z="0" unit="meter"/></stage-part></initial-location></define-performer>
+ </performers>
+ <stage-props>
+  <!-- ONE kunai: define-stage-prop names are unique per thesis 3.2.3 -> the singleton half of the rule is native; "never lost/dup" is not. -->
+  <define-stage-prop name="kunai" prop-type="kunai"><initial-location><stage-part><coordinate x="4.3" y="0" z="1.5" unit="meter"/></stage-part></initial-location>
+   <!-- Prop MOTION has no native channel (props are stage objects used as targets; thesis never moves one). The flight is a CPCS extension: -->
+   <cpcs:prop-state t="0.5">B hand&gt;air p[0,1.5,4.3] v[0,0.4,-4.5]</cpcs:prop-state>
+   <cpcs:prop-state t="1.2">deflected up by A R foot v[0.3,6,2.2] end-over-end</cpcs:prop-state>
+   <cpcs:prop-state t="3.5">apex p[0.4,6.5,4.6]</cpcs:prop-state>
+   <cpcs:prop-state t="6.6">falling v[0,-5.5,0]&gt;caught A R hand</cpcs:prop-state>
+   <cpcs:prop-state t="7.5">pommel strike ground,shockwave</cpcs:prop-state>
+   <cpcs:prop-state t="10">A hand reverse grip</cpcs:prop-state>
+  </define-stage-prop>
+  <define-stage-prop name="wall" prop-type="wall"><initial-location><stage-part><coordinate x="6" y="0" z="0" unit="meter"/></stage-part></initial-location><cpcs:solid extent="x=6 plane, 8 m high">wall solid, feet contact on wallrun</cpcs:solid></define-stage-prop>
+ </stage-props>
+ <!-- Presentation (camera, anime stylisation, impact holds) is not movement notation; it is carried ONLY as a CPCS extension so check 7 (impact holds at 1.2/3.05/4.3/7.5) is not lost. -->
+ <cpcs:presentation>
+  <cpcs:cam t="0">low side track A fov40</cpcs:cam>
+  <cpcs:cam t="0.9">low arc orbit90 round A</cpcs:cam>
+  <cpcs:cam t="1.2">hold3 impact kunai/foot</cpcs:cam>
+  <cpcs:cam t="2.6">over B shoulder slow push</cpcs:cam>
+  <cpcs:cam t="3.05">hold4 slomo.25 low uppercut</cpcs:cam>
+  <cpcs:cam t="3.6">wide crane rise with A</cpcs:cam>
+  <cpcs:cam t="4.3">hold3 profile kick impact</cpcs:cam>
+  <cpcs:cam t="4.8">rear track up wall,tilt up</cpcs:cam>
+  <cpcs:cam t="5.9">top-down over wall slomo.5 tilt with dive</cpcs:cam>
+  <cpcs:cam t="7.5">hold5 ground wide shockwave</cpcs:cam>
+  <cpcs:cam t="8.4">dolly-in crouch fov35 1.6s</cpcs:cam>
+  <cpcs:anime impact="1.2,3.05,4.3,7.5" holds="2.75,5.85" smear="1-1.4 legs;3.7-4.3 legs;6.8-7.4 body" speedlines="0-0.9;4.8-5.9;6-7.4" fx="1.2 spark ring;3.05 chin shock arc;4.3 heel flash;7.5 stone crack dust ring;8.4-10 embers,moon rim" ink="heavy on A,broken in smears,clean on holds"/>
+ </cpcs:presentation>
+</score>

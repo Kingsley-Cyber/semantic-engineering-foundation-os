@@ -3,8 +3,8 @@ type: View
 title: Evidence view (generated)
 description: Evidence records and each component's completion ladder.
 tags:
-- sef
-- generated
+  - sef
+  - generated
 status: draft
 generated: true
 verified: false
@@ -18,16 +18,23 @@ verified: false
 
 | ID | Command | Exit | Freshness | Validates | Ran at |
 |---|---|---|---|---|---|
-| EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | fresh | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
-| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T05:31:14+00:00 |
-| EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T05:26:04+00:00 |
-| EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T05:23:38+00:00 |
-| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T05:18:14+00:00 |
+| EV-ep00-ci | python3 -c 'import json, subprocess run = json.loads(subprocess.check_output(["gh", "run", "view", "47483826035", "--repo", "Kingsley-Cyber/semantic-engineering-foundation-os", "--json", "status,conclusion,jobs"], text=True)) print(json.dumps({"run": 47483826035, "status": run["status"], "conclusion": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]})) assert run["status"] == "completed" checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")} assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks ' | 0 | STALE: .github/workflows/check.yml, tools/sef_graph.py | C-compiler, C-records | 2026-12-05T05:28:03+00:00 |
+| EV-ep00-graph-check | python3 tools/sef_graph.py check | 0 | fresh | C-compiler | 2026-12-05T06:46:32+00:00 |
+| EV-ep00-secrets | gitleaks git --no-banner --redact . | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T06:45:42+00:00 |
+| EV-ep00-unit-tests | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows | 0 | fresh | C-compiler, C-query, C-evidence, C-records | 2026-12-05T06:45:41+00:00 |
+| EV-ep01-ci | python3 -c 'import json, subprocess, yaml from pathlib import Path repo = "Kingsley-Cyber/semantic-engineering-foundation-os" sha = "0af5d17c12365b9a4ee5ca69fee4e29f70da08ff" records = yaml.safe_load(Path("architecture/graph/evidence.yaml").read_text())["evidence"] subjects = sorted(next(r for r in records if r["id"] == "EV-harness-integration")["subjects"]) subprocess.run(["git", "diff", "--exit-code", sha, "--", *subjects], check=True) for run_id in (47499394494, 47499397657):     run = json.loads(subprocess.check_output(["gh", "run", "view", str(run_id), "--repo", repo, "--json", "status,conclusion,headSha,jobs"], text=True))     print(json.dumps({"run": run_id, "head": run["headSha"], "status": run["status"], "overall": run["conclusion"], "jobs": [{"name": j["name"], "conclusion": j["conclusion"]} for j in run["jobs"]]}))     assert run["status"] == "completed" and run["headSha"] == sha     checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")}     assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks print("Current tested sources match CI commit:", len(subjects)) ' | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T08:31:22+00:00 |
+| EV-ep01-handoff | python3 -c 'from pathlib import Path import hashlib, subprocess, yaml from development.codex_build import active_plan, plan_state root=Path.cwd() ep1=root/'"'"'development/execplans/EP-01-harness-under-git.md'"'"' ep2=root/'"'"'development/execplans/EP-02-kernel-v0.md'"'"' assert plan_state(ep1)=='"'"'done'"'"' assert active_plan(root)==ep2 meta=yaml.safe_load(ep2.read_text().split('"'"'---'"'"',2)[1]) assert meta['"'"'phase'"'"']=='"'"'P2'"'"' and meta['"'"'blocked_by'"'"']==[] assert {'"'"'D-019'"'"','"'"'D-026'"'"'} <= set(meta['"'"'authority'"'"']) sections=['"'"'Purpose / Big Picture'"'"','"'"'Progress'"'"','"'"'Surprises & Discoveries'"'"','"'"'Decision Log'"'"','"'"'Outcomes & Retrospective'"'"','"'"'Context and Orientation'"'"','"'"'Plan of Work'"'"','"'"'Concrete Steps'"'"','"'"'Validation and Acceptance'"'"','"'"'Idempotence and Recovery'"'"','"'"'Artifacts and Notes'"'"','"'"'Interfaces and Dependencies'"'"'] for section in sections:     assert '"'"'\n## '"'"'+section+'"'"'\n'"'"' in ep2.read_text(),section owner=(root/'"'"'development/OWNER_STEPS.md'"'"').read_text() row=next(line for line in owner.splitlines() if line.startswith('"'"'\| OS-2 \|'"'"')) assert row.endswith('"'"'\| open \|'"'"') for command in ['"'"'python3 install.py --home /Users/king --dry-run'"'"','"'"'python3 install.py --home /Users/king'"'"','"'"'python3 install.py --home /Users/king --uninstall'"'"']:     assert command in row,command for term in ['"'"'Claude Code'"'"','"'"'Codex'"'"','"'"'restoration'"'"']:     assert term in row,term subprocess.run(['"'"'git'"'"','"'"'diff'"'"','"'"'--exit-code'"'"','"'"'394086fa743523a173c487bd01c6ba4ae2dad5fc'"'"','"'"'--'"'"','"'"'tools/test_*.py'"'"','"'"'tools/check_accepted_rows.py'"'"','"'"'development/test_codex_build.py'"'"','"'"'development/codex_build.py'"'"'],check=True) assert hashlib.sha256((root/'"'"'development/DECISIONS.md'"'"').read_bytes()).hexdigest()=='"'"'628b07ea519aa1b8cec05d4c9e395c01d7f50e81cbf2e6315db57420051684ca'"'"' print('"'"'PASS: EP-01 done; EP-02 sole active plan with all required sections; OS-2 open; inherited decisions and original tests preserved.'"'"') ' | 0 | fresh | REQ-evidence-verified-completion | 2026-12-05T08:31:52+00:00 |
+| EV-ep01-owner-acceptance | python3 tools/check_accepted_rows.py --base origin/main --head 0af5d17c12365b9a4ee5ca69fee4e29f70da08ff | 1 | fresh | REQ-evidence-verified-completion | 2026-12-05T08:30:11+00:00 |
+| EV-graph-check | python3 tools/sef_graph.py check | 0 | fresh | K-graph, C-compiler, C-docs, A14 | 2026-12-05T08:26:32+00:00 |
+| EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
+| EV-harness-install | python3 -m unittest tools.test_install tools.test_install_recovery | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:45+00:00 |
+| EV-harness-integration | python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T08:24:18+00:00 |
+| EV-harness-inventory | python3 tools/harness_inventory.py verify-sources | 0 | fresh | G4 | 2026-12-05T06:45:42+00:00 |
 | EV-launcher-tests | python3 -m unittest development.test_codex_build | 0 | fresh | D-022, RK-git-write-escalation | 2026-12-05T05:18:12+00:00 |
-| EV-okf-architecture | python3 /Users/king/.claude/scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T05:18:12+00:00 |
-| EV-okf-prompts | python3 /Users/king/.claude/scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T03:35:36+00:00 |
+| EV-okf-architecture | python3 scripts/validate_okf.py architecture | 0 | fresh | K-record | 2026-12-05T06:45:44+00:00 |
+| EV-okf-prompts | python3 scripts/validate_okf.py prompts | 0 | fresh | K-record | 2026-12-05T06:45:43+00:00 |
 | EV-owner-acceptance | python3 -m unittest tools.test_check_accepted_rows | 0 | fresh | C-records | 2026-12-05T05:22:35+00:00 |
-| EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T04:49:20+00:00 |
+| EV-unit-tests | python3 -m unittest tools.test_sef_graph | 0 | fresh | C-compiler, C-query, C-evidence, C-adapters, C-opreg, K-record, K-vocabulary, K-evidence | 2026-12-05T06:45:37+00:00 |
 
 ## Completion ladder (non-compensatory: the level is the last rung before the first missing one)
 
@@ -36,13 +43,13 @@ verified: false
 | C-adapters | Extraction adapters | implemented | yes | yes | no | yes | no | no |
 | C-baseline | Baseline and distribution | authored | yes | no | no | no | no | no |
 | C-cli | sef command-line front end | authored | yes | no | no | no | no | no |
-| C-compiler | Graph compiler and validator | compatible | yes | yes | yes | yes | yes | no |
+| C-compiler | Graph compiler and validator | verified | yes | yes | yes | yes | no | no |
 | C-docs | Documentation sync | implemented | yes | yes | no | yes | no | no |
 | C-evidence | Evidence and completion ledger | verified | yes | yes | yes | yes | no | no |
 | C-intake | Change intake and reconciliation | authored | yes | no | no | no | no | no |
 | C-kernel | Continuity kernel | authored | yes | no | no | no | no | no |
 | C-opreg | Operation registry | implemented | yes | yes | no | yes | no | no |
 | C-query | Query and context engine | verified | yes | yes | yes | yes | no | no |
-| C-records | Record store | implemented | yes | yes | no | yes | yes | no |
+| C-records | Record store | implemented | yes | yes | no | yes | no | no |
 | C-skills | Skills library | authored | yes | no | no | no | no | no |
 | C-vocab | Semantic vocabulary | authored | yes | no | no | no | no | no |

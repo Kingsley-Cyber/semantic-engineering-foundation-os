@@ -1,0 +1,28 @@
+10s anime fight, 24fps, moonlit bamboo courtyard, stone wall at back. A: lean, dark coat, red scarf. B: broad, grey armor. Render spec exactly.
+MOVEMENT LANGUAGE: LABANOTATION as words. Each line = one measure of a vertical staff: SUPPORT (what bears weight) | LEFT gesture columns | RIGHT gesture columns | bows. Symbols: place / forward / back / left / right / diagonals; levels high / middle / low; a symbol lasts until the next line. Turn signs name the axis; a contact bow joins parts; a double bow is momentary; an accent sign = strong accent. No support symbol = airborne. Staves A and B. Seconds.
+0.00 A: SUPPORT steps forward alternating | L leg back-mid, L arm forward-mid, body forward-high (30 lean) | R leg forward-mid, R arm back-mid | path: straight forward to B.
+0.00 B: SUPPORT both feet place-mid | R arm back-high (wind-up); contact bow R hand-kunai, retained.
+0.50 B: R arm forward-high toward A; bow to kunai ENDS (release, kunai flies at A).
+0.90 A: SUPPORT LEFT hand place-low + cartwheel sign (sagittal-axis lateral wheel, to A's left) | L arm overhead, L leg forward-low | R arm forward-mid, R leg back-low.
+1.20 A: SUPPORT BOTH hands place-low (inverted) | body side-bent, L leg back-low, L arm overhead | R leg forward-mid, lower leg straight, R arm overhead | DOUBLE BOW R foot-kunai + accent: kunai struck UP, spins, rises away.
+1.60 A: SUPPORT RIGHT hand place-low | L leg forward-mid | R arm overhead, R leg forward-low.
+2.20 A: SUPPORT steps forward alternating | body forward-high, L leg back-mid | R leg forward-mid.
+2.60 B: SUPPORT both feet | both arms forward-high (brace).
+2.80 A: SUPPORT both feet place-mid | body forward-mid (45), L arm forward-mid, lower arm folded 90, L leg back-mid.
+3.05 A: SUPPORT R toe-pad hook only | body back-high (arch), L arm overhead rising through the front, lower arm unfolding | R arm forward-low | DOUBLE BOW LEFT fist-B chin + accent.
+3.05 B: NO SUPPORT (feet leave the floor) | head back-high.
+3.60 A: NO SUPPORT + cartwheel sign continuing, legs wide | L leg back-high, L arm forward-mid | R leg forward-high, R arm forward-mid.
+4.00 A: NO SUPPORT, inverted | L leg back-high | R leg forward-high, both lower legs straight.
+4.30 A: NO SUPPORT, three-quarters round | L leg back-mid | R leg forward-high, lower leg straight | DOUBLE BOW R heel-B jaw + accent.
+4.30 B: NO SUPPORT, launched back and up.
+5.00 B: SUPPORT pelvis and back place-low (down at the wall base); hold sign to the end.
+5.50 A: SUPPORT feet alternating ON THE WALL (support taken by the wall); body back-high (60 lean); L leg back-mid, R leg forward-low; path: straight UP the wall.
+5.90 A: SUPPORT R foot on the wall, push-off | R leg back-high.
+6.60 A: NO SUPPORT, head-first downward, body a straight line | R arm forward-high, L arm forward-low | contact bow R hand-kunai (catch), retained.
+7.50 A: NO SUPPORT, near vertical head-down | R arm overhead-forward, lower arm straight, L arm back-mid | DOUBLE BOW R fist + kunai pommel-floor + accent.
+7.50 B: SUPPORT pelvis/back place-low; flinch (small contraction).
+8.40 A: SUPPORT both feet place-low (deep crouch), legs folded | body forward-mid, L leg forward-high | R leg forward-mid | bow R hand-kunai retained, reverse grip.
+10.0 A: SUPPORT both feet place-low, hold sign. B: down, hold sign.
+CAMERA: 0 low side track A fov40; 0.9 low arc orbit 90 round A; 1.2 hold 3 frames kunai/foot impact; 2.6 over B shoulder slow push; 3.05 hold 4 frames slow-mo 0.25 low uppercut; 3.6 wide crane rise with A; 4.3 hold 3 frames profile kick impact; 4.8 rear track up wall, tilt up; 5.9 top-down over wall slow-mo 0.5 tilt with dive; 7.5 hold 5 frames ground wide shockwave; 8.4 dolly-in on crouch fov35 1.6s.
+ANIME: impact frames 1.2, 3.05, 4.3, 7.5; smears legs 1-1.4 and 3.7-4.3, body 6.8-7.4; speed lines 0-0.9, 4.8-5.9, 6-7.4; anticipation holds 2.75, 5.85; fx 1.2 spark ring, 3.05 chin shock arc, 4.3 heel flash, 7.5 stone crack dust ring, 8.4-10 embers and moon rim; ink heavy on A, broken in smears, clean on holds.
+RULES: ONE kunai, states in order, never duplicated, lost or in two hands; B never stands after 5.0; wall solid, feet contact on wall-run; hold impact poses.

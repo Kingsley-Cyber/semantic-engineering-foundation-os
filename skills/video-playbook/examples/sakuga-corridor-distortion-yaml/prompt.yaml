@@ -1,0 +1,34 @@
+clip:
+  duration_s: 6
+  aspect_ratio: "16:9"
+  style: "hand-drawn 2D Japanese cel animation, crisp dark-charcoal ink contours, flat two-tone cel shadow planes, painted concrete corridor background, zero 3D CGI bloom or optical lens blur"
+
+world:
+  setting: "narrow concrete training corridor with a red steel door on the rear-right wall, an overhead caged lamp, and marked floor tiles T0 (screen-left) and T1 (one stride screen-right)"
+  camera: "locked medium three-quarter view stationed just beside a heavy leather strike pad P near the right foreground edge; horizon stays level and camera never rushes forward"
+
+cast:
+  REN:
+    look: "lean young boxer with short dark fade, charcoal sleeveless top, crimson shorts, and bright white cloth tape wrapped on his right wrist; wears boxing gloves (no gym bag or loose gear)"
+    start_state: "planted on floor tile T0 at screen-left facing screen-right toward pad P, compact three-quarter guard with right glove chambered near chest"
+
+beats:
+  - id: B01_hold_to_snap_approach
+    span: "0s-3s"
+    motion_density: 1.5
+    support_chain: "left rear sole planted firmly on tile T0 -> explosive push-off -> lead left foot steps onto tile T1"
+    action: "REN holds his compact loaded stance on T0 for a clear readable beat, then pushes off T0 into T1 as his pelvis and torso whip clockwise, driving his taped right glove straight toward foreground pad P."
+    bounded_distortion:
+      region: "REN's approaching right glove and trailing right forearm"
+      purpose: "camera-relative approaching depth and sudden burst speed"
+      active_phase: "extension transit from T1 toward foreground pad P only"
+      allowed_change: "the approaching right glove looms dramatically larger in the foreground than REN's head behind it while the projected forearm shortens, accented by one brief contour-selective stretch along the trailing forearm edge"
+      protected_invariants:
+        - "one continuous right wrist-elbow-shoulder chain remains traceable throughout"
+        - "white cloth tape stays on REN's right wrist; left guard glove stays tucked by his jaw"
+        - "REN's skull silhouette, fade, and crimson-and-charcoal cel blocks stay unchanged"
+
+  - id: B02_contact_stop_and_on_model_recovery
+    span: "3s-6s"
+    motion_density: 1.5
+    action: "REN's enlarged right boxing glove squarely meets the front leather face of foreground pad P; the trailing forearm stretch terminates immediately at contact, pad P compresses inward on its mount after touch, and a thin flat cel-drawn dust crescent lifts behind REN's planted lead shoe on T1. REN retracts that same right arm back to his chest, returning completely to normal hand-to-head proportions and clean cel contours in a balanced guard on T1."
