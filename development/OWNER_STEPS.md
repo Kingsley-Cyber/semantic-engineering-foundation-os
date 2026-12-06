@@ -245,3 +245,10 @@ The owner-supplied D-042 row remains unchanged. No accepted decision row is auth
 | ID | Phase | Owner step | Exact action | Verification | Undo | State |
 |---|---|---|---|---|---|---|
 | OS-17 | P7 | Review the five draft cards and bounded retrieval result; decide any knowledge promotion separately. | From the SEF checkout, read knowledge/index.md, development/evidence/ep07/review.md and application.md. Run `python3 scripts/validate_okf.py knowledge` and `python3 development/evidence/ep07/audit.py`. Record an explicit owner decision before any promotion. | Inspect each cited source and every frozen query, including Q6 rejection, Q4's earlier distractor and the missing Q6 policy document. Confirm builder proof stays separate from owner acceptance. | Review changes nothing. Reject drafts without deleting evidence; undo a later authorized promotion by its isolated commit. | open; no canonical promotion or owner semantic acceptance claimed |
+
+## P8 live migration and weekly audit
+
+| # | Phase | Step | Commands | Verify | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-18 | P8 | After OS-7, review the captured language prerequisite and 1.1.0 migration; apply them to the live repository. | Follow development/evidence/ep08/OWNER_PROCEDURE.md, Language prerequisite and migration. | Recorded snapshot, 1.1.0 in Copier answers only, unchanged overrides/roles/modules and native tests. | Run public upgrade undo, then guarded prerequisite undo; reverse OS-7 only if required. | open; live A5 remains unobserved |
+| OS-19 | P8 | Install the weekly public registry audit on the actual host. | Follow development/evidence/ep08/OWNER_PROCEDURE.md, Weekly invocation. | Inspect the installed schedule and next timestamped report; missing adoption remains visible. | Remove only the SEF schedule entry, preserving unrelated changes. | open; direct invocation exercised, scheduler not installed |

@@ -10678,3 +10678,34 @@ evidence:
     tools/test_baseline.py: 598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a
     baseline/template/foundation.toml.jinja: 9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287
   output_tail: 'PASS: all 28 frozen paths and supplied D-045; only the exact authorized assertion replacement'
+- id: EV-ep08-audit-upgrade
+  title: python3 development/evidence/ep08/verify_receipts.py
+  validates:
+  - REQ-baseline-versioning-upgrades
+  - REQ-staleness-detection-audit
+  - REQ-evidence-verified-completion
+  cmd: python3 development/evidence/ep08/verify_receipts.py
+  exit: 0
+  kind: run
+  ran_at: '2026-12-06T01:45:36+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    baseline/audit.py: 10e40a5dff8704a6beee3681510ef99761572d38ac3cd1b1b63e00e7ab1081aa
+    baseline/upgrade.py: 4e24af3ab1a1d1b518b6cbab872aad6d396a3c87fabd1998fe41646a8cde51c7
+    kernel/sef.py: 6671f0b47cdab118baabe8a5bf21d2c617748827fde9b6034ea5926070ba0af3
+    baseline/BASELINE_VERSION: 1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8
+    tools/test_audit_cli.py: 3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e
+    tools/test_upgrade_cli.py: a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c
+    development/evidence/ep08/verify_receipts.py: 691e6b19e2b3985ed7f97b70cbe2e70a1f1a007146f3f0ede3585702d0fae62c
+    development/evidence/ep08/existing/proof.json: 81a47744f3ddf43406b1e8bfb88d4ea5a64656e6866830e2d67956b5717725d3
+    development/evidence/ep08/existing/commands.json: b8c12cf4637f95799fa6718bace7b99feec4a0289b805ab0c3a10e5fedf26116
+    development/evidence/ep08/existing/upgrade/plan.json: 739f9629b4fcdd66dac274c37e758700fb50d2cb2af27c3f25adb958432ba688
+    development/evidence/ep08/existing/upgrade/application.json: e97763af4629e417f5de0548446f7a843f3bda337b1b59922df89f26105debf8
+    development/evidence/ep08/final-kernel.log: d4c8eb023bb644587b22b6cdaf93bbe344b5dda337474e5eac3f9c066e00d721
+    development/evidence/ep08/final-prototype.log: 1ff104188e59eb57ff3b68116bda225e661dc6b0be916f8f172555f94e1b4d6b
+    development/evidence/ep08/final-graph.log: 84ba71a2f5b88aa2806fd2796ab23a6d0093446e45368bdbc6d78cc858bfb02e
+  output_tail: 'PASS: all 28 frozen paths and supplied D-045; only the exact authorized assertion replacement
+
+    PASS: captured migration/undo, unchanged native checks, all suites, actual audit reports and current template identities
+
+    LIMIT: scratch execution; live application, weekly installation and independent acceptance remain unobserved'

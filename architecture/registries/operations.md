@@ -19,7 +19,7 @@ Sets: **upstream-inventory**: Listed in the integrated tool's own interface (ext
 | ID | Command | Set | Status | Mutates | Purpose | Owner | Tool | Version |
 |---|---|---|---|---|---|---|---|---|
 | OP-adopt | sef adopt | public | proposed | yes | Map an existing repo's roles and recover as-implemented views without renames or rewrites. | C-adapters | — | — |
-| OP-audit | sef audit --all | public | proposed | no | Fleet check across registered repos: staleness, drift, baseline version. | C-baseline | — | — |
+| OP-audit | sef audit [--all --registry PATH] [--repo PATH] [--offline] | public | implemented | no | Read registered repositories; report checks, identity drift, age, installed versions and upstream availability. | C-baseline | — | — |
 | OP-capture | sef capture | public | proposed | yes | After a change: record what changed, why, impact, docs touched, evidence run, what is unresolved. | C-docs | — | — |
 | OP-change-propose | sef change propose <idea> | public | proposed | yes | Run impact analysis on an idea and prepare a plan revision for the owner. | C-intake | — | — |
 | OP-check | sef check | public | proposed | no | All deterministic checks: records, graph, links, evidence freshness, generated files. | C-compiler | — | — |
@@ -53,7 +53,7 @@ Sets: **upstream-inventory**: Listed in the integrated tool's own interface (ext
 | OP-snapshot | sef snapshot | public | proposed | yes | Write a snapshot ref (refs/sef/snapshots/<stamp>) through a temporary index; no branch commit. | C-kernel | — | — |
 | OP-status | sef status | public | proposed | no | Where things stand: phase, ladder, open decisions, stale items. | C-kernel | — | — |
 | OP-understand | sef understand <target> | public | proposed | no | Overview plus context package for a component or file. Merge candidate with context. | C-query | — | — |
-| OP-upgrade | sef upgrade | public | proposed | yes | Apply a newer baseline with a reviewed diff, keeping local overrides. | C-baseline | — | — |
+| OP-upgrade | sef upgrade prepare/apply/undo --repo PATH | public | implemented | yes | Copier 9.19.1 prepares a reviewed 1.0.0 to 1.1.0 merge; source guards, snapshot and checks protect application and undo. | C-baseline | — | — |
 | OP-why | sef why <id> | public | proposed | no | Public form of the why query. | C-query | — | — |
 | OP:beads:ado | — | upstream-inventory | implemented | yes | Listed in beads 1.3.0 --help | — | T-beads | 1.3.0 |
 | OP:beads:audit | — | upstream-inventory | implemented | yes | Listed in beads 1.3.0 --help | — | T-beads | 1.3.0 |

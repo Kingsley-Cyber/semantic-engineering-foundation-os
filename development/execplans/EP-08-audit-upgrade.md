@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Implement public registry audit, then exercise reviewed migration and undo"
+next_action: "Deliver verified P8 implementation and captured owner procedure, inspect CI, then prepare P9"
 ---
 
 # EP-08: Audit and upgrade
@@ -35,11 +35,19 @@ Live application outside this repository remains an owner step under D-026. Repo
 ## Progress
 
 - [x] 2026-12-06 UTC: Inspected provenance and live adoption; froze contract.md and original identities. D-045 correction passes.
-- [ ] Implement registry and audit through the public CLI; prove each reported condition and the weekly invocation procedure.
-- [ ] Implement and exercise reviewed 1.1.0 migration, preservation, conflict handling and undo in authorized scratch space.
+- [x] 2026-12-06 UTC: Public audit proves identity drift, missing paths, check failures and read-only inspection. Weekly invocation ran.
+- [x] 2026-12-06 UTC: Public migration/undo tests pass. Captured language retains 24 passing native tests and exact undo identities.
 - [ ] Prepare source-guarded live application, record owner steps, run gates, deliver one PR and prepare P9.
 
 ## Surprises & Discoveries
+
+2026-12-06: Public migration round 1 failed on the local README override and replayed manifest edits.
+Round 2 preserves existing overridden and mapped paths through explicit Copier exclusions; all three public migration tests pass.
+The captured language continuity patch has no Copier metadata. Its missing-provenance failure remains recorded.
+A separate guarded prerequisite materializes the continuity-core baseline on the captured project; OS-7 remains required live.
+The first captured migration exposed duplicate TOML tables during Copier replay.
+The implementation now excludes foundation.toml from Copier and removes only its duplicate installed version under D-045.
+Every other manifest byte stays unchanged. No test assertion or acceptance criterion changed during these corrections.
 
 2026-12-06: D-045 resolves the prior preflight conflict. The authorized assertion now compares Copier answers with BASELINE_VERSION.
 It also rejects foundation.version. Every other original test line stays unchanged.
@@ -77,16 +85,16 @@ No arbitrary staleness threshold, retry count, quota or performance target is ad
 
 ## Outcomes & Retrospective
 
-Blocked during preflight on 2026-12-06. codex/EP-08 starts from 47d760ee2fdbb6a16ee47d41c60fdaadb94298e7.
-Unchanged baseline suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.
-Graph check, all three OKF bundles and history secret scanning pass.
-Graph check reports 66 historical stale evidence records; no functional failure is concealed.
-After this checkpoint, graph check reports 68 stale records because earlier handoff subjects changed.
-Audit, upgrade, preservation, undo, scheduling and existing-repository preparation remain unimplemented in this run.
-No baseline bump, test edit, live application or P9 activation occurred.
-Proposed resolution: explicitly authorize replacing the legacy version assertion with checks of the sole Copier version authority.
-The replacement must require baseline 1.1.0 in Copier answers and reject a duplicate installed version in foundation.toml.
-No proposed test change has been applied.
+In-repository audit, migration, preservation and undo are verified. Live A5 and installed scheduling remain open under D-026.
+D-045's exact version-test replacement resolves the earlier preflight conflict. Every other original test line remains unchanged.
+The suites pass: 48 prototype, 28 kernel/public audit-upgrade tests, and seven graph/proposal tests.
+Language's captured native suite passes all 24 tests before and after migration. Public undo restores the prior file identities.
+The separate prerequisite and live-upgrade bundles are reviewable and source-guarded. OS-7 remains required before OS-18.
+OS-19 records weekly installation and undo. Direct weekly invocation reports the actual missing live adoption.
+Failed Copier preflight, public round 1 and captured round 1 remain archived. No failed result is relabelled as success.
+The local model summarized governing constraints; targeted source reads confirmed the applicable decisions.
+A9 remains partial under D-042. Earlier owner outcomes remain open. No live project or host configuration changed.
+Delivery and CI results will be recorded before handoff.
 
 ## Context and Orientation
 

@@ -5,7 +5,7 @@
    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-   "architecture/graph/operations.yaml": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a",
+   "architecture/graph/operations.yaml": "8a3905d057ac403e912f212140c870dfabe0bebeb9b847bf984e9b5c7a6bfb9e",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2230,
-   "edges": 10397
+   "nodes": 2285,
+   "edges": 10472
   }
  },
  "nodes": [
@@ -1371,6 +1371,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py"
@@ -1807,6 +1808,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/sef.py",
@@ -2288,6 +2290,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md"
    ],
@@ -2404,10 +2407,13 @@
     "tools/test_baseline.py",
     "kernel/README.md",
     "kernel/sef.py",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/render.py",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
-    "skills/session-recovery/SKILL.md"
+    "skills/session-recovery/SKILL.md",
+    "skills/baseline-upgrade/SKILL.md"
    ],
    "evidence_kind": "test"
   },
@@ -2895,12 +2901,16 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "kernel/README.md",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -2964,6 +2974,8 @@
    "stale_subjects": [
     "kernel/README.md",
     "kernel/sef.py",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/render.py",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
@@ -3291,6 +3303,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md"
    ],
@@ -3346,6 +3359,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "tools/test_baseline.py",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/foundation.toml.jinja",
     "baseline/template/AGENTS.md.jinja"
    ],
@@ -3846,6 +3861,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -3853,6 +3871,7 @@
     "development/PLANS.md",
     "kernel/README.md",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -4360,6 +4379,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md"
    ],
@@ -4939,6 +4959,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -4947,6 +4970,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -5377,6 +5401,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -5385,6 +5412,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -5772,6 +5800,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -5780,6 +5811,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -6167,6 +6199,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -6175,6 +6210,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -6562,6 +6598,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -6570,6 +6609,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -6974,6 +7014,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -6982,6 +7025,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -7369,6 +7413,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -7377,6 +7424,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -7777,6 +7825,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -7785,6 +7836,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -8206,6 +8258,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -8214,6 +8269,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -8614,6 +8670,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -8622,6 +8681,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -9009,6 +9069,9 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
@@ -9017,6 +9080,7 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -9070,8 +9134,11 @@
     "development/evidence/ep06/round3-owner-failure.log": "8039b3b5f1a54837b87ca5a972ca7963bc0f8bb10fb304d844603dab19fafc5e"
    },
    "ran_at": "2026-12-06T00:09:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -9120,6 +9187,7 @@
    "ran_at": "2026-12-06T00:04:37+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/sef.py",
     "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
@@ -9142,8 +9210,10 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
    "ran_at": "2026-12-06T00:05:35+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9650,12 +9720,16 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "AGENTS.md",
+    "architecture/graph/operations.yaml",
+    "baseline/BASELINE_VERSION",
+    "baseline/README.md",
     "baseline/template/AGENTS.md.jinja",
     "baseline/template/foundation.toml.jinja",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
     "kernel/sef.py",
+    "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/test_baseline.py"
    ],
@@ -9851,7 +9925,9 @@
    "ran_at": "2026-12-05T23:46:15+00:00",
    "fresh": false,
    "stale_subjects": [
-    "skills/session-recovery/SKILL.md"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md",
+    ".github/workflows/check.yml"
    ],
    "evidence_kind": "test"
   },
@@ -9877,7 +9953,9 @@
    "ran_at": "2026-12-05T23:51:41+00:00",
    "fresh": false,
    "stale_subjects": [
-    "skills/session-recovery/SKILL.md"
+    "kernel/sef.py",
+    "skills/session-recovery/SKILL.md",
+    ".github/workflows/check.yml"
    ],
    "evidence_kind": "compatibility"
   },
@@ -9904,6 +9982,7 @@
    "ran_at": "2026-12-05T23:46:44+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/sef.py",
     "skills/session-recovery/SKILL.md"
    ],
    "evidence_kind": "check"
@@ -9999,7 +10078,8 @@
    "fresh": false,
    "stale_subjects": [
     "development/execplans/EP-08-audit-upgrade.md",
-    "development/SESSION_STATE.md"
+    "development/SESSION_STATE.md",
+    "development/OWNER_STEPS.md"
    ],
    "evidence_kind": "test"
   },
@@ -10040,7 +10120,8 @@
    "ran_at": "2026-12-06T01:11:50+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/execplans/EP-08-audit-upgrade.md"
+    "development/execplans/EP-08-audit-upgrade.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
   },
@@ -10122,9 +10203,39 @@
    "ran_at": "2026-12-06T01:07:18+00:00",
    "fresh": false,
    "stale_subjects": [
-    "development/execplans/EP-08-audit-upgrade.md"
+    "development/execplans/EP-08-audit-upgrade.md",
+    "kernel/sef.py"
    ],
    "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep08-audit-upgrade",
+   "kind": "Evidence",
+   "title": "python3 development/evidence/ep08/verify_receipts.py",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep08/verify_receipts.py",
+   "exit": 0,
+   "subjects": {
+    "baseline/audit.py": "10e40a5dff8704a6beee3681510ef99761572d38ac3cd1b1b63e00e7ab1081aa",
+    "baseline/upgrade.py": "4e24af3ab1a1d1b518b6cbab872aad6d396a3c87fabd1998fe41646a8cde51c7",
+    "kernel/sef.py": "6671f0b47cdab118baabe8a5bf21d2c617748827fde9b6034ea5926070ba0af3",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
+    "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
+    "development/evidence/ep08/verify_receipts.py": "691e6b19e2b3985ed7f97b70cbe2e70a1f1a007146f3f0ede3585702d0fae62c",
+    "development/evidence/ep08/existing/proof.json": "81a47744f3ddf43406b1e8bfb88d4ea5a64656e6866830e2d67956b5717725d3",
+    "development/evidence/ep08/existing/commands.json": "b8c12cf4637f95799fa6718bace7b99feec4a0289b805ab0c3a10e5fedf26116",
+    "development/evidence/ep08/existing/upgrade/plan.json": "739f9629b4fcdd66dac274c37e758700fb50d2cb2af27c3f25adb958432ba688",
+    "development/evidence/ep08/existing/upgrade/application.json": "e97763af4629e417f5de0548446f7a843f3bda337b1b59922df89f26105debf8",
+    "development/evidence/ep08/final-kernel.log": "d4c8eb023bb644587b22b6cdaf93bbe344b5dda337474e5eac3f9c066e00d721",
+    "development/evidence/ep08/final-prototype.log": "1ff104188e59eb57ff3b68116bda225e661dc6b0be916f8f172555f94e1b4d6b",
+    "development/evidence/ep08/final-graph.log": "84ba71a2f5b88aa2806fd2796ab23a6d0093446e45368bdbc6d78cc858bfb02e"
+   },
+   "ran_at": "2026-12-06T01:45:36+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "run"
   },
   {
    "id": "EV-ep08-preflight",
@@ -10171,6 +10282,7 @@
    "ran_at": "2026-12-05T09:04:31+00:00",
    "fresh": false,
    "stale_subjects": [
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md"
    ],
@@ -11003,6 +11115,7 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "architecture/graph/operations.yaml",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "tools/sef_graph.py"
@@ -11146,7 +11259,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "59faf504a4b3684b85d87dae9b6548abb211b1459f091b06a055261dfe5ae050"
+   "sha256": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
   },
   {
    "id": "F:AGENTS.md",
@@ -11362,7 +11475,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "1493e0e0970392f5523b7c79f667a8397ce30212237fac3378f734b02aefafed"
+   "sha256": "3704367deaea7e6cee7f6c820d1b08ce629de1edf9ccbf2c904525933663c015"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11380,7 +11493,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "7d4c8b8a458244d540d2d057daa3ad1fdbfdd72a140a180372d57d633d69c98a"
+   "sha256": "8a3905d057ac403e912f212140c870dfabe0bebeb9b847bf984e9b5c7a6bfb9e"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -11434,7 +11547,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "baseline/README.md",
-   "sha256": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528"
+   "sha256": "a949adecd4518b2b3a077e8ff54962449325cb0195740eb14b24015266ac1a4d"
+  },
+  {
+   "id": "F:baseline/audit.py",
+   "kind": "Code",
+   "title": "baseline/audit.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/audit.py",
+   "sha256": "10e40a5dff8704a6beee3681510ef99761572d38ac3cd1b1b63e00e7ab1081aa"
   },
   {
    "id": "F:baseline/copier.yml",
@@ -11581,6 +11703,15 @@
    "sha256": "8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854"
   },
   {
+   "id": "F:baseline/upgrade.py",
+   "kind": "Code",
+   "title": "baseline/upgrade.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "sha256": "4e24af3ab1a1d1b518b6cbab872aad6d396a3c87fabd1998fe41646a8cde51c7"
+  },
+  {
    "id": "F:development/CODEX_BUILD.md",
    "kind": "Doc",
    "title": "development/CODEX_BUILD.md",
@@ -11614,7 +11745,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "bed1b26fe904e93810526ecfab28a58fe38f1ed4fc77972fc0f7be1ccbb39cd1"
+   "sha256": "0cca72a88fa28b238293f3ab02f6eded6587fc0ea597e4276211f8eaadca5196"
   },
   {
    "id": "F:development/PLANS.md",
@@ -11632,7 +11763,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "cb00a7da2f3e5baa8873e5dc095affff90e6aaac59ef3999258de30830e01d0b"
+   "sha256": "92a64673855a43e056a9e9029018194a1ce6ac61c645737485f5bce6892e2ece"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12985,6 +13116,24 @@
    "sha256": "78f6070a6f7150f6760b132f4632f54f169c8b2be9ec5ef0fbf37718cdb5ef4c"
   },
   {
+   "id": "F:development/evidence/ep08/OWNER_PROCEDURE.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep08/OWNER_PROCEDURE.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/OWNER_PROCEDURE.md",
+   "sha256": "3e590fffb0fcd7f586ed20bf3da720a77e153d6ba930163d3c6688242a7dd101"
+  },
+  {
+   "id": "F:development/evidence/ep08/constraints-local.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/constraints-local.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/constraints-local.json",
+   "sha256": "2411eaadaf2669fcec07590438e61687fd19201314e404db827a6b447e3295a9"
+  },
+  {
    "id": "F:development/evidence/ep08/contract.md",
    "kind": "Doc",
    "title": "development/evidence/ep08/contract.md",
@@ -12992,6 +13141,123 @@
    "origin": "extracted",
    "path": "development/evidence/ep08/contract.md",
    "sha256": "d1e2975ef0d2ba3c59825ea9b03eed62a7b409868c5ed6c15d811ff6a36300e6"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing-attempt1/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing-attempt1/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing-attempt1/commands.json",
+   "sha256": "51ab318743f94c8d9cff0e092f3efb709b5a15ecf9fda9cd542353a4d8907f39"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing-attempt1/prerequisite-source.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing-attempt1/prerequisite-source.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing-attempt1/prerequisite-source.json",
+   "sha256": "167de8c0540180608b11d39a2f0b8fb395be9c69d1e295e99cc24ec36213168e"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing-attempt1/prerequisite.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing-attempt1/prerequisite.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing-attempt1/prerequisite.json",
+   "sha256": "adff0f5712e80c0d2e50b2fa1b2a01f9359893242897af8c4fa7c52829ffc4fe"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing-attempt1/upgrade/plan.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing-attempt1/upgrade/plan.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing-attempt1/upgrade/plan.json",
+   "sha256": "0ae06eae7362101b498f21fd61f4e7ba0aff5141e8d7e18dec425089aef68295"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing.py",
+   "kind": "Code",
+   "title": "development/evidence/ep08/existing.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing.py",
+   "sha256": "bb63bac9eba41ee903a473d8395851bfa44cc9a72c0368fad190768d85b22be0"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/commands.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/commands.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/commands.json",
+   "sha256": "b8c12cf4637f95799fa6718bace7b99feec4a0289b805ab0c3a10e5fedf26116"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/live-upgrade/plan.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/live-upgrade/plan.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/live-upgrade/plan.json",
+   "sha256": "7a22d95d6176c0e386a8861c813a320bd1e2fb8d6292b7e72acd3fad107ef45e"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/prerequisite-source.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/prerequisite-source.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/prerequisite-source.json",
+   "sha256": "167de8c0540180608b11d39a2f0b8fb395be9c69d1e295e99cc24ec36213168e"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/prerequisite.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/prerequisite.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/prerequisite.json",
+   "sha256": "6a09aadbe3da237d22f3d50f5f9e41a014b3e7d3c9830968adc5552df216d87c"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/proof.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/proof.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/proof.json",
+   "sha256": "81a47744f3ddf43406b1e8bfb88d4ea5a64656e6866830e2d67956b5717725d3"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/upgrade/application.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/upgrade/application.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/upgrade/application.json",
+   "sha256": "e97763af4629e417f5de0548446f7a843f3bda337b1b59922df89f26105debf8"
+  },
+  {
+   "id": "F:development/evidence/ep08/existing/upgrade/plan.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/existing/upgrade/plan.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing/upgrade/plan.json",
+   "sha256": "739f9629b4fcdd66dac274c37e758700fb50d2cb2af27c3f25adb958432ba688"
+  },
+  {
+   "id": "F:development/evidence/ep08/fleet-audit.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/fleet-audit.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/fleet-audit.json",
+   "sha256": "21f2acab42ae9d3af3ba38cf998927861dd537f2d3291a2763921004bfe4324f"
   },
   {
    "id": "F:development/evidence/ep08/integrity.py",
@@ -13009,7 +13275,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep08/intent-gap.md",
-   "sha256": "96147019bbf8cec4fc5f1e34fc8f7ca2c83081468fef234c852bbfd573b9ca23"
+   "sha256": "b80c55a4d3a139565141b474536138f543ec8a32c976bfafed2351d5977704ba"
   },
   {
    "id": "F:development/evidence/ep08/live-adoption.json",
@@ -13028,6 +13294,42 @@
    "origin": "extracted",
    "path": "development/evidence/ep08/originals.json",
    "sha256": "283923af879ef0229be0f85c9dd2ff66332971f320958d4de7bd4d12a248edb8"
+  },
+  {
+   "id": "F:development/evidence/ep08/review-local.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/review-local.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/review-local.json",
+   "sha256": "9b57b90814102a44175e7a31d4c74f038b9b018e138d615b8fe67ee679ef8490"
+  },
+  {
+   "id": "F:development/evidence/ep08/review.md",
+   "kind": "Doc",
+   "title": "development/evidence/ep08/review.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/review.md",
+   "sha256": "152a365e58e5a2f3e3fc15fe9dccb22c9b7bae05f963a3b1d75fc824b733aff8"
+  },
+  {
+   "id": "F:development/evidence/ep08/verify_receipts.py",
+   "kind": "Code",
+   "title": "development/evidence/ep08/verify_receipts.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/verify_receipts.py",
+   "sha256": "691e6b19e2b3985ed7f97b70cbe2e70a1f1a007146f3f0ede3585702d0fae62c"
+  },
+  {
+   "id": "F:development/evidence/ep08/weekly-audit.json",
+   "kind": "Data",
+   "title": "development/evidence/ep08/weekly-audit.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/weekly-audit.json",
+   "sha256": "6c85942c0a669300687a639a9a22c11aa8ee3e5d4cfaafe9f69a1526c87bf22b"
   },
   {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
@@ -13108,7 +13410,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-08-audit-upgrade.md",
-   "sha256": "d2387dfd4059409848a0a80875aeb80d3a61df653e1ca633c0c191f5e32604ed"
+   "sha256": "71e7b33f56807f39e2f17ef0a4fc5dc26efaf3f2682e427812fbdc5bc663c190"
+  },
+  {
+   "id": "F:development/execplans/EP-09-observed-learning.md",
+   "kind": "Doc",
+   "title": "development/execplans/EP-09-observed-learning.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/execplans/EP-09-observed-learning.md",
+   "sha256": "49d6ff05cdddcdd1a44536636eced006b2eb8ce5c5c41dd0bdadb9ca0d200a14"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -13225,7 +13536,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "a96533485ebac54cc6d2a5266ebc2e65f9b03aa6b0b3a583fb2aca41039fd212"
+   "sha256": "6671f0b47cdab118baabe8a5bf21d2c617748827fde9b6034ea5926070ba0af3"
   },
   {
    "id": "F:knowledge/_drafts/baseline-upgrades.md",
@@ -13343,6 +13654,15 @@
    "origin": "extracted",
    "path": "prompts/log.md",
    "sha256": "eef33da0032c3448f1186eb3718a0926f571da4be90cb382ecfa2d53cac97668"
+  },
+  {
+   "id": "F:registry.toml",
+   "kind": "Data",
+   "title": "registry.toml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "registry.toml",
+   "sha256": "d2346029199fa4b18aea3e1fe9b68b63c4be04a6593a6bc4987082802435af60"
   },
   {
    "id": "F:scripts/_okf.py",
@@ -13522,7 +13842,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "skills/baseline-upgrade/SKILL.md",
-   "sha256": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05"
+   "sha256": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c"
   },
   {
    "id": "F:skills/codebase-intent-gap-analysis/SKILL.md",
@@ -15316,6 +15636,15 @@
    "sha256": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5"
   },
   {
+   "id": "F:tools/test_audit_cli.py",
+   "kind": "Code",
+   "title": "tools/test_audit_cli.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_audit_cli.py",
+   "sha256": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e"
+  },
+  {
    "id": "F:tools/test_baseline.py",
    "kind": "Code",
    "title": "tools/test_baseline.py",
@@ -15440,6 +15769,15 @@
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
    "sha256": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
+  },
+  {
+   "id": "F:tools/test_upgrade_cli.py",
+   "kind": "Code",
+   "title": "tools/test_upgrade_cli.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "sha256": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c"
   },
   {
    "id": "G1",
@@ -16692,11 +17030,16 @@
    "id": "OP-audit",
    "kind": "Operation",
    "title": "sef audit",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": false,
-   "command": "sef audit --all",
-   "purpose": "Fleet check across registered repos: staleness, drift, baseline version.",
+   "command": "sef audit [--all --registry PATH] [--repo PATH] [--offline]",
+   "purpose": "Read registered repositories; report checks, identity drift, age, installed versions and upstream availability.",
+   "input": "Registry paths; manifests, answers and existing identity observations",
+   "output": "JSON including missing paths and unavailable lookups",
+   "exit_codes": "0 no known repository issue; 1 issue or failure",
+   "idempotency": "Read-only; age and upstream responses can change",
+   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
    "origin": "declared"
   },
   {
@@ -17082,11 +17425,17 @@
    "id": "OP-upgrade",
    "kind": "Operation",
    "title": "sef upgrade",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": true,
-   "command": "sef upgrade",
-   "purpose": "Apply a newer baseline with a reviewed diff, keeping local overrides.",
+   "command": "sef upgrade prepare/apply/undo --repo PATH",
+   "purpose": "Copier 9.19.1 prepares a reviewed 1.0.0 to 1.1.0 merge; source guards, snapshot and checks protect application and undo.",
+   "arguments": "prepare --output BUNDLE; apply/undo --bundle BUNDLE",
+   "input": "Legacy Copier answers and authoritative manifest; full SEF Git history",
+   "output": "Hashed plan, readable diff and application receipt",
+   "exit_codes": "0 prepared/applied/undone; 1 conflict or failure",
+   "idempotency": "Existing bundles and receipts refuse replacement",
+   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
    "origin": "declared"
   },
   {
@@ -19472,6 +19821,42 @@
    "path": "prompts/PROMPT-004_initialize-project-with-foundation.md"
   },
   {
+   "id": "PY:baseline/audit.py::inspect_project",
+   "kind": "Function",
+   "title": "inspect_project (baseline/audit.py:17)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/audit.py",
+   "line": 17
+  },
+  {
+   "id": "PY:baseline/audit.py::register",
+   "kind": "Function",
+   "title": "register (baseline/audit.py:110)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/audit.py",
+   "line": 110
+  },
+  {
+   "id": "PY:baseline/audit.py::run",
+   "kind": "Function",
+   "title": "run (baseline/audit.py:93)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/audit.py",
+   "line": 93
+  },
+  {
+   "id": "PY:baseline/audit.py::upstream",
+   "kind": "Function",
+   "title": "upstream (baseline/audit.py:67)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/audit.py",
+   "line": 67
+  },
+  {
    "id": "PY:baseline/render.py::generate",
    "kind": "Function",
    "title": "generate (baseline/render.py:31)",
@@ -19488,6 +19873,132 @@
    "origin": "extracted",
    "path": "baseline/render.py",
    "line": 43
+  },
+  {
+   "id": "PY:baseline/upgrade.py::apply",
+   "kind": "Function",
+   "title": "apply (baseline/upgrade.py:299)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 299
+  },
+  {
+   "id": "PY:baseline/upgrade.py::commit",
+   "kind": "Function",
+   "title": "commit (baseline/upgrade.py:74)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 74
+  },
+  {
+   "id": "PY:baseline/upgrade.py::copy_project",
+   "kind": "Function",
+   "title": "copy_project (baseline/upgrade.py:116)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 116
+  },
+  {
+   "id": "PY:baseline/upgrade.py::dispatch",
+   "kind": "Function",
+   "title": "dispatch (baseline/upgrade.py:367)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 367
+  },
+  {
+   "id": "PY:baseline/upgrade.py::image",
+   "kind": "Function",
+   "title": "image (baseline/upgrade.py:40)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 40
+  },
+  {
+   "id": "PY:baseline/upgrade.py::load_bundle",
+   "kind": "Function",
+   "title": "load_bundle (baseline/upgrade.py:287)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 287
+  },
+  {
+   "id": "PY:baseline/upgrade.py::prepare",
+   "kind": "Function",
+   "title": "prepare (baseline/upgrade.py:148)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 148
+  },
+  {
+   "id": "PY:baseline/upgrade.py::put",
+   "kind": "Function",
+   "title": "put (baseline/upgrade.py:50)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 50
+  },
+  {
+   "id": "PY:baseline/upgrade.py::register",
+   "kind": "Function",
+   "title": "register (baseline/upgrade.py:375)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 375
+  },
+  {
+   "id": "PY:baseline/upgrade.py::source_files",
+   "kind": "Function",
+   "title": "source_files (baseline/upgrade.py:80)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 80
+  },
+  {
+   "id": "PY:baseline/upgrade.py::strip_legacy_version",
+   "kind": "Function",
+   "title": "strip_legacy_version (baseline/upgrade.py:134)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 134
+  },
+  {
+   "id": "PY:baseline/upgrade.py::target",
+   "kind": "Function",
+   "title": "target (baseline/upgrade.py:30)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 30
+  },
+  {
+   "id": "PY:baseline/upgrade.py::template",
+   "kind": "Function",
+   "title": "template (baseline/upgrade.py:90)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 90
+  },
+  {
+   "id": "PY:baseline/upgrade.py::undo",
+   "kind": "Function",
+   "title": "undo (baseline/upgrade.py:347)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "baseline/upgrade.py",
+   "line": 347
   },
   {
    "id": "PY:development/adoption/ep04/adoption.py::change",
@@ -19929,6 +20440,15 @@
    "origin": "extracted",
    "path": "development/evidence/ep07/run_retrieval.py",
    "line": 15
+  },
+  {
+   "id": "PY:development/evidence/ep08/existing.py::main",
+   "kind": "Function",
+   "title": "main (development/evidence/ep08/existing.py:22)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep08/existing.py",
+   "line": 22
   },
   {
    "id": "PY:development/test_codex_build.py::LauncherTests",
@@ -24359,6 +24879,24 @@
    "line": 815
   },
   {
+   "id": "PY:tools/test_audit_cli.py::AuditCLI",
+   "kind": "Function",
+   "title": "AuditCLI (tools/test_audit_cli.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_audit_cli.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_audit_cli.py::AuditCLI.test_fleet_reports_failures_versions_and_identity_drift_without_writes",
+   "kind": "Function",
+   "title": "AuditCLI.test_fleet_reports_failures_versions_and_identity_drift_without_writes (tools/test_audit_cli.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_audit_cli.py",
+   "line": 14
+  },
+  {
    "id": "PY:tools/test_baseline.py::BaselineCLI",
    "kind": "Function",
    "title": "BaselineCLI (tools/test_baseline.py:12)",
@@ -25419,6 +25957,78 @@
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
    "line": 22
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI",
+   "kind": "Function",
+   "title": "UpgradeCLI (tools/test_upgrade_cli.py:16)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 16
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "kind": "Function",
+   "title": "UpgradeCLI.call (tools/test_upgrade_cli.py:49)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 49
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.setUp",
+   "kind": "Function",
+   "title": "UpgradeCLI.setUp (tools/test_upgrade_cli.py:33)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 33
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.setUpClass",
+   "kind": "Function",
+   "title": "UpgradeCLI.setUpClass (tools/test_upgrade_cli.py:18)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 18
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.tearDownClass",
+   "kind": "Function",
+   "title": "UpgradeCLI.tearDownClass (tools/test_upgrade_cli.py:30)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 30
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work",
+   "kind": "Function",
+   "title": "UpgradeCLI.test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work (tools/test_upgrade_cli.py:57)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 57
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_declared_override_and_copier_merge_conflicts_refuse",
+   "kind": "Function",
+   "title": "UpgradeCLI.test_declared_override_and_copier_merge_conflicts_refuse (tools/test_upgrade_cli.py:107)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 107
+  },
+  {
+   "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_source_drift_refuses_before_application",
+   "kind": "Function",
+   "title": "UpgradeCLI.test_source_drift_refuses_before_application (tools/test_upgrade_cli.py:97)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_upgrade_cli.py",
+   "line": 97
   },
   {
    "id": "R-S1-01",
@@ -77528,6 +78138,97 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:baseline/audit.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:baseline/upgrade.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:development/evidence/ep08/existing/commands.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:development/evidence/ep08/existing/proof.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:development/evidence/ep08/existing/upgrade/application.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:development/evidence/ep08/existing/upgrade/plan.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:development/evidence/ep08/verify_receipts.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "REQ-baseline-versioning-upgrades",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep08-audit-upgrade",
+   "t": "REQ-staleness-detection-audit",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-ep08-preflight",
    "t": "F:development/evidence/ep08/contract.md",
    "type": "observes",
@@ -84787,6 +85488,20 @@
    "origin": "declared"
   },
   {
+   "s": "F:baseline/audit.py",
+   "t": "C-baseline",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:baseline/audit.py",
+   "t": "OP-audit",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:baseline/render.py",
    "t": "C-baseline",
    "type": "implements",
@@ -84797,6 +85512,27 @@
    "s": "F:baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md",
    "t": "F:baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md",
    "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:baseline/upgrade.py",
+   "t": "F:baseline/render.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:baseline/upgrade.py",
+   "t": "C-baseline",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:baseline/upgrade.py",
+   "t": "OP-upgrade",
+   "type": "implements",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -84925,6 +85661,27 @@
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
+  },
+  {
+   "s": "F:development/evidence/ep08/OWNER_PROCEDURE.md",
+   "t": "OP-audit",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/evidence/ep08/OWNER_PROCEDURE.md",
+   "t": "OP-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/evidence/ep08/OWNER_PROCEDURE.md",
+   "t": "W-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
   },
   {
    "s": "F:development/evidence/ep08/contract.md",
@@ -85139,6 +85896,13 @@
   {
    "s": "F:development/execplans/EP-08-audit-upgrade.md",
    "t": "W-upgrade",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:development/execplans/EP-09-observed-learning.md",
+   "t": "OP-drift",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
@@ -88686,6 +89450,48 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:baseline/audit.py::inspect_project",
+   "t": "F:baseline/audit.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/audit.py::register",
+   "t": "F:baseline/audit.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/audit.py::run",
+   "t": "PY:baseline/audit.py::inspect_project",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/audit.py::run",
+   "t": "PY:baseline/audit.py::upstream",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/audit.py::run",
+   "t": "F:baseline/audit.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/audit.py::upstream",
+   "t": "F:baseline/audit.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:baseline/render.py::generate",
    "t": "F:baseline/render.py",
    "type": "part_of",
@@ -88695,6 +89501,230 @@
   {
    "s": "PY:baseline/render.py::render",
    "t": "F:baseline/render.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::apply",
+   "t": "PY:baseline/upgrade.py::image",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::apply",
+   "t": "PY:baseline/upgrade.py::load_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::apply",
+   "t": "PY:baseline/upgrade.py::put",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::apply",
+   "t": "PY:baseline/upgrade.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::apply",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::commit",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::copy_project",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::dispatch",
+   "t": "PY:baseline/upgrade.py::apply",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::dispatch",
+   "t": "PY:baseline/upgrade.py::prepare",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::dispatch",
+   "t": "PY:baseline/upgrade.py::undo",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::dispatch",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::image",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::load_bundle",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::commit",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::copy_project",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::image",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::source_files",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::strip_legacy_version",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "PY:baseline/upgrade.py::template",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::prepare",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::put",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::register",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::source_files",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::strip_legacy_version",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::target",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::template",
+   "t": "F:baseline/upgrade.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::undo",
+   "t": "PY:baseline/upgrade.py::image",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::undo",
+   "t": "PY:baseline/upgrade.py::load_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::undo",
+   "t": "PY:baseline/upgrade.py::put",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::undo",
+   "t": "PY:baseline/upgrade.py::target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:baseline/upgrade.py::undo",
+   "t": "F:baseline/upgrade.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -89339,6 +90369,13 @@
   {
    "s": "PY:development/evidence/ep07/run_retrieval.py::sha",
    "t": "F:development/evidence/ep07/run_retrieval.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:development/evidence/ep08/existing.py::main",
+   "t": "F:development/evidence/ep08/existing.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -97219,6 +98256,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/test_audit_cli.py::AuditCLI",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_audit_cli.py::AuditCLI.test_fleet_reports_failures_versions_and_identity_drift_without_writes",
+   "t": "F:tools/test_audit_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/test_baseline.py::BaselineCLI",
    "t": "F:tools/test_baseline.py",
    "type": "part_of",
@@ -98859,6 +99910,90 @@
   {
    "s": "PY:tools/test_sef_graph.py::make_fixture",
    "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.setUp",
+   "t": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.setUp",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.setUpClass",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.tearDownClass",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work",
+   "t": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_declared_override_and_copier_merge_conflicts_refuse",
+   "t": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_declared_override_and_copier_merge_conflicts_refuse",
+   "t": "F:tools/test_upgrade_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_source_drift_refuses_before_application",
+   "t": "PY:tools/test_upgrade_cli.py::UpgradeCLI.call",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_upgrade_cli.py::UpgradeCLI.test_source_drift_refuses_before_application",
+   "t": "F:tools/test_upgrade_cli.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

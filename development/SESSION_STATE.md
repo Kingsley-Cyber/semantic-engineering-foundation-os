@@ -1,5 +1,17 @@
 # Session state
 
+EP-08 remains active on codex/EP-08. In-repository audit and the reviewed 1.0.0 to 1.1.0 transition are verified.
+Public tests prove identity drift, read-only audit, source/override conflict refusal, application and actual guarded undo.
+All suites pass: 48 prototype, 28 kernel/audit/upgrade and seven graph/proposal tests. All three OKF bundles pass.
+Captured language retains 24 native passes before and after migration; undo restores its prior file identities.
+The original live source remains unchanged. existing/ contains a separate prerequisite patch and an unapplied guarded live-upgrade bundle.
+OS-7 remains required. OS-18 queues live application; OS-19 queues weekly installation. Direct weekly audit was exercised.
+Only D-045's exact assertion replacement changed an original test. The supplied accepted row remains byte-identical.
+All failed receipts remain visible. A9 stays partial under D-042; no language recovery rerun occurred.
+Next: commit and deliver this verified slice, inspect implementation CI, then activate P9 for its next bounded run.
+
+## Earlier session record
+
 EP-08 is active on codex/EP-08. D-045 resolves the prior version-assertion conflict.
 The exact authorized replacement passes all five baseline tests. Every other original test line remains unchanged.
 The original suites passed: 48 prototype, 24 kernel/recovery and seven graph/proposal tests.

@@ -1,0 +1,568 @@
+F.F
+======================================================================
+FAIL: test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work (tools.test_upgrade_cli.UpgradeCLI.test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_upgrade_cli.py", line 61, in test_applied_upgrade_preserves_customizations_and_undo_preserves_later_work
+    prepared=self.call('upgrade','prepare','--output',str(bundle))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_upgrade_cli.py", line 54, in call
+    self.assertEqual(result.returncode==0,ok,result.stdout+result.stderr)
+AssertionError: False != True : {
+  "status": "conflicted",
+  "source_path": "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/tmpjusoijgb/project",
+  "source_head": "",
+  "source": {
+    ".agents/skills/architecture-planning/SKILL.md": {
+      "sha256": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
+      "mode": 33188
+    },
+    ".agents/skills/architecture-review/SKILL.md": {
+      "sha256": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
+      "mode": 33188
+    },
+    ".agents/skills/baseline-upgrade/SKILL.md": {
+      "sha256": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+      "mode": 33188
+    },
+    ".agents/skills/compatibility-review/SKILL.md": {
+      "sha256": "e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f",
+      "mode": 33188
+    },
+    ".agents/skills/implementation/SKILL.md": {
+      "sha256": "57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c",
+      "mode": 33188
+    },
+    ".agents/skills/repository-bootstrap/SKILL.md": {
+      "sha256": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
+      "mode": 33188
+    },
+    ".agents/skills/session-recovery/SKILL.md": {
+      "sha256": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+      "mode": 33188
+    },
+    ".agents/skills/verification/SKILL.md": {
+      "sha256": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
+      "mode": 33188
+    },
+    ".claude/skills": {
+      "sha256": "3c74c93317f015d16370349a76529b6f8332c808bdd589e7640eeba6a1b1b874",
+      "mode": 41453
+    },
+    ".copier-answers.yml": {
+      "sha256": "62d36c980d1a1712478e06ced740f342e524c6234c35ea4d80cc0d025e9c44cd",
+      "mode": 33188
+    },
+    ".gitignore": {
+      "sha256": "1166b00fac4d04a47236cac886c99744451718621b73ab989f9f12eeca981154",
+      "mode": 33188
+    },
+    "AGENTS.md": {
+      "sha256": "02b78862e8dd62673c3558a3be373704add36a4f062a013749f13e0a7e4a0681",
+      "mode": 33188
+    },
+    "ARCHITECTURE.md": {
+      "sha256": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
+      "mode": 33188
+    },
+    "CLAUDE.md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 33188
+    },
+    "GOALS.md": {
+      "sha256": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
+      "mode": 33188
+    },
+    "README.md": {
+      "sha256": "21e113f28514f9ec183cd17dcdecc21f649d9d46165e02387dd9035fe92ed99a",
+      "mode": 33188
+    },
+    "context/state.md": {
+      "sha256": "b6cb08d1e926f84da0b31be2cbad8a2a941964866ec2cc8a0854822344cc6cad",
+      "mode": 33188
+    },
+    "development/BLOCKERS.md": {
+      "sha256": "b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3",
+      "mode": 33188
+    },
+    "development/DECISIONS.md": {
+      "sha256": "4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a",
+      "mode": 33188
+    },
+    "development/FAILURES.md": {
+      "sha256": "5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124",
+      "mode": 33188
+    },
+    "development/PLANS.md": {
+      "sha256": "52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba",
+      "mode": 33188
+    },
+    "development/TRACEABILITY.md": {
+      "sha256": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
+      "mode": 33188
+    },
+    "development/active/README.md": {
+      "sha256": "e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45",
+      "mode": 33188
+    },
+    "development/completed/README.md": {
+      "sha256": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
+      "mode": 33188
+    },
+    "development/evidence/README.md": {
+      "sha256": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
+      "mode": 33188
+    },
+    "foundation.toml": {
+      "sha256": "cb0a17f27b6c02741988df5d03bc86f89351020a52cd6dec97c9453c4a2f59b7",
+      "mode": 33188
+    },
+    "governance/ACCEPTANCE_CRITERIA.md": {
+      "sha256": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a",
+      "mode": 33188
+    },
+    "governance/AUTHORITY.md": {
+      "sha256": "9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b",
+      "mode": 33188
+    },
+    "governance/CHECKLIST.md": {
+      "sha256": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
+      "mode": 33188
+    },
+    "governance/REWARD_HACKING_CONTRACT.md": {
+      "sha256": "e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b",
+      "mode": 33188
+    },
+    "openspec/README.md": {
+      "sha256": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
+      "mode": 33188
+    },
+    "openspec/changes/archive/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33188
+    },
+    "openspec/config.yaml": {
+      "sha256": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
+      "mode": 33188
+    },
+    "openspec/specs/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33188
+    },
+    "untracked.txt": {
+      "sha256": "61e7fe36d7f798143a4e6c64f072da01d8fd021831a2b9806c130138c6848e24",
+      "mode": 33188
+    }
+  },
+  "from": "1.0.0",
+  "to": "1.1.0",
+  "copier": "9.19.1",
+  "bridge_revision": "47d760ee2fdbb6a16ee47d41c60fdaadb94298e7",
+  "template_sources": {
+    "baseline/audit.py": "10e40a5dff8704a6beee3681510ef99761572d38ac3cd1b1b63e00e7ab1081aa",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/upgrade.py": "7bcdc4f03c40ce22e67486c3b76273b78c2e276f8d99dd04bca403449071f602",
+    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
+    "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
+    "baseline/template/README.md.jinja": "e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5",
+    "baseline/template/BASELINE-UPGRADE.md.jinja": "3620f24d8e19897137de6209edbed47d9345a934095613493d2d9804f5ae64c7",
+    "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
+    "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md": "8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md": "73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c",
+    "baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}": "5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124",
+    "baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}": "4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a",
+    "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
+    "baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}": "52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba",
+    "baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}": "b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3",
+    "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
+    "baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md": "e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45",
+    "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md": "9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md": "e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a",
+    "skills/repository-bootstrap/SKILL.md": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+    "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
+    "skills/implementation/SKILL.md": "57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c",
+    "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
+    "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1",
+    "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
+    "skills/compatibility-review/SKILL.md": "e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f"
+  },
+  "before_check_errors": [],
+  "changes": {
+    ".agents/skills/baseline-upgrade/SKILL.md": {
+      "before": {
+        "sha256": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+        "mode": 420,
+        "data": "LS0tCm5hbWU6IGJhc2VsaW5lLXVwZ3JhZGUKZGVzY3JpcHRpb246ICJQcmVwYXJlIGEgcmV2aWV3ZWQgbWlncmF0aW9uIGJldHdlZW4gU0VGIGJhc2VsaW5lIHZlcnNpb25zIHdoaWxlIHByZXNlcnZpbmcgcHJvamVjdCBjdXN0b21pemF0aW9ucy4iCi0tLQoKIyBCYXNlbGluZSB1cGdyYWRlCgpSZWFkIGZvdW5kYXRpb24udG9tbCwgLmNvcGllci1hbnN3ZXJzLnltbCwgdGhlIHRhcmdldCBiYXNlbGluZSB2ZXJzaW9uIGFuZCBjdXJyZW50IHByb2plY3QgZGlmZi4KQ29tcGFyZSBnZW5lcmF0ZWQgYmFzZWxpbmUgY2hhbmdlcyB3aXRoIHRoZSBtYXBwZWQgcm9sZXMsIGFkb3B0ZWQgbW9kdWxlcyBhbmQgcHJvamVjdF9vdmVycmlkZXMuCkNsYXNzaWZ5IGVhY2ggY2hhbmdlIGFzIHNhZmUsIG5lZWRzIHJldmlldyBvciBjb25mbGljdHMgd2l0aCBhbiBvdmVycmlkZTsgcmV0YWluIHRoZSBleGFjdCBhZmZlY3RlZCBwYXRocyBhbmQgcmVhc29ucy4KUHJlcGFyZSBhIG1pZ3JhdGlvbiBkaWZmLCB2ZXJpZmljYXRpb24gY29tbWFuZHMgYW5kIGFuIHVuZG8gcHJvY2VkdXJlIGluIHRoZSBhdXRob3JpemVkIHdvcmtzcGFjZS4KVXNlIHNlZiBzbmFwc2hvdCBiZWZvcmUgYW4gYXV0aG9yaXplZCBhcHBsaWNhdGlvbiBhbmQgc2VmIGNoZWNrIGFmdGVyd2FyZC4gRXhpc3RpbmcgdGVzdHMgYW5kIG93bmVyIGRhdGEgcmVtYWluIGludGFjdC4KVGhlIGluc3RhbGxlZCB2MSBiYXNlbGluZSBoYXMgbm8gc2VmIHVwZ3JhZGUgaW1wbGVtZW50YXRpb24uIERvIG5vdCBjbGFpbSBwcmVwYXJhdGlvbiBhcHBsaWVkIGEgbWlncmF0aW9uLgpBcHBseSBvbmx5IHdpdGhpbiBleGlzdGluZyB0YXNrIGF1dGhvcml6YXRpb24uIEV4dGVybmFsIHJlcG9zaXRvcmllcyBuZWVkIHRoZWlyIG93bmVyJ3MgZXhwbGljaXQgd3JpdGUgYXV0aG9yaXphdGlvbi4K"
+      },
+      "after": {
+        "sha256": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
+        "mode": 420,
+        "data": "LS0tCm5hbWU6IGJhc2VsaW5lLXVwZ3JhZGUKZGVzY3JpcHRpb246ICJQcmVwYXJlLCByZXZpZXcsIGFwcGx5IGFuZCB1bmRvIGEgU0VGIGJhc2VsaW5lIG1pZ3JhdGlvbiB3aGlsZSBwcmVzZXJ2aW5nIHByb2plY3QgY3VzdG9taXphdGlvbnMuIgotLS0KCiMgQmFzZWxpbmUgdXBncmFkZQoKUmVhZCBmb3VuZGF0aW9uLnRvbWwsIC5jb3BpZXItYW5zd2Vycy55bWwsIHRoZSB0YXJnZXQgYmFzZWxpbmUgdmVyc2lvbiBhbmQgY3VycmVudCBwcm9qZWN0IGRpZmYuCkNvcGllciBhbnN3ZXJzIG93biB0aGUgaW5zdGFsbGVkIHZlcnNpb247IGZvdW5kYXRpb24udG9tbCBvd25zIHJvbGVzLCBtb2R1bGVzIGFuZCBvdmVycmlkZXMuCgoxLiBSdW4gYHNlZiB1cGdyYWRlIHByZXBhcmUgLS1yZXBvIFBST0pFQ1QgLS1vdXRwdXQgQlVORExFYCBpbiBhbiBhdXRob3JpemVkIHdvcmtzcGFjZS4KMi4gSW5zcGVjdCBCVU5ETEUvcGxhbi5qc29uIGFuZCBjaGFuZ2VzLmRpZmYuIFJldmlldyBlYWNoIHBhdGgsIHNvdXJjZSBpZGVudGl0eSwgY29uZmxpY3QgYW5kIGNoZWNrIHJlc3VsdC4KMy4gUnVuIGBzZWYgdXBncmFkZSBhcHBseSAtLXJlcG8gUFJPSkVDVCAtLWJ1bmRsZSBCVU5ETEVgIG9ubHkgd2l0aGluIGV4aXN0aW5nIHdyaXRlIGF1dGhvcml6YXRpb24uCjQuIFZlcmlmeSB0aGUgcmVjb3JkZWQgc25hcHNob3QsIGFwcGxpZWQgaWRlbnRpdGllcywgQ29waWVyIHZlcnNpb24gYW5kIGBzZWYgY2hlY2sgLS1yZXBvIFBST0pFQ1RgIHJlc3VsdC4KNS4gSWYgbmVlZGVkLCBydW4gYHNlZiB1cGdyYWRlIHVuZG8gLS1yZXBvIFBST0pFQ1QgLS1idW5kbGUgQlVORExFYDsgdmVyaWZ5IHRoZSByZXN0b3JlZCB2ZXJzaW9uIGFuZCBieXRlcy4KClByZXBhcmF0aW9uIHVzZXMgQ29waWVyIDkuMTkuMSBhbmQgcHJlc2VydmVzIGl0cyBvdXRwdXQuIEl0IG5ldmVyIGFwcGxpZXMgYSBkaWZmIHRvIHRoZSBzb3VyY2UgcHJvamVjdC4KTGVnYWN5IDEuMC4wIGFuc3dlcnMgbGFjayBHaXQgcHJvdmVuYW5jZTsgdGhlIGV4cGxpY2l0IGJyaWRnZSByZWNvbnN0cnVjdHMgdGhlIHJlY29yZGVkIHRlbXBsYXRlIGluIHNjcmF0Y2guClVua25vd24gcHJvdmVuYW5jZSwgY2hhbmdlZCBzb3VyY2UgaW5wdXRzLCBvdmVycmlkZSBjb25mbGljdHMgYW5kIHVucmVzb2x2ZWQgbWVyZ2VzIHJlZnVzZSBhcHBsaWNhdGlvbi4KVW5kbyByZWZ1c2VzIGNoYW5nZWQgbWlncmF0aW9uIHBhdGhzIGFuZCBwcmVzZXJ2ZXMgdW5yZWxhdGVkIGxhdGVyIHdvcmsuIFNuYXBzaG90cyByZW1haW4gYXZhaWxhYmxlIGZvciBtYW51YWwgcmVjb3ZlcnkuCkV4dGVybmFsIHJlcG9zaXRvcnkgd3JpdGVzIGFuZCBzY2hlZHVsZXIgaW5zdGFsbGF0aW9uIHJlcXVpcmUgdGFzayBhdXRob3JpemF0aW9uLiBQcmVwYXJhdGlvbiBhbG9uZSBpcyBub3QgYW4gYXBwbGllZCBtaWdyYXRpb24uCg=="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    },
+    ".copier-answers.yml": {
+      "before": {
+        "sha256": "62d36c980d1a1712478e06ced740f342e524c6234c35ea4d80cc0d025e9c44cd",
+        "mode": 420,
+        "data": "X3NyY19wYXRoOiAvcHJpdmF0ZS92YXIvZm9sZGVycy9tNy9tY244aHYwczJ3bGNmdjY4MDNfOHQ2bjgwMDAwZ24vVC90bXBiY2xuazJhdS9iYXNlbGluZQpiYXNlbGluZV92ZXJzaW9uOiAxLjAuMApjcmVhdGVkX2RhdGU6ICcyMDI2LTEyLTA1Jwptb2R1bGVzOgotIGdvdmVybmFuY2UKLSBkZXZlbG9wbWVudF9oYXJuZXNzCi0gdmVyaWZpY2F0aW9uCm92ZXJyaWRlczoKLSBSRUFETUUubWQKcHJvamVjdF9uYW1lOiBwcm9qZWN0CnJvbGVzX3RvbWw6ICdhdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQoKICBjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KCiAgcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KCiAgZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQoKICBmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQoKICBibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQoKICBjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KCiAgdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQoKICBldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQoKICBzdGF0ZSA9ICJkZXZlbG9wbWVudC9TRVNTSU9OX1NUQVRFLm1kIgoKICAnCnNlZl9jb21tYW5kOiAvdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmCnN0YXRlX3BhdGg6IGRldmVsb3BtZW50L1NFU1NJT05fU1RBVEUubWQK"
+      },
+      "after": {
+        "sha256": "606c45ddea76498a7ed20af74117f20ec4861a34b0e777e747ab2d97d8dbda3f",
+        "mode": 420,
+        "data": "X2NvbW1pdDogdjEuMS4wCl9zcmNfcGF0aDogL1VzZXJzL2tpbmcvRG9jdW1lbnRzL3NlbWFudGljLWVuZ2luZWVyaW5nLWZvdW5kYXRpb24tb3MvYmFzZWxpbmUKYmFzZWxpbmVfdmVyc2lvbjogMS4xLjAKY3JlYXRlZF9kYXRlOiAnMjAyNi0xMi0wNScKbW9kdWxlczoKLSBnb3Zlcm5hbmNlCi0gZGV2ZWxvcG1lbnRfaGFybmVzcwotIHZlcmlmaWNhdGlvbgpvdmVycmlkZXM6Ci0gUkVBRE1FLm1kCnByb2plY3RfbmFtZTogcHJvamVjdApyb2xlc190b21sOiAnYXV0aG9yaXR5ID0gWyJHT0FMUy5tZCIsICJnb3Zlcm5hbmNlIl0KCiAgY2hlY2tsaXN0ID0gWyJnb3Zlcm5hbmNlL0NIRUNLTElTVC5tZCJdCgogIHBsYW4gPSBbImRldmVsb3BtZW50L1BMQU5TLm1kIiwgImRldmVsb3BtZW50L2FjdGl2ZSJdCgogIGRlY2lzaW9ucyA9IFsiZGV2ZWxvcG1lbnQvREVDSVNJT05TLm1kIl0KCiAgZmFpbHVyZXMgPSBbImRldmVsb3BtZW50L0ZBSUxVUkVTLm1kIl0KCiAgYmxvY2tlcnMgPSBbImRldmVsb3BtZW50L0JMT0NLRVJTLm1kIl0KCiAgY2hhbmdlcyA9IFsib3BlbnNwZWMvY2hhbmdlcyJdCgogIHRyYWNlYWJpbGl0eSA9IFsiZGV2ZWxvcG1lbnQvVFJBQ0VBQklMSVRZLm1kIl0KCiAgZXZpZGVuY2UgPSBbImRldmVsb3BtZW50L2V2aWRlbmNlIl0KCiAgc3RhdGUgPSAiY29udGV4dC9zdGF0ZS5tZCIKCiAgJwpzZWZfY29tbWFuZDogL3RtcC9zZWYtZXAwOC91di9idWlsZHMtdjAvLnRtcFVXZmFENS9iaW4vcHl0aG9uIC9wcml2YXRlL3Zhci9mb2xkZXJzL203L21jbjhodjBzMndsY2Z2NjgwM184dDZuODAwMDBnbi9UL3RtcGJjbG5rMmF1L3NlZgpzdGF0ZV9wYXRoOiBkZXZlbG9wbWVudC9TRVNTSU9OX1NUQVRFLm1kCg=="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    },
+    "BASELINE-UPGRADE.md": {
+      "before": null,
+      "after": {
+        "sha256": "2f605b7e436eb18fcb2847153a1765352c7b6d31d62fde99acbd133dc9520715",
+        "mode": 420,
+        "data": "IyBSZXZpZXdlZCBiYXNlbGluZSBtaWdyYXRpb24KClRoZSBpbnN0YWxsZWQgdmVyc2lvbiBpcyBpbiBgLmNvcGllci1hbnN3ZXJzLnltbGAuIGBmb3VuZGF0aW9uLnRvbWxgIG93bnMgcm9sZXMsIG1vZHVsZXMgYW5kIG92ZXJyaWRlcy4KClByZXBhcmUgaW4gYW4gYXV0aG9yaXplZCB3b3Jrc3BhY2UsIHRoZW4gaW5zcGVjdCBgcGxhbi5qc29uYCBhbmQgYGNoYW5nZXMuZGlmZmA6CgpgYGBzaAovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgcHJlcGFyZSAtLXJlcG8gLiAtLW91dHB1dCAvdG1wL3Byb2plY3QtdXBncmFkZQovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgYXBwbHkgLS1yZXBvIC4gLS1idW5kbGUgL3RtcC9wcm9qZWN0LXVwZ3JhZGUKL3RtcC9zZWYtZXAwOC91di9idWlsZHMtdjAvLnRtcFVXZmFENS9iaW4vcHl0aG9uIC9wcml2YXRlL3Zhci9mb2xkZXJzL203L21jbjhodjBzMndsY2Z2NjgwM184dDZuODAwMDBnbi9UL3RtcGJjbG5rMmF1L3NlZiBjaGVjayAtLXJlcG8gLgovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgdW5kbyAtLXJlcG8gLiAtLWJ1bmRsZSAvdG1wL3Byb2plY3QtdXBncmFkZQpgYGAKClByZXBhcmF0aW9uIHJ1bnMgQ29waWVyIGluIHNjcmF0Y2guIEFwcGxpY2F0aW9uIHJlZnVzZXMgY2hhbmdlZCBzb3VyY2VzIG9yIHVucmVzb2x2ZWQgY29uZmxpY3RzLgpBcHBsaWNhdGlvbiBjYXB0dXJlcyBhIHJlY292ZXJ5IHNuYXBzaG90IGFuZCBjaGVja3MgdGhlIG1pZ3JhdGVkIHByb2plY3QgYmVmb3JlIHJlY29yZGluZyBpdHMgbmV3IHZlcnNpb24uClVuZG8gcmVzdG9yZXMgb25seSBtaWdyYXRpb24gcGF0aHMuIEl0IHJlZnVzZXMgcGF0aHMgZWRpdGVkIHNpbmNlIGFwcGxpY2F0aW9uIGFuZCBwcmVzZXJ2ZXMgdW5yZWxhdGVkIHdvcmsuCkxpdmUgd3JpdGVzIHJlcXVpcmUgdGFzayBhdXRob3JpemF0aW9uLiBBIHByZXBhcmVkIG1pZ3JhdGlvbiBkb2VzIG5vdCBwcm92ZSBhcHBsaWNhdGlvbiBvciBvd25lciBhY2NlcHRhbmNlLgo="
+      },
+      "classification": "safe",
+      "reason": "New template path"
+    },
+    "README.md": {
+      "before": {
+        "sha256": "21e113f28514f9ec183cd17dcdecc21f649d9d46165e02387dd9035fe92ed99a",
+        "mode": 420,
+        "data": "UHJvamVjdC1vd25lZCBSRUFETUU7IHByZXNlcnZlIGV4YWN0bHkuCg=="
+      },
+      "after": {
+        "sha256": "7ccf1e1bdc385bffb9f893fa0a53f71f605d685f636fb8e9bdc62a19f461e347",
+        "mode": 420,
+        "data": "IyBwcm9qZWN0CgpUaGlzIHByb2plY3QgdXNlcyBTRUYgYmFzZWxpbmUgMS4xLjAuCmBmb3VuZGF0aW9uLnRvbWxgIG1hcHMgYXV0aG9yaXR5IGFuZCBjb250aW51aXR5IHJvbGVzIHRvIHByb2plY3QgZmlsZXMuCkFkb3B0ZWQgbW9kdWxlczogZ292ZXJuYW5jZSwgZGV2ZWxvcG1lbnRfaGFybmVzcywgdmVyaWZpY2F0aW9uLgoKUmVhZCBgR09BTFMubWRgIGZvciB0aGUgcHJvZHVjdCBwdXJwb3NlLiBUaGUgaW5pdGlhbCBwcm9kdWN0IHJlcXVpcmVtZW50cyByZW1haW4gdW5yZWNvcmRlZC4KUmVjb3JkIHRoZSBvd25lciB0YXNrIGJlZm9yZSBpbXBsZW1lbnRpbmcgcHJvZHVjdCBiZWhhdmlvci4KUmVhZCBgQUdFTlRTLm1kYCBmb3IgcmVjb3ZlcnkgY29tbWFuZHMgYW5kIHNoYXJlZCBwcm9jZWR1cmVzLgpMb2NhbCBjdXN0b21pemF0aW9ucyBhcmUgcHJlc2VydmVkIGFuZCBsaXN0ZWQgaW4gYGZvdW5kYXRpb24ucHJvamVjdF9vdmVycmlkZXNgLgoKCkNoYW5nZXMgdXNlIE9wZW5TcGVjIDIuMy4wLiBSZWFkIGBvcGVuc3BlYy9SRUFETUUubWRgIGJlZm9yZSBwcm9wb3NpbmcgYSBjaGFuZ2UuCgoK"
+      },
+      "classification": "conflicts with an override",
+      "reason": "Protected project paths: README.md"
+    },
+    "foundation.toml": {
+      "before": {
+        "sha256": "cb0a17f27b6c02741988df5d03bc86f89351020a52cd6dec97c9453c4a2f59b7",
+        "mode": 420,
+        "data": "dmVyc2lvbiA9IDEKCltmb3VuZGF0aW9uXQp2ZXJzaW9uID0gIjEuMC4wIgphZG9wdGVkX21vZHVsZXMgPSBbImdvdmVybmFuY2UiLCAiZGV2ZWxvcG1lbnRfaGFybmVzcyIsICJ2ZXJpZmljYXRpb24iXQpwcm9qZWN0X292ZXJyaWRlcyA9IFsiUkVBRE1FLm1kIl0KCltmb3VuZGF0aW9uLnVwZ3JhZGVfcG9saWN5XQpzdHJhdGVneSA9ICJyZXZpZXdlZF9taWdyYXRpb24iCnByZXNlcnZlX2xvY2FsX2N1c3RvbWl6YXRpb25zID0gdHJ1ZQoKW3JvbGVzXQphdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQpjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQpmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQpibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQpjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQpldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQpzdGF0ZSA9ICJjb250ZXh0L3N0YXRlLm1kIgo="
+      },
+      "after": {
+        "sha256": "1e3017b55237a16b2bd6e97d0233748c596193571de2c14e0b3ccd22ebaa82cc",
+        "mode": 420,
+        "data": "dmVyc2lvbiA9IDEKCltmb3VuZGF0aW9uXQphZG9wdGVkX21vZHVsZXMgPSBbImdvdmVybmFuY2UiLCAiZGV2ZWxvcG1lbnRfaGFybmVzcyIsICJ2ZXJpZmljYXRpb24iXQpwcm9qZWN0X292ZXJyaWRlcyA9IFsiUkVBRE1FLm1kIl0KCltmb3VuZGF0aW9uLnVwZ3JhZGVfcG9saWN5XQpzdHJhdGVneSA9ICJyZXZpZXdlZF9taWdyYXRpb24iCnByZXNlcnZlX2xvY2FsX2N1c3RvbWl6YXRpb25zID0gdHJ1ZQoKW3JvbGVzXQphdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQpjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQpmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQpibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQpjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQpldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQpzdGF0ZSA9ICJjb250ZXh0L3N0YXRlLm1kIgo="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    }
+  },
+  "conflicts": [
+    "README.md: Protected project paths: README.md",
+    "README.md.rej: Copier rejected a local change",
+    "foundation.toml.rej: Copier rejected a local change"
+  ],
+  "created_at": "2026-12-06T01:38:11.398005+00:00",
+  "after_check_errors": []
+}
+
+
+======================================================================
+FAIL: test_source_drift_refuses_before_application (tools.test_upgrade_cli.UpgradeCLI.test_source_drift_refuses_before_application)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_upgrade_cli.py", line 99, in test_source_drift_refuses_before_application
+    self.call('upgrade','prepare','--output',str(bundle))
+  File "/Users/king/Documents/semantic-engineering-foundation-os/tools/test_upgrade_cli.py", line 54, in call
+    self.assertEqual(result.returncode==0,ok,result.stdout+result.stderr)
+AssertionError: False != True : {
+  "status": "conflicted",
+  "source_path": "/private/var/folders/m7/mcn8hv0s2wlcfv6803_8t6n80000gn/T/tmpvnsk9ir0/project",
+  "source_head": "",
+  "source": {
+    ".agents/skills/architecture-planning/SKILL.md": {
+      "sha256": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
+      "mode": 33188
+    },
+    ".agents/skills/architecture-review/SKILL.md": {
+      "sha256": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
+      "mode": 33188
+    },
+    ".agents/skills/baseline-upgrade/SKILL.md": {
+      "sha256": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+      "mode": 33188
+    },
+    ".agents/skills/compatibility-review/SKILL.md": {
+      "sha256": "e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f",
+      "mode": 33188
+    },
+    ".agents/skills/implementation/SKILL.md": {
+      "sha256": "57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c",
+      "mode": 33188
+    },
+    ".agents/skills/repository-bootstrap/SKILL.md": {
+      "sha256": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
+      "mode": 33188
+    },
+    ".agents/skills/session-recovery/SKILL.md": {
+      "sha256": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+      "mode": 33188
+    },
+    ".agents/skills/verification/SKILL.md": {
+      "sha256": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
+      "mode": 33188
+    },
+    ".claude/skills": {
+      "sha256": "3c74c93317f015d16370349a76529b6f8332c808bdd589e7640eeba6a1b1b874",
+      "mode": 41453
+    },
+    ".copier-answers.yml": {
+      "sha256": "62d36c980d1a1712478e06ced740f342e524c6234c35ea4d80cc0d025e9c44cd",
+      "mode": 33188
+    },
+    ".gitignore": {
+      "sha256": "1166b00fac4d04a47236cac886c99744451718621b73ab989f9f12eeca981154",
+      "mode": 33188
+    },
+    "AGENTS.md": {
+      "sha256": "02b78862e8dd62673c3558a3be373704add36a4f062a013749f13e0a7e4a0681",
+      "mode": 33188
+    },
+    "ARCHITECTURE.md": {
+      "sha256": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
+      "mode": 33188
+    },
+    "CLAUDE.md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 33188
+    },
+    "GOALS.md": {
+      "sha256": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
+      "mode": 33188
+    },
+    "README.md": {
+      "sha256": "21e113f28514f9ec183cd17dcdecc21f649d9d46165e02387dd9035fe92ed99a",
+      "mode": 33188
+    },
+    "context/state.md": {
+      "sha256": "b6cb08d1e926f84da0b31be2cbad8a2a941964866ec2cc8a0854822344cc6cad",
+      "mode": 33188
+    },
+    "development/BLOCKERS.md": {
+      "sha256": "b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3",
+      "mode": 33188
+    },
+    "development/DECISIONS.md": {
+      "sha256": "4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a",
+      "mode": 33188
+    },
+    "development/FAILURES.md": {
+      "sha256": "5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124",
+      "mode": 33188
+    },
+    "development/PLANS.md": {
+      "sha256": "52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba",
+      "mode": 33188
+    },
+    "development/TRACEABILITY.md": {
+      "sha256": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
+      "mode": 33188
+    },
+    "development/active/README.md": {
+      "sha256": "e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45",
+      "mode": 33188
+    },
+    "development/completed/README.md": {
+      "sha256": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
+      "mode": 33188
+    },
+    "development/evidence/README.md": {
+      "sha256": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
+      "mode": 33188
+    },
+    "foundation.toml": {
+      "sha256": "cb0a17f27b6c02741988df5d03bc86f89351020a52cd6dec97c9453c4a2f59b7",
+      "mode": 33188
+    },
+    "governance/ACCEPTANCE_CRITERIA.md": {
+      "sha256": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a",
+      "mode": 33188
+    },
+    "governance/AUTHORITY.md": {
+      "sha256": "9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b",
+      "mode": 33188
+    },
+    "governance/CHECKLIST.md": {
+      "sha256": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
+      "mode": 33188
+    },
+    "governance/REWARD_HACKING_CONTRACT.md": {
+      "sha256": "e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b",
+      "mode": 33188
+    },
+    "openspec/README.md": {
+      "sha256": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
+      "mode": 33188
+    },
+    "openspec/changes/archive/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33188
+    },
+    "openspec/config.yaml": {
+      "sha256": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
+      "mode": 33188
+    },
+    "openspec/specs/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33188
+    },
+    "untracked.txt": {
+      "sha256": "61e7fe36d7f798143a4e6c64f072da01d8fd021831a2b9806c130138c6848e24",
+      "mode": 33188
+    }
+  },
+  "from": "1.0.0",
+  "to": "1.1.0",
+  "copier": "9.19.1",
+  "bridge_revision": "47d760ee2fdbb6a16ee47d41c60fdaadb94298e7",
+  "template_sources": {
+    "baseline/audit.py": "10e40a5dff8704a6beee3681510ef99761572d38ac3cd1b1b63e00e7ab1081aa",
+    "baseline/render.py": "baf44749ea3a1a0a29fd0e98b9d3caaa5713a3f07663436bfcb5d512c07111e6",
+    "baseline/copier.yml": "ebdf48e22a0cc6162749e3b75cbd13faab4a81be5ea4cb78f6c0a5ba7b5af115",
+    "baseline/BASELINE_VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "baseline/upgrade.py": "7bcdc4f03c40ce22e67486c3b76273b78c2e276f8d99dd04bca403449071f602",
+    "baseline/README.md": "5cfdd6c7dc84cbbd69c079b31966e0888fee70dae18f98718a25b009d0757528",
+    "baseline/template/ARCHITECTURE.md": "1e6cf921aa250932c79d2c4439095348310d9dab19ca95da91a4b5fa051cd603",
+    "baseline/template/{{ _copier_conf.answers_file }}.jinja": "4a81f067217c9d846749343c80d8ec6054a38cc090b576d6925f30ba0fdf67b7",
+    "baseline/template/foundation.toml.jinja": "9d2f166dc7398548379f05b7dd8d0bdb1ac4999f1f3eca9b6f1149d18eba5287",
+    "baseline/template/AGENTS.md.jinja": "8ab38cbc5d3201738cc6a4f2f5d4e5d48749731908b76de51a1194f395885a34",
+    "baseline/template/README.md.jinja": "e69ef7426d25f03640c16f968541913c00fe65a32ffc97dfe824de6f384170e5",
+    "baseline/template/BASELINE-UPGRADE.md.jinja": "3620f24d8e19897137de6209edbed47d9345a934095613493d2d9804f5ae64c7",
+    "baseline/template/GOALS.md": "f5e4dc11608bdaac68f7cb47e4abe35d268d30625da8244afaee5166ca285e7d",
+    "baseline/template/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "baseline/template/{{ state_path }}.jinja": "46023a01e1f2eda6791c43e92b3d28cc3606339e11c3f64c3f396559a11d4709",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/log.md": "8d4e91abca755c1a36bac733a628bf0b5b0340756de7a49239819a92dac15854",
+    "baseline/template/{% if 'knowledge_engineering' in modules %}knowledge{% endif %}/index.md": "73d77612062bd1966d283aa8631b0a202b1bd1c2c6598239fb769362e73d690c",
+    "baseline/template/development/{% if 'development_harness' in modules %}FAILURES.md{% endif %}": "5ad7849839586f53372c551ae7440a394c3ba85cde1e666bf676e9d97c8ba124",
+    "baseline/template/development/{% if 'development_harness' in modules %}DECISIONS.md{% endif %}": "4175ce2e62d2aa4616ffd0dd225ac37082388494b15d8e13d59bf1374033ed6a",
+    "baseline/template/development/{% if 'verification' in modules %}TRACEABILITY.md{% endif %}": "8314df9851b6053c936a62561b865682b2a06efa4afd41011c47300f3e9e0d20",
+    "baseline/template/development/{% if 'development_harness' in modules %}PLANS.md{% endif %}": "52a8c2a010cc0a19983e6a5f05e13d084d95a97b013072cde3c8aefd0d730dba",
+    "baseline/template/development/{% if 'development_harness' in modules %}BLOCKERS.md{% endif %}": "b74a1cf66f936cb823b1584622e234f58d6ea74d7bd0be03f35d37b4e16898b3",
+    "baseline/template/development/{% if 'development_harness' in modules %}completed{% endif %}/README.md": "cc449885b5b9a2095d097e681033656c1667e33b281be2abddc78f6a8915ee52",
+    "baseline/template/development/{% if 'development_harness' in modules %}active{% endif %}/README.md": "e8f094b6036fcf059a46a6ce688c7aab1be48a86361e879d9f55688ce80c2d45",
+    "baseline/template/development/{% if 'verification' in modules %}evidence{% endif %}/README.md": "556c8928b02900ba0a828f78f6e6e03b0ccb316ca995f6ea3458424a4897cc27",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/config.yaml": "73e84d7819c1058e3e78125f0d81b50e06049df3c2f63bdac0aba2f935f3f056",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/README.md": "3d370f18082ebcc99c012ce347772d39bb7631596f855bfe583ec06645b5c378",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/specs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'development_harness' in modules %}openspec{% endif %}/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/AUTHORITY.md": "9b7d5e6286eef505c5425cf7d48e5862b761e88a5e02112a5ca80601df876d7b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/REWARD_HACKING_CONTRACT.md": "e2b1449e22b824b0d9960ff8a3383a3b2388a6dd28bfe59688b96af9a2097e6b",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/CHECKLIST.md": "10f106ed8d2aa5dfe931e41f670672da819709cfeff644a07c4d26ae6e148e83",
+    "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a",
+    "skills/repository-bootstrap/SKILL.md": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
+    "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+    "skills/architecture-planning/SKILL.md": "11b720e6fa859d05fb36f547250288eb121d1d3b83aaf30239030fd9bfb79ba8",
+    "skills/implementation/SKILL.md": "57290b15e517ff64ebb332f7c6638b4ccaafc356925fe1f924b320509110345c",
+    "skills/architecture-review/SKILL.md": "67deb300be26b4a8fb2e4c5d59588cc652d1883c544db880809ff7db47a28ce8",
+    "skills/baseline-upgrade/SKILL.md": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
+    "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1",
+    "skills/verification/SKILL.md": "69ad93e3a92fb987cef073f565fe5d7addce54c23d74e3ccb103c5e80e8f59f9",
+    "skills/compatibility-review/SKILL.md": "e78d2ab71dc716adb53092b6c8af95c8731904a1aec21a1797e201c9c6d4da1f"
+  },
+  "before_check_errors": [],
+  "changes": {
+    ".agents/skills/baseline-upgrade/SKILL.md": {
+      "before": {
+        "sha256": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+        "mode": 420,
+        "data": "LS0tCm5hbWU6IGJhc2VsaW5lLXVwZ3JhZGUKZGVzY3JpcHRpb246ICJQcmVwYXJlIGEgcmV2aWV3ZWQgbWlncmF0aW9uIGJldHdlZW4gU0VGIGJhc2VsaW5lIHZlcnNpb25zIHdoaWxlIHByZXNlcnZpbmcgcHJvamVjdCBjdXN0b21pemF0aW9ucy4iCi0tLQoKIyBCYXNlbGluZSB1cGdyYWRlCgpSZWFkIGZvdW5kYXRpb24udG9tbCwgLmNvcGllci1hbnN3ZXJzLnltbCwgdGhlIHRhcmdldCBiYXNlbGluZSB2ZXJzaW9uIGFuZCBjdXJyZW50IHByb2plY3QgZGlmZi4KQ29tcGFyZSBnZW5lcmF0ZWQgYmFzZWxpbmUgY2hhbmdlcyB3aXRoIHRoZSBtYXBwZWQgcm9sZXMsIGFkb3B0ZWQgbW9kdWxlcyBhbmQgcHJvamVjdF9vdmVycmlkZXMuCkNsYXNzaWZ5IGVhY2ggY2hhbmdlIGFzIHNhZmUsIG5lZWRzIHJldmlldyBvciBjb25mbGljdHMgd2l0aCBhbiBvdmVycmlkZTsgcmV0YWluIHRoZSBleGFjdCBhZmZlY3RlZCBwYXRocyBhbmQgcmVhc29ucy4KUHJlcGFyZSBhIG1pZ3JhdGlvbiBkaWZmLCB2ZXJpZmljYXRpb24gY29tbWFuZHMgYW5kIGFuIHVuZG8gcHJvY2VkdXJlIGluIHRoZSBhdXRob3JpemVkIHdvcmtzcGFjZS4KVXNlIHNlZiBzbmFwc2hvdCBiZWZvcmUgYW4gYXV0aG9yaXplZCBhcHBsaWNhdGlvbiBhbmQgc2VmIGNoZWNrIGFmdGVyd2FyZC4gRXhpc3RpbmcgdGVzdHMgYW5kIG93bmVyIGRhdGEgcmVtYWluIGludGFjdC4KVGhlIGluc3RhbGxlZCB2MSBiYXNlbGluZSBoYXMgbm8gc2VmIHVwZ3JhZGUgaW1wbGVtZW50YXRpb24uIERvIG5vdCBjbGFpbSBwcmVwYXJhdGlvbiBhcHBsaWVkIGEgbWlncmF0aW9uLgpBcHBseSBvbmx5IHdpdGhpbiBleGlzdGluZyB0YXNrIGF1dGhvcml6YXRpb24uIEV4dGVybmFsIHJlcG9zaXRvcmllcyBuZWVkIHRoZWlyIG93bmVyJ3MgZXhwbGljaXQgd3JpdGUgYXV0aG9yaXphdGlvbi4K"
+      },
+      "after": {
+        "sha256": "42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c",
+        "mode": 420,
+        "data": "LS0tCm5hbWU6IGJhc2VsaW5lLXVwZ3JhZGUKZGVzY3JpcHRpb246ICJQcmVwYXJlLCByZXZpZXcsIGFwcGx5IGFuZCB1bmRvIGEgU0VGIGJhc2VsaW5lIG1pZ3JhdGlvbiB3aGlsZSBwcmVzZXJ2aW5nIHByb2plY3QgY3VzdG9taXphdGlvbnMuIgotLS0KCiMgQmFzZWxpbmUgdXBncmFkZQoKUmVhZCBmb3VuZGF0aW9uLnRvbWwsIC5jb3BpZXItYW5zd2Vycy55bWwsIHRoZSB0YXJnZXQgYmFzZWxpbmUgdmVyc2lvbiBhbmQgY3VycmVudCBwcm9qZWN0IGRpZmYuCkNvcGllciBhbnN3ZXJzIG93biB0aGUgaW5zdGFsbGVkIHZlcnNpb247IGZvdW5kYXRpb24udG9tbCBvd25zIHJvbGVzLCBtb2R1bGVzIGFuZCBvdmVycmlkZXMuCgoxLiBSdW4gYHNlZiB1cGdyYWRlIHByZXBhcmUgLS1yZXBvIFBST0pFQ1QgLS1vdXRwdXQgQlVORExFYCBpbiBhbiBhdXRob3JpemVkIHdvcmtzcGFjZS4KMi4gSW5zcGVjdCBCVU5ETEUvcGxhbi5qc29uIGFuZCBjaGFuZ2VzLmRpZmYuIFJldmlldyBlYWNoIHBhdGgsIHNvdXJjZSBpZGVudGl0eSwgY29uZmxpY3QgYW5kIGNoZWNrIHJlc3VsdC4KMy4gUnVuIGBzZWYgdXBncmFkZSBhcHBseSAtLXJlcG8gUFJPSkVDVCAtLWJ1bmRsZSBCVU5ETEVgIG9ubHkgd2l0aGluIGV4aXN0aW5nIHdyaXRlIGF1dGhvcml6YXRpb24uCjQuIFZlcmlmeSB0aGUgcmVjb3JkZWQgc25hcHNob3QsIGFwcGxpZWQgaWRlbnRpdGllcywgQ29waWVyIHZlcnNpb24gYW5kIGBzZWYgY2hlY2sgLS1yZXBvIFBST0pFQ1RgIHJlc3VsdC4KNS4gSWYgbmVlZGVkLCBydW4gYHNlZiB1cGdyYWRlIHVuZG8gLS1yZXBvIFBST0pFQ1QgLS1idW5kbGUgQlVORExFYDsgdmVyaWZ5IHRoZSByZXN0b3JlZCB2ZXJzaW9uIGFuZCBieXRlcy4KClByZXBhcmF0aW9uIHVzZXMgQ29waWVyIDkuMTkuMSBhbmQgcHJlc2VydmVzIGl0cyBvdXRwdXQuIEl0IG5ldmVyIGFwcGxpZXMgYSBkaWZmIHRvIHRoZSBzb3VyY2UgcHJvamVjdC4KTGVnYWN5IDEuMC4wIGFuc3dlcnMgbGFjayBHaXQgcHJvdmVuYW5jZTsgdGhlIGV4cGxpY2l0IGJyaWRnZSByZWNvbnN0cnVjdHMgdGhlIHJlY29yZGVkIHRlbXBsYXRlIGluIHNjcmF0Y2guClVua25vd24gcHJvdmVuYW5jZSwgY2hhbmdlZCBzb3VyY2UgaW5wdXRzLCBvdmVycmlkZSBjb25mbGljdHMgYW5kIHVucmVzb2x2ZWQgbWVyZ2VzIHJlZnVzZSBhcHBsaWNhdGlvbi4KVW5kbyByZWZ1c2VzIGNoYW5nZWQgbWlncmF0aW9uIHBhdGhzIGFuZCBwcmVzZXJ2ZXMgdW5yZWxhdGVkIGxhdGVyIHdvcmsuIFNuYXBzaG90cyByZW1haW4gYXZhaWxhYmxlIGZvciBtYW51YWwgcmVjb3ZlcnkuCkV4dGVybmFsIHJlcG9zaXRvcnkgd3JpdGVzIGFuZCBzY2hlZHVsZXIgaW5zdGFsbGF0aW9uIHJlcXVpcmUgdGFzayBhdXRob3JpemF0aW9uLiBQcmVwYXJhdGlvbiBhbG9uZSBpcyBub3QgYW4gYXBwbGllZCBtaWdyYXRpb24uCg=="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    },
+    ".copier-answers.yml": {
+      "before": {
+        "sha256": "62d36c980d1a1712478e06ced740f342e524c6234c35ea4d80cc0d025e9c44cd",
+        "mode": 420,
+        "data": "X3NyY19wYXRoOiAvcHJpdmF0ZS92YXIvZm9sZGVycy9tNy9tY244aHYwczJ3bGNmdjY4MDNfOHQ2bjgwMDAwZ24vVC90bXBiY2xuazJhdS9iYXNlbGluZQpiYXNlbGluZV92ZXJzaW9uOiAxLjAuMApjcmVhdGVkX2RhdGU6ICcyMDI2LTEyLTA1Jwptb2R1bGVzOgotIGdvdmVybmFuY2UKLSBkZXZlbG9wbWVudF9oYXJuZXNzCi0gdmVyaWZpY2F0aW9uCm92ZXJyaWRlczoKLSBSRUFETUUubWQKcHJvamVjdF9uYW1lOiBwcm9qZWN0CnJvbGVzX3RvbWw6ICdhdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQoKICBjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KCiAgcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KCiAgZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQoKICBmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQoKICBibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQoKICBjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KCiAgdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQoKICBldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQoKICBzdGF0ZSA9ICJkZXZlbG9wbWVudC9TRVNTSU9OX1NUQVRFLm1kIgoKICAnCnNlZl9jb21tYW5kOiAvdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmCnN0YXRlX3BhdGg6IGRldmVsb3BtZW50L1NFU1NJT05fU1RBVEUubWQK"
+      },
+      "after": {
+        "sha256": "606c45ddea76498a7ed20af74117f20ec4861a34b0e777e747ab2d97d8dbda3f",
+        "mode": 420,
+        "data": "X2NvbW1pdDogdjEuMS4wCl9zcmNfcGF0aDogL1VzZXJzL2tpbmcvRG9jdW1lbnRzL3NlbWFudGljLWVuZ2luZWVyaW5nLWZvdW5kYXRpb24tb3MvYmFzZWxpbmUKYmFzZWxpbmVfdmVyc2lvbjogMS4xLjAKY3JlYXRlZF9kYXRlOiAnMjAyNi0xMi0wNScKbW9kdWxlczoKLSBnb3Zlcm5hbmNlCi0gZGV2ZWxvcG1lbnRfaGFybmVzcwotIHZlcmlmaWNhdGlvbgpvdmVycmlkZXM6Ci0gUkVBRE1FLm1kCnByb2plY3RfbmFtZTogcHJvamVjdApyb2xlc190b21sOiAnYXV0aG9yaXR5ID0gWyJHT0FMUy5tZCIsICJnb3Zlcm5hbmNlIl0KCiAgY2hlY2tsaXN0ID0gWyJnb3Zlcm5hbmNlL0NIRUNLTElTVC5tZCJdCgogIHBsYW4gPSBbImRldmVsb3BtZW50L1BMQU5TLm1kIiwgImRldmVsb3BtZW50L2FjdGl2ZSJdCgogIGRlY2lzaW9ucyA9IFsiZGV2ZWxvcG1lbnQvREVDSVNJT05TLm1kIl0KCiAgZmFpbHVyZXMgPSBbImRldmVsb3BtZW50L0ZBSUxVUkVTLm1kIl0KCiAgYmxvY2tlcnMgPSBbImRldmVsb3BtZW50L0JMT0NLRVJTLm1kIl0KCiAgY2hhbmdlcyA9IFsib3BlbnNwZWMvY2hhbmdlcyJdCgogIHRyYWNlYWJpbGl0eSA9IFsiZGV2ZWxvcG1lbnQvVFJBQ0VBQklMSVRZLm1kIl0KCiAgZXZpZGVuY2UgPSBbImRldmVsb3BtZW50L2V2aWRlbmNlIl0KCiAgc3RhdGUgPSAiY29udGV4dC9zdGF0ZS5tZCIKCiAgJwpzZWZfY29tbWFuZDogL3RtcC9zZWYtZXAwOC91di9idWlsZHMtdjAvLnRtcFVXZmFENS9iaW4vcHl0aG9uIC9wcml2YXRlL3Zhci9mb2xkZXJzL203L21jbjhodjBzMndsY2Z2NjgwM184dDZuODAwMDBnbi9UL3RtcGJjbG5rMmF1L3NlZgpzdGF0ZV9wYXRoOiBkZXZlbG9wbWVudC9TRVNTSU9OX1NUQVRFLm1kCg=="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    },
+    "BASELINE-UPGRADE.md": {
+      "before": null,
+      "after": {
+        "sha256": "2f605b7e436eb18fcb2847153a1765352c7b6d31d62fde99acbd133dc9520715",
+        "mode": 420,
+        "data": "IyBSZXZpZXdlZCBiYXNlbGluZSBtaWdyYXRpb24KClRoZSBpbnN0YWxsZWQgdmVyc2lvbiBpcyBpbiBgLmNvcGllci1hbnN3ZXJzLnltbGAuIGBmb3VuZGF0aW9uLnRvbWxgIG93bnMgcm9sZXMsIG1vZHVsZXMgYW5kIG92ZXJyaWRlcy4KClByZXBhcmUgaW4gYW4gYXV0aG9yaXplZCB3b3Jrc3BhY2UsIHRoZW4gaW5zcGVjdCBgcGxhbi5qc29uYCBhbmQgYGNoYW5nZXMuZGlmZmA6CgpgYGBzaAovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgcHJlcGFyZSAtLXJlcG8gLiAtLW91dHB1dCAvdG1wL3Byb2plY3QtdXBncmFkZQovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgYXBwbHkgLS1yZXBvIC4gLS1idW5kbGUgL3RtcC9wcm9qZWN0LXVwZ3JhZGUKL3RtcC9zZWYtZXAwOC91di9idWlsZHMtdjAvLnRtcFVXZmFENS9iaW4vcHl0aG9uIC9wcml2YXRlL3Zhci9mb2xkZXJzL203L21jbjhodjBzMndsY2Z2NjgwM184dDZuODAwMDBnbi9UL3RtcGJjbG5rMmF1L3NlZiBjaGVjayAtLXJlcG8gLgovdG1wL3NlZi1lcDA4L3V2L2J1aWxkcy12MC8udG1wVVdmYUQ1L2Jpbi9weXRob24gL3ByaXZhdGUvdmFyL2ZvbGRlcnMvbTcvbWNuOGh2MHMyd2xjZnY2ODAzXzh0Nm44MDAwMGduL1QvdG1wYmNsbmsyYXUvc2VmIHVwZ3JhZGUgdW5kbyAtLXJlcG8gLiAtLWJ1bmRsZSAvdG1wL3Byb2plY3QtdXBncmFkZQpgYGAKClByZXBhcmF0aW9uIHJ1bnMgQ29waWVyIGluIHNjcmF0Y2guIEFwcGxpY2F0aW9uIHJlZnVzZXMgY2hhbmdlZCBzb3VyY2VzIG9yIHVucmVzb2x2ZWQgY29uZmxpY3RzLgpBcHBsaWNhdGlvbiBjYXB0dXJlcyBhIHJlY292ZXJ5IHNuYXBzaG90IGFuZCBjaGVja3MgdGhlIG1pZ3JhdGVkIHByb2plY3QgYmVmb3JlIHJlY29yZGluZyBpdHMgbmV3IHZlcnNpb24uClVuZG8gcmVzdG9yZXMgb25seSBtaWdyYXRpb24gcGF0aHMuIEl0IHJlZnVzZXMgcGF0aHMgZWRpdGVkIHNpbmNlIGFwcGxpY2F0aW9uIGFuZCBwcmVzZXJ2ZXMgdW5yZWxhdGVkIHdvcmsuCkxpdmUgd3JpdGVzIHJlcXVpcmUgdGFzayBhdXRob3JpemF0aW9uLiBBIHByZXBhcmVkIG1pZ3JhdGlvbiBkb2VzIG5vdCBwcm92ZSBhcHBsaWNhdGlvbiBvciBvd25lciBhY2NlcHRhbmNlLgo="
+      },
+      "classification": "safe",
+      "reason": "New template path"
+    },
+    "README.md": {
+      "before": {
+        "sha256": "21e113f28514f9ec183cd17dcdecc21f649d9d46165e02387dd9035fe92ed99a",
+        "mode": 420,
+        "data": "UHJvamVjdC1vd25lZCBSRUFETUU7IHByZXNlcnZlIGV4YWN0bHkuCg=="
+      },
+      "after": {
+        "sha256": "7ccf1e1bdc385bffb9f893fa0a53f71f605d685f636fb8e9bdc62a19f461e347",
+        "mode": 420,
+        "data": "IyBwcm9qZWN0CgpUaGlzIHByb2plY3QgdXNlcyBTRUYgYmFzZWxpbmUgMS4xLjAuCmBmb3VuZGF0aW9uLnRvbWxgIG1hcHMgYXV0aG9yaXR5IGFuZCBjb250aW51aXR5IHJvbGVzIHRvIHByb2plY3QgZmlsZXMuCkFkb3B0ZWQgbW9kdWxlczogZ292ZXJuYW5jZSwgZGV2ZWxvcG1lbnRfaGFybmVzcywgdmVyaWZpY2F0aW9uLgoKUmVhZCBgR09BTFMubWRgIGZvciB0aGUgcHJvZHVjdCBwdXJwb3NlLiBUaGUgaW5pdGlhbCBwcm9kdWN0IHJlcXVpcmVtZW50cyByZW1haW4gdW5yZWNvcmRlZC4KUmVjb3JkIHRoZSBvd25lciB0YXNrIGJlZm9yZSBpbXBsZW1lbnRpbmcgcHJvZHVjdCBiZWhhdmlvci4KUmVhZCBgQUdFTlRTLm1kYCBmb3IgcmVjb3ZlcnkgY29tbWFuZHMgYW5kIHNoYXJlZCBwcm9jZWR1cmVzLgpMb2NhbCBjdXN0b21pemF0aW9ucyBhcmUgcHJlc2VydmVkIGFuZCBsaXN0ZWQgaW4gYGZvdW5kYXRpb24ucHJvamVjdF9vdmVycmlkZXNgLgoKCkNoYW5nZXMgdXNlIE9wZW5TcGVjIDIuMy4wLiBSZWFkIGBvcGVuc3BlYy9SRUFETUUubWRgIGJlZm9yZSBwcm9wb3NpbmcgYSBjaGFuZ2UuCgoK"
+      },
+      "classification": "conflicts with an override",
+      "reason": "Protected project paths: README.md"
+    },
+    "foundation.toml": {
+      "before": {
+        "sha256": "cb0a17f27b6c02741988df5d03bc86f89351020a52cd6dec97c9453c4a2f59b7",
+        "mode": 420,
+        "data": "dmVyc2lvbiA9IDEKCltmb3VuZGF0aW9uXQp2ZXJzaW9uID0gIjEuMC4wIgphZG9wdGVkX21vZHVsZXMgPSBbImdvdmVybmFuY2UiLCAiZGV2ZWxvcG1lbnRfaGFybmVzcyIsICJ2ZXJpZmljYXRpb24iXQpwcm9qZWN0X292ZXJyaWRlcyA9IFsiUkVBRE1FLm1kIl0KCltmb3VuZGF0aW9uLnVwZ3JhZGVfcG9saWN5XQpzdHJhdGVneSA9ICJyZXZpZXdlZF9taWdyYXRpb24iCnByZXNlcnZlX2xvY2FsX2N1c3RvbWl6YXRpb25zID0gdHJ1ZQoKW3JvbGVzXQphdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQpjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQpmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQpibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQpjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQpldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQpzdGF0ZSA9ICJjb250ZXh0L3N0YXRlLm1kIgo="
+      },
+      "after": {
+        "sha256": "1e3017b55237a16b2bd6e97d0233748c596193571de2c14e0b3ccd22ebaa82cc",
+        "mode": 420,
+        "data": "dmVyc2lvbiA9IDEKCltmb3VuZGF0aW9uXQphZG9wdGVkX21vZHVsZXMgPSBbImdvdmVybmFuY2UiLCAiZGV2ZWxvcG1lbnRfaGFybmVzcyIsICJ2ZXJpZmljYXRpb24iXQpwcm9qZWN0X292ZXJyaWRlcyA9IFsiUkVBRE1FLm1kIl0KCltmb3VuZGF0aW9uLnVwZ3JhZGVfcG9saWN5XQpzdHJhdGVneSA9ICJyZXZpZXdlZF9taWdyYXRpb24iCnByZXNlcnZlX2xvY2FsX2N1c3RvbWl6YXRpb25zID0gdHJ1ZQoKW3JvbGVzXQphdXRob3JpdHkgPSBbIkdPQUxTLm1kIiwgImdvdmVybmFuY2UiXQpjaGVja2xpc3QgPSBbImdvdmVybmFuY2UvQ0hFQ0tMSVNULm1kIl0KcGxhbiA9IFsiZGV2ZWxvcG1lbnQvUExBTlMubWQiLCAiZGV2ZWxvcG1lbnQvYWN0aXZlIl0KZGVjaXNpb25zID0gWyJkZXZlbG9wbWVudC9ERUNJU0lPTlMubWQiXQpmYWlsdXJlcyA9IFsiZGV2ZWxvcG1lbnQvRkFJTFVSRVMubWQiXQpibG9ja2VycyA9IFsiZGV2ZWxvcG1lbnQvQkxPQ0tFUlMubWQiXQpjaGFuZ2VzID0gWyJvcGVuc3BlYy9jaGFuZ2VzIl0KdHJhY2VhYmlsaXR5ID0gWyJkZXZlbG9wbWVudC9UUkFDRUFCSUxJVFkubWQiXQpldmlkZW5jZSA9IFsiZGV2ZWxvcG1lbnQvZXZpZGVuY2UiXQpzdGF0ZSA9ICJjb250ZXh0L3N0YXRlLm1kIgo="
+      },
+      "classification": "needs review",
+      "reason": "Copier merged template and local changes"
+    }
+  },
+  "conflicts": [
+    "README.md: Protected project paths: README.md",
+    "README.md.rej: Copier rejected a local change",
+    "foundation.toml.rej: Copier rejected a local change"
+  ],
+  "created_at": "2026-12-06T01:38:29.456017+00:00",
+  "after_check_errors": []
+}
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 28.436s
+
+FAILED (failures=2)

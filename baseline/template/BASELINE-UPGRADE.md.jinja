@@ -1,0 +1,17 @@
+# Reviewed baseline migration
+
+The installed version is in `.copier-answers.yml`. `foundation.toml` owns roles, modules and overrides.
+
+Prepare in an authorized workspace, then inspect `plan.json` and `changes.diff`:
+
+```sh
+sef upgrade prepare --repo . --output /tmp/project-upgrade
+sef upgrade apply --repo . --bundle /tmp/project-upgrade
+sef check --repo .
+sef upgrade undo --repo . --bundle /tmp/project-upgrade
+```
+
+Preparation runs Copier in scratch. Application refuses changed sources or unresolved conflicts.
+Application captures a recovery snapshot and checks the migrated project before recording its new version.
+Undo restores only migration paths. It refuses paths edited since application and preserves unrelated work.
+Live writes require task authorization. A prepared migration does not prove application or owner acceptance.

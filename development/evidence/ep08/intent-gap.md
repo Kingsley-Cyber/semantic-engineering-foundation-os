@@ -1,6 +1,6 @@
 # Codebase Intent Gap Analysis
 
-**Verdict:** FAIL
+**Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-08-audit-upgrade.md
 **Revision:** codex/EP-08, supplied D-045 changes preserved
@@ -13,20 +13,23 @@ D-026 reserves external application and scheduling for the owner. D-045 resolves
 
 ## Actual Runtime
 
-sef calls kernel.sef.main. init calls baseline.render.generate, which invokes Copier run_copy.
-The generated answers omit a Git template revision. Copier run_update requires one and a clean destination.
-Snapshot and structural checks already operate through kernel.sef. No audit or upgrade dispatch exists before this change.
-Search: rg 'add_parser|audit|upgrade' kernel/sef.py baseline/render.py skills/baseline-upgrade/SKILL.md.
+sef dispatches audit to baseline.audit.run and upgrade to baseline.upgrade.dispatch.
+Audit reads registry paths, existing identity observations, structural checks and package registry responses.
+Prepare reconstructs the recorded legacy template, invokes Copier 9.19.1 on scratch, and persists a hashed review bundle.
+Apply checks source identities, snapshots the project, changes reviewed paths and publishes answers after checks.
+Undo verifies affected identities against the snapshot and restores only migration paths.
+The captured language source passes its 24 unchanged native tests before and after migration. Undo restores its prior file identities.
+The live paths still lack adoption metadata. OS-7, OS-18 and OS-19 remain open.
 
 ## Gap Matrix
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-audit | Registry audit | Public read-only reports | No dispatch in kernel/sef.py | MISSING | Rot remains invisible | Registry paths | Add inspection using existing check and freshness | Public audit cases |
-| REQ-upgrade | Reviewed applied migration | Copier update, preserved local bytes | run_copy only; legacy provenance missing | MISSING | A5 unproven | D-045 and Copier bridge | Prepare in scratch, guard and apply reviewed paths | Public migration cases |
-| REQ-undo | Restore old baseline | Prior version and bytes restored | snapshot exists; no upgrade undo | PARTIAL | Recovery unproven | Applied bundle and snapshot | Restore only unchanged migration paths | Public undo cases |
-| REQ-live | Existing repository application | Guarded preparation and live result | OS-7 adoption remains unobserved | BLOCKED | Live A5 unproven | Owner external writes | Capture and prepare; queue exact commands | Owner procedure |
-| REQ-weekly | Weekly scheduled audit | Invocation and installed schedule | No audit command or scheduler | MISSING | Periodic checks absent | Audit implementation | Exercise invocation; queue installation | Recorded invocation and owner procedure |
+| REQ-audit | Registry audit | Public read-only reports | entrypoint: sef audit; wiring: baseline.audit.run; outcome: fleet-audit.json and weekly-audit.json; verification:PASS tools.test_audit_cli | WORKING | Actual missing adoption remains visible | registry.toml | Retain the verified public inspection path | tools.test_audit_cli |
+| REQ-upgrade | Reviewed applied migration | Copier update, preserved local bytes | entrypoint: sef upgrade prepare/apply; wiring: baseline.upgrade; outcome: existing/commands.json and proof.json; verification:PASS public tests and native before/after suites | WORKING | Scratch mechanics proven | Legacy bridge and D-045 | None for exercised transition | verify_receipts.py |
+| REQ-undo | Restore old baseline | Prior version and bytes restored | entrypoint: sef upgrade undo; wiring: baseline.upgrade.undo; outcome: existing/upgrade/application.json and restored identities; verification:PASS public tests and captured undo | WORKING | Unrelated work survives; affected edits refuse undo | Snapshot and applied bundle | Retain the verified snapshot restoration path | verify_receipts.py |
+| REQ-live | Existing repository application | Guarded preparation and live result | Existing captured prerequisite and live-upgrade bundle prepared; actual live adoption absent | BLOCKED | Live A5 unproven | Owner external writes, OS-7 | Execute OS-18 guarded procedure | OWNER_PROCEDURE.md |
+| REQ-weekly | Weekly scheduled audit | Invocation and installed schedule | baseline/weekly-audit.sh ran; weekly-audit.json reports both missing adopters; scheduler absent | PARTIAL | Invocation proven; periodic execution unobserved | Owner scheduler installation | Execute OS-19 | OWNER_PROCEDURE.md |
 
 ## Directory Contract
 
@@ -36,19 +39,22 @@ Tests traverse sef. Evidence belongs under development/evidence/ep08; generated 
 
 ## Remediation Order
 
-1. Apply D-045 and freeze source/test identities. Verify baseline tests before changing the version.
-2. Wire registry audit and prove read-only results.
-3. Bridge missing legacy provenance; prepare, apply and undo through Copier and existing kernel mechanisms.
-4. Prepare captured existing-repository migration, owner scheduling and delivery. Preserve live gaps.
+In-repository implementation and captured preparation are verified. No further runtime change is needed for this transition.
+The owner reviews OS-7 and the captured baseline prerequisite, applies OS-18, and installs OS-19's weekly invocation.
+Each procedure includes guarded undo. A subsequent source change requires recapture and a fresh review.
 
 ## Verification Record
 
-Baseline commands are the ExecPlan frontmatter commands. baseline-prototype.log: 48 pass; baseline-kernel.log: 24 pass.
-baseline-graph.log: seven pass. tools/sef_graph.py check exits zero, with 68 historical stale evidence records.
-The full original test/source/launcher hashes are originals.json. supplied-decision.txt preserves D-045 verbatim.
-Inventory ran through the intent-gap skill script; output: /tmp/sef-ep08-inventory.json.
+The ExecPlan's original suites pass: 48 prototype, 24 original kernel/recovery, and seven graph/proposal tests.
+The complete kernel suite includes four new public tests, totaling 28. All three OKF bundles pass.
+Language's original 24 native tests pass before and after migration. Its live source identities remain unchanged.
+verify_receipts.py verifies archived commands, template hashes, retained files, actual undo and the unchanged original test contract.
+EV-ep08-audit-upgrade records receipt integrity and exercised mechanics. It does not establish independent acceptance.
+Round-1 public migration and captured migration failures remain archived. Corrections changed implementation, not assertions or criteria.
 
 ## Residual Unknowns
 
-Read-only inspection must establish current live adoption. External scheduling and application require owner execution.
-No scratch fixture can prove live A5 or independent review. A9 remains partial under D-042.
+OS-18 retains live A5 application after OS-7 and the guarded baseline prerequisite. OS-19 retains installed weekly scheduling.
+Windows behavior remains untested. CI must establish Linux behavior on the delivered commit.
+Only 1.0.0 to 1.1.0 is admitted. Later transitions require their actual historical templates and migration contract.
+A9 remains partial under D-042. No recovery rerun or owner knowledge promotion occurred.

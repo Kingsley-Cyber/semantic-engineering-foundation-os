@@ -1,0 +1,18 @@
+{
+  "status": "undone",
+  "plan_sha256": "739f9629b4fcdd66dac274c37e758700fb50d2cb2af27c3f25adb958432ba688",
+  "snapshot": {
+    "ref": "refs/sef/snapshots/20261206T014358.395187Z-a6051b4f77274b9a81342a6beddb181c",
+    "commit": "29941ea2fd7ef470fc2a8d2e79dfd89254a4c769",
+    "head": null,
+    "excluded": [],
+    "large_file_policy": {
+      "source": "git core.bigFileThreshold",
+      "bytes": 536870912
+    },
+    "metadata": "/private/tmp/sef-ep08/existing-k2zsifl6/language/.sef/local/snapshot-20261206T014358.395187Z-a6051b4f77274b9a81342a6beddb181c.json"
+  },
+  "root": "/private/tmp/sef-ep08/existing-k2zsifl6/language",
+  "check_errors": [],
+  "undo_check_errors": []
+}

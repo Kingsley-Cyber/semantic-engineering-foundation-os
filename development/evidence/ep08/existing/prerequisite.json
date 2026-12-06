@@ -1,0 +1,49 @@
+{
+  "changes": {
+    ".agents/skills/repository-bootstrap/SKILL.md": {
+      "before": null,
+      "after": {
+        "sha256": "8ee54b10f8c3cdef10f8a2060fcb93f860b6622ff783a2748235e343eda60e76",
+        "bytes": 1093,
+        "mode": 420
+      }
+    },
+    ".agents/skills/session-recovery/SKILL.md": {
+      "before": null,
+      "after": {
+        "sha256": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4",
+        "bytes": 1550,
+        "mode": 420
+      }
+    },
+    ".copier-answers.yml": {
+      "before": null,
+      "after": {
+        "sha256": "20b8d5c6af5d79ae058999d4ddb52ba8240157c3312f72e7640857f168aba5b4",
+        "bytes": 879,
+        "mode": 420
+      }
+    },
+    "CLAUDE.md": {
+      "before": null,
+      "after": {
+        "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+        "bytes": 11,
+        "mode": 420
+      }
+    },
+    "foundation.toml": {
+      "before": {
+        "sha256": "b60fc7c2a6852112443e88a72a0fbb064b25e9171b258737b62a17a96400d80b",
+        "bytes": 725,
+        "mode": 420
+      },
+      "after": {
+        "sha256": "be3f3ac8a71285263c7555bed9adf80273ddd5148e8303cb1005d6f625574730",
+        "bytes": 983,
+        "mode": 420
+      }
+    }
+  },
+  "patch_sha256": "cebc69368bde173995de766b5f4777650355451071d87f1eebb8cd364d23faef"
+}

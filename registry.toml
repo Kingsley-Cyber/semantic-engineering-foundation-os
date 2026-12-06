@@ -1,0 +1,6 @@
+# Paths only. Each project owns its roles and installed version.
+# EP-04 adoption is prepared; these live paths currently lack adoption metadata.
+repositories = [
+  "/Users/king/Documents/ChatGPT/language",
+  "/Users/king/Documents/universal-repository-control-plane",
+]

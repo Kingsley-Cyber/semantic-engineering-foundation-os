@@ -1,0 +1,18 @@
+{
+  "scratch": "/tmp/sef-ep08/existing-k2zsifl6/language",
+  "live_source_unchanged": true,
+  "source_manifest": "/Users/king/Documents/semantic-engineering-foundation-os/development/adoption/ep04/language-source.json",
+  "prerequisite_changes": [
+    ".agents/skills/repository-bootstrap/SKILL.md",
+    ".agents/skills/session-recovery/SKILL.md",
+    ".copier-answers.yml",
+    "CLAUDE.md",
+    "foundation.toml"
+  ],
+  "native_exits": [
+    0,
+    0
+  ],
+  "live_applied": false,
+  "live_adoption_prerequisite": "OS-7 plus reviewed prerequisite.patch"
+}

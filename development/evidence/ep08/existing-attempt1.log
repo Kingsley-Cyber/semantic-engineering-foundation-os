@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/king/Documents/semantic-engineering-foundation-os/development/evidence/ep08/existing.py", line 134, in <module>
+    main()
+  File "/Users/king/Documents/semantic-engineering-foundation-os/development/evidence/ep08/existing.py", line 110, in main
+    run([sys.executable,ROOT/'sef','upgrade','prepare','--repo',project,'--output',bundle])
+  File "/Users/king/Documents/semantic-engineering-foundation-os/development/evidence/ep08/existing.py", line 45, in run
+    raise RuntimeError('Unexpected exit: '+str(argv)+'\n'+proc.stderr)
+RuntimeError: Unexpected exit: ['/tmp/sef-ep08/uv/builds-v0/.tmpYyBsFb/bin/python', PosixPath('/Users/king/Documents/semantic-engineering-foundation-os/sef'), 'upgrade', 'prepare', '--repo', PosixPath('/tmp/sef-ep08/existing-88rryie5/language'), '--output', PosixPath('/private/tmp/sef-ep08/existing-proof/upgrade')]
+sef: Cannot declare ('foundation',) twice (at line 24, column 12)
+
