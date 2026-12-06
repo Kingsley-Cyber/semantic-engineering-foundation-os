@@ -17,7 +17,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Inspect actual execution evidence and documented failures, then freeze an observed-behavior contract and a real learning case"
+next_action: "Enforce the failure-derived Observed run check and exercise its real receipt contrasts"
 ---
 
 # EP-09: Observed execution and learning
@@ -35,11 +35,15 @@ Live use over time remains a separate owner outcome under D-026 when it cannot o
 ## Progress
 
 - [x] 2026-12-06T01:58:02.250007+00:00 Inspect existing execution paths and failure records; freeze the behavior contract and learning case.
-- [ ] Implement the smallest observed-event ingestion and public flow/drift path with source-backed evidence.
+- [x] 2026-12-06T02:04:53.919672+00:00 Implement immutable ingestion, public flow/drift and source-backed observed graph relationships.
 - [ ] Implement and exercise the admitted lesson-derived check, preserving negative and failed observations.
 - [ ] Run gates, review A12 and learning evidence, deliver one PR, and record any remaining owner outcomes.
 
 ## Surprises & Discoveries
+
+The first recorder invocation treated an environment assignment as an executable. The retained log records its failure.
+Using env fixes invocation without changing the recorder. Ten public observation and existing graph tests pass.
+The initial documentation reference needed OP-flow in the operation registry; compilation now resolves it.
 
 EP-08 delivered audit and guarded baseline migration mechanics. Its captured language migration retains 24 native test passes.
 Its first migration attempts exposed actual Copier conflicts and duplicate TOML replay; the failed receipts remain under evidence/ep08.

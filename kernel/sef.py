@@ -510,12 +510,13 @@ def hook_configuration(host: str) -> dict:
 
 
 def main(argv=None) -> int:
-    from kernel import change, graph
+    from kernel import change, graph, observed
     from baseline import audit, upgrade
 
     parser = argparse.ArgumentParser(prog="sef")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
+    observed.register(subs)
     change.register(subs)
     audit.register(subs)
     upgrade.register(subs)
@@ -536,6 +537,10 @@ def main(argv=None) -> int:
     try:
         if not root.is_dir():
             raise KernelError(f"Repository directory does not exist: {root}")
+        if args.command in observed.COMMANDS:
+            result, exit_code = observed.dispatch(args, root)
+            print(graph.encode(result))
+            return exit_code
         if args.command == "upgrade":
             result, exit_code = upgrade.dispatch(args, root)
             print(json.dumps(result, indent=2))

@@ -128,7 +128,9 @@ nodes:
   - {id: OP-impact, kind: Operation, title: sef impact, status: proposed, set: public, mutates: false, command: "sef impact <id|diff>", purpose: "Impact of a node change or of a diff (diff mode maps files to nodes first)."}
   - {id: OP-context, kind: Operation, title: sef context, status: proposed, set: public, mutates: false, command: "sef context <id> --role <role>", purpose: "Role-specific bounded context package."}
   - {id: OP-gaps, kind: Operation, title: sef gaps, status: proposed, set: public, mutates: false, command: "sef gaps", purpose: "Public form of the gaps query."}
-  - {id: OP-drift, kind: Operation, title: sef drift, status: proposed, set: public, mutates: false, command: "sef drift", purpose: "Intended vs implemented vs observed disagreements."}
+  - {id: OP-observe, kind: Operation, title: sef observe, status: implemented, set: public, mutates: true, command: "sef observe RUN --contract PATH [--receipt PATH] --repo PATH", purpose: "Archive original command receipts and an explicit mechanical contract without replacing prior run identities.", output: "Immutable receipt bytes and source identities in .sef/observations/RUN", exit_codes: "0 imported or identical; 1 invalid or conflicting", idempotency: "Identical reingestion leaves archive unchanged", platforms: "macOS exercised; Linux CI configured; Windows unverified"}
+  - {id: OP-flow, kind: Operation, title: sef flow, status: implemented, set: public, mutates: false, command: "sef flow RUN --repo PATH", purpose: "Show declared intent, static references and original observed receipts with failures and freshness.", output: "Three-view JSON; absent observations remain unknown", exit_codes: "0 readable comparison; 1 invalid archive", platforms: "macOS exercised; Linux CI configured; Windows unverified"}
+  - {id: OP-drift, kind: Operation, title: sef drift, status: implemented, set: public, mutates: false, command: "sef drift RUN --repo PATH", purpose: "Compare explicit mechanical expectations with original receipts; static presence cannot imply execution success.", output: "Match, mismatch, unknown or stale with supporting events", exit_codes: "0 match; 1 mismatch, unknown, stale or invalid", platforms: "macOS exercised; Linux CI configured; Windows unverified"}
   - {id: OP-capture, kind: Operation, title: sef capture, status: proposed, set: public, mutates: true, command: "sef capture", purpose: "After a change: record what changed, why, impact, docs touched, evidence run, what is unresolved."}
   - {id: OP-docs-sync, kind: Operation, title: sef docs sync, status: proposed, set: public, mutates: true, command: "sef docs sync", purpose: "Regenerate generated docs; list authored docs made possibly stale for a person or agent to review."}
   - {id: OP-review, kind: Operation, title: sef review, status: proposed, set: public, mutates: false, command: "sef review", purpose: "Assemble a reviewer's package (intent, diff, contracts, evidence) for an independent reviewer."}
@@ -192,6 +194,8 @@ edges:
   - [C-query, owns, OP-context]
   - [C-query, owns, OP-gaps]
   - [C-adapters, owns, OP-drift]
+  - [C-adapters, owns, OP-observe]
+  - [C-query, owns, OP-flow]
   - [C-docs, owns, OP-capture]
   - [C-docs, owns, OP-docs-sync]
   - [C-evidence, owns, OP-review]
@@ -240,7 +244,6 @@ edges:
   - [OP-int-openspec-change, requires, T-openspec]
   - [OP-impact, requires, OP-int-graft-blast]
   - [OP-upgrade, requires, OP-int-copier-update]
-  - [OP-drift, requires, OP-int-codegraph-export]
   # operations fulfil requirements
   - [OP-resume, fulfills, REQ-fresh-session-verification]
   - [OP-idea, fulfills, REQ-continuous-ideation-intake]

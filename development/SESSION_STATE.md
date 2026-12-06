@@ -1,5 +1,15 @@
 # Session state
 
+EP-09 remains active on codex/EP-09. Immutable observation ingestion and public flow/drift are implemented.
+Ten public observation and existing graph tests pass; EV-ep09-observed retains the executed proof.
+Both real failed launches mismatch. The permitted launch matches only the frozen mechanical expectation.
+Original bytes, statuses, uncertainty, stale identities and graph rebuilds are preserved. No semantic recovery success is inferred.
+The first recorder invocation failed before execution; recorder-invocation-failure.log retains it.
+Next: enforce the lesson-derived Observed run check, exercise contrasts, and complete delivery.
+All 473 frozen original paths and frozen EP-09 inputs remain unchanged. A9 remains partial.
+
+## Earlier session record
+
 EP-09 is active on codex/EP-09, created from 0f9c719.
 Baseline gates pass: 48 prototype, 28 kernel and seven graph/proposal tests. All three OKF bundles pass.
 D-047 admits immutable observed receipts, public flow/drift and the failure-derived traceability check.

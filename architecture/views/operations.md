@@ -39,6 +39,7 @@ flowchart LR
   OP_doctor["OP-doctor<br/>sef doctor"]
   OP_drift["OP-drift<br/>sef drift"]
   OP_evidence_run["OP-evidence-run<br/>Record evidence by running a command"]
+  OP_flow["OP-flow<br/>sef flow"]
   OP_gaps["OP-gaps<br/>sef gaps"]
   OP_graph_check["OP-graph-check<br/>Check the graph"]
   OP_graph_compile["OP-graph-compile<br/>Compile the graph"]
@@ -51,6 +52,7 @@ flowchart LR
   OP_idea["OP-idea<br/>sef idea"]
   OP_impact["OP-impact<br/>sef impact"]
   OP_init["OP-init<br/>sef init"]
+  OP_observe["OP-observe<br/>sef observe"]
   OP_resume["OP-resume<br/>sef resume"]
   OP_review["OP-review<br/>sef review"]
   OP_snapshot["OP-snapshot<br/>sef snapshot"]
@@ -60,6 +62,7 @@ flowchart LR
   OP_why["OP-why<br/>sef why"]
   C_adapters -.->|owns| OP_adopt
   C_adapters -.->|owns| OP_drift
+  C_adapters -.->|owns| OP_observe
   C_baseline -.->|owns| OP_audit
   C_baseline -.->|owns| OP_doctor
   C_baseline -.->|owns| OP_init
@@ -78,6 +81,7 @@ flowchart LR
   C_kernel -.->|owns| OP_snapshot
   C_kernel -.->|owns| OP_status
   C_query -.->|owns| OP_context
+  C_query -.->|owns| OP_flow
   C_query -.->|owns| OP_gaps
   C_query -.->|owns| OP_graph_context
   C_query -.->|owns| OP_graph_gaps

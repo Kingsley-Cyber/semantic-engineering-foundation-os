@@ -1,5 +1,5 @@
 ---
-x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose]
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-flow, OP-drift]
 ---
 # Continuity kernel
 
@@ -21,6 +21,32 @@ URCP `.control/` points to its existing harness commands. Existing journals and 
 A project can declare its existing section names in `[check].required_sections`.
 Checking validates structure and references; it cannot establish semantic completeness.
 Graph projects also run their existing evidence checker and require its PyYAML dependency.
+
+## Observed commands
+
+```sh
+./sef observe launch-1 --repo /path/to/project --contract contracts/launch.json --receipt evidence/receipt.json
+./sef flow launch-1 --repo /path/to/project
+./sef drift launch-1 --repo /path/to/project
+```
+
+`observe` copies the contract and receipts into `.sef/observations/<run>/` before deriving relationships.
+All input paths are relative to the target repository. Repeating an identical import leaves the archive unchanged.
+A conflicting run identity fails. Use a new run identity for another execution; never overwrite an earlier observation.
+This archive is project evidence, suitable for version control after secret review. It is not a signed audit log.
+
+Contract format 1 requires an ID, authority paths, scope, and ordered steps.
+Each step declares an ID, argv prefix, implementation paths, expected integer exit, and expected boolean answer presence.
+See `development/evidence/ep09/recovery-launch.json` for an exercised contract.
+Each receipt retains its argv, integer exit, boolean answer presence, original status, and any additional fields.
+Repeat `--receipt` in execution order. No receipt means an unknown observation, never success.
+
+`flow` prints all three views, supporting receipts, failures and source identities.
+`drift` exits zero only for a matching mechanical contract; mismatch, unknown and stale results exit nonzero.
+Changed source, contract, authority or implementation identities make the comparison stale.
+Static references describe files at ingestion. They do not establish which historical code actually ran.
+Process completion cannot establish semantic answer correctness.
+`sef index` adds observed relationships to the existing optional graph. Rebuilds retain the same receipt identities.
 
 Snapshots preserve the actual index, branches, HEAD and working files. They capture working bytes through a temporary index.
 Snapshot metadata lists ignored and large-file exclusions. Git's `core.bigFileThreshold` defines large files, with its documented 512 MiB default.

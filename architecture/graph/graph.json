@@ -5,7 +5,7 @@
    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
-   "architecture/graph/operations.yaml": "8a3905d057ac403e912f212140c870dfabe0bebeb9b847bf984e9b5c7a6bfb9e",
+   "architecture/graph/operations.yaml": "8700394c6f41417c40e71bb33a2c3dd7265a57d36cdbd50d0f909bcad13adc13",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2296,
-   "edges": 10482
+   "nodes": 2326,
+   "edges": 10564
   }
  },
  "nodes": [
@@ -9109,6 +9109,7 @@
    "ran_at": "2026-12-05T23:18:14+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "run"
@@ -9212,7 +9213,8 @@
    "ran_at": "2026-12-06T00:05:35+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "kernel/graph.py"
    ],
    "evidence_kind": "test"
   },
@@ -9263,6 +9265,7 @@
    "ran_at": "2026-12-05T23:18:45+00:00",
    "fresh": false,
    "stale_subjects": [
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -9728,6 +9731,8 @@
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/PLANS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
     "kernel/sef.py",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
@@ -9759,6 +9764,7 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
+    "kernel/graph.py",
     "tools/test_baseline.py"
    ],
    "evidence_kind": "test"
@@ -10121,6 +10127,7 @@
    "fresh": false,
    "stale_subjects": [
     "development/execplans/EP-08-audit-upgrade.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -10204,6 +10211,7 @@
    "fresh": false,
    "stale_subjects": [
     "development/execplans/EP-08-audit-upgrade.md",
+    "kernel/graph.py",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -10233,8 +10241,10 @@
     "development/evidence/ep08/final-graph.log": "84ba71a2f5b88aa2806fd2796ab23a6d0093446e45368bdbc6d78cc858bfb02e"
    },
    "ran_at": "2026-12-06T01:45:36+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "run"
   },
   {
@@ -10295,6 +10305,33 @@
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep09-observed",
+   "kind": "Evidence",
+   "title": "Public receipt ingestion and three-view mechanical contrasts",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_graph_cli tools.test_graph_alias",
+   "exit": 0,
+   "subjects": {
+    "kernel/observed.py": "a90ab96cf9145ff2f63eb213d80304a0316b04c112fd84fd67496ec6a4b678ad",
+    "kernel/sef.py": "0b91cd03815f53614a260a9f1dc3590972cc3959f998719a6c807a07e441fd80",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
+    "tools/test_graph_cli.py": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "development/evidence/ep09/recovery-launch.json": "31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd",
+    "development/evidence/ep09/cases.json": "03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a",
+    "development/evidence/ep06/recover.py": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616",
+    "development/evidence/ep06/recovery/receipt.json": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978",
+    "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
+    "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
+   },
+   "ran_at": "2026-12-06T02:04:31+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
   },
   {
    "id": "EV-graph-check",
@@ -11298,7 +11335,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
+   "sha256": "212b45f078431efc58a7bb133888c2d9b0d4597bc8687886ffdcd9313a680f1a"
   },
   {
    "id": "F:AGENTS.md",
@@ -11514,7 +11551,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "12309ceb822ddedc4e707cf709179405b72790769efe9365c0e5141c66defee3"
+   "sha256": "86323ba55e38b022e473320f66b4bc848472458e7257d22391d6bd942eed6b19"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11532,7 +11569,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/operations.yaml",
-   "sha256": "8a3905d057ac403e912f212140c870dfabe0bebeb9b847bf984e9b5c7a6bfb9e"
+   "sha256": "8700394c6f41417c40e71bb33a2c3dd7265a57d36cdbd50d0f909bcad13adc13"
   },
   {
    "id": "F:architecture/graph/planning.yaml",
@@ -11802,7 +11839,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "2b4c1bbe69b4b745ff7b826f1f944f6810acda5c4e55f41da36ed68156bd8296"
+   "sha256": "05280b36fd1b8e777df781965b1bdb09612dffb7e842f2b4c92f700fac08c10d"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -13425,13 +13462,22 @@
    "sha256": "4d2868bbd3bd270ac4eee41e9bf65eae562a9a7f1371342764ae0290b8a9255a"
   },
   {
+   "id": "F:development/evidence/ep09/integrity.py",
+   "kind": "Code",
+   "title": "development/evidence/ep09/integrity.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/integrity.py",
+   "sha256": "bbbf0ab1e9d7b7896264072232dba0845c73a4a30542f1a02a20cad9f8dea540"
+  },
+  {
    "id": "F:development/evidence/ep09/intent-gap.md",
    "kind": "Doc",
    "title": "development/evidence/ep09/intent-gap.md",
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep09/intent-gap.md",
-   "sha256": "61f488d0bd7b51d09c3bd13f18e65e4b4086b99c4c22919ae10621bf8e7cb4e7"
+   "sha256": "50cc1c4e321eb4f9acce23b1b03b505365900d810fe548fda0dbc9594cff05c2"
   },
   {
    "id": "F:development/evidence/ep09/originals.json",
@@ -13539,7 +13585,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-09-observed-learning.md",
-   "sha256": "41225b9c2a525512c57dcb3ddb63389b11afb7d60a98f87b6c13bbdef1f156c4"
+   "sha256": "f83a681e4a83d799c14ebcdbef247de6b3233c3328c7e483ddb684405523b083"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -13593,7 +13639,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "2278cbcb65524657202d8b217eabaf56e95a679fb37d947e5e54a28b791c6802"
+   "sha256": "f1eb3887f43e8de41643df983cfde4c9b767c9d560bb518fdb0dd42c56f59293"
   },
   {
    "id": "F:kernel/change.py",
@@ -13611,7 +13657,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "sha256": "ae7ef52f139fe6814f75567b57b7953a77f320ee736e919704a4739b199f7cf8"
+   "sha256": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b"
   },
   {
    "id": "F:kernel/hooks/continuity.py",
@@ -13650,13 +13696,22 @@
    "sha256": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781"
   },
   {
+   "id": "F:kernel/observed.py",
+   "kind": "Code",
+   "title": "kernel/observed.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "sha256": "a90ab96cf9145ff2f63eb213d80304a0316b04c112fd84fd67496ec6a4b678ad"
+  },
+  {
    "id": "F:kernel/sef.py",
    "kind": "Code",
    "title": "kernel/sef.py",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "6671f0b47cdab118baabe8a5bf21d2c617748827fde9b6034ea5926070ba0af3"
+   "sha256": "0b91cd03815f53614a260a9f1dc3590972cc3959f998719a6c807a07e441fd80"
   },
   {
    "id": "F:knowledge/_drafts/baseline-upgrades.md",
@@ -15873,6 +15928,15 @@
    "sha256": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14"
   },
   {
+   "id": "F:tools/test_observed_cli.py",
+   "kind": "Code",
+   "title": "tools/test_observed_cli.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "sha256": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece"
+  },
+  {
    "id": "F:tools/test_recovery_surface.py",
    "kind": "Code",
    "title": "tools/test_recovery_surface.py",
@@ -17232,11 +17296,14 @@
    "id": "OP-drift",
    "kind": "Operation",
    "title": "sef drift",
-   "status": "proposed",
+   "status": "implemented",
    "set": "public",
    "mutates": false,
-   "command": "sef drift",
-   "purpose": "Intended vs implemented vs observed disagreements.",
+   "command": "sef drift RUN --repo PATH",
+   "purpose": "Compare explicit mechanical expectations with original receipts; static presence cannot imply execution success.",
+   "output": "Match, mismatch, unknown or stale with supporting events",
+   "exit_codes": "0 match; 1 mismatch, unknown, stale or invalid",
+   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
    "origin": "declared"
   },
   {
@@ -17248,6 +17315,20 @@
    "mutates": true,
    "command": "python3 tools/sef_graph.py evidence run --id --cmd --subject --validates",
    "purpose": "Run a command, hash its subjects, store exit code and output tail; the only way evidence enters the graph.",
+   "origin": "declared"
+  },
+  {
+   "id": "OP-flow",
+   "kind": "Operation",
+   "title": "sef flow",
+   "status": "implemented",
+   "set": "public",
+   "mutates": false,
+   "command": "sef flow RUN --repo PATH",
+   "purpose": "Show declared intent, static references and original observed receipts with failures and freshness.",
+   "output": "Three-view JSON; absent observations remain unknown",
+   "exit_codes": "0 readable comparison; 1 invalid archive",
+   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
    "origin": "declared"
   },
   {
@@ -17484,6 +17565,21 @@
    "version": "unpinned",
    "upstream_command": "unverified",
    "purpose": "Change record backend if OD-16 picks OpenSpec (syntax to be recorded after install).",
+   "origin": "declared"
+  },
+  {
+   "id": "OP-observe",
+   "kind": "Operation",
+   "title": "sef observe",
+   "status": "implemented",
+   "set": "public",
+   "mutates": true,
+   "command": "sef observe RUN --contract PATH [--receipt PATH] --repo PATH",
+   "purpose": "Archive original command receipts and an explicit mechanical contract without replacing prior run identities.",
+   "output": "Immutable receipt bytes and source identities in .sef/observations/RUN",
+   "exit_codes": "0 imported or identical; 1 invalid or conflicting",
+   "idempotency": "Identical reingestion leaves archive unchanged",
+   "platforms": "macOS exercised; Linux CI configured; Windows unverified",
    "origin": "declared"
   },
   {
@@ -20789,155 +20885,155 @@
   {
    "id": "PY:kernel/graph.py::Index",
    "kind": "Function",
-   "title": "Index (kernel/graph.py:233)",
+   "title": "Index (kernel/graph.py:242)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 233
+   "line": 242
   },
   {
    "id": "PY:kernel/graph.py::Index.__init__",
    "kind": "Function",
-   "title": "Index.__init__ (kernel/graph.py:234)",
+   "title": "Index.__init__ (kernel/graph.py:243)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 234
+   "line": 243
   },
   {
    "id": "PY:kernel/graph.py::Index.context",
    "kind": "Function",
-   "title": "Index.context (kernel/graph.py:317)",
+   "title": "Index.context (kernel/graph.py:327)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 317
+   "line": 327
   },
   {
    "id": "PY:kernel/graph.py::Index.impact",
    "kind": "Function",
-   "title": "Index.impact (kernel/graph.py:293)",
+   "title": "Index.impact (kernel/graph.py:303)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 293
+   "line": 303
   },
   {
    "id": "PY:kernel/graph.py::Index.missing_roles",
    "kind": "Function",
-   "title": "Index.missing_roles (kernel/graph.py:265)",
+   "title": "Index.missing_roles (kernel/graph.py:275)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 265
+   "line": 275
   },
   {
    "id": "PY:kernel/graph.py::Index.related",
    "kind": "Function",
-   "title": "Index.related (kernel/graph.py:290)",
+   "title": "Index.related (kernel/graph.py:300)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 290
+   "line": 300
   },
   {
    "id": "PY:kernel/graph.py::Index.resolve",
    "kind": "Function",
-   "title": "Index.resolve (kernel/graph.py:274)",
+   "title": "Index.resolve (kernel/graph.py:284)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 274
+   "line": 284
   },
   {
    "id": "PY:kernel/graph.py::Index.status",
    "kind": "Function",
-   "title": "Index.status (kernel/graph.py:261)",
+   "title": "Index.status (kernel/graph.py:271)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 261
+   "line": 271
   },
   {
    "id": "PY:kernel/graph.py::digest",
    "kind": "Function",
-   "title": "digest (kernel/graph.py:30)",
+   "title": "digest (kernel/graph.py:31)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 30
+   "line": 31
   },
   {
    "id": "PY:kernel/graph.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/graph.py:399)",
+   "title": "dispatch (kernel/graph.py:409)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 399
+   "line": 409
   },
   {
    "id": "PY:kernel/graph.py::encode",
    "kind": "Function",
-   "title": "encode (kernel/graph.py:26)",
+   "title": "encode (kernel/graph.py:27)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 26
+   "line": 27
   },
   {
    "id": "PY:kernel/graph.py::extract_python",
    "kind": "Function",
-   "title": "extract_python (kernel/graph.py:65)",
+   "title": "extract_python (kernel/graph.py:67)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 65
+   "line": 67
   },
   {
    "id": "PY:kernel/graph.py::index",
    "kind": "Function",
-   "title": "index (kernel/graph.py:101)",
+   "title": "index (kernel/graph.py:103)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 101
+   "line": 103
   },
   {
    "id": "PY:kernel/graph.py::mapped_files",
    "kind": "Function",
-   "title": "mapped_files (kernel/graph.py:59)",
+   "title": "mapped_files (kernel/graph.py:61)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 59
+   "line": 61
   },
   {
    "id": "PY:kernel/graph.py::register",
    "kind": "Function",
-   "title": "register (kernel/graph.py:429)",
+   "title": "register (kernel/graph.py:439)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 429
+   "line": 439
   },
   {
    "id": "PY:kernel/graph.py::roles",
    "kind": "Function",
-   "title": "roles (kernel/graph.py:53)",
+   "title": "roles (kernel/graph.py:55)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 53
+   "line": 55
   },
   {
    "id": "PY:kernel/graph.py::sources",
    "kind": "Function",
-   "title": "sources (kernel/graph.py:34)",
+   "title": "sources (kernel/graph.py:35)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 34
+   "line": 35
   },
   {
    "id": "PY:kernel/hooks/continuity.py::main",
@@ -21154,6 +21250,141 @@
    "origin": "extracted",
    "path": "kernel/hooks/stop_gate.py",
    "line": 113
+  },
+  {
+   "id": "PY:kernel/observed.py::archive_path",
+   "kind": "Function",
+   "title": "archive_path (kernel/observed.py:27)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 27
+  },
+  {
+   "id": "PY:kernel/observed.py::archive_sources",
+   "kind": "Function",
+   "title": "archive_sources (kernel/observed.py:215)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 215
+  },
+  {
+   "id": "PY:kernel/observed.py::contract_from",
+   "kind": "Function",
+   "title": "contract_from (kernel/observed.py:47)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 47
+  },
+  {
+   "id": "PY:kernel/observed.py::digest",
+   "kind": "Function",
+   "title": "digest (kernel/observed.py:17)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 17
+  },
+  {
+   "id": "PY:kernel/observed.py::dispatch",
+   "kind": "Function",
+   "title": "dispatch (kernel/observed.py:275)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 275
+  },
+  {
+   "id": "PY:kernel/observed.py::flow",
+   "kind": "Function",
+   "title": "flow (kernel/observed.py:175)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 175
+  },
+  {
+   "id": "PY:kernel/observed.py::graph_records",
+   "kind": "Function",
+   "title": "graph_records (kernel/observed.py:231)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 231
+  },
+  {
+   "id": "PY:kernel/observed.py::identifier",
+   "kind": "Function",
+   "title": "identifier (kernel/observed.py:21)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 21
+  },
+  {
+   "id": "PY:kernel/observed.py::ingest",
+   "kind": "Function",
+   "title": "ingest (kernel/observed.py:98)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 98
+  },
+  {
+   "id": "PY:kernel/observed.py::read_run",
+   "kind": "Function",
+   "title": "read_run (kernel/observed.py:143)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 143
+  },
+  {
+   "id": "PY:kernel/observed.py::receipt_from",
+   "kind": "Function",
+   "title": "receipt_from (kernel/observed.py:76)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 76
+  },
+  {
+   "id": "PY:kernel/observed.py::register",
+   "kind": "Function",
+   "title": "register (kernel/observed.py:265)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 265
+  },
+  {
+   "id": "PY:kernel/observed.py::source_bytes",
+   "kind": "Function",
+   "title": "source_bytes (kernel/observed.py:86)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 86
+  },
+  {
+   "id": "PY:kernel/observed.py::source_hash",
+   "kind": "Function",
+   "title": "source_hash (kernel/observed.py:93)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 93
+  },
+  {
+   "id": "PY:kernel/observed.py::strings",
+   "kind": "Function",
+   "title": "strings (kernel/observed.py:43)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/observed.py",
+   "line": 43
   },
   {
    "id": "PY:kernel/sef.py::KernelError",
@@ -25753,6 +25984,87 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "line": 55
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI",
+   "kind": "Function",
+   "title": "ObservedCLI (tools/test_observed_cli.py:16)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 16
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "kind": "Function",
+   "title": "ObservedCLI.cli (tools/test_observed_cli.py:34)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 34
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "kind": "Function",
+   "title": "ObservedCLI.ingest (tools/test_observed_cli.py:40)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 40
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.setUp",
+   "kind": "Function",
+   "title": "ObservedCLI.setUp (tools/test_observed_cli.py:17)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 17
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.test_graph_observed_edges_and_rebuild_provenance",
+   "kind": "Function",
+   "title": "ObservedCLI.test_graph_observed_edges_and_rebuild_provenance (tools/test_observed_cli.py:87)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 87
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.test_order_extra_events_validation_and_path_boundary",
+   "kind": "Function",
+   "title": "ObservedCLI.test_order_extra_events_validation_and_path_boundary (tools/test_observed_cli.py:116)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 116
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.test_real_contrasts_preserve_three_views_and_immutable_bytes",
+   "kind": "Function",
+   "title": "ObservedCLI.test_real_contrasts_preserve_three_views_and_immutable_bytes (tools/test_observed_cli.py:43)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 43
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success",
+   "kind": "Function",
+   "title": "ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success (tools/test_observed_cli.py:64)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 64
+  },
+  {
+   "id": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "kind": "Function",
+   "title": "ObservedCLI.write (tools/test_observed_cli.py:28)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_observed_cli.py",
+   "line": 28
   },
   {
    "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests",
@@ -32255,6 +32567,13 @@
   },
   {
    "s": "C-adapters",
+   "t": "OP-observe",
+   "type": "owns",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "C-adapters",
    "t": "RG-dependencies",
    "type": "owns",
    "status": "proposed",
@@ -33187,6 +33506,13 @@
   {
    "s": "C-query",
    "t": "OP-context",
+   "type": "owns",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "C-query",
+   "t": "OP-flow",
    "type": "owns",
    "status": "proposed",
    "origin": "declared"
@@ -78454,6 +78780,111 @@
    "origin": "observed"
   },
   {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep06/recover.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep06/recovery-permitted/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep06/recovery-retry/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep06/recovery/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep09/cases.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:development/evidence/ep09/recovery-launch.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:tools/test_graph_alias.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:tools/test_graph_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "OP-flow",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-observed",
+   "t": "OP-observe",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-graph-check",
    "t": "F:PLAN.md",
    "type": "observes",
@@ -86168,6 +86599,20 @@
    "origin": "declared"
   },
   {
+   "s": "F:kernel/README.md",
+   "t": "OP-drift",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:kernel/README.md",
+   "t": "OP-flow",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
    "s": "F:kernel/change.py",
    "t": "F:kernel/sef.py",
    "type": "calls",
@@ -86220,6 +86665,13 @@
    "s": "F:kernel/hooks/continuity.py",
    "t": "C-kernel",
    "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/observed.py",
+   "t": "F:kernel/sef.py",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -87858,13 +88310,6 @@
    "s": "OP-change-propose",
    "t": "K-graph",
    "type": "consumes",
-   "status": "proposed",
-   "origin": "declared"
-  },
-  {
-   "s": "OP-drift",
-   "t": "OP-int-codegraph-export",
-   "type": "requires",
    "status": "proposed",
    "origin": "declared"
   },
@@ -91581,6 +92026,300 @@
   {
    "s": "PY:kernel/hooks/stop_gate.py::main",
    "t": "F:kernel/hooks/stop_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::archive_path",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::archive_sources",
+   "t": "PY:kernel/observed.py::archive_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::archive_sources",
+   "t": "PY:kernel/observed.py::read_run",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::archive_sources",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::contract_from",
+   "t": "PY:kernel/observed.py::identifier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::contract_from",
+   "t": "PY:kernel/observed.py::strings",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::contract_from",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::digest",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::dispatch",
+   "t": "PY:kernel/observed.py::flow",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::dispatch",
+   "t": "PY:kernel/observed.py::ingest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::dispatch",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::flow",
+   "t": "PY:kernel/observed.py::read_run",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::flow",
+   "t": "PY:kernel/observed.py::source_hash",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::flow",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::graph_records",
+   "t": "PY:kernel/observed.py::archive_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::graph_records",
+   "t": "PY:kernel/observed.py::flow",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::graph_records",
+   "t": "PY:kernel/observed.py::read_run",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::graph_records",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::identifier",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::archive_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::contract_from",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::identifier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::read_run",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::receipt_from",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::source_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "PY:kernel/observed.py::source_hash",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::ingest",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "PY:kernel/observed.py::archive_path",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "PY:kernel/observed.py::contract_from",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "PY:kernel/observed.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "PY:kernel/observed.py::identifier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "PY:kernel/observed.py::receipt_from",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::read_run",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::receipt_from",
+   "t": "PY:kernel/observed.py::strings",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::receipt_from",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::register",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::source_bytes",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::source_hash",
+   "t": "PY:kernel/observed.py::digest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::source_hash",
+   "t": "PY:kernel/observed.py::source_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::source_hash",
+   "t": "F:kernel/observed.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/observed.py::strings",
+   "t": "F:kernel/observed.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -99589,6 +100328,153 @@
   {
    "s": "PY:tools/test_kernel_hooks.py::HookTests.test_trivial_explanation_and_stale_nudge",
    "t": "F:tools/test_kernel_hooks.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.setUp",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.setUp",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_graph_observed_edges_and_rebuild_provenance",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_graph_observed_edges_and_rebuild_provenance",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_graph_observed_edges_and_rebuild_provenance",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_graph_observed_edges_and_rebuild_provenance",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_order_extra_events_validation_and_path_boundary",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_order_extra_events_validation_and_path_boundary",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_order_extra_events_validation_and_path_boundary",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_real_contrasts_preserve_three_views_and_immutable_bytes",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_real_contrasts_preserve_three_views_and_immutable_bytes",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_real_contrasts_preserve_three_views_and_immutable_bytes",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.ingest",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success",
+   "t": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.test_unknown_stale_conflict_and_tamper_are_not_success",
+   "t": "F:tools/test_observed_cli.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_observed_cli.py::ObservedCLI.write",
+   "t": "F:tools/test_observed_cli.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
