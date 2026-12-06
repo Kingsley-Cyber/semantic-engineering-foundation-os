@@ -8,7 +8,7 @@ file yourself. Mark a row `done` only when the owner's result is on disk or in t
 
 | # | Phase | Step | Commands | Verify | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-1 | P0, P1 | Merge the PR stack in order (D-016). `owner-acceptance` fails until merge by design: it flags D-022, D-024 and later accepted rows. | Merge PR #1, then PR #2, then each later `codex/EP-*` PR, oldest first. | `git log origin/main` shows each ExecPlan's commits. | Revert the merge commit on GitHub. | open |
+| OS-1 | P0, P1 | Merge the PR stack in order (D-016). `owner-acceptance` fails until merge by design: it flags D-022, D-024 and later accepted rows. | Mark the draft PRs #6–#10 ready for review. Merge PR #1, then PR #2, then each later `codex/EP-*` PR, oldest first, with merge commits. Merge the repo-completion PR (`claude/repo-completion`) last. | `git log origin/main` shows each ExecPlan's commits. | Revert the merge commit on GitHub. | done (2026-12-06) by the supervising assistant on the owner's word, "merge them all in order": #1–#10 merged oldest first with merge commits; the repo-completion PR merged last |
 | OS-2 | P1 | Link the 56 inventoried host paths into this checkout. The installer backs up existing files, directories and links. Copied hook paths contain the recorded portability adaptations. | From `/Users/king/Documents/semantic-engineering-foundation-os`: `python3 install.py --home /Users/king --dry-run`, then `python3 install.py --home /Users/king` | Start fresh Claude Code and Codex sessions; confirm both start without hook errors. Run the undo command and confirm original paths are restored. Record both startup results and restoration here or in PR #2 before marking done. | From the same checkout: `python3 install.py --home /Users/king --uninstall`. Originals return from `/Users/king/.sef-install/backups`. | open |
 | OS-3 | P2 | Authenticate the isolated Claude host and finish real Stop, compaction and fresh-session acceptance. Both attempts returned `Not logged in`; bootstrap returned HTTP 401. | Run the commands in the P2 procedure below. | Preserve host-generated events and answers. Confirm one Stop block, compact re-anchoring, and fresh recovery without supplying the action in prompts. | Exit the isolated host. Remove its scratch directory after preserving evidence. Live settings remain unchanged. | open |
 
@@ -127,7 +127,7 @@ Do not rerun recovery commands below. The current limitation is OS-16.
 
 OS-10 execution succeeded. The archived answer fails builder review; A9 remains unproven.
 OS-12 records the current runtime prerequisite. Missing recovery is not owner acceptance.
-EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
+EP-06 is done: D-042 accepted P6 with A9 partial (OS-15).
 
 | # | Phase | Step | Commands | Verify | Undo | Status |
 |---|---|---|---|---|---|---|

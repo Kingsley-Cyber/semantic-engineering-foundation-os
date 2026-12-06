@@ -517,25 +517,36 @@ def main(argv=None) -> int:
     from kernel import change, graph, observed
     from baseline import audit, upgrade
 
-    parser = argparse.ArgumentParser(prog="sef")
+    parser = argparse.ArgumentParser(
+        prog="sef", description="SEF continuity kernel: keep a project's development state on disk. "
+        "Graph, change, observation, audit and upgrade commands are optional modules.")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
     observed.register(subs)
     change.register(subs)
     audit.register(subs)
     upgrade.register(subs)
-    for command in ("init", "resume", "preflight", "check", "checkpoint", "snapshot", "hooks"):
-        sub = subs.add_parser(command)
-        sub.add_argument("--repo", default=".")
+    core = {
+        "init": "Initialize a project: foundation.toml, the session state and the baseline modules",
+        "resume": "Print the next action, state age, changes since the state write, role pointers and plans",
+        "preflight": "Print the same report as resume; run it before work starts",
+        "check": "Check the state sections, mapped role paths and traceability rows; exit 1 on a problem",
+        "checkpoint": "Write a capture record to .sef/local/: time, HEAD, uncommitted paths and transcript",
+        "snapshot": "Save the working tree as a commit under refs/sef/snapshots/ without moving HEAD",
+        "hooks": "Print the hook settings for Claude Code or Codex as JSON",
+    }
+    for command, text in core.items():
+        sub = subs.add_parser(command, help=text, description=text + ".")
+        sub.add_argument("--repo", default=".", help="Project root (default: the current folder)")
         if command == "init":
-            sub.add_argument("--state")
+            sub.add_argument("--state", help="Relative path of the session state file, when several exist")
             sub.add_argument("--modules", help="Comma-separated modules, or 'none' for the continuity core")
             sub.add_argument("--role", action="append", default=[], help="Existing role mapping ROLE=PATH; repeat for multiple paths")
             sub.add_argument("--override", action="append", default=[], help="Record a project customization")
         if command == "hooks":
-            sub.add_argument("--host", required=True, choices=("claude", "codex"))
+            sub.add_argument("--host", required=True, choices=("claude", "codex"), help="Host to configure")
         if command == "checkpoint":
-            sub.add_argument("--transcript")
+            sub.add_argument("--transcript", help="Path of the host transcript to record")
     args = parser.parse_args(argv)
     root = Path(args.repo).resolve()
     try:

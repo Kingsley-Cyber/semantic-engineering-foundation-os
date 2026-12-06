@@ -45,7 +45,7 @@ verified: false
 | development/execplans/EP-06-complete-cycle.md | C-query, C-kernel, C-evidence |
 | development/execplans/EP-08-audit-upgrade.md | W-upgrade, OP-upgrade, OP-audit |
 | development/execplans/EP-09-observed-learning.md | OP-drift |
-| kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-flow, OP-drift |
+| kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose, OP-gaps, OP-observe, OP-flow, OP-drift |
 | knowledge/_drafts/baseline-upgrades.md | REQ-baseline-versioning-upgrades |
 | knowledge/_drafts/durable-execplans.md | CON-execplan |
 | knowledge/_drafts/edge-reliability.md | K-vocabulary |

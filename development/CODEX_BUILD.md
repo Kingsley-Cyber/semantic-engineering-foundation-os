@@ -12,9 +12,10 @@ The plan is the spec. Codex is the builder. Codex works through ExecPlans ([PLAN
 run, commits each verified step and pushes to a private GitHub repo. The owner decides; Codex never
 accepts a decision.
 
-## What blocks an unattended run today
+## What blocked an unattended run (history, 2026-12-04)
 
-Checked 2026-12-04 on this Mac.
+Checked 2026-12-04 on this Mac. This table records the state before the build; the outcome is in
+[Build outcome](#build-outcome-2026-12-06) below.
 
 | # | Blocker | Evidence | Fix | Who |
 |---|---|---|---|---|
@@ -143,10 +144,26 @@ Owner steps go into `development/OWNER_STEPS.md` and never block the next phase 
 
 ## First run: EP-00 smoke test
 
-EP-00 proves the loop before any phase starts:
+EP-00 proved the loop before any phase started (PR #1):
 1. Add CI: `check` and the tests, on Python 3.9 and 3.11.
 2. Add `.gitignore` for run output.
 3. Commit, push a branch, open a PR, and see CI pass.
 4. Kill a run mid-step and restart it: no duplicate commit, no lost step.
 
-EP-00 needs the GitHub repo first, created by the owner or by Codex if `OD-32` allows it.
+The owner authorized the private GitHub repo and the first push before EP-00 (D-021).
+
+## Build outcome (2026-12-06)
+
+The build is complete. The launcher record is `/tmp/codex-build/runs.jsonl` on the build machine.
+
+| Measure | Result |
+|---|---|
+| ExecPlans | EP-00…EP-09, all `done`; one PR each, #1–#10 |
+| Launcher runs | 23 bounded `codex exec` runs |
+| Security stops | 0: `.git/hooks`, security git config and the launcher never changed during a run |
+| Restart test | passed in all 7 launcher starts (no duplicate step commits) |
+| Changes to an existing test | 2, each approved by the owner: `d689add` (D-027) and `f933bf8` (D-045) |
+| Owner steps queued | OS-1…OS-20 in [OWNER_STEPS.md](OWNER_STEPS.md); none stopped the build (D-026) |
+
+Per-phase results are in `PLAN.md` §9.2 and [README.md](../README.md#what-each-phase-delivered).
+The end-to-end audit after the build is [REPO_AUDIT.md](REPO_AUDIT.md).

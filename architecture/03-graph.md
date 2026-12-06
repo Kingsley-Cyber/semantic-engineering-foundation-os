@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S5
     title: "Architecture intelligence graph proposal"
@@ -23,6 +23,10 @@ x-documents: [C-compiler, C-vocab, C-query, K-graph, K-vocabulary, K-record, RG-
 ---
 
 # Architecture Intelligence Graph
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S5] proposed a graph that joins intent, semantics, architecture, implementation, operations and
 evidence. [^S6] asked SEF to define what relationships such as `implements` and `supersedes`
@@ -47,7 +51,7 @@ writes nothing if any record is invalid.
 | `architecture/graph/inventories/*.help.txt` | extracted | Upstream commands per pinned tool version |
 | `architecture/graph/evidence.yaml` | observed | Evidence nodes with freshness by hash |
 
-Today it holds about 1,000 nodes and 1,800 edges. `meta.inputs` records the SHA-256 of every input;
+At P0b it held about 1,000 nodes and 1,800 edges; on 2026-12-06 it holds about 2,450 nodes and 11,100 edges. `meta.inputs` records the SHA-256 of every input;
 there are no timestamps, so the same inputs always give the same file. `check` fails when
 `graph.json` or any generated view differs from what `compile` would write.
 
@@ -113,7 +117,7 @@ system to maintain:
 | Architecture relationships | the edges between Components, Contracts and Operations |
 | Actual code locations | extracted `Code` and `Function` nodes with file paths |
 | Current implementation state, verification evidence | the ladder and `Evidence` nodes |
-| Known failure modes | `Risk` nodes now; `FAILURES` → lessons → checks in P9 |
+| Known failure modes | `Risk` nodes now; `FAILURES` → lessons → checks in P9. *As built:* EP-09 links `F-001` to a draft lesson and the `VERIFIED` check |
 
 Heavier formalisms (OWL reasoning, RDF stores) were considered and not chosen: no query here needs
 logical inference. LinkML stays an option only if it replaces the vocabulary (`OD-20`).
@@ -159,8 +163,9 @@ show every node; the graph holds completeness, the views hold one question each.
 | [Queries](views/queries.md) | The eleven questions of S7 §24, answered from the graph |
 
 The four views of truth stay apart (`CON-four-truths`): intent (goals, requirements), design
-(components, contracts), implementation (extracted code), and observation (evidence). Today the
-observed view holds only command evidence; runtime traces are phase P9.
+(components, contracts), implementation (extracted code), and observation (evidence). In SEF's own
+graph the observed view holds only command evidence. *As built:* in projects, `sef observe` archives
+command receipts, and `sef flow` and `sef drift` compare them with intent (EP-09).
 
 ## Queries
 

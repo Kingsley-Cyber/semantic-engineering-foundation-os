@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S7
     title: "Master mission"
@@ -17,6 +17,10 @@ x-documents: [W-bootstrap, W-adopt, W-idea-intake, W-change-capture, W-knowledge
 ---
 
 # Worked end-to-end scenarios
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §22 asks for nine scenarios, each told from seven angles. Each scenario below says what the
 owner sees, what the model does, what code does, which graph relations carry it, what files change,
@@ -99,7 +103,7 @@ executed in this repository; everything else is design.
 | Artifacts | `SESSION_STATE.md`, snapshot ref. |
 | Authority | The new agent inherits exactly the authorizations written in state. |
 | Done when | The next action matches the state file without owner help (A1, A2). |
-| Ran today | This session continued after a context compaction from a written summary and the repo files. The SEF hook itself is not built (P2). |
+| Ran today | This session continued after a context compaction from a written summary and the repo files. The SEF hook itself is not built (P2). *As built:* EP-02 built it; Codex live recovery passes, and OS-3 holds the Claude proof. |
 
 ## G. Detecting false completion
 

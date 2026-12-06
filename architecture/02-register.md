@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -32,6 +32,10 @@ x-documents: [RG-requirements, RG-decisions, RG-changes, RK-model-extraction, RK
 ---
 
 # Consolidated knowledge and decision register
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §4 asks that the conversation's intelligence be preserved, not summarized away. The register
 does that at claim level. It lives in `architecture/register/register.yaml` and is shown in full
@@ -113,9 +117,11 @@ contradiction leaves that list only when an accepted decision settles it.
 ## Decisions and ideas
 
 - `development/DECISIONS.md` is the decision register. Only rows with status `accepted` are owner
-  decisions (D-001, D-002, D-005…D-014). Rows marked `assistant` are working choices.
+  decisions (D-001, D-002, D-005…D-014 at P0b; *As built:* 27 accepted rows through D-045). Rows marked
+  `assistant` are working choices.
 - `development/IDEAS.md` is the change register until `OD-16` picks a change-record format. Every
-  owner input gets an `I-###` row with the owner's words.
+  owner input gets an `I-###` row with the owner's words. *As built:* D-019 settled `OD-16`: project repos
+  use OpenSpec `changes/` through `sef change propose` (EP-06); `IDEAS.md` stays this repo's inbox.
 - `prompts/` indexes prompts that steer the work. A prompt has no authority by itself.
 
 ## Evidence gap E-1

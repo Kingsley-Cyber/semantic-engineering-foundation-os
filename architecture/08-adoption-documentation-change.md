@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S1
     title: "Harness engineering proposal"
@@ -23,6 +23,10 @@ x-documents: [C-adapters, C-docs, W-adopt, W-change-capture, OP-adopt, OP-drift,
 ---
 
 # Deliverable 11: reverse engineering and adoption
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 [^S7] §11 asks SEF to recover the architecture of a repository that already exists, without
 breaking what works. [^S1] adds: compare against the original working workflow before promoting
@@ -50,7 +54,9 @@ anything new.
 
 This repository already runs steps 2 and 5 on itself: `compile` extracts the plan's tables, every
 Markdown link, `x-documents`, and Python functions and calls, and `gaps` reports the differences.
-Steps 1, 3, 4 and 6 as an automated flow are not built; `OP-adopt` and `OP-drift` are proposed.
+Steps 1, 3, 4 and 6 as an automated flow are not built; `OP-adopt` is proposed. *As built:* EP-04 ran
+adoption with reviewed patches (`development/adoption/`), and `OP-drift` became `sef drift` (EP-09), which
+compares observed receipts with explicit expectations.
 
 # Deliverable 12: documentation architecture
 
@@ -88,11 +94,11 @@ Workflow `W-change-capture` (operations `OP-capture` and `OP-docs-sync`, compone
 | Step | Command | Today |
 |---|---|---|
 | 1. Recompile | `compile` | works |
-| 2. Find what changed | `impact <id>` per changed node; diff mode maps changed files to their `Code` and `Doc` nodes first | node mode works; diff mode not built |
+| 2. Find what changed | `impact <id>` per changed node; diff mode maps changed files to their `Code` and `Doc` nodes first | node mode works; diff mode not built. *As built:* in projects, `sef impact PATH` maps a changed file to its consumers (EP-05) |
 | 3. Documents to review | the `Doc` nodes in the impact result, plus documents that explain the changed node | works ([queries view](views/queries.md), Q7) |
 | 4. Regenerate generated docs | `compile` | works |
 | 5. Re-run evidence | `evidence run` for each stale record (`gaps` lists them) | works by hand |
-| 6. Record the change | a capture entry: what changed, why, impact, documents touched, evidence run, what is unresolved | format not built (`K-change`, `OD-16`) |
+| 6. Record the change | a capture entry: what changed, why, impact, documents touched, evidence run, what is unresolved | format not built (`K-change`, `OD-16`). *As built:* `sef change propose` records an OpenSpec change with SEF impact (EP-06) |
 
 The rule that makes this cheap: an agent never searches for documents to update. The graph lists
 them. An authored document listed for review is read by a person or agent who decides whether it

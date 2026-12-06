@@ -7,7 +7,7 @@ status: draft
 generated: false
 verified: false
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-06"
 sources:
   - id: S3
     title: "Claude diagnosis and design"
@@ -23,6 +23,10 @@ x-documents: [C-records, C-vocab, C-compiler, C-query, C-kernel, C-intake, C-evi
 ---
 
 # Refined architecture specification
+
+> **As built (2026-12-06).** This chapter is the P0b design record of 2026-12-04. Where the build
+> (EP-00…EP-09) changed a present-tense statement, an *As built* note follows it. The
+> [as-built map](index.md#as-built-2026-12-06) shows where each part now lives.
 
 ## Shape in one paragraph
 
@@ -41,19 +45,22 @@ completion level, generated from `architecture/graph/architecture.yaml`.
 
 | ID | Responsibility | Does not | Depends on | State |
 |---|---|---|---|---|
-| `C-records` | Holds authored truth: sources (verbatim, hashed), ideas, decisions, plan tables, requirements, contracts, prompts, knowledge. | Hold anything generated. | — | partly exists (files in this repo) |
-| `C-vocab` | One file defining node kinds, relations (endpoints, impact, why, context), statuses, origins. | Get copied into a second schema. | — | prototype |
-| `C-compiler` | Validates records closed-world; writes `graph.json`, views and registries; same inputs give the same output. | Write anything when a record is invalid. | `C-vocab`, `C-records` | prototype (`tools/sef_graph.py`) |
-| `C-query` | Answers `why`, `impact`, `context`, `gaps`, `ladder`; assembles bounded context packages. | Read files the graph does not point to. | `C-compiler` | prototype |
-| `C-kernel` | Hooks and session state that survive compaction and new sessions; host-independent contract with per-host adapters. | Depend on one host's hook (PreCompact is optional). | `C-records` | not built (P2) |
-| `C-intake` | Captures owner ideas verbatim, classifies, runs impact, proposes a plan revision, notifies agents at the next checkpoint. | Change the active plan without an approved revision. | `C-query`, `C-records` | not built (`OD-16`) |
-| `C-evidence` | Records evidence only by running commands against hashed subjects; marks stale evidence; computes the ladder. | Accept a typed-in claim as evidence. | `C-records` | prototype (`evidence run`) |
-| `C-adapters` | Brings in extracted facts with tool, version and origin: code structure, Markdown links, Python `ast`, `--help` inventories, git history. | Decide meaning; treat a tool's output as authority over records. | — | partial (links, `ast`, inventories) |
+| `C-records` | Holds authored truth: sources (verbatim, hashed), ideas, decisions, plan tables, requirements, contracts, prompts, knowledge. | Hold anything generated. | — | exists (records in this repo) |
+| `C-vocab` | One file defining node kinds, relations (endpoints, impact, why, context), statuses, origins. | Get copied into a second schema. | — | in use (`graph/vocabulary.yaml`) |
+| `C-compiler` | Validates records closed-world; writes `graph.json`, views and registries; same inputs give the same output. | Write anything when a record is invalid. | `C-vocab`, `C-records` | in use (`tools/sef_graph.py`; CI since EP-00) |
+| `C-query` | Answers `why`, `impact`, `context`, `gaps`, `ladder`; assembles bounded context packages. | Read files the graph does not point to. | `C-compiler` | in use for SEF's graph; project queries in `kernel/graph.py` (EP-05) |
+| `C-kernel` | Hooks and session state that survive compaction and new sessions; host-independent contract with per-host adapters. | Depend on one host's hook (PreCompact is optional). | `C-records` | built (EP-02: `kernel/sef.py`, hooks); Claude live proofs open (OS-3) |
+| `C-intake` | Captures owner ideas verbatim, classifies, runs impact, proposes a plan revision, notifies agents at the next checkpoint. | Change the active plan without an approved revision. | `C-query`, `C-records` | built as `sef change propose` with OpenSpec (EP-06) |
+| `C-evidence` | Records evidence only by running commands against hashed subjects; marks stale evidence; computes the ladder. | Accept a typed-in claim as evidence. | `C-records` | in use (`evidence run`); project receipts through `sef observe` (EP-09) |
+| `C-adapters` | Brings in extracted facts with tool, version and origin: code structure, Markdown links, Python `ast`, `--help` inventories, git history. | Decide meaning; treat a tool's output as authority over records. | — | partial (links, `ast`, inventories); code graph through code-review-graph (EP-05) |
 | `C-opreg` | Keeps curated operation records apart from extracted upstream inventories; generates help; detects upstream drift. | Wrap every upstream command (`CQ-cli-wrap-all` is unnecessary). | `C-adapters` | partial (records + inventory check) |
 | `C-docs` | Tracks what each document explains; lists documents a change makes possibly stale; regenerates generated docs. | Rewrite authored intent to match code (`PR-intent-is-not-rewritten-to-fit-code`). | `C-query` | partial (`x-documents`, impact) |
-| `C-cli` | One thin public `sef` interface; every command has an operation record before it exists. | Hold logic of its own. | `C-query`, `C-opreg` | not built (`OD-1`) |
-| `C-skills` | Agent Skills that teach the workflows; skills point at records. | Hold project truth. | — | existing skills, not yet reorganized (P1) |
-| `C-baseline` | Versioned project template, manifest, install on macOS, Linux and Windows, reviewed upgrades, fleet audit. | Overwrite project decisions on upgrade. | `C-kernel`, `C-skills` | not built (P3) |
+| `C-cli` | One thin public `sef` interface; every command has an operation record before it exists. | Hold logic of its own. | `C-query`, `C-opreg` | partial: `sef` built (EP-02…EP-09); 8 commands have no operation record, and `impact` and `context` differ from theirs ([REPO_AUDIT](../development/REPO_AUDIT.md) O1, O2) |
+| `C-skills` | Agent Skills that teach the workflows; skills point at records. | Hold project truth. | — | under git (EP-01); universal skills added (EP-03) |
+| `C-baseline` | Versioned project template, manifest, install on macOS, Linux and Windows, reviewed upgrades, fleet audit. | Overwrite project decisions on upgrade. | `C-kernel`, `C-skills` | built (EP-03, EP-08: `baseline/` 1.1.0); Windows untested |
+
+*As built (2026-12-06):* the State column shows the built state. Every component stays `proposed` until the
+owner accepts it.
 
 Every component fulfills at least one requirement; `why <component>` shows the chain to goals and
 source quotes, and `gaps` would list a component with no reason.
@@ -89,7 +96,9 @@ code that implements them and the documents to review ([queries view](views/quer
 
 ## Deliverable 22: repository organization
 
-### This foundation repository (now)
+### This foundation repository (2026-12-04, before the build)
+
+*As built:* the current layout is in [README.md](../README.md#layout).
 
 ```
 semantic-engineering-foundation-os/
@@ -115,7 +124,8 @@ semantic-engineering-foundation-os/
 └── tools/sef/        the compiler, queries and CLI as one package
 ```
 
-`OD-3` (one repository or two) decides whether `baseline/` lives here or apart.
+`OD-3` (one repository or two) decides whether `baseline/` lives here or apart. *As built:* D-019 kept one
+repository; hooks live in `kernel/hooks/`, and the CLI is `sef` plus the `kernel/` modules.
 
 ### A project repository on SEF
 

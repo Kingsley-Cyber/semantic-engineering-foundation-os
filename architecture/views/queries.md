@@ -117,8 +117,8 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 131 nodes are 
     [1] OP-graph-compile — Compile the graph [Operation, implemented]   via OP-graph-compile --consumes--> K-vocabulary
     [3] C-kernel — Continuity kernel [Component, proposed]   via C-kernel --consumes--> K-context-package
     [3] C-skills — Skills library [Component, proposed]   via C-skills --consumes--> K-context-package
-    [3] OP-change-propose — sef change propose [Operation, proposed]   via OP-change-propose --consumes--> K-graph
-    [3] OP-resume — sef resume [Operation, proposed]   via OP-resume --consumes--> K-context-package
+    [3] OP-change-propose — sef change propose [Operation, implemented]   via OP-change-propose --consumes--> K-graph
+    [3] OP-resume — sef resume [Operation, implemented]   via OP-resume --consumes--> K-context-package
   dependent affected:
     [2] C-cli — sef command-line front end [Component, proposed]   via C-cli --requires--> C-query
     [2] C-docs — Documentation sync [Component, proposed]   via C-docs --requires--> C-query
@@ -240,13 +240,6 @@ assert run["status"] == "completed"
 checks = {j["name"]: j["conclusion"] for j in run["jobs"] if j["name"].startswith("check (")}
 assert checks == {"check (3.9)": "success", "check (3.11)": "success"}, checks
 '
-  EV-unit-tests: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph
-  EV-ep00-unit-tests: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
-  EV-ep00-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
-  EV-ep02-regression: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
-  EV-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
-  EV-ep04-prototype-final: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep05-prototype: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-ep05-unified: exit=0 STALE  cmd: /tmp/sef-ep05/crg-env/bin/python -c 'import json,subprocess,sys
 base=[sys.executable,"sef"]
 def run(*args):
@@ -294,7 +287,6 @@ subjects=json.loads((here/"ci-a11-subjects.json").read_text())
 for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name
 print(f"PASS: all four implementation jobs on push and PR; {len(subjects)} subjects match {sha}")
 '
-  EV-ep06-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-ep06-implementation-ci: exit=0 STALE  cmd: python3 -c 'import json,subprocess
 from pathlib import Path
 here=Path("development/evidence/ep06")
@@ -312,6 +304,14 @@ subjects=json.loads((here/"ci-subjects.json").read_text())
 for name in subjects:assert subprocess.check_output(["git","show",sha+":"+name])==Path(name).read_bytes(),name
 print(f"PASS: implementation jobs on push and PR; {len(subjects)} implementation/proof subjects match {sha}")
 '
+  EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-ep06-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
+  EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
+  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-ep02-regression: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+  EV-ep04-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep05-prototype: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
@@ -349,10 +349,8 @@ New knowledge enters as records under a contract (skills under `K-skill`, concep
 ```text
 contract with no validation: 8  e.g. K-adapter-output
 failing evidence: 17  e.g. EV-ep01-owner-acceptance
-implemented operation not documented: 1  e.g. OP-observe
-integrated operation not verified against its tool inventory: 2  e.g. OP-int-copier-update: upstream command unverified (T-copier not installed or not inventoried)
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 92  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py
+stale evidence (subject changed since it ran): 42  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
 ```
