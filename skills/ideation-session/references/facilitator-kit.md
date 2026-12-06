@@ -1,7 +1,7 @@
 # Facilitator kit
 
 Use this in kit mode. It turns the seven moves into things people do with their hands, in three formats:
-a room (60, 90 or 120 minutes), a remote room, and one person practising alone.
+a room (40, 60, 90 or 120 minutes), a remote room, and one person practising alone.
 Fit the run sheet to the user's group, goal and time, and write the scripts in their words.
 
 ## Contents
@@ -9,7 +9,7 @@ Fit the run sheet to the user's group, goal and time, and write the scripts in t
 1. Rules of the room
 2. Roles and materials
 3. The 90-minute run sheet
-4. 60 and 120 minutes
+4. 40, 60 and 120 minutes, and mixed groups
 5. A remote room
 6. Far-domain cards
 7. Capture
@@ -56,13 +56,18 @@ a timer, and a wall with seven labelled zones: *End*, *One beat earlier*, *Not t
 The four tests, read aloud in *Land it*: Is it on the *Not this* wall, or one word away? Could any other group have
 made it? Does it make the end more inevitable? What did the pre-mortem find?
 
-## 4. 60 and 120 minutes
+## 4. 40, 60 and 120 minutes, and mixed groups
 
+- **40 minutes** (a class, a youth group, a team meeting): frame 2, defaults 4, end 4, walk back 3, pools 6 (pairs
+  interview each other; the room shares one deck of far cards), collisions 6 (one rotation), roads 8, land it 5, close 2.
 - **60 minutes:** walk it back for 5 minutes, pools for 10, collisions for 8 (two rotations), roads for 12, land it for 7.
 - **120 minutes:** add a second collision round with a new far domain; give sub-teams 10 minutes to build out each road
   before the kill; add a 10-minute break after the pools.
 - **A class or a younger group:** keep every block under 10 minutes, use physical cards for the far pool, and make the
   killer a fun role with a prop.
+- **A first-time facilitator** can run any of these by reading the scripts aloud as written. Keep the timer visible.
+- **Mixed abilities and languages:** run the room in its own language and write the zone labels in it. Let anyone say
+  an idea instead of writing it, with a partner as scribe. Put pictures on the far cards for younger or mixed groups.
 
 ## 5. A remote room
 
@@ -79,7 +84,9 @@ beekeeping · air-traffic control · tide tables · a kitchen brigade · a chess
 a pit crew · bonsai · a subway map · an orchestra tuning up · fermentation · a lifeguard's chair · origami ·
 a heist crew · a hospital triage desk · a weather forecast · a lock and key · a relay race · a library's returns trolley ·
 a lighthouse · a vending machine · a bus timetable · a fire drill · a quilting circle · a wine cellar · a referee ·
-a ferry crossing · a lost-property office · a seed bank
+a ferry crossing · a lost-property office · a seed bank · a street market at closing time ·
+a bus conductor calling the stops · a rice terrace · a monsoon calendar · a tailor's fitting ·
+a storyteller's call-and-response · a kite festival · a village well in the dry season
 
 ## 7. Capture
 

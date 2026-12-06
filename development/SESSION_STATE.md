@@ -1,10 +1,12 @@
 # Session state
 
-Updated 2026-12-06 by the supervising assistant (Claude) after adding the `ideation-session` skill to the hub (I-082, S10).
+Updated 2026-12-06 by the supervising assistant (Claude) after making the `ideation-session` skill work for anyone (I-083).
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
+- I-083 makes `ideation-session` work for anyone: any language, age, skill level, field and setup. It needs
+  no other skill, and its board file is optional. Its new test cases are in its `evals/` folder.
 - I-082 adds the `ideation-session` skill to the hub (`skills/ideation-session/`, source S10). After the merge,
   `install.py` links it at `~/.claude/skills` and `~/.agents/skills`. Its test cases are in its `evals/` folder.
 - The build is complete. ExecPlans EP-00 to EP-09 are `done`. No ExecPlan is active and no launcher runs.

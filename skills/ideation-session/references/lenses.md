@@ -2,7 +2,8 @@
 
 Read the lens that fits before move 4. Each lens says what the end looks like, what to ask when you walk back,
 which defaults to expect, where the two pools come from, what the three roads should differ on, and what to deliver.
-When no lens fits, take the closest one and change its far pool.
+When no lens fits, use lens 14, "Any other field", or take the closest lens and change its far pool.
+The defaults below are common ones, not universal. Swap in what is obvious in the person's own place and community.
 
 ## Contents
 
@@ -15,6 +16,11 @@ When no lens fits, take the closest one and change its far pool.
 7. Game design
 8. Business and strategy
 9. Personal projects and choices
+10. Songs, poems and art
+11. Teaching and learning
+12. Gifts and personal occasions
+13. Work and everyday problems
+14. Any other field
 
 ## 1. Film, scene and story
 
@@ -28,7 +34,7 @@ When no lens fits, take the closest one and change its far pool.
 - **Deliver:** a title and a paradoxical logline; visual and sound direction drawn from the far pool; subtext drawn
   from the near pool; a beat-by-beat breakdown someone could shoot or draw; and the one practical check that would
   make it true (an expert, someone from the community the story portrays, a location, a test shot).
-- Anime or donghua: `anime-ideation`'s rules apply, and they win on taste.
+- A genre with its own house rules (anime, for example, when such rules are installed or given): apply them. They win on taste.
 
 ## 2. Product and feature
 
@@ -115,3 +121,67 @@ When a choice needs a professional, say so.
 - **Far pool:** other people's paths, or how another era or trade handled the same kind of choice.
 - **Roads differ on:** risk, reversibility, size.
 - **Deliver:** three options, and for each the smallest experiment that would teach them the most.
+
+## 10. Songs, poems and art
+
+- **End:** the line, image or moment someone carries away: the line they sing back, the detail that makes them go quiet.
+- **Walk back:** what must the listener or viewer already feel or know before that line lands? What must the piece hold
+  back until then?
+- **Defaults:** greeting-card feelings ("I miss you", "you'll always be with me"), love rhymed with above, sunsets,
+  rain as sadness, the postcard view of a place.
+- **Near pool:** objects, habits and exact words from the real person or place: the brand of tea, the nickname, the thing
+  they always got wrong, the sound of the street.
+- **Far pool:** a form or craft from elsewhere: a shipping forecast, a recipe, a voicemail, a field guide, a list of
+  instructions, a weather report.
+- **Roads differ on:** who speaks to whom, the form, what is never said outright.
+- **Deliver:** the central line or image, the form, a first verse or a sketch plan, and the one detail that makes it theirs.
+
+## 11. Teaching and learning
+
+- **End:** the moment a learner gets it: they say it in their own words, or use it without being told.
+- **Walk back:** what must they have tried, and got wrong, one step earlier? What must they want to know?
+- **Defaults:** a slideshow, a worksheet, a quiz, a video, group work that ends in a poster.
+- **Near pool:** the learners' world (their games, slang, jobs and arguments), the mistakes they always make, the
+  teacher's own best lesson.
+- **Far pool:** how other trades pass on a skill: an apprenticeship, a sports drill, an escape room, a cooking show,
+  a detective's case file.
+- **Roads differ on:** who does the thinking, what they make, how they find out they were wrong.
+- **Deliver:** the hook, the activity minute by minute, the moment of discovery, and how you will know they learned it.
+
+## 12. Gifts and personal occasions
+
+- **End:** the moment the person it is for realises how well they are known: what they say or do in that minute.
+- **Walk back:** what must the giver have noticed about them? What must stay a surprise until then?
+- **Defaults:** a restaurant meal, a surprise party, flowers, a photo slideshow, a voucher for an experience.
+- **Near pool:** their habits, sayings and small complaints, a story the family always tells, what they would never buy
+  for themselves.
+- **Far pool:** rituals from other places and trades: a museum label, a ship's log, a time capsule, a market day,
+  a treasure hunt.
+- **Roads differ on:** made or bought, private or shared, one moment or spread over time.
+- **Deliver:** the idea in one line, what it needs (time, money, people), how to keep it a surprise, and a plan B.
+
+## 13. Work and everyday problems
+
+- **End:** the moment the problem stops without anyone having to remember to stop it: the shift ends and the check was
+  done; the stock sells before it spoils.
+- **Walk back:** what must be easy, automatic or rewarded one step earlier? What gets in the way today?
+- **Defaults:** more training, a reminder poster, a new form, a stricter rule, expensive equipment.
+- **Near pool:** what really happens on a normal day, the workarounds people already use, the exact words of the
+  complaints, the real limits on money, time and tools.
+- **Far pool:** a place that solved the same shape of problem: a pit crew, a kitchen pass, a relay baton, a vaccine
+  cold chain, a market that never closes.
+- **Roads differ on:** who acts, when, and what it costs.
+- **Deliver:** the fix in one line, how it works on a normal day, what it costs, and a test to run this week with what
+  they already have.
+
+## 14. Any other field
+
+Use this when no other lens fits.
+
+- **End:** what the person it is for notices, says or does when it worked.
+- **Walk back:** what must be true one step earlier, and one step before that?
+- **Defaults:** the three to five things people in that field try first. In live mode, ask for theirs too.
+- **Near pool:** the person's own cases, limits and exact words.
+- **Far pool:** a field with the same hidden shape: who waits, what runs out, what has to be trusted.
+- **Roads differ on:** who acts, when, and how much it costs or risks.
+- **Deliver:** the idea in one line, how it works, the riskiest assumption and the cheapest test.

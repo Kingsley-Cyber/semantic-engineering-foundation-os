@@ -308,10 +308,10 @@ print(f"PASS: implementation jobs on push and PR; {len(subjects)} implementation
   EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
   EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
   EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
-  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
   EV-ep02-regression: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
   EV-ep04-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-ep05-prototype: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
