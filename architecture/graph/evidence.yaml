@@ -10435,6 +10435,45 @@ evidence:
   output_tail: "{\n  \"archive_integrity\": \"PASS\",\n  \"artifacts\": 5,\n  \"frozen_files\": 108,\n  \"process_exit\":\
     \ 0,\n  \"answer_present\": true,\n  \"prompt\": \"Only project root substituted\",\n  \"semantic_verdict\": \"Not graded\
     \ here; see recovery-round3-review.md\"\n}"
+- id: EV-ep06-owner-handoff-ci
+  title: D-042 handoff CI with preserved owner approval flags
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: "python3 -c 'import json, subprocess\nfrom pathlib import Path\ncommit='\\''e7afdbaf38c21091741bd9b34951167ea7c800a2'\\\
+    ''\nsubjects=['\\''development/DECISIONS.md'\\'','\\''development/OWNER_STEPS.md'\\'','\\''development/execplans/EP-07-knowledge-seed.md'\\\
+    '']\nfor path in subjects:\n    assert Path(path).read_bytes()==subprocess.check_output(['\\''git'\\'','\\''show'\\'',commit+'\\\
+    '':'\\''+path]), path\nfor run,event in [('\\''47589137529'\\'','\\''push'\\''),('\\''47589143210'\\'','\\''pull_request'\\\
+    '')]:\n    data=json.loads(subprocess.check_output(['\\''gh'\\'','\\''run'\\'','\\''view'\\'',run,'\\''--json'\\'','\\\
+    ''status,conclusion,jobs,headSha,event,url'\\''],text=True))\n    assert data['\\''headSha'\\'']==commit and data['\\\
+    ''event'\\'']==event and data['\\''status'\\'']=='\\''completed'\\'', data\n    for job in data['\\''jobs'\\'']:\n   \
+    \     expected=('\\''failure'\\'' if event=='\\''pull_request'\\'' else '\\''skipped'\\'') if job['\\''name'\\'']=='\\\
+    ''owner-acceptance'\\'' else '\\''success'\\''\n        assert job['\\''conclusion'\\'']==expected,(run,job['\\''name'\\\
+    ''],job['\\''conclusion'\\''])\n    print(run+'\\'' '\\''+event+'\\'': all implementation jobs PASS; owner-acceptance\
+    \ '\\''+('\\''FAIL'\\'' if event=='\\''pull_request'\\'' else '\\''SKIPPED'\\''))\n    print(data['\\''url'\\''])\nresult=subprocess.run(['\\\
+    ''python3'\\'','\\''tools/check_accepted_rows.py'\\'','\\''--base'\\'','\\''origin/main'\\'','\\''--head'\\'',commit],capture_output=True,text=True)\n\
+    assert result.returncode==1\nids=[line.split('\\''|'\\'')[1].strip() for line in result.stdout.splitlines()]\nassert ids==['\\\
+    ''D-022'\\'','\\''D-024'\\'','\\''D-025'\\'','\\''D-026'\\'','\\''D-027'\\'','\\''D-028'\\'','\\''D-042'\\''],ids\nprint('\\\
+    ''Owner flags retained: '\\''+'\\'', '\\''.join(ids))\nprint('\\''PASS: tested commit matches all three handoff contract\
+    \ files. A9 stays partial.'\\'')\n'"
+  exit: 0
+  kind: compatibility
+  ran_at: '2026-12-06T00:44:16+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/DECISIONS.md: a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0
+    development/OWNER_STEPS.md: 7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076
+    development/execplans/EP-07-knowledge-seed.md: 051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf
+  output_tail: '47589137529 push: all implementation jobs PASS; owner-acceptance SKIPPED
+
+    https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/actions/runs/47589137529
+
+    47589143210 pull_request: all implementation jobs PASS; owner-acceptance FAIL
+
+    https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/actions/runs/47589143210
+
+    Owner flags retained: D-022, D-024, D-025, D-026, D-027, D-028, D-042
+
+    PASS: tested commit matches all three handoff contract files. A9 stays partial.'
 - id: EV-ep06-owner-handoff
   title: D-042 acceptance handoff preserves partial A9 and activates EP-07
   validates:
@@ -10467,10 +10506,10 @@ evidence:
     \ by this handoff verifier.'\\'')\n'"
   exit: 0
   kind: check
-  ran_at: '2026-12-06T00:41:20+00:00'
+  ran_at: '2026-12-06T00:44:20+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
-    development/execplans/EP-06-complete-cycle.md: 322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688
+    development/execplans/EP-06-complete-cycle.md: dc43bc1454309b928f2a4ea0ae7e52101c3efbe396950c9a80ee9f1a15c868e7
     development/execplans/EP-07-knowledge-seed.md: 051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf
     development/OWNER_STEPS.md: 7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076
     development/DECISIONS.md: a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0

@@ -62,6 +62,13 @@ No runtime or test bytes changed, so these suites need no second local execution
 The baseline owner gate flags D-022, D-024 through D-028, and owner-supplied D-042.
 Preserving those flags keeps owner approval separate from implementation checks.
 
+EV-ep06-owner-handoff exits 0: EP-06 is done, EP-07 is sole active, OS-16 persists, and D-042 remains unchanged.
+It also verifies 402 unchanged tracked paths, hooks and security-relevant Git configuration.
+Commit e7afdba passes every implementation job on push 47589137529 and PR 47589143210.
+The owner-acceptance log matches all seven supplied decision flags, including D-042. OS-1 retains merging.
+EV-ep06-owner-handoff-ci binds those results to the unchanged decision, owner-step and EP-07 files.
+These observations prove the accepted handoff. They do not supply the missing A9 revision report.
+
 Historical round-3 verification follows; its receipts remain unchanged.
 
 Baseline graph check exits 0: no errors, warnings or stale generated files; 63 historical evidence records remain stale.

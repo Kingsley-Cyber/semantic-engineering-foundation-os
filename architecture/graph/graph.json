@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2180,
-   "edges": 10281
+   "nodes": 2181,
+   "edges": 10285
   }
  },
  "nodes": [
@@ -9619,17 +9619,35 @@
    "cmd": "python3 -c 'from pathlib import Path\nimport hashlib, subprocess, yaml\nfrom development.codex_build import active_plan, plan_state, security_state\nfrom tools.check_accepted_rows import accepted_rows, read_revision\nroot=Path.cwd()\nbase='\\''3ab757d865af309b7be74a54ac8614d8ff37dc4e'\\''\nep6=root/'\\''development/execplans/EP-06-complete-cycle.md'\\''\nep7=root/'\\''development/execplans/EP-07-knowledge-seed.md'\\''\nassert plan_state(ep6)=='\\''done'\\''\nassert active_plan(root)==ep7\nfor plan in (ep6,ep7):\n    meta=yaml.safe_load(plan.read_text().split('\\''---'\\'',2)[1])\n    assert '\\''D-042'\\'' in meta['\\''authority'\\''] and meta['\\''blocked_by'\\'']==[]\nsections=['\\''Purpose / Big Picture'\\'','\\''Progress'\\'','\\''Surprises & Discoveries'\\'','\\''Decision Log'\\'','\\''Outcomes & Retrospective'\\'','\\''Context and Orientation'\\'','\\''Plan of Work'\\'','\\''Concrete Steps'\\'','\\''Validation and Acceptance'\\'','\\''Idempotence and Recovery'\\'','\\''Artifacts and Notes'\\'','\\''Interfaces and Dependencies'\\'']\nfor section in sections:\n    assert '\\''\\n## '\\''+section+'\\''\\n'\\'' in ep7.read_text(), section\nowner=(root/'\\''development/OWNER_STEPS.md'\\'').read_text()\nrow=next(line for line in owner.splitlines() if line.startswith('\\''| OS-16 |'\\''))\nassert '\\''open known limitation accepted by D-042'\\'' in row\nassert '\\''no fourth round authorized'\\'' in row\ndecisions=root/'\\''development/DECISIONS.md'\\''\nassert hashlib.sha256(decisions.read_bytes()).hexdigest()=='\\''a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0'\\''\nbefore=accepted_rows(read_revision('\\''origin/main'\\'','\\''development/DECISIONS.md'\\''))\nafter=accepted_rows(decisions.read_text())\nassert [key for key in after if key not in before]==['\\''D-022'\\'','\\''D-024'\\'','\\''D-025'\\'','\\''D-026'\\'','\\''D-027'\\'','\\''D-028'\\'','\\''D-042'\\'']\npaths=subprocess.check_output(['\\''git'\\'','\\''ls-tree'\\'','\\''-r'\\'','\\''--name-only'\\'',base],text=True).splitlines()\nprotected=[p for p in paths if p.startswith(('\\''kernel/'\\'','\\''baseline/'\\'','\\''sources/'\\'','\\''skills/'\\'')) or Path(p).name.startswith('\\''test_'\\'') or p in ('\\''development/codex_build.py'\\'','\\''tools/check_accepted_rows.py'\\'') or p.startswith('\\''development/evidence/ep06/'\\'') and p!='\\''development/evidence/ep06/intent-gap.md'\\'']\nchanged=subprocess.check_output(['\\''git'\\'','\\''diff'\\'','\\''--name-only'\\'',base,'\\''--'\\'',*protected],text=True)\nassert not changed, changed\nassert security_state(root)=='\\''cbb32c6f5227e201e25bf923849625d48137c4847d5953b336991cd9bc96f5e4'\\''\nprint('\\''PASS: EP-06 done; EP-07 sole active with required sections; OS-16 retained; supplied D-042 unchanged.'\\'')\nprint('\\''PASS: '\\''+str(len(protected))+'\\'' source, runtime, skill, frozen evidence, test and launcher paths unchanged from '\\''+base+'\\''.'\\'')\nprint('\\''PASS: hooks and Git security configuration unchanged; owner gate retains all seven supplied decision flags.'\\'')\nprint('\\''LIMIT: A9 remains partial; no semantic evaluation was performed by this handoff verifier.'\\'')\n'",
    "exit": 0,
    "subjects": {
-    "development/execplans/EP-06-complete-cycle.md": "322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688",
+    "development/execplans/EP-06-complete-cycle.md": "dc43bc1454309b928f2a4ea0ae7e52101c3efbe396950c9a80ee9f1a15c868e7",
     "development/execplans/EP-07-knowledge-seed.md": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf",
     "development/OWNER_STEPS.md": "7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076",
     "development/DECISIONS.md": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-06T00:41:20+00:00",
+   "ran_at": "2026-12-06T00:44:20+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
+  },
+  {
+   "id": "EV-ep06-owner-handoff-ci",
+   "kind": "Evidence",
+   "title": "D-042 handoff CI with preserved owner approval flags",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'import json, subprocess\nfrom pathlib import Path\ncommit='\\''e7afdbaf38c21091741bd9b34951167ea7c800a2'\\''\nsubjects=['\\''development/DECISIONS.md'\\'','\\''development/OWNER_STEPS.md'\\'','\\''development/execplans/EP-07-knowledge-seed.md'\\'']\nfor path in subjects:\n    assert Path(path).read_bytes()==subprocess.check_output(['\\''git'\\'','\\''show'\\'',commit+'\\'':'\\''+path]), path\nfor run,event in [('\\''47589137529'\\'','\\''push'\\''),('\\''47589143210'\\'','\\''pull_request'\\'')]:\n    data=json.loads(subprocess.check_output(['\\''gh'\\'','\\''run'\\'','\\''view'\\'',run,'\\''--json'\\'','\\''status,conclusion,jobs,headSha,event,url'\\''],text=True))\n    assert data['\\''headSha'\\'']==commit and data['\\''event'\\'']==event and data['\\''status'\\'']=='\\''completed'\\'', data\n    for job in data['\\''jobs'\\'']:\n        expected=('\\''failure'\\'' if event=='\\''pull_request'\\'' else '\\''skipped'\\'') if job['\\''name'\\'']=='\\''owner-acceptance'\\'' else '\\''success'\\''\n        assert job['\\''conclusion'\\'']==expected,(run,job['\\''name'\\''],job['\\''conclusion'\\''])\n    print(run+'\\'' '\\''+event+'\\'': all implementation jobs PASS; owner-acceptance '\\''+('\\''FAIL'\\'' if event=='\\''pull_request'\\'' else '\\''SKIPPED'\\''))\n    print(data['\\''url'\\''])\nresult=subprocess.run(['\\''python3'\\'','\\''tools/check_accepted_rows.py'\\'','\\''--base'\\'','\\''origin/main'\\'','\\''--head'\\'',commit],capture_output=True,text=True)\nassert result.returncode==1\nids=[line.split('\\''|'\\'')[1].strip() for line in result.stdout.splitlines()]\nassert ids==['\\''D-022'\\'','\\''D-024'\\'','\\''D-025'\\'','\\''D-026'\\'','\\''D-027'\\'','\\''D-028'\\'','\\''D-042'\\''],ids\nprint('\\''Owner flags retained: '\\''+'\\'', '\\''.join(ids))\nprint('\\''PASS: tested commit matches all three handoff contract files. A9 stays partial.'\\'')\n'",
+   "exit": 0,
+   "subjects": {
+    "development/DECISIONS.md": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0",
+    "development/OWNER_STEPS.md": "7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076",
+    "development/execplans/EP-07-knowledge-seed.md": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf"
+   },
+   "ran_at": "2026-12-06T00:44:16+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "compatibility"
   },
   {
    "id": "EV-ep06-proposal",
@@ -11085,7 +11103,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "c8e49a1f94956d0e3adf4103b6aa7874555dc2fbd62b859a1ca884e0ae09a391"
+   "sha256": "d192a0ec36364351947bbe93587dd62a0648c6da89f846050616ddd7a5bfb0be"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11355,7 +11373,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "67a77cc56c9b309944bff79b04a9813884814f5bae4bcf5287a7da1566cbed1c"
+   "sha256": "2411542e8ac172cd8ca7e786c91580f9414917be18a9acd31388ba5ee6aea9a2"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12174,7 +12192,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "e75a488dd4c5c4f5b678ad1f90867bcbef3497482c3f08b83512290944c54551"
+   "sha256": "db8674c0cfb9f21e1b9bdd23e25a82ee225823fbc1c4b71ae034cf82da5b1a83"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -12579,7 +12597,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688"
+   "sha256": "dc43bc1454309b928f2a4ea0ae7e52101c3efbe396950c9a80ee9f1a15c868e7"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -75850,6 +75868,34 @@
   },
   {
    "s": "EV-ep06-owner-handoff",
+   "t": "REQ-evidence-verified-completion",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff-ci",
+   "t": "F:development/DECISIONS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff-ci",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff-ci",
+   "t": "F:development/execplans/EP-07-knowledge-seed.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff-ci",
    "t": "REQ-evidence-verified-completion",
    "type": "validates",
    "status": "recorded",

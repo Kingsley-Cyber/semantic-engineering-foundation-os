@@ -17,8 +17,12 @@ No runtime, source, original test, frozen criterion, driver, host configuration 
 The supplied D-042 row remains byte-identical. Earlier owner outcomes remain open.
 
 The handoff updates planning and acceptance records only. Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal.
-Both OKF bundles, the intent-gap report and graph check pass. Delivery verification follows this checkpoint.
-The existing draft PR is #7. The owner-acceptance gate will flag the supplied D-042 alongside earlier accepted decisions.
+Both OKF bundles, the intent-gap report and graph check pass. Gitleaks reports no findings.
+EV-ep06-owner-handoff verifies launcher selection and preserves 402 source, runtime, skill, evidence, test and launcher paths.
+Commit `e7afdba` passes every implementation job on push 47589137529 and PR 47589143210.
+The owner-acceptance job flags exactly D-022, D-024 through D-028, and supplied D-042; OS-1 retains merging.
+EV-ep06-owner-handoff-ci binds those CI results to the unchanged handoff contract files.
+The final checkpoint changes delivery records only; its own CI remains visible in draft PR #7.
 Next run: read EP-07, inspect source-backed knowledge and freeze retrieval questions before authoring cards.
 
 ## Earlier session record

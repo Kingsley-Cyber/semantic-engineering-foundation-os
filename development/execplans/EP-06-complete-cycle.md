@@ -34,6 +34,8 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-06T00:44:14.120520+00:00: Delivered e7afdba; all implementation CI jobs pass on push 47589137529 and PR 47589143210. Owner flags match the supplied decisions.
+
 - [x] 2026-12-06T00:41:20.530984+00:00: Handoff gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles and graph check pass.
 
 - [x] 2026-12-06T00:39:44.242314+00:00: Recorded partial A9 acceptance, queued OS-16, and refined EP-07 for the next bounded run.
@@ -208,6 +210,10 @@ EP-07 is refined and active for the next bounded run. This run makes no runtime 
 All three answers, reviews, source snapshots and original tests remain unchanged.
 The generic role-reporting guidance also directs reporting toward criterion 2; its review disclosure remains intact.
 Earlier host and live-adoption outcomes remain separate. No independent review is claimed.
+EV-ep06-owner-handoff preserves 402 tracked paths and proves the launcher selects EP-07.
+Commit `e7afdba` passes every implementation job on push 47589137529 and PR 47589143210.
+The owner-acceptance job flags the supplied D-042 alongside D-022 and D-024 through D-028; OS-1 retains merging.
+This final checkpoint records delivery evidence only. Its own CI remains visible in draft PR #7.
 
 ### Historical final-round verdict before D-042
 
