@@ -1,0 +1,122 @@
+# The finished board of the live session in references/example-session.md.
+# uv run scripts/board.py check assets/example-board.yaml
+
+session:
+  title: "Cleared: a reason to open a budgeting app"
+  mode: live
+  lens: product
+  seed: "I need a feature that brings people back to my budgeting app. Everything I think of is a weekly spending summary email."
+  date: 2026-12-06
+
+nodes:
+  - id: N1
+    kind: near
+    prov: explicit
+    text: "About 4,000 users connect their bank, then never open the app again"
+  - id: N2
+    kind: near
+    prov: explicit
+    text: "About to buy something and nervous"
+  - id: N3
+    kind: near
+    prov: explicit
+    text: "A user wrote: 'your app KNEW about the insurance'"
+
+  - id: T0
+    kind: target
+    prov: inferred
+    from: [N2]
+    text: "In a shop, phone out, the app answers 'can I afford this?' before they finish asking"
+  - id: B1
+    kind: before
+    prov: explicit
+    from: [T0]
+    text: "It knows the next 14 days of bills, not the last 14"
+  - id: B2
+    kind: before
+    prov: inferred
+    from: [B1]
+    text: "They trust its number more than their own mental maths"
+
+  - id: D1
+    kind: default
+    prov: explicit
+    text: "A weekly spending summary email"
+  - id: D2
+    kind: default
+    prov: inferred
+    text: "Budget categories and a spending pie chart"
+  - id: D3
+    kind: default
+    prov: inferred
+    text: "Streaks and badges"
+  - id: D4
+    kind: default
+    prov: explicit
+    text: "Round-up savings"
+
+  - id: F1
+    kind: far
+    prov: inferred
+    domain: air-traffic control
+    text: "A clearance: one plane, one runway, one window"
+  - id: F2
+    kind: far
+    prov: inferred
+    domain: air-traffic control
+    text: "The separation rule: a minimum gap that is never broken"
+  - id: F3
+    kind: far
+    prov: inferred
+    domain: air-traffic control
+    text: "Controllers warn before the conflict, not after"
+
+  - id: S1
+    kind: spark
+    prov: inferred
+    from: [N2, F1]
+    text: "A purchase is a landing that needs clearance"
+  - id: S2
+    kind: spark
+    prov: inferred
+    from: [N3, F3]
+    text: "'Your app knew' means warn before the bill lands, not after"
+
+  - id: R1
+    kind: road
+    prov: inferred
+    from: [S1, B1]
+    verdict: keep
+    why: "It answers the shop moment directly"
+    text: "The tower: scan or type a price, and the app says cleared, hold or not today"
+  - id: R2
+    kind: road
+    prov: inferred
+    from: [F2, S2]
+    verdict: keep
+    why: "It guards the floor the user chose"
+    text: "The separation rule: a floor you never cross, guarded days ahead"
+  - id: R3
+    kind: road
+    prov: inferred
+    from: [S1]
+    verdict: kill
+    why: "Nobody plans like that; that's why they downloaded a budgeting app"
+    text: "The flight plan: file the big purchases you plan before payday"
+  - id: V1
+    kind: salvage
+    prov: inferred
+    from: [R3]
+    text: "The order: when two purchases don't both fit, say which comes first"
+  - id: K1
+    kind: taste
+    prov: explicit
+    from: [R3]
+    text: "Nothing that needs the user to plan ahead"
+
+  - id: I1
+    kind: idea
+    prov: inferred
+    from: [R1, R2, V1, T0, N3, B2, K1]
+    flips: [D1]
+    text: "Cleared: point your phone at a price and get one word (cleared, hold or not today), checked against your next 14 days of bills and the floor you said you'd never cross"

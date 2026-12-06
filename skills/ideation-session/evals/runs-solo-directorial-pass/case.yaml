@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: runs-solo-directorial-pass
+expected_outcome: |
+  A complete one-pass answer. It pins a concrete end moment first and reasons at least one step backward from it; lists the obvious versions (the comeback win, the slow-motion knockout, the training montage and similar) and lands an idea that is none of them; builds one pool about the boxer's inner life and one about sound, light, camera or space; explores at least three directions, rejects at least one with a reason and keeps a part of a rejected one; names what the final idea is built from; and ends with shootable direction (visual and sound direction plus a beat-by-beat breakdown) and a next step.

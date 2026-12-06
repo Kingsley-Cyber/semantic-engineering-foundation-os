@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-workshop-run-sheet
+expected_outcome: |
+  A run sheet a facilitator can read from: a timed agenda that fits in 90 minutes; people writing alone before group discussion; the usual answers (gala, 5k) turned into an explicit exercise; an end-first exercise and a step that works backward from it; a step that pairs the group's own material with a distant domain; a step where the group rejects at least one direction with written reasons and keeps a part of it; roles and materials; words to read aloud; and a close with an owner, a smallest test and a date.

@@ -910,6 +910,513 @@
       "binding": ".claude/skills/i-have-adhd"
     },
     {
+      "source": "/Users/king/.claude/skills/ideation-session/SKILL.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/SKILL.md",
+      "destination": "skills/ideation-session/SKILL.md",
+      "sha256": "28e231f8adef3d025a0a944de7ddc58d39a9bab0eda144d11623ebf134741ca9",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/assets/board.template.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/assets/board.template.yaml",
+      "destination": "skills/ideation-session/assets/board.template.yaml",
+      "sha256": "aa4202f7e9bc60a9b2c0ebd8a963eda7acdf9cb713134158c6df6326104ef0a4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/assets/example-board.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/assets/example-board.yaml",
+      "destination": "skills/ideation-session/assets/example-board.yaml",
+      "sha256": "e30f8c7882bbb3b0d854b5654443fcb579bebf32aa0ec3a3d0f0d630137d7b52",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "sha256": "d28b6bd93383c4d143e33b0df23ea13a234ee3687fa65ce5ca04bec691527afc",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "sha256": "6f6062add78e732a66368278b92a2f466ae994fe6e382cc59253dfb40731eb45",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "sha256": "e411018bd3d254c6b02e86019135de020e15e3a792b7e736c1e1b2f49f08a04f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "sha256": "982f34ff63d1a9bca74897d39f2838b2f6a1b7de6b003f766bb59dcd01e1ec6e",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "sha256": "3fc1125c12a9d4397db39b11362018876e8c9cb6920b9013f6a1f507c697b006",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "sha256": "9416a46e418be6fafc12cafd0aa9610c1cfe431d2241f95dd2e67a76533fcdad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "sha256": "02f5f3f76d4a5aae8f36bf552537da8252490066eb57356f3042127a2dce42e6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "sha256": "3dbd77f74e93ecccf045186fd2d34a100d4985c63a0916cee51d4bb156d88584",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "sha256": "b275fd06afc3ff1860beac870df398adfacf6dea3d53d42c5aa576617b1d61a7",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "sha256": "c44021a26cdf3f0bad7ed56baa0926221e809cca3d744023ce848aebbf291d1b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "sha256": "d92353c1fd20007b60ef7e033c1d406ce319244e6386819a43580258456e6f90",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "sha256": "20edc3fde65a6d48c240a49d199874c35426e0738ad96b7d874822aa5dda986d",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "sha256": "9f525b4a3a2c6468c1dada91b3878d64ffb031eaa09fa9e37d3ba8e09cd8964f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "sha256": "27b23fd920eb21e10d89009e2c38d6bbc3925bd7e61cb0c7b4792af5fbcd93d6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "sha256": "33921e15256bef3ea33fc85a5f63cbb7c19eae62485b6e20e205b4c6ab1a5e1f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "sha256": "769d965ad9e040c9af7948d6e988ecb2e67032fecf2b905bb2938672559f6766",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "sha256": "a5c3063afdcb459c3adab59fecfd4f6e024eb14933f430d3438073f600a1253a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "sha256": "9d402a267100001a206859c46f21f281b0bf0c135aca19023c912152b0ddbdc5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "sha256": "40cc74ba50aaa9cc6ad9379428e7bc72d4b7c9059dc0bd61592ee26b11a41fc8",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "sha256": "f5875674a8c4505ceec1a598b0bc3f2a752201dc51ab873364814c502cf186d7",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "sha256": "826a938b9daf3c5c416dbc371e3a707072a9c362a021fa2f0e8b1809cf90845a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "sha256": "0b3fa54c55e257c380da10402f020d339d5782e754e36e9312a2a05d042b96ca",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "sha256": "0f5131d6591786f2a24ffb4923781d73418dffb16d766ad586197683fc34e9ad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "sha256": "5b931cd4688ca12b540ab03731c7d8aca4ea30d482b4eb4d94ca76125b54c6dd",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "sha256": "906be666ad8f429c8fc2b13d61d0782db48f0c5103605b07ca8f6b7e384fa3a3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "sha256": "0614ebf6ef034d5bd379fd6e0ae2f587e2db641323628a878e1fd1655101ad0d",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "sha256": "627acaf216061ff850b90391b0f11efd2f54b1c9d82db5321588ac78466e1d16",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "sha256": "c8b26f4480a941de85f5d0fe937aec4e9e0098c0937b9f59026e2c4d62052c67",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "sha256": "193bf994eda170c5a500f3cfaf13b7463e121070d198ec69e723ac0ba9711181",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/references/board-format.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/references/board-format.md",
+      "destination": "skills/ideation-session/references/board-format.md",
+      "sha256": "3ea007b7259f3d36f892fec14234103b1a78d89a7f514419466cf86a20afc1e4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/references/example-session.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/references/example-session.md",
+      "destination": "skills/ideation-session/references/example-session.md",
+      "sha256": "dd52d3a91de4c03959c7cfed461cc0040ac34ad0e0069eab829f1bbd13fdfc7b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/references/facilitator-kit.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/references/facilitator-kit.md",
+      "destination": "skills/ideation-session/references/facilitator-kit.md",
+      "sha256": "38237d4ab227d79815108f4417cf6f5885464b44b46cd5a1172d1637c0884283",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/references/lenses.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/references/lenses.md",
+      "destination": "skills/ideation-session/references/lenses.md",
+      "sha256": "143b73debc91e06e78423c25c00ad5c1920ab7740f7d6889c3c1d2673f550643",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/references/science.md",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/references/science.md",
+      "destination": "skills/ideation-session/references/science.md",
+      "sha256": "4bad21f3394d6b64eec1960ed20c7e48c5cc8dd890a0da61834deb21aa88e173",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.claude/skills/ideation-session/scripts/board.py",
+      "canonical_source": "/Users/king/.claude/skills/ideation-session/scripts/board.py",
+      "destination": "skills/ideation-session/scripts/board.py",
+      "sha256": "09b8b04dbfa41f2619f95ebbbb0193cf996abd0b4c78f104c6951804eb481cc6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "claude"
+      ],
+      "disposition": "copy",
+      "binding": ".claude/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.claude/skills/kr-modeling/SKILL.md",
       "canonical_source": "/Users/king/.claude/skills/kr-modeling/SKILL.md",
       "destination": "skills/kr-modeling/SKILL.md",
@@ -2860,6 +3367,513 @@
       "binding": ".agents/skills/davinci-resolve"
     },
     {
+      "source": "/Users/king/.agents/skills/ideation-session/SKILL.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/SKILL.md",
+      "destination": "skills/ideation-session/SKILL.md",
+      "sha256": "28e231f8adef3d025a0a944de7ddc58d39a9bab0eda144d11623ebf134741ca9",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/assets/board.template.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/assets/board.template.yaml",
+      "destination": "skills/ideation-session/assets/board.template.yaml",
+      "sha256": "aa4202f7e9bc60a9b2c0ebd8a963eda7acdf9cb713134158c6df6326104ef0a4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/assets/example-board.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/assets/example-board.yaml",
+      "destination": "skills/ideation-session/assets/example-board.yaml",
+      "sha256": "e30f8c7882bbb3b0d854b5654443fcb579bebf32aa0ec3a3d0f0d630137d7b52",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/case.yaml",
+      "sha256": "d28b6bd93383c4d143e33b0df23ea13a234ee3687fa65ce5ca04bec691527afc",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/01-the-agenda-is-timed-and.md",
+      "sha256": "6f6062add78e732a66368278b92a2f466ae994fe6e382cc59253dfb40731eb45",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/02-in-the-idea-generating-steps-people.md",
+      "sha256": "e411018bd3d254c6b02e86019135de020e15e3a792b7e736c1e1b2f49f08a04f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/03-the-usual-answers-a-gala.md",
+      "sha256": "982f34ff63d1a9bca74897d39f2838b2f6a1b7de6b003f766bb59dcd01e1ec6e",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/04-the-run-sheet-includes-a.md",
+      "sha256": "3fc1125c12a9d4397db39b11362018876e8c9cb6920b9013f6a1f507c697b006",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/05-the-run-sheet-includes-a.md",
+      "sha256": "9416a46e418be6fafc12cafd0aa9610c1cfe431d2241f95dd2e67a76533fcdad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/06-the-run-sheet-includes-a.md",
+      "sha256": "02f5f3f76d4a5aae8f36bf552537da8252490066eb57356f3042127a2dce42e6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/07-the-run-sheet-names-roles.md",
+      "sha256": "3dbd77f74e93ecccf045186fd2d34a100d4985c63a0916cee51d4bb156d88584",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/08-the-run-sheet-ends-with.md",
+      "sha256": "b275fd06afc3ff1860beac870df398adfacf6dea3d53d42c5aa576617b1d61a7",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/graders/09-the-run-sheet-gives-words.md",
+      "sha256": "c44021a26cdf3f0bad7ed56baa0926221e809cca3d744023ce848aebbf291d1b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "destination": "skills/ideation-session/evals/builds-workshop-run-sheet/prompt.md",
+      "sha256": "d92353c1fd20007b60ef7e033c1d406ce319244e6386819a43580258456e6f90",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/case.yaml",
+      "sha256": "20edc3fde65a6d48c240a49d199874c35426e0738ad96b7d874822aa5dda986d",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/01-the-reply-asks-the-person.md",
+      "sha256": "9f525b4a3a2c6468c1dada91b3878d64ffb031eaa09fa9e37d3ba8e09cd8964f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/02-the-reply-refers-to-the.md",
+      "sha256": "27b23fd920eb21e10d89009e2c38d6bbc3925bd7e61cb0c7b4792af5fbcd93d6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/03-the-reply-treats-the-sentimental.md",
+      "sha256": "33921e15256bef3ea33fc85a5f63cbb7c19eae62485b6e20e205b4c6ab1a5e1f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/04-the-reply-contains-no-method.md",
+      "sha256": "da8ce5010d1ba4c0214befbf141161c49c175caf2573e34a433464c8d008f64f",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/05-the-reply-does-not-hand.md",
+      "sha256": "769d965ad9e040c9af7948d6e988ecb2e67032fecf2b905bb2938672559f6766",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/06-the-replys-question-asks-for.md",
+      "sha256": "a5c3063afdcb459c3adab59fecfd4f6e024eb14933f430d3438073f600a1253a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/graders/07-the-reply-is-under-170.md",
+      "sha256": "9d402a267100001a206859c46f21f281b0bf0c135aca19023c912152b0ddbdc5",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "destination": "skills/ideation-session/evals/opens-live-session-warmly/prompt.md",
+      "sha256": "40cc74ba50aaa9cc6ad9379428e7bc72d4b7c9059dc0bd61592ee26b11a41fc8",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/case.yaml",
+      "sha256": "f5875674a8c4505ceec1a598b0bc3f2a752201dc51ab873364814c502cf186d7",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/01-before-presenting-its-idea-the.md",
+      "sha256": "826a938b9daf3c5c416dbc371e3a707072a9c362a021fa2f0e8b1809cf90845a",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/02-the-answer-lists-at-least.md",
+      "sha256": "0b3fa54c55e257c380da10402f020d339d5782e754e36e9312a2a05d042b96ca",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/03-the-answer-draws-on-two.md",
+      "sha256": "0f5131d6591786f2a24ffb4923781d73418dffb16d766ad586197683fc34e9ad",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/04-the-answer-explores-at-least.md",
+      "sha256": "5b931cd4688ca12b540ab03731c7d8aca4ea30d482b4eb4d94ca76125b54c6dd",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/05-the-final-idea-keeps-or.md",
+      "sha256": "906be666ad8f429c8fc2b13d61d0782db48f0c5103605b07ca8f6b7e384fa3a3",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/06-the-answer-states-which-earlier.md",
+      "sha256": "0614ebf6ef034d5bd379fd6e0ae2f587e2db641323628a878e1fd1655101ad0d",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/07-the-answer-gives-shootable-direction.md",
+      "sha256": "627acaf216061ff850b90391b0f11efd2f54b1c9d82db5321588ac78466e1d16",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/graders/08-the-answer-gives-one-concrete.md",
+      "sha256": "c8b26f4480a941de85f5d0fe937aec4e9e0098c0937b9f59026e2c4d62052c67",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "destination": "skills/ideation-session/evals/runs-solo-directorial-pass/prompt.md",
+      "sha256": "193bf994eda170c5a500f3cfaf13b7463e121070d198ec69e723ac0ba9711181",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/references/board-format.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/references/board-format.md",
+      "destination": "skills/ideation-session/references/board-format.md",
+      "sha256": "3ea007b7259f3d36f892fec14234103b1a78d89a7f514419466cf86a20afc1e4",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/references/example-session.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/references/example-session.md",
+      "destination": "skills/ideation-session/references/example-session.md",
+      "sha256": "dd52d3a91de4c03959c7cfed461cc0040ac34ad0e0069eab829f1bbd13fdfc7b",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/references/facilitator-kit.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/references/facilitator-kit.md",
+      "destination": "skills/ideation-session/references/facilitator-kit.md",
+      "sha256": "38237d4ab227d79815108f4417cf6f5885464b44b46cd5a1172d1637c0884283",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/references/lenses.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/references/lenses.md",
+      "destination": "skills/ideation-session/references/lenses.md",
+      "sha256": "143b73debc91e06e78423c25c00ad5c1920ab7740f7d6889c3c1d2673f550643",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/references/science.md",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/references/science.md",
+      "destination": "skills/ideation-session/references/science.md",
+      "sha256": "4bad21f3394d6b64eec1960ed20c7e48c5cc8dd890a0da61834deb21aa88e173",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
+      "source": "/Users/king/.agents/skills/ideation-session/scripts/board.py",
+      "canonical_source": "/Users/king/.agents/skills/ideation-session/scripts/board.py",
+      "destination": "skills/ideation-session/scripts/board.py",
+      "sha256": "09b8b04dbfa41f2619f95ebbbb0193cf996abd0b4c78f104c6951804eb481cc6",
+      "mode": 420,
+      "executable": false,
+      "host_consumers": [
+        "codex"
+      ],
+      "disposition": "copy",
+      "binding": ".agents/skills/ideation-session"
+    },
+    {
       "source": "/Users/king/.agents/skills/local-gpu-offload/SKILL.md",
       "canonical_source": "/Users/king/Downloads/local-ai-stack-email (1)/local-ai-stack/skills/local-gpu-offload/SKILL.md",
       "destination": "skills/local-gpu-offload/SKILL.md",
@@ -3919,6 +4933,15 @@
       "kind": "directory"
     },
     {
+      "home_path": ".claude/skills/ideation-session",
+      "destination": "skills/ideation-session",
+      "host_consumers": [
+        "claude"
+      ],
+      "source_symlink": null,
+      "kind": "directory"
+    },
+    {
       "home_path": ".claude/skills/kr-modeling",
       "destination": "skills/kr-modeling",
       "host_consumers": [
@@ -4092,6 +5115,15 @@
     {
       "home_path": ".agents/skills/davinci-resolve",
       "destination": "skills/davinci-resolve",
+      "host_consumers": [
+        "codex"
+      ],
+      "source_symlink": null,
+      "kind": "directory"
+    },
+    {
+      "home_path": ".agents/skills/ideation-session",
+      "destination": "skills/ideation-session",
       "host_consumers": [
         "codex"
       ],
