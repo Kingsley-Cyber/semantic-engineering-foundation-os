@@ -3,7 +3,7 @@
 **Verdict:** BLOCKED
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-09-observed-learning.md
-**Revision:** 6a17662; lesson enforcement and archived proof added
+**Revision:** b7521f4; verified implementation with delivery records added
 **Audited at:** 2026-12-06
 
 ## Intent Contract
@@ -38,8 +38,10 @@ tools/test_observed_cli.py and tools/test_observed_check.py exercise public comm
 
 ## Remediation Order
 
-All local gates pass after the two provenance corrections. Delivery and actual implementation CI review remain next.
+All local gates pass after the two provenance corrections. Draft PR #10 delivers the branch.
+Push and PR implementation CI pass for b7521f4; verify_ci.py binds current runtime and proof paths.
 OS-20 stays open after delivery; no new phase or provider run is admitted.
+The owner-acceptance job retains inherited decision-review failures; its raw log is archived.
 Each slice uses public verifiers. Scratch observations can be removed without changing historical evidence or live projects.
 
 ## Verification Record

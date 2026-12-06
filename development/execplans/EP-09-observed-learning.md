@@ -3,7 +3,7 @@ id: EP-09
 phase: P9
 x-documents: [OP-drift]
 objective: "Connect intended behavior to observed execution and turn a documented recurring failure into an exercised check"
-state: active
+state: done
 requirements: [G7, G9, A12, REQ-evidence-verified-completion]
 authority: [D-010, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042, D-045]
 blocked_by: []
@@ -18,13 +18,13 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Run final gates, review A12 evidence, deliver one PR and preserve OS-20 as an open real-use outcome"
+next_action: "Owner reviews PR #10 and OS-20 during authorized real use; no next roadmap phase or runner is admitted"
 ---
 
 # EP-09: Observed execution and learning
 
 P9 must distinguish intended, implemented and observed behavior. Existing files and fluent summaries cannot prove actual execution.
-Execute this plan in its next bounded run. Do not begin its implementation during EP-08 delivery.
+The in-repository work is delivered. Full P9 acceptance remains partial until OS-20 observes later natural use.
 
 ## Purpose / Big Picture
 
@@ -38,9 +38,12 @@ Live use over time remains a separate owner outcome under D-026 when it cannot o
 - [x] 2026-12-06T01:58:02.250007+00:00 Inspect existing execution paths and failure records; freeze the behavior contract and learning case.
 - [x] 2026-12-06T02:04:53.919672+00:00 Implement immutable ingestion, public flow/drift and source-backed observed graph relationships.
 - [x] 2026-12-06T02:09:01.636280+00:00 Exercise failure-derived VERIFIED enforcement and archive actual receipt replay; queue later use as OS-20.
-- [ ] Run gates, review A12 and learning evidence, deliver one PR, and record any remaining owner outcomes.
+- [x] 2026-12-06T02:23:11.153931+00:00 Pass local gates, inspect implementation CI, deliver draft PR #10 and preserve OS-20 as an open outcome.
 
 ## Surprises & Discoveries
+
+GitHub log retrieval first failed because its cache path was outside the sandbox. The job-logs API preserved the actual log.
+The original CI workflow was restored byte-for-byte; new checks remain separate recorded local gates.
 
 First review reproduced duplicate receipt aliases counting twice and ignored source files receiving false stale labels.
 The adapter now rejects duplicate content identities and includes explicit source references in graph freshness inputs.
@@ -72,7 +75,26 @@ No timestamp cutoff, event quota, confidence threshold or performance budget is 
 
 ## Outcomes & Retrospective
 
-Not executed. Record observed outcomes, failed attempts and limits here before marking this plan done.
+EP-09 is done under D-026; full P9 acceptance remains partial. A12 passes for the frozen mechanical contract.
+Public observe, flow and drift preserve original receipts, statuses, source freshness and explicit uncertainty.
+The existing graph receives observed relationships. Static references never establish historical executed-code identity.
+F-001 connects both actual startup failures to a draft lesson and the public VERIFIED check.
+Both failures are rejected; the permitted launch matches process expectations only. A9 remains partial under D-042.
+
+Local results pass: 48 prototype, 28 kernel, seven graph/proposal and eight observation tests. All three OKF bundles pass.
+Review corrected duplicate receipt identities and false stale labels for explicitly imported ignored sources.
+Original tests, frozen contracts, sources, accepted decisions, protected launcher and CI workflow remain unchanged.
+Gitleaks reports no leaks. All 473 protected original paths retain their hashes.
+
+Implementation commit b7521f4 passes all implementation jobs on push 47597616217 and PR 47597619443.
+verify_ci.py binds 151 runtime, test and proof paths to that commit. New observation tests ran locally on macOS.
+The separate owner-acceptance job flags inherited D-022, D-024 through D-028, D-042 and D-045.
+Its raw log is retained. Draft PR #10: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/10 .
+
+OS-20 retains later natural recurrence and live deployment. Historical replay cannot satisfy later-use acceptance.
+The new observation path remains unobserved on Linux and Windows. Earlier owner outcomes remain open.
+No recovery evaluation, live project, host configuration, knowledge promotion or owner acceptance changed.
+This final checkpoint records delivery and acceptance limits. P9 ends the roadmap; no next phase or runner is created.
 
 ## Context and Orientation
 

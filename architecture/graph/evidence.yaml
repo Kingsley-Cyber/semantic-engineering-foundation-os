@@ -11611,3 +11611,46 @@ evidence:
   output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
 
     OK: 0 errors, 0 warnings, 0 stale generated files, 92 stale evidence records.'
+- id: EV-ep09-ci
+  title: Actual implementation CI and unchanged delivery subjects; owner-acceptance failure retained
+  validates:
+  - OP-drift
+  - OP-check
+  cmd: python3 development/evidence/ep09/verify_ci.py
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:22:24+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep09/verify_ci.py: c1cd98fef8b349917b5bb675490710143169fb93828616de60f7f46d198ab3cb
+    development/evidence/ep09/ci-subjects.json: f406c307b53fe231b5c29cc8a03f7c5efcffaebbe3a96031a12a4f83685b8bf6
+    development/evidence/ep09/ci-push.json: 6cef98f6b8e0ccfa242034a80e554cb939eda565ac8bf6dfc2fdf2562307aedf
+    development/evidence/ep09/ci-pr.json: 45569410fd2937752f2c17f08b38638a675b960321806f446fb9a1f69a984bc4
+    development/evidence/ep09/ci-owner-failure.log: 3e7122a4b6a7dd04470ba957389c213b3686a69f86d88d60f7188796f653434f
+    kernel/observed.py: 99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b
+    kernel/sef.py: 82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d
+    kernel/graph.py: 9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b
+    .github/workflows/check.yml: 5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336
+  output_tail: 'PASS: push and PR implementation CI; delivered runtime and proof paths retain tested bytes
+
+    OPEN: separate owner-acceptance job flags inherited accepted decisions; its actual log is retained
+
+    LIMIT: new observation tests ran locally; the original CI workflow remains unchanged'
+- id: EV-ep09-closure
+  title: Final roadmap closure under D-026; full P9 acceptance remains partial
+  validates:
+  - P9
+  cmd: 'python3 -c ''from pathlib import Path; from development.codex_build import plans,plan_state,active_plan; r=Path.cwd();
+    assert plan_state(r/"development/execplans/EP-09-observed-learning.md") == "done"; assert all(plan_state(p) != "active"
+    for p in plans(r)); assert active_plan(r) is None; print("PASS: final roadmap phase done; no active plan; OS-20 remains
+    open")'''
+  exit: 0
+  kind: test
+  ran_at: '2026-12-06T02:23:35+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/execplans/EP-09-observed-learning.md: 004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d
+    development/SESSION_STATE.md: 7d86af4a6f06114ec5ef54067b15098af1bc637fa267c2234f4ce6fa179e739c
+    development/OWNER_STEPS.md: 01a7856652eb3b7c866cd7a5a0cc950db669a01b861290faafda3ad753f7445e
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+  output_tail: 'PASS: final roadmap phase done; no active plan; OS-20 remains open'

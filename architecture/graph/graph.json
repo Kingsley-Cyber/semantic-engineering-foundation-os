@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2391,
-   "edges": 11049
+   "nodes": 2396,
+   "edges": 11064
   }
  },
  "nodes": [
@@ -10310,6 +10310,49 @@
    "evidence_kind": "check"
   },
   {
+   "id": "EV-ep09-ci",
+   "kind": "Evidence",
+   "title": "Actual implementation CI and unchanged delivery subjects; owner-acceptance failure retained",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 development/evidence/ep09/verify_ci.py",
+   "exit": 0,
+   "subjects": {
+    "development/evidence/ep09/verify_ci.py": "c1cd98fef8b349917b5bb675490710143169fb93828616de60f7f46d198ab3cb",
+    "development/evidence/ep09/ci-subjects.json": "f406c307b53fe231b5c29cc8a03f7c5efcffaebbe3a96031a12a4f83685b8bf6",
+    "development/evidence/ep09/ci-push.json": "6cef98f6b8e0ccfa242034a80e554cb939eda565ac8bf6dfc2fdf2562307aedf",
+    "development/evidence/ep09/ci-pr.json": "45569410fd2937752f2c17f08b38638a675b960321806f446fb9a1f69a984bc4",
+    "development/evidence/ep09/ci-owner-failure.log": "3e7122a4b6a7dd04470ba957389c213b3686a69f86d88d60f7188796f653434f",
+    "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
+    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
+    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336"
+   },
+   "ran_at": "2026-12-06T02:22:24+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
+   "id": "EV-ep09-closure",
+   "kind": "Evidence",
+   "title": "Final roadmap closure under D-026; full P9 acceptance remains partial",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'from pathlib import Path; from development.codex_build import plans,plan_state,active_plan; r=Path.cwd(); assert plan_state(r/\"development/execplans/EP-09-observed-learning.md\") == \"done\"; assert all(plan_state(p) != \"active\" for p in plans(r)); assert active_plan(r) is None; print(\"PASS: final roadmap phase done; no active plan; OS-20 remains open\")'",
+   "exit": 0,
+   "subjects": {
+    "development/execplans/EP-09-observed-learning.md": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d",
+    "development/SESSION_STATE.md": "7d86af4a6f06114ec5ef54067b15098af1bc637fa267c2234f4ce6fa179e739c",
+    "development/OWNER_STEPS.md": "01a7856652eb3b7c866cd7a5a0cc950db669a01b861290faafda3ad753f7445e",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+   },
+   "ran_at": "2026-12-06T02:23:35+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-ep09-final-0",
    "kind": "Evidence",
    "title": "EP-09 final gate: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
@@ -12329,7 +12372,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "14e7fd5f19c35753dd434b70c981cf2fa327a916b4904fa01670ffe6331f4936"
+   "sha256": "7837d57f93e69f14fb63b26f9fbb44d32fbb3bf2b2ed966785dd2fb4c6ea44b2"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -12626,7 +12669,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "5925d84a7c769523b2b74b8c61b3b8df7ab03735c8bfba8cacf9ec4c605da447"
+   "sha256": "7d86af4a6f06114ec5ef54067b15098af1bc637fa267c2234f4ce6fa179e739c"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -14258,6 +14301,33 @@
    "sha256": "03a94a5a0ced4f4351480029183104af51fea4827922e380819082f10214157a"
   },
   {
+   "id": "F:development/evidence/ep09/ci-pr.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/ci-pr.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/ci-pr.json",
+   "sha256": "45569410fd2937752f2c17f08b38638a675b960321806f446fb9a1f69a984bc4"
+  },
+  {
+   "id": "F:development/evidence/ep09/ci-push.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/ci-push.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/ci-push.json",
+   "sha256": "6cef98f6b8e0ccfa242034a80e554cb939eda565ac8bf6dfc2fdf2562307aedf"
+  },
+  {
+   "id": "F:development/evidence/ep09/ci-subjects.json",
+   "kind": "Data",
+   "title": "development/evidence/ep09/ci-subjects.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/ep09/ci-subjects.json",
+   "sha256": "f406c307b53fe231b5c29cc8a03f7c5efcffaebbe3a96031a12a4f83685b8bf6"
+  },
+  {
    "id": "F:development/evidence/ep09/contract.md",
    "kind": "Doc",
    "title": "development/evidence/ep09/contract.md",
@@ -14291,7 +14361,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep09/intent-gap.md",
-   "sha256": "7947bd79ddf697ed7761ee870ad5effe32fa52cb5d3cdc6424ac269926bad0fb"
+   "sha256": "b9b4435f8500675fcbd8ea89f6b910f45551ea769634da10d4223f0fcd6fc7aa"
   },
   {
    "id": "F:development/evidence/ep09/originals.json",
@@ -14642,7 +14712,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-09-observed-learning.md",
-   "sha256": "e4ed13818b3ee1788d59e3dd2a8538b202b720899a23d26dab5543299d611609"
+   "sha256": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -79958,6 +80028,111 @@
   {
    "s": "EV-ep09-admission",
    "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:.github/workflows/check.yml",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:development/evidence/ep09/ci-pr.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:development/evidence/ep09/ci-push.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:development/evidence/ep09/ci-subjects.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:development/evidence/ep09/verify_ci.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:kernel/observed.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "F:kernel/sef.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "OP-check",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-ci",
+   "t": "OP-drift",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-closure",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-closure",
+   "t": "F:development/SESSION_STATE.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-closure",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-closure",
+   "t": "F:development/execplans/EP-09-observed-learning.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep09-closure",
+   "t": "P9",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"

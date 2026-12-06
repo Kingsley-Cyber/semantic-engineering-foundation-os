@@ -1,5 +1,26 @@
 # Session state
 
+EP-09 is done under D-026. P9 ends the roadmap; no active ExecPlan or continuation runner remains.
+Full P9 acceptance is partial: OS-20 still requires later natural recurrence during authorized real use.
+
+Public observe, flow and drift preserve source receipts, failure statuses, freshness and uncertainty.
+The failure-derived check rejects false VERIFIED claims. Both real failures are rejected; permitted process completion matches.
+A12 passes only for the frozen mechanical contract. A9 remains partial under D-042; no new recovery evaluation occurred.
+Local gates pass: 48 prototype, 28 kernel, seven graph/proposal and eight observation tests. All three OKF bundles pass.
+Original tests, CI workflow, sources, accepted decisions and protected launcher remain unchanged. Gitleaks reports no leaks.
+
+Implementation commit b7521f4 passes every implementation job on push 47597616217 and PR 47597619443.
+verify_ci.py binds 151 unchanged runtime, test and proof paths. New observation tests ran locally on macOS.
+The separate owner-acceptance job flags inherited D-022, D-024 through D-028, D-042 and D-045; OS-1 retains merging.
+Draft PR #10: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/10 .
+This final checkpoint records delivery and limits; its CI is visible in PR #10.
+
+OS-20 contains the later-use procedure. Earlier owner steps remain open; no live project or host configuration changed.
+The new observation path remains unobserved on Linux and Windows. No knowledge promotion or owner acceptance is claimed.
+Next: owner reviews PR #10 and the existing owner-step queue. Do not create another phase without a stated project outcome.
+
+## Earlier session record
+
 EP-09 remains active on codex/EP-09. All local gates pass after two public provenance corrections.
 Results: 48 prototype, 28 kernel, seven graph/proposal and eight new observation tests. All three OKF bundles pass.
 Both real startup failures fail VERIFIED enforcement; the permitted launch matches only the mechanical contract.
