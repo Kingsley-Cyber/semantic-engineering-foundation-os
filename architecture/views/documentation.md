@@ -39,6 +39,12 @@ verified: false
 | development/execplans/EP-04-adopt-continuity.md | C-kernel, C-adapters, K-foundation, K-session-state, W-adopt |
 | development/execplans/EP-05-graph-v0.md | C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context |
 | development/execplans/EP-06-complete-cycle.md | C-query, C-kernel, C-evidence |
+| development/execplans/EP-08-audit-upgrade.md | W-upgrade, OP-upgrade, OP-audit |
 | kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose |
+| knowledge/_drafts/baseline-upgrades.md | REQ-baseline-versioning-upgrades |
+| knowledge/_drafts/durable-execplans.md | CON-execplan |
+| knowledge/_drafts/edge-reliability.md | K-vocabulary |
+| knowledge/_drafts/harness-separation.md | CON-two-harnesses |
+| knowledge/_drafts/traceability-and-truth.md | CON-reward-hacking |
 
 An impact query on any node lists these documents as possibly stale when the node changes.

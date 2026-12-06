@@ -1,0 +1,288 @@
+{
+  "Q1": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/03-graph.md": {
+        "relevant": false,
+        "reason": "Graph schema/query documentation does not answer the consumer split."
+      },
+      "architecture/05-architecture.md": {
+        "relevant": false,
+        "reason": "Component architecture does not distinguish product operating context from host continuity."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": false,
+        "reason": "Host continuity/distribution concerns are the designated nearby contrast, not the product/development split."
+      },
+      "development/PLANS.md": {
+        "relevant": false,
+        "reason": "Execution-plan procedure does not allocate product operating knowledge."
+      },
+      "knowledge/_drafts/durable-execplans.md": {
+        "relevant": false,
+        "reason": "ExecPlan/recovery guidance does not distinguish product operating context from development context."
+      },
+      "knowledge/_drafts/edge-reliability.md": {
+        "relevant": false,
+        "reason": "Graph edge interpretation does not decide product context selection."
+      },
+      "knowledge/_drafts/harness-separation.md": {
+        "relevant": true,
+        "reason": "Application explicitly separates the two harness purposes from Claude/Codex host names."
+      },
+      "knowledge/_drafts/traceability-and-truth.md": {
+        "relevant": false,
+        "reason": "Traceability and runtime-evidence distinction does not define the two harness consumers."
+      },
+      "skills/okf-authoring/SKILL.md": {
+        "relevant": false,
+        "reason": "Knowledge authoring/admission rules do not define harness consumers."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": true,
+        "reason": "Section 2 supplies both harnesses, their consumers and their different default contexts."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": true,
+        "reason": "Section 2 separates shared engineering from project-specific product intelligence; supports the purpose boundary."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": false,
+        "reason": "Connected graph and runtime views do not state the two-harness context split."
+      }
+    }
+  },
+  "Q2": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/05-architecture.md": {
+        "relevant": false,
+        "reason": "Component declarations do not supply the current recovery contract or observation."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": true,
+        "reason": "Session state lists revision, authority, evidence, blockers and next action. Partial relevance; no current EP-06 result."
+      },
+      "development/PLANS.md": {
+        "relevant": true,
+        "reason": "Required sections and rules define self-contained progress, decisions, evidence and continuation."
+      },
+      "development/evidence/ep06/recovery-round3-review.md": {
+        "relevant": true,
+        "reason": "Criterion 2 reports the omitted revision 1; blocked phase text predates accepted D-042."
+      },
+      "knowledge/_drafts/durable-execplans.md": {
+        "relevant": true,
+        "reason": "Recovery contract and observed limit preserve the required fields and D-042 partial result."
+      },
+      "knowledge/_drafts/harness-separation.md": {
+        "relevant": false,
+        "reason": "Mentions recovery context but does not specify durable plan fields or current EP-06 result."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": true,
+        "reason": "Section 6 lists authority, actual state, evidence, failures and next authorized action."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": false,
+        "reason": "Mentions persistent plans and recovery, without the requested preservation contract or EP-06 outcome."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": true,
+        "reason": "Section 8 preserves pinned and reconciled revisions, progress and explicit acceptance requirements. Partial revision guidance."
+      }
+    }
+  },
+  "Q3": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/03-graph.md": {
+        "relevant": false,
+        "reason": "Graph validation and status schema describe structural checks; they do not settle observed requirement behavior."
+      },
+      "architecture/05-architecture.md": {
+        "relevant": false,
+        "reason": "Declared component responsibilities cannot establish that the requested behavior occurred."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": true,
+        "reason": "Completion ladder requires integration and fresh passing evidence; lower rungs cannot substitute."
+      },
+      "development/PLANS.md": {
+        "relevant": true,
+        "reason": "Proof-by-command and no-gaming rules reject undocumented completion and weakened checks."
+      },
+      "knowledge/_drafts/baseline-upgrades.md": {
+        "relevant": true,
+        "reason": "Current capability and maintenance distinguish preparation/schema checks from applied compatibility."
+      },
+      "knowledge/_drafts/durable-execplans.md": {
+        "relevant": true,
+        "reason": "Observed limit separates provider exit/source reads from complete behavioral recovery."
+      },
+      "knowledge/_drafts/edge-reliability.md": {
+        "relevant": true,
+        "reason": "Limits reject graph size and structural validation as proof of architectural interpretation."
+      },
+      "knowledge/_drafts/harness-separation.md": {
+        "relevant": false,
+        "reason": "Consumer context selection does not establish the requirement completion rule."
+      },
+      "knowledge/_drafts/traceability-and-truth.md": {
+        "relevant": true,
+        "reason": "Applying the distinction directly rejects VERIFIED from structural tests or module existence."
+      },
+      "skills/okf-authoring/SKILL.md": {
+        "relevant": false,
+        "reason": "OKF authoring and canon admission rules do not prove runtime requirement completion."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": true,
+        "reason": "Section 5 requires implementing files, applicable contracts, observed evidence and remaining limitations."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": true,
+        "reason": "Section 6 says completion depends on observable evidence."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": true,
+        "reason": "Section 3 separates designed, implemented and observed views with a concrete runtime counterexample."
+      }
+    }
+  },
+  "Q4": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/03-graph.md": {
+        "relevant": true,
+        "reason": "Status/origin and Time sections explain authority and hash freshness. Partial: different status vocabulary and origin ordering need context."
+      },
+      "architecture/05-architecture.md": {
+        "relevant": false,
+        "reason": "Broad component responsibilities omit edge meaning and import/runtime contrast."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": true,
+        "reason": "Evidence rules tie staleness to changed subject hashes. Partial: does not define every edge status."
+      },
+      "development/evidence/ep06/recovery-round3-review.md": {
+        "relevant": false,
+        "reason": "The recovery evaluation reports an answer omission, not a graph-edge reliability contract."
+      },
+      "knowledge/_drafts/baseline-upgrades.md": {
+        "relevant": false,
+        "reason": "Migration guidance does not classify graph edges."
+      },
+      "knowledge/_drafts/durable-execplans.md": {
+        "relevant": false,
+        "reason": "Plan recovery and evidence freshness do not define edge semantics or source-change handling for a graph."
+      },
+      "knowledge/_drafts/edge-reliability.md": {
+        "relevant": true,
+        "reason": "Table defines all six statuses; interpreting a result rejects import-to-runtime and inference-to-acceptance substitutions."
+      },
+      "knowledge/_drafts/harness-separation.md": {
+        "relevant": false,
+        "reason": "Context-purpose guidance does not classify edge reliability."
+      },
+      "knowledge/_drafts/traceability-and-truth.md": {
+        "relevant": false,
+        "reason": "Traceability guidance does not define edge statuses or source hash invalidation."
+      },
+      "skills/okf-authoring/SKILL.md": {
+        "relevant": false,
+        "reason": "Knowledge admission is separate from edge extraction, observation and freshness."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": false,
+        "reason": "Traceability and compaction guidance do not define the six edge statuses or import/runtime contrast."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": false,
+        "reason": "Source-authority principles do not define graph reliability or freshness handling."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": true,
+        "reason": "Section 7 states all six reliability meanings, supporting source versions and import/ownership contrasts."
+      }
+    }
+  },
+  "Q5": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/03-graph.md": {
+        "relevant": false,
+        "reason": "Graph contracts do not define baseline migration behavior."
+      },
+      "architecture/05-architecture.md": {
+        "relevant": true,
+        "reason": "C-baseline forbids overwriting project decisions. Partial design guidance; its not-built-P3 statement is historical."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": true,
+        "reason": "Distribution table and rollback row describe reviewed changes, overrides, snapshot and undo; P8 remains a planned capability."
+      },
+      "knowledge/_drafts/baseline-upgrades.md": {
+        "relevant": true,
+        "reason": "Preparing a migration and current capability answer preservation, classification, undo and missing implementation."
+      },
+      "skills/baseline-upgrade/SKILL.md": {
+        "relevant": true,
+        "reason": "The skill names metadata inputs, classification, snapshot/check, undo and v1 preparation-only limit."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": false,
+        "reason": "General traceability and maintenance guidance lacks the baseline migration procedure."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": true,
+        "reason": "Section 8 gives the upgrade purpose and preservation policy; its sample version field predates the accepted Copier choice."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": false,
+        "reason": "Names foundation versioning and upgrades without describing preservation or current upgrade implementation."
+      }
+    }
+  },
+  "Q6": {
+    "basis": "Builder review: supplies a specific answer fact within the frozen question; partial source contributions count, authority/currentness remains separate.",
+    "documents": {
+      "architecture/05-architecture.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "architecture/10-continuity-distribution-governance.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "development/PLANS.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "development/evidence/ep06/recovery-round3-review.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "knowledge/_drafts/durable-execplans.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "knowledge/_drafts/harness-separation.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "sources/2026-12-04_S1_harness-engineering-proposal.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      },
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": {
+        "relevant": false,
+        "reason": "Not an owner-promoted stable, verified knowledge/_canon card. Rejected before answer assembly."
+      }
+    }
+  }
+}

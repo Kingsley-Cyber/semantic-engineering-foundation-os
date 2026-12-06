@@ -1,5 +1,19 @@
 # Session state
 
+EP-07 remains active on codex/EP-07. Five draft cards validate with no warnings or unresolved links.
+Final retrieval completed six questions through both methods. All topic cards and original gold sections were returned.
+Both canon filters returned nothing; Q6's policy document was not retrieved. Review must preserve that limitation.
+Two earlier attempts remain archived: missing-frontmatter parser failure and incorrect plain-result ordering.
+The final execution follows the frozen methods; no additional retrieval round is authorized by this run's three-round fuse.
+P8 is drafted from retrieved upgrade and traceability guidance. Its execution and live application remain unproven.
+All unchanged suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks.
+Semantic review and audit pass. EV-ep07-knowledge records structure; EV-ep07-retrieval-integrity records receipts and arithmetic.
+All three OKF bundles pass. No secret was found in the working tree.
+Next: commit the verified slice, deliver its PR and inspect CI before activating P8.
+OS-17 queues owner knowledge review. A9 stays partial under D-042; OS-16 and earlier owner outcomes remain open.
+
+## Earlier session record
+
 EP-07 is active on codex/EP-07, created from 626970a.
 Baseline gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both existing OKF bundles and secret scan pass.
 D-043 admits five draft cards and six frozen questions. No knowledge bundle existed before this run.

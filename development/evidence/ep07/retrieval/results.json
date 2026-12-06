@@ -1,0 +1,457 @@
+{
+  "queries_sha256": "9a991dfcd14b1ae998585e234ec42150711c4fb67a7b6abbcb67004ac9eeb2c8",
+  "corpus_sha256": {
+    "architecture/03-graph.md": "afff1fc5476baff44543d3c397d69c97d68465fc4c636e4b3b0e0c6de52b3ee1",
+    "architecture/05-architecture.md": "2f6e9541958a8dbc1db6eb336201ecc0223adf2139a3d6a571b1c1e4f3a17e32",
+    "architecture/10-continuity-distribution-governance.md": "f25a49552c3b9a0ceee8f1efd559af0f877ce8acec2bff06b21cc9170d63419b",
+    "development/PLANS.md": "6b462f9375cebee7295ef61e555f275fb86e169e5561b5e86cf19245f29d445e",
+    "development/evidence/ep06/recovery-round3-review.md": "0476ce97d074004108c885aff38996e0b4948d938613e7e43e47619e6a0429fe",
+    "knowledge/_drafts/baseline-upgrades.md": "b8e380e13feb8a0b2688b2dcc296e0634e0bd81c5da4188b284495da36dce156",
+    "knowledge/_drafts/durable-execplans.md": "17bd0a11440fa257e491eaaf2ffcc36e878afe30b70a1db9786e9007f3b0acc5",
+    "knowledge/_drafts/edge-reliability.md": "f17b97c5129df57743918790208eb5425dace05e820c2575ddfffdc9a0c09142",
+    "knowledge/_drafts/harness-separation.md": "0a232b542e2dbb878b58ad9e27af3bb9af0f6541ed14d4e0f13debde434f1d98",
+    "knowledge/_drafts/traceability-and-truth.md": "6c11e6d8565855fc94992026f09aa01db49b26d14494515b328a4e0940914408",
+    "skills/baseline-upgrade/SKILL.md": "e9d739597cbcb3faa95beab07278f0fcd5e26d9cc3e24767b5cefa4149618e05",
+    "skills/okf-authoring/SKILL.md": "172f68c8ff9cc21b0160a2aad0c12fc252ac6e5035e5b3dc7f5a591d7c72fd5d",
+    "sources/2026-12-04_S1_harness-engineering-proposal.md": "2e2c7dc87f48c33ff9a27e8e022b7b2be5ea15cc50b3f011ceb3e01e6ad8058c",
+    "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": "4a0bd96173143e5e33182287e630b2fe5c2493c445ef85e35639c463b2767074",
+    "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": "13396445a0e6ef7f34a8b0a9d2eea8d242c18c3070020ce400d441d1b9a70da6"
+  },
+  "results": [
+    {
+      "query": "Q1",
+      "method": "plain",
+      "candidates": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 7,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 10
+      },
+      "distractor_positions": {
+        "architecture/10-continuity-distribution-governance.md": 3
+      }
+    },
+    {
+      "query": "Q1",
+      "method": "graph",
+      "candidates": [
+        "knowledge/_drafts/harness-separation.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md"
+      ],
+      "returned": [
+        "knowledge/_drafts/harness-separation.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 1,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 2
+      },
+      "distractor_positions": {
+        "architecture/10-continuity-distribution-governance.md": null
+      }
+    },
+    {
+      "query": "Q2",
+      "method": "plain",
+      "candidates": [
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/harness-separation.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/harness-separation.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 5,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 7,
+        "development/evidence/ep06/recovery-round3-review.md": 4
+      },
+      "distractor_positions": {
+        "architecture/10-continuity-distribution-governance.md": 2
+      }
+    },
+    {
+      "query": "Q2",
+      "method": "graph",
+      "candidates": [
+        "knowledge/_drafts/durable-execplans.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md"
+      ],
+      "returned": [
+        "knowledge/_drafts/durable-execplans.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 1,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 4,
+        "development/evidence/ep06/recovery-round3-review.md": 3
+      },
+      "distractor_positions": {
+        "architecture/10-continuity-distribution-governance.md": null
+      }
+    },
+    {
+      "query": "Q3",
+      "method": "plain",
+      "candidates": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 9,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 11,
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 13
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": 2
+      }
+    },
+    {
+      "query": "Q3",
+      "method": "graph",
+      "candidates": [
+        "architecture/10-continuity-distribution-governance.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/10-continuity-distribution-governance.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 2,
+      "gold_positions": {
+        "sources/2026-12-04_S1_harness-engineering-proposal.md": 3,
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 4
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": null
+      }
+    },
+    {
+      "query": "Q4",
+      "method": "plain",
+      "candidates": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "knowledge/_drafts/harness-separation.md",
+        "knowledge/_drafts/traceability-and-truth.md",
+        "skills/okf-authoring/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 7,
+      "gold_positions": {
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 13
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": 2
+      }
+    },
+    {
+      "query": "Q4",
+      "method": "graph",
+      "candidates": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "knowledge/_drafts/edge-reliability.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 3,
+      "gold_positions": {
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md": 4
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": 2
+      }
+    },
+    {
+      "query": "Q5",
+      "method": "plain",
+      "candidates": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "skills/baseline-upgrade/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [
+        "architecture/03-graph.md",
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "knowledge/_drafts/baseline-upgrades.md",
+        "skills/baseline-upgrade/SKILL.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 4,
+      "gold_positions": {
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": 7,
+        "skills/baseline-upgrade/SKILL.md": 5
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": 2
+      }
+    },
+    {
+      "query": "Q5",
+      "method": "graph",
+      "candidates": [
+        "knowledge/_drafts/baseline-upgrades.md",
+        "skills/baseline-upgrade/SKILL.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md"
+      ],
+      "returned": [
+        "knowledge/_drafts/baseline-upgrades.md",
+        "skills/baseline-upgrade/SKILL.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md"
+      ],
+      "rejected": [],
+      "card_position": 1,
+      "gold_positions": {
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md": 3,
+        "skills/baseline-upgrade/SKILL.md": 2
+      },
+      "distractor_positions": {
+        "architecture/05-architecture.md": null
+      }
+    },
+    {
+      "query": "Q6",
+      "method": "plain",
+      "candidates": [
+        "architecture/05-architecture.md",
+        "architecture/10-continuity-distribution-governance.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "knowledge/_drafts/durable-execplans.md",
+        "knowledge/_drafts/harness-separation.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md",
+        "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+        "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+      ],
+      "returned": [],
+      "rejected": [
+        {
+          "path": "architecture/05-architecture.md",
+          "status": "draft",
+          "verified": false,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "architecture/10-continuity-distribution-governance.md",
+          "status": "draft",
+          "verified": false,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "development/PLANS.md",
+          "status": null,
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "development/evidence/ep06/recovery-round3-review.md",
+          "status": null,
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "knowledge/_drafts/durable-execplans.md",
+          "status": "draft",
+          "verified": false,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "knowledge/_drafts/harness-separation.md",
+          "status": "draft",
+          "verified": false,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "sources/2026-12-04_S1_harness-engineering-proposal.md",
+          "status": "verbatim (do not edit; correct by adding a new source)",
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+          "status": "verbatim (do not edit; correct by adding a new source)",
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+          "status": "verbatim (do not edit; correct by adding a new source)",
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        }
+      ],
+      "card_position": null,
+      "gold_positions": {
+        "skills/okf-authoring/SKILL.md": null
+      },
+      "distractor_positions": {
+        "knowledge/_drafts/durable-execplans.md": null
+      }
+    },
+    {
+      "query": "Q6",
+      "method": "graph",
+      "candidates": [
+        "knowledge/_drafts/durable-execplans.md",
+        "development/PLANS.md",
+        "development/evidence/ep06/recovery-round3-review.md",
+        "sources/2026-12-04_S1_harness-engineering-proposal.md"
+      ],
+      "returned": [],
+      "rejected": [
+        {
+          "path": "knowledge/_drafts/durable-execplans.md",
+          "status": "draft",
+          "verified": false,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "development/PLANS.md",
+          "status": null,
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "development/evidence/ep06/recovery-round3-review.md",
+          "status": null,
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        },
+        {
+          "path": "sources/2026-12-04_S1_harness-engineering-proposal.md",
+          "status": "verbatim (do not edit; correct by adding a new source)",
+          "verified": null,
+          "reason": "Not an admitted canonical card"
+        }
+      ],
+      "card_position": null,
+      "gold_positions": {
+        "skills/okf-authoring/SKILL.md": null
+      },
+      "distractor_positions": {
+        "knowledge/_drafts/durable-execplans.md": null
+      }
+    }
+  ],
+  "limits": "Authored bounded corpus and builder review. Not independent, not a blind holdout, not a whole-repository benchmark or proof of general graph benefit.",
+  "chunked_rag": "Unavailable: no chunk store, embedding provider or RAG retrieval command exists in kernel/graph.py or installed repository skills. Do not install one for this comparison."
+}

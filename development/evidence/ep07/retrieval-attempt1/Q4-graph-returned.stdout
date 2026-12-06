@@ -1,0 +1,741 @@
+---
+type: Architecture
+title: "Architecture Intelligence Graph: format, vocabulary and views"
+description: "Deliverables 3, 4 and 5: the machine-readable graph, what each node kind and relationship means, and the generated views."
+tags: [sef, architecture, graph, vocabulary]
+status: draft
+generated: false
+verified: false
+created: "2026-12-04"
+updated: "2026-12-04"
+sources:
+  - id: S5
+    title: "Architecture intelligence graph proposal"
+    url: ../sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md
+  - id: S6
+    title: "Upstream reuse proposal"
+    url: ../sources/2026-12-04_S6_upstream-reuse-proposal.md
+  - id: S7
+    title: "Master mission"
+    url: ../sources/2026-12-04_S7_master-mission-architecture-intelligence.md
+x-deliverables: [D3, D4, D5]
+x-documents: [C-compiler, C-vocab, C-query, K-graph, K-vocabulary, K-record, RG-relationship-types, RG-reference-types, RG-ontology, CON-authority-order, CON-identity-over-dates, CON-four-truths]
+---
+
+# Architecture Intelligence Graph
+
+[^S5] proposed a graph that joins intent, semantics, architecture, implementation, operations and
+evidence. [^S6] asked SEF to define what relationships such as `implements` and `supersedes`
+mean. [^S7] §6 asks for the graph's actual semantics, not boxes and arrows. This document says
+what was built.
+
+## Deliverable 3: the graph
+
+`architecture/graph/graph.json` is the canonical machine-readable graph. It is **generated**:
+`python3 tools/sef_graph.py compile` writes it from authored records and extracted facts, and
+writes nothing if any record is invalid.
+
+| Input | Authority | What it adds |
+|---|---|---|
+| `PLAN.md` tables (§2 goals and non-goals, §3 principles, §9 phases, §10 acceptance, §11 open decisions) | authored | Goal, NonGoal, Principle, Phase, Acceptance, OpenDecision nodes, extracted from the existing tables (no copy kept elsewhere) |
+| `development/DECISIONS.md`, `development/IDEAS.md` | authored | Decision and Idea nodes |
+| `sources/*.md` + `MANIFEST.json` | authored, hashed | Source nodes; body hashes checked |
+| `prompts/*.md` | authored | Prompt nodes |
+| `architecture/register/register.yaml` | authored (model-assisted) | Claim nodes with code-checked quotes |
+| `architecture/graph/{intent,architecture,operations,planning}.yaml` | authored | Requirements, components, contracts, registries, concepts, tools, operations, workflows, consequences, risks, and their edges |
+| Every Markdown and Python file in the repo | extracted | Doc and Code nodes, `references` from Markdown links, `documents` from `x-documents` frontmatter, functions and `calls` from Python `ast`, `implements` from `sef-implements:` docstring tags |
+| `architecture/graph/inventories/*.help.txt` | extracted | Upstream commands per pinned tool version |
+| `architecture/graph/evidence.yaml` | observed | Evidence nodes with freshness by hash |
+
+Today it holds about 1,000 nodes and 1,800 edges. `meta.inputs` records the SHA-256 of every input;
+there are no timestamps, so the same inputs always give the same file. `check` fails when
+`graph.json` or any generated view differs from what `compile` would write.
+
+## Deliverable 4: the vocabulary
+
+`architecture/graph/vocabulary.yaml` is the **single schema authority** (`PR-one-schema-authority`).
+It defines 26 node kinds and 22 relationship types. The [vocabulary view](views/vocabulary.md)
+lists all of them; this section explains the parts that make the graph more than a picture.
+
+### What every relationship type defines
+
+S7 §6 asks for direction, valid endpoints, transitivity, conditions, scope, authority and traversal
+behavior per relationship. Each relationship type in the vocabulary answers them:
+
+| Rule | Values | Used by |
+|---|---|---|
+| **Direction** | every type reads `<from> <type> <to>`; `complements` and `contradicts` are symmetric | all queries |
+| **Endpoints** | allowed `from` and `to` kinds | the compiler rejects, for example, a Goal that `fulfills` a Component |
+| **Transitivity** | transitive: `requires`, `refines`, `supersedes`, `derives_from`, `part_of`; all others not | `impact` and `why` follow transitive chains; non-transitive ones stop after one hop |
+| **Impact** (traversal for change) | `target_to_source`, `source_to_target`, `weak`, `origin_only`, `flag`, `none` | `impact`: which way a change travels |
+| **Why** (traversal for explanation) | `forward`, `reverse`, `forward_leaf`, `reverse_leaf`, `none` | `why`: which way answers "why does this exist?" |
+| **Context** | priority 0–3 | `context`: what an agent sees first under a budget |
+| **Domain** | `intent`, `software`, `architecture`, `evidence`, `documentation`, `planning`, `any` | views and filters |
+| **Authority** | each edge's `origin` and `status` (below) | lower origins never override higher ones |
+| **Conditions** | optional edge attributes: `note`, `class`, `resolved_by` (closed-world checked) | `gaps`, views |
+
+**Scope.** Every relationship is scoped to one repository. Cross-repository edges are not
+supported; a fleet view (`OP-audit`) reads each repository's graph separately. This is a deliberate
+limit, listed in [open items](13-open-items-and-adversarial.md).
+
+**Concepts, components and operations.** S7 §6 asks that relationships between knowledge concepts,
+software components and operations stay distinct. Software-only types (`implements`, `consumes`,
+`produces`, `calls`) accept only software endpoints. General types (`refines`, `complements`,
+`requires`) are shared, and their meaning is read with the endpoint kinds: `refines` between two
+Concepts narrows a definition; between two Requirements it narrows an obligation. Queries can filter
+by endpoint kind. If shared types cause confusion in practice, they split into domain-specific
+types in a vocabulary minor version.
+
+Examples of what these rules decide:
+
+- `C-b requires C-a`: a change to `C-a` affects `C-b` (impact `target_to_source`). `C-a`'s `why`
+  shows `C-b` as a dependent but does **not** borrow `C-b`'s reasons (`reverse_leaf`). A test
+  proves it (`test_why_does_not_borrow_a_dependents_reasons`).
+- `C-c complements C-a`: no impact at all. A test proves a change to `C-a` never reaches `C-c`.
+- `C-x implies CQ-y`: the consequence is flagged only when `C-x` itself changes, not when something
+  upstream of `C-x` changes (`origin_only`). Without this rule, one vocabulary change flagged dozens
+  of unrelated consequences.
+- `Doc documents X`: a change to `X` lists the document as possibly stale.
+
+### Meta-ontology, ontology, taxonomy and types
+
+S7 §7 asks how these relate. In SEF they map to concrete files, so none of them is a separate
+system to maintain:
+
+| S7 term | In SEF |
+|---|---|
+| Meta-ontology | the vocabulary: node kinds, relationship types and their rules. It is the "universal meta-ontology" S6 asks for, kept to what the queries use. |
+| Ontology | a project's `Concept` nodes and their relations (`refines`, `complements`, `contradicts`) |
+| Taxonomy | per-project concept schemes in SKOS style (`broader`/`narrower` via `refines`); no fixed taxonomy (`RG-taxonomy` deferred) |
+| Type system, referenced types | node kinds with required fields (`RG-reference-types`) |
+| Schemas | `Contract` nodes of type `structural`, each pointing at its file |
+| Semantic definitions, governing contracts | `Contract` nodes of type `semantic` and `Principle` nodes |
+| Architecture relationships | the edges between Components, Contracts and Operations |
+| Actual code locations | extracted `Code` and `Function` nodes with file paths |
+| Current implementation state, verification evidence | the ladder and `Evidence` nodes |
+| Known failure modes | `Risk` nodes now; `FAILURES` → lessons → checks in P9 |
+
+Heavier formalisms (OWL reasoning, RDF stores) were considered and not chosen: no query here needs
+logical inference. LinkML stays an option only if it replaces the vocabulary (`OD-20`).
+
+### Status, origin and authority
+
+Every node and edge has a **status** (`proposed`, `open`, `accepted`, `rejected`, `superseded`,
+`implemented`, `recorded`) and an **origin**, ranked highest first: `extracted`, `observed`,
+`declared`, `generated`, `inferred`. A lower origin may add detail but never overrides a higher one
+(`CON-authority-order`). Accepted facts stay apart from proposals: an authored node marked
+`accepted` must name an accepted owner decision in `accepted_by`, or the compile fails.
+
+### Closed-world validation
+
+The compiler fails on: unknown kind, relation, status or origin; a missing required field; a
+dangling endpoint; an endpoint of the wrong kind; a duplicate ID; an accepted item with no owner
+decision; a quote not found in its source; a source whose body hash changed; a `resolved_by` or
+`covered_by` that names nothing. Each case has a planted negative test in
+`tools/test_sef_graph.py`.
+
+### Time
+
+Hashes and commits decide freshness; dates only order events and show age
+(`CON-identity-over-dates`). Evidence is stale when a subject's hash changes, never because a date
+passed.
+
+## Deliverable 5: views
+
+Views are generated Markdown with Mermaid diagrams, small enough to read. A view never tries to
+show every node; the graph holds completeness, the views hold one question each.
+
+| View | Answers |
+|---|---|
+| [Intent](views/intent.md) | Which requirements refine which goal |
+| [Architecture](views/architecture.md) | Components, dependencies, contracts |
+| [Operations](views/operations.md) | Which component owns which operation |
+| [Code](views/code.md) | Extracted modules and functions, and what they implement |
+| [Knowledge](views/knowledge.md) | Claims by source, concepts, cross-source tensions |
+| [Planning](views/planning.md) | Phase order and what each phase proves |
+| [Evidence](views/evidence.md) | Evidence records, freshness, completion ladder |
+| [Documentation](views/documentation.md) | Which document explains which node |
+| [Vocabulary](views/vocabulary.md) | The schema in human form |
+| [Queries](views/queries.md) | The eleven questions of S7 §24, answered from the graph |
+
+The four views of truth stay apart (`CON-four-truths`): intent (goals, requirements), design
+(components, contracts), implementation (extracted code), and observation (evidence). Today the
+observed view holds only command evidence; runtime traces are phase P9.
+
+## Queries
+
+| Command | Returns |
+|---|---|
+| `show <id>` | the node, its fields and edges |
+| `why <id>` | the chain to requirements, goals and source quotes |
+| `impact <id> [--depth N]` | affected nodes grouped by reason |
+| `context <id> [--budget N]` | a bounded, ranked context package with deeper file paths |
+| `gaps` | structural gaps (see [open items](13-open-items-and-adversarial.md)) |
+| `ladder [id]` | the completion level per component |
+
+The [queries view](views/queries.md) shows real output for each S7 §24 question.
+
+[^S5]: S5, architecture intelligence graph: one connected representation; edge reliability status.
+[^S6]: S6 R-S6-26: SEF must define the semantics of relationships like implements, derives and supersedes.
+[^S7]: S7 §5, §6 and §24: build the graph, establish its semantics, demonstrate the queries.
+---
+type: Architecture
+title: "Refined architecture specification and repository organization"
+description: "Deliverables 7 and 22: the thirteen components, their contracts and boundaries, and how the foundation repo and a project repo are laid out."
+tags: [sef, architecture, components, contracts]
+status: draft
+generated: false
+verified: false
+created: "2026-12-04"
+updated: "2026-12-04"
+sources:
+  - id: S3
+    title: "Claude diagnosis and design"
+    url: ../sources/2026-12-04_S3_claude-diagnosis-and-design.md
+  - id: S4
+    title: "Agent-ready baseline proposal"
+    url: ../sources/2026-12-04_S4_agent-ready-baseline-proposal.md
+  - id: S7
+    title: "Master mission"
+    url: ../sources/2026-12-04_S7_master-mission-architecture-intelligence.md
+x-deliverables: [D7, D22]
+x-documents: [C-records, C-vocab, C-compiler, C-query, C-kernel, C-intake, C-evidence, C-adapters, C-opreg, C-docs, C-cli, C-skills, C-baseline, K-record, K-vocabulary, K-graph, K-session-state, K-foundation, K-evidence, K-operation, K-context-package, K-change, K-adapter-output, K-skill, PR-simplicity, PR-reuse-connect-own-little]
+---
+
+# Refined architecture specification
+
+## Shape in one paragraph
+
+S7 §7 asks for the selected design and each part's responsibilities. [^S7]
+Authored records are the only authority. One compiler turns them, plus facts extracted by adapters,
+into a graph and generated views. A query engine answers questions over that graph. Around it sit a
+continuity kernel (hooks and session state), an intake for owner ideas, an evidence ledger, a
+documentation tracker, an operation registry, a thin CLI, a skills library and a baseline for
+distribution. Code owns mechanics; the model owns meaning; the owner owns decisions. [^S3]
+
+The [architecture view](views/architecture.md) draws the dependencies; the
+[component registry](registries/components.md) lists each component's requirements, contracts and
+completion level, generated from `architecture/graph/architecture.yaml`.
+
+## Components
+
+| ID | Responsibility | Does not | Depends on | State |
+|---|---|---|---|---|
+| `C-records` | Holds authored truth: sources (verbatim, hashed), ideas, decisions, plan tables, requirements, contracts, prompts, knowledge. | Hold anything generated. | — | partly exists (files in this repo) |
+| `C-vocab` | One file defining node kinds, relations (endpoints, impact, why, context), statuses, origins. | Get copied into a second schema. | — | prototype |
+| `C-compiler` | Validates records closed-world; writes `graph.json`, views and registries; same inputs give the same output. | Write anything when a record is invalid. | `C-vocab`, `C-records` | prototype (`tools/sef_graph.py`) |
+| `C-query` | Answers `why`, `impact`, `context`, `gaps`, `ladder`; assembles bounded context packages. | Read files the graph does not point to. | `C-compiler` | prototype |
+| `C-kernel` | Hooks and session state that survive compaction and new sessions; host-independent contract with per-host adapters. | Depend on one host's hook (PreCompact is optional). | `C-records` | not built (P2) |
+| `C-intake` | Captures owner ideas verbatim, classifies, runs impact, proposes a plan revision, notifies agents at the next checkpoint. | Change the active plan without an approved revision. | `C-query`, `C-records` | not built (`OD-16`) |
+| `C-evidence` | Records evidence only by running commands against hashed subjects; marks stale evidence; computes the ladder. | Accept a typed-in claim as evidence. | `C-records` | prototype (`evidence run`) |
+| `C-adapters` | Brings in extracted facts with tool, version and origin: code structure, Markdown links, Python `ast`, `--help` inventories, git history. | Decide meaning; treat a tool's output as authority over records. | — | partial (links, `ast`, inventories) |
+| `C-opreg` | Keeps curated operation records apart from extracted upstream inventories; generates help; detects upstream drift. | Wrap every upstream command (`CQ-cli-wrap-all` is unnecessary). | `C-adapters` | partial (records + inventory check) |
+| `C-docs` | Tracks what each document explains; lists documents a change makes possibly stale; regenerates generated docs. | Rewrite authored intent to match code (`PR-intent-is-not-rewritten-to-fit-code`). | `C-query` | partial (`x-documents`, impact) |
+| `C-cli` | One thin public `sef` interface; every command has an operation record before it exists. | Hold logic of its own. | `C-query`, `C-opreg` | not built (`OD-1`) |
+| `C-skills` | Agent Skills that teach the workflows; skills point at records. | Hold project truth. | — | existing skills, not yet reorganized (P1) |
+| `C-baseline` | Versioned project template, manifest, install on macOS, Linux and Windows, reviewed upgrades, fleet audit. | Overwrite project decisions on upgrade. | `C-kernel`, `C-skills` | not built (P3) |
+
+Every component fulfills at least one requirement; `why <component>` shows the chain to goals and
+source quotes, and `gaps` would list a component with no reason.
+
+## Contracts
+
+| ID | Type | Governs | Owner | Consumers |
+|---|---|---|---|---|
+| `K-record` | structural | OKF v0.3 frontmatter for Markdown; id/kind/title/status for YAML; provenance tag | `C-records` | `C-compiler` |
+| `K-vocabulary` | semantic | `vocabulary.yaml`: meaning, endpoints and propagation of every kind and relation | `C-vocab` | `C-compiler`, `C-query`, `C-adapters` |
+| `K-graph` | structural | `graph.json`: meta (vocabulary version, input hashes, counts), nodes, edges with status and origin | `C-compiler` | `C-query`, `C-docs`, `C-cli`, `C-intake` |
+| `K-session-state` | semantic | `SESSION_STATE.md`: plan revision, what is authorized, done with evidence, unverified, next action, stop conditions | `C-kernel` | `C-kernel`, `C-skills` |
+| `K-foundation` | structural | project manifest: baseline version, role-to-file map, modules, pinned tools, overrides (format: `OD-4`) | `C-baseline` | `C-kernel` |
+| `K-evidence` | structural | `evidence.yaml`: command, exit, UTC time, host, subject hashes, output tail, what it validates | `C-evidence` | `C-compiler` |
+| `K-operation` | operation | operation fields from S7 §9: purpose, owner, set, tool and version, inputs, side effects, exit codes, idempotency, recovery | `C-opreg` | `C-compiler`, `C-cli` |
+| `K-context-package` | interface | what an agent receives: node, why, constraints, contracts, dependencies, docs, evidence freshness, open decisions, deeper paths, token estimate | `C-query` | `C-kernel`, `C-skills` |
+| `K-change` | semantic | an idea or change: owner words, kind (including `withdrawn`), class, affected nodes, response, plan revision | `C-intake` | `C-records` |
+| `K-adapter-output` | interface | extracted nodes and edges with tool, version and input hash | `C-adapters` | `C-compiler`, `C-opreg` |
+| `K-skill` | interface | `SKILL.md` with name and description (Agent Skills standard) | `C-skills` | `C-baseline` |
+
+A contract change is the main case for `impact`: `impact K-vocabulary` lists every consumer, the
+code that implements them and the documents to review ([queries view](views/queries.md), Q6–Q7).
+
+## Design choices and why
+
+| Choice | Why | Alternative kept open |
+|---|---|---|
+| One JSON file for the graph | About 1,000 nodes compile in about a second; no server to run. | SQLite when one file is too large (`OD-12`). |
+| YAML for authored graph records, Markdown tables where they already exist | No duplicate copies; the plan's tables stay the authority for goals, phases and decisions. | `OD-22`, `OD-23`. |
+| Vocabulary as the only schema | One authority; a JSON Schema can be generated from it later. | LinkML only if it replaces the vocabulary (`OD-20`). |
+| stdlib `unittest`, PyYAML as the only dependency | Runs with no install beyond PyYAML; PEP 723 header for `uv run`. | pytest later if needed. |
+| Python 3.9-compatible prototype | System Python here is 3.9.6. | Decided (D-011): Python 3.11+ through `uv run` from P3 (`CQ-toml-python`). |
+
+## Deliverable 22: repository organization
+
+### This foundation repository (now)
+
+```
+semantic-engineering-foundation-os/
+├── AGENTS.md  CLAUDE.md  README.md  PLAN.md
+├── sources/          verbatim inputs, hashed (never edited)
+├── prompts/          prompt index (OKF bundle)
+├── development/      SESSION_STATE · IDEAS · DECISIONS
+├── architecture/     this package (OKF bundle)
+│   ├── graph/        vocabulary + authored YAML + inventories + evidence.yaml + graph.json (generated)
+│   ├── register/     register.yaml (claims with checked quotes)
+│   ├── views/        generated views
+│   └── registries/   generated registries
+└── tools/            sef_graph.py + tests
+```
+
+### Proposed foundation layout after P1–P3
+
+```
+├── skills/           Agent Skills (C-skills)
+├── hooks/            kernel hooks per host (C-kernel)
+├── baseline/         project template + migrations/<version> (C-baseline)
+├── knowledge/        _canon/ (stable) and _drafts/ (draft) OKF bundles
+└── tools/sef/        the compiler, queries and CLI as one package
+```
+
+`OD-3` (one repository or two) decides whether `baseline/` lives here or apart.
+
+### A project repository on SEF
+
+Reconciled with `PLAN.md` §5.3 [^S4]. A directory exists only when it has a purpose.
+
+```
+<project>/
+├── AGENTS.md                 short entry; CLAUDE.md points at it
+├── foundation.toml           K-foundation (format: OD-4)
+├── development/              SESSION_STATE · DECISIONS · IDEAS or change records (OD-16) · plans
+├── architecture/graph/       authored YAML records + evidence.yaml; graph.json generated
+├── architecture/views/       generated (never edited)
+├── .agents/skills/           repo-local skills
+└── knowledge/                only for knowledge-driven projects
+```
+
+A simple project can adopt only `development/` and the kernel. The graph is a module, not a
+requirement (see [adversarial pass](13-open-items-and-adversarial.md), question 5).
+
+[^S3]: S3, Claude's diagnosis: the kernel stays simple code that owns mechanics; meaning belongs to the library.
+[^S4]: S4, agent-ready baseline: project layout and modules.
+[^S7]: S7 §7, refine the semantic engineering foundation; §9 operation fields.
+---
+type: Concept
+title: "Graph edge reliability"
+description: "Explicit proposal: an edge's origin and supporting evidence determine what it can establish.[^S5]"
+tags: [sef, knowledge]
+status: draft
+generated: false
+verified: false
+x-claim-status: inferred
+x-design-status: proposed
+x-documents: [K-vocabulary]
+x-applies-when: "Interpreting a graph relationship or changed supporting source"
+x-applies-where: "Source-backed graph queries and architectural decisions"
+x-representations: [Markdown, source links, graph documents edges]
+sources:
+  - id: S5
+    title: "Architecture intelligence proposal"
+    url: ../../sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md
+  - id: GRAPH
+    title: "Graph query implementation"
+    url: ../../kernel/graph.py
+---
+
+# Meaning and evidence
+
+Explicit proposal: an edge's origin and supporting evidence determine what it can establish.[^S5]
+
+| Status | Meaning in S5 |
+|---|---|
+| Declared | Established by an architectural contract |
+| Extracted | Obtained through static analysis |
+| Observed | Confirmed during execution |
+| Inferred | Proposed through model interpretation |
+| Stale | Supporting source changed |
+| Unresolved | Existence or meaning remains unestablished |
+
+# Interpreting a result
+
+An extracted import does not prove a runtime call. Inferred ownership does not establish an accepted responsibility.[^S5]
+Inspect the relationship type, source version and evidence before using it in a decision.
+The current adapter retains provider_kind separately from normalized edge type. Inspect both when interpreting a calls edge.[^GRAPH]
+Index initialization compares supporting source hashes and marks affected records stale.[^GRAPH]
+Rebuilding restores the derivative's source alignment; it does not convert static extraction into runtime observation.
+
+# Dependencies, limits and maintenance
+
+Inferred guidance: use reliability alongside traceability when assessing a change's possible consumers.
+Observed claims need execution evidence; accepted responsibilities need authoritative decisions.
+The graph remains a rebuildable derivative of repository sources.[^S5]
+No graph size, edge count or structural validation proves a correct architectural interpretation.
+Review this card after changes to vocabulary, extraction adapters or freshness rules.
+
+[^S5]: [S5, section 7: The graph should understand its own reliability](../../sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md).
+[^GRAPH]: [kernel.graph.index and Index.__init__](../../kernel/graph.py).
+---
+id: S5
+kind: external-proposal
+captured: 2026-12-04
+origin: "Pasted by the owner mid-turn. External AI-assistant proposal extending the foundation with an Architecture Intelligence Graph, graph-assisted planning and an ideation-to-implementation protocol (origin inferred: ChatGPT)."
+transcript: claude-code session 6cae4309-9fbf-4a89-870e-004561cbb9b4
+body_sha256: ff28dae64b1f5cedc7aa8399096b4d7c64c921d95389b4887f1fc83925b6ec92
+status: verbatim (do not edit; correct by adding a new source)
+owner_message_with_paste: "(none; paste only, sent mid-turn without own text)"
+---
+
+<!-- BEGIN VERBATIM BODY -->
+I agree that the previous foundation is incomplete. It establishes governance, knowledge engineering, semantic contracts and continuity, but it does not yet provide a sufficiently powerful mechanism for **architectural understanding, code comprehension and implementation planning**.
+
+I would extend the concept into something more ambitious:
+
+# **Semantic Engineering Foundation — SEF**
+
+A reusable, graph-assisted engineering environment that helps an LLM understand what a system is supposed to do, how it is constructed, how its components relate, how it should evolve, and whether the implementation actually fulfills its intended purpose.
+
+The important addition is an **Architecture Intelligence Graph**.
+
+Not merely a knowledge graph. Not merely a code dependency graph. A connected representation of the project's intent, semantics, architecture, implementation, operational behavior and evidence.
+
+## **1. Do graphs actually improve LLM performance?**
+
+There is supporting research, although the benefit is conditional.
+
+| Existing system or research      | Relevant finding                                                                                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **RepoGraph, ICLR 2025**         | Repository-level code graphs improved several evaluated software-engineering agent systems on SWE-bench.   |
+| **Aider repository maps**        | Uses graph ranking to provide relevant code symbols and signatures within a limited context budget.        |
+| **SCIP**                         | Provides language-independent indexing for definitions, references and implementations.                    |
+| **Talk Like a Graph, ICLR 2024** | Graph reasoning performance depends substantially on how graphs are encoded, their structure and the task. |
+
+[image](https://www.google.com/s2/favicons?domain=https://proceedings.iclr.cc\&sz=32)
+
+proceedings.iclr.cc+3
+
+This supports using graphs as a source of structured context. It does not establish that feeding an LLM an enormous graph makes it universally smarter.
+
+**My recommendation is to let software traverse and analyze the graphs, then give the LLM compact, meaningful, task-specific graph views.** The LLM interprets the relationships, reasons about architectural consequences and decides how to implement changes.
+
+That is more powerful than requiring the LLM to repeatedly reconstruct the repository through hundreds of file reads.
+
+## **2. The architecture should have multiple connected graphs**
+
+One giant knowledge graph would be insufficient because different relationships have fundamentally different meanings.
+
+I would establish eight connected graph views.
+
+Eight logical graph families, including change-impact relationships. They can share one underlying index rather than requiring eight databases.
+
+| Graph                   | What it understands                                                  | Value |
+| ----------------------- | -------------------------------------------------------------------- | ----- |
+| **Intent graph**        | Owner objectives, requirements, constraints, decisions and non-goals | 10/10 |
+| **Architecture graph**  | Components, boundaries, ownership, interfaces and responsibilities   | 10/10 |
+| **Semantic graph**      | Ontology, taxonomy, schemas, types, invariants and meanings          | 10/10 |
+| **Code graph**          | Files, symbols, imports, calls, definitions and consumers            | 10/10 |
+| **Execution graph**     | Actual runtime flows, state transitions, data movement and failures  | 10/10 |
+| **Planning graph**      | Implementation tasks, prerequisites, blockers and milestones         | 10/10 |
+| **Evidence graph**      | Requirements, checks, observed behavior and acceptance status        | 10/10 |
+| **Change-impact graph** | How revisions propagate through architecture, code and verification  | 10/10 |
+
+These ratings reflect their proposed importance to your foundation.
+
+The power comes from connecting them. A code graph can tell you which functions reference a schema. A semantic graph explains what the schema means. An intent graph explains why that meaning matters. An evidence graph indicates whether the behavior has actually been demonstrated.
+
+## **3. Intended architecture versus actual architecture**
+
+This distinction is essential for combating false completion.
+
+The system should maintain three separate views of architectural truth.
+
+**As designed**
+
+What the accepted architecture says should exist.
+
+Requirements, decisions, interfaces, ownership and intended execution flows.
+
+**As implemented**
+
+What source inspection establishes.
+
+Actual modules, imports, functions, schemas, dependencies and integrations.
+
+**As observed**
+
+What happens during real execution.
+
+Runtime paths, events, outputs, errors, latency and verification evidence.
+
+For example, your architecture might say that the directing runtime normally performs one LLM inference.
+
+The implementation might contain one writer adapter, but the execution trace could reveal additional classification, planning and repair requests.
+
+Without all three views, the agent might declare the architecture correctly implemented because the expected modules exist.
+
+Established architectural documentation approaches such as C4 and arc42 distinguish static system structure from runtime behavior. OpenTelemetry provides a practical precedent for observing actual request execution through traces and spans.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://c4model.com\&sz=32)
+
+C4 model+2
+
+
+
+I would incorporate these distinctions into SEF.
+
+## **4. Architectural code planning**
+
+I would not let agents jump directly from a high-level requirement into code modification for significant architectural work.
+
+Instead, the foundation should support **graph-informed implementation planning**.
+
+\#chatgpt-mermaid-\_r_scn\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_scn\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_scn\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_scn\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_scn\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_scn\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_scn\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_scn\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_scn\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_scn\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_scn\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_scn\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_scn\_ p{margin:0;}#chatgpt-mermaid-\_r_scn\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_scn\_ .label text,#chatgpt-mermaid-\_r_scn\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .node rect,#chatgpt-mermaid-\_r_scn\_ .node circle,#chatgpt-mermaid-\_r_scn\_ .node ellipse,#chatgpt-mermaid-\_r_scn\_ .node polygon,#chatgpt-mermaid-\_r_scn\_ .node path{fill:rgb(82, 66, 33);stroke:rgb(217, 163, 55);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .rough-node .label text,#chatgpt-mermaid-\_r_scn\_ .node .label text,#chatgpt-mermaid-\_r_scn\_ .image-shape .label,#chatgpt-mermaid-\_r_scn\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_scn\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .rough-node .label,#chatgpt-mermaid-\_r_scn\_ .node .label,#chatgpt-mermaid-\_r_scn\_ .image-shape .label,#chatgpt-mermaid-\_r_scn\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_scn\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_scn\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_scn\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_scn\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_scn\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_scn\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_scn\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_scn\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_scn\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_scn\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_scn\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_scn\_ .icon-shape,#chatgpt-mermaid-\_r_scn\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_scn\_ .icon-shape p,#chatgpt-mermaid-\_r_scn\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_scn\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_scn\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_scn\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_scn\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_scn\_ .node .neo-node{stroke:rgb(217, 163, 55);}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_scn\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_scn\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node .neo-line path{stroke:rgb(217, 163, 55);filter:none;}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_scn\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_scn\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_scn\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_scn\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_scn\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(255, 228, 140);}#chatgpt-mermaid-\_r_scn\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(255, 228, 140);}#chatgpt-mermaid-\_r_scn\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_scn\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_scn\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(39, 29, 0);stroke:rgb(95, 79, 26);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .node rect,#chatgpt-mermaid-\_r_scn\_ .node circle,#chatgpt-mermaid-\_r_scn\_ .node ellipse,#chatgpt-mermaid-\_r_scn\_ .node polygon,#chatgpt-mermaid-\_r_scn\_ .node path{fill:rgb(77, 59, 0);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_scn\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_scn\_ .mermaid-decision .label-container{fill:rgb(39, 29, 0);stroke:rgb(95, 79, 26);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_scn\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_scn\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_scn\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Owner intent or newrequirementResolve semantic meaningInspect affected architectureDiscover actual codedependenciesIdentify ownership andcontractsConstruct implementationplanImplement coherent sliceCompare intended and actualbehaviorUpdate evidence and projectstateMismatch
+
+The plan itself becomes connected to the project's architecture.
+
+For example:
+
+```
+id: PLAN-014
+objective: Introduce bounded capability expansion
+
+requirements:
+  - REQ-008
+  - REQ-012
+
+contracts:
+  - SEM-REQUIRED-DEPENDENCY
+  - SEM-OPTIONAL-COMPLEMENT
+  - EXEC-REQUEST-BUDGET
+
+affected_components:
+  - context_assembler
+  - capability_discovery
+  - execution_controller
+
+preserve:
+  - existing_capability_identifiers
+  - writer_ownership_of_relevance
+  - direct_semantic_output
+
+expected_behavior:
+  Required dependencies are resolved.
+  Optional complements remain candidates.
+  Expansion respects execution budgets.
+
+completion_evidence:
+  - actual_integrated_behavior
+  - dependency_integrity
+  - compatibility_assessment
+```
+
+This is much stronger than telling Codex to implement capability retrieval.
+
+The agent understands what it is building, why it exists, what governs it and which parts of the project must remain unchanged.
+
+## **5. Fast graph-assisted understanding**
+
+The graph should become an actual navigational capability available to coding agents.
+
+Imagine giving the agent operations like these:
+
+| Proposed command         | Purpose                                                                    |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `sef overview`           | Understand the project's architecture and current state                    |
+| `sef explain <id>`       | Retrieve a component's meaning, responsibilities and contracts             |
+| `sef relationships <id>` | Discover relevant typed relationships                                      |
+| `sef consumers <id>`     | Identify downstream consumers                                              |
+| `sef impact <change>`    | Estimate which components, contracts and evidence a change affects         |
+| `sef flow <operation>`   | Inspect intended or observed execution                                     |
+| `sef plan <requirement>` | Assemble relevant context for architectural planning                       |
+| `sef resume`             | Recover active work after interruption or compaction                       |
+| `sef gaps`               | Identify unsupported requirements and incomplete integrations              |
+| `sef drift`              | Detect supported classes of disagreement between design and implementation |
+
+These are proposed interfaces, not existing executable commands.
+
+### **Example: changing a schema**
+
+Suppose you decide that a capability record needs a new distinction between qualitative and deterministic operations.
+
+A graph-informed system could reveal:
+
+Illustrative change-impact analysis. Actual consumers must be established through repository inspection.
+
+The agent can now plan the change against actual relationships instead of assuming that updating the schema file is sufficient.
+
+## **6. How to keep graph delivery fast**
+
+Do not supply all graph nodes and edges to the LLM.
+
+The underlying graph should remain machine-readable. A small deterministic context builder should produce an appropriate view for the current task.
+
+The proposed algorithm is:
+
+1. Identify relevant requirements, symbols, concepts or components.
+2. Collect candidates using lexical search, aliases and exact references.
+3. Traverse relevant typed relationships in both directions.
+4. Resolve genuinely required dependencies.
+5. Rank optional relationships by task relevance.
+6. Retrieve the governing semantic contracts and actual source excerpts.
+7. Assemble a bounded context package.
+
+The resulting context might be as concise as:
+
+```
+TASK: Extend capability discovery
+
+AUTHORITY:
+  REQ-008 → Preserve open-ended composition
+
+SEMANTICS:
+  requires    = mandatory prerequisite
+  complements = optional relationship
+
+ARCHITECTURE:
+  discovery → supplies candidates → writer
+  writer → owns creative selection
+
+CODE:
+  runtime/discovery.py
+  contracts/relationships.yaml
+
+IMPACT:
+  context assembly
+  dependency resolution
+  compatibility
+
+OPEN:
+  Production writer integration unverified
+```
+
+This gives the LLM meaningful relationships, authoritative semantics and actionable locations.
+
+Aider's repository map is a useful real-world precedent for this kind of budget-aware graph delivery.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://aider.chat\&sz=32)
+
+aider
+
+
+
+I would start with local indexing and lightweight adjacency records, not a graph neural network or a mandatory GraphRAG framework.
+
+## **7. The graph should understand its own reliability**
+
+This is another requirement I would introduce.
+
+Not every graph relationship has equal authority.
+
+| Edge status | Meaning                                           |
+| ----------- | ------------------------------------------------- |
+| Declared    | Established by an architectural contract          |
+| Extracted   | Obtained from code through static analysis        |
+| Observed    | Confirmed during execution                        |
+| Inferred    | Proposed through LLM interpretation               |
+| Stale       | Its supporting source has changed                 |
+| Unresolved  | Its existence or meaning has not been established |
+
+For example, static analysis might discover that one Python module imports another. That does not necessarily prove which code paths are executed during an actual user request.
+
+A language-model inference that a component owns a particular responsibility is also not equivalent to an accepted architectural decision.
+
+Every important graph relationship should be connected to its supporting source, source version and evidence status.
+
+The generated graph must remain a reproducible derivative of the authoritative repository, not a second independently maintained truth.
+
+## **8. How this helps with your constantly evolving ideas**
+
+I would give the foundation a dedicated **ideation-to-implementation protocol**.
+
+You continue developing the vision while the coding agent works against a pinned plan revision. New ideas enter a change inbox, where their meaning and consequences are analyzed using the architecture graph.
+
+**Your ongoing ideation**
+
+New ideas, corrections, research, requirements and architectural possibilities
+
+**Change analysis**
+
+Semantic delta · affected requirements · affected components · compatibility · urgency
+
+**Independent addition**
+
+Continue current work
+
+**Critical correction**
+
+Pause affected work
+
+**Compatible extension**
+
+Integrate at checkpoint
+
+**Future possibility**
+
+Retain in discovery backlog
+
+**Reconciled plan revision**
+
+Preserved progress, updated dependencies and explicit acceptance requirements
+
+The agent should check for authoritative revisions at defined implementation checkpoints. This does not require abandoning its current task whenever you have another idea.
+
+However, an explicit critical correction should prevent further affected work as soon as the agent receives it.
+
+This gives you two distinct workflows: **continuous ideation and controlled implementation**.
+
+## **9. The complete universal foundation**
+
+I would now expand the original proposal into these ten architectural subsystems.
+
+| Subsystem                             | Contribution                                                 |
+| ------------------------------------- | ------------------------------------------------------------ |
+| **Semantic kernel**                   | Ontology, taxonomy, typed references and shared meanings     |
+| **Architecture intelligence**         | Intended structure, ownership, interfaces and rationale      |
+| **Code intelligence**                 | Automatically extracted implementation relationships         |
+| **Graph engine**                      | Fast traversal, impact analysis and contextual views         |
+| **Planning engine**                   | Requirement-aware implementation plans and task dependencies |
+| **Change management**                 | Reconcile evolving ideas with ongoing implementation         |
+| **Operational knowledge engineering** | Make new knowledge discoverable and applicable               |
+| **Agent harness**                     | Skills, autonomy, compaction recovery and execution rules    |
+| **Evidence and acceptance**           | Detect incomplete or superficial implementation              |
+| **Foundation distribution**           | GitHub template, portable skills, versioning and upgrades    |
+
+The foundation itself would teach the LLM how to operate all these subsystems.
+
+## **10. How I would build it without excessive infrastructure**
+
+| Technology                     | Initial decision                                    |
+| ------------------------------ | --------------------------------------------------- |
+| Repository distribution        | GitHub template and versioned releases              |
+| Agent procedures               | Agent Skills                                        |
+| Human and LLM knowledge        | Markdown, optionally OKF                            |
+| Structured contracts           | YAML or JSON with declared schemas                  |
+| Semantic graph                 | Typed nodes and adjacency records                   |
+| Local graph storage and search | SQLite                                              |
+| Code extraction                | Language-specific parsers; Tree-sitter where useful |
+| Precise symbol references      | SCIP or language tooling where supported            |
+| Architecture views             | Generated Mermaid, DOT or SVG                       |
+| Decisions                      | Versioned architecture decision records             |
+| Execution evidence             | Structured logs and optional tracing                |
+| Graph database                 | Defer until justified                               |
+| Graph neural networks          | Defer; no established initial requirement           |
+
+I would initially support Python projects well, then introduce language-specific extraction adapters as needed. Universal architecture does not require pretending that one static analyzer understands every programming language.
+
+## **11. What I would build first**
+
+The first version of SEF should demonstrate one complete cycle:
+
+**New requirement → semantic contract → architecture → code implementation → graph update → verification → fresh-session recovery.**
+
+Then introduce a new requirement while the implementation is in progress and demonstrate that the foundation identifies affected work, preserves unrelated progress and revises the appropriate plan.
+
+That would prove more than creating fifty schemas and twenty skills.
+
+The most compelling version of this idea is not simply a universal GitHub template or a collection of coding skills.
+
+It is a **graph-assisted engineering operating system for LLMs**, built around persistent semantic understanding, architecture-aware planning, controlled evolution and evidence-backed autonomy.
+
+This is an architectural proposal informed by existing engineering systems and graph research. The graph-delivery performance, autonomous recovery and quality improvements would still need to be established through implementation.
+
+I would make this a separate universal project. Your cinematic intelligence repository can then become its first substantial application.
+
+<!-- END VERBATIM BODY -->

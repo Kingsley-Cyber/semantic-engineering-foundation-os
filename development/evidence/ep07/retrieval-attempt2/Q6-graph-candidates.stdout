@@ -1,0 +1,582 @@
+---
+type: Concept
+title: "ExecPlans and compaction recovery"
+description: "Explicit proposal: recover authority, inspect actual repository state, recover active work, check evidence freshness and continue the next authorized action.[^S1]"
+tags: [sef, knowledge]
+status: draft
+generated: false
+verified: false
+x-claim-status: inferred
+x-design-status: proposed
+x-documents: [CON-execplan]
+x-applies-when: "Resuming after compaction, a new session or a plan revision"
+x-applies-where: "Repository authority, mapped plans and state"
+x-representations: [Markdown, source links, graph documents edges]
+sources:
+  - id: S1
+    title: "Harness engineering proposal"
+    url: ../../sources/2026-12-04_S1_harness-engineering-proposal.md
+  - id: PLANS
+    title: "Accepted ExecPlan contract"
+    url: ../../development/PLANS.md
+  - id: D042
+    title: "Owner partial acceptance"
+    url: ../../development/DECISIONS.md
+  - id: R3
+    title: "Final recovery review"
+    url: ../../development/evidence/ep06/recovery-round3-review.md
+---
+
+# Recovery contract
+
+Explicit proposal: recover authority, inspect actual repository state, recover active work, check evidence freshness and continue the next authorized action.[^S1]
+An ExecPlan preserves objective, requirements, authority, decisions, rationale, assumptions, changes, failures, evidence, unresolved problems and next action.[^S1]
+The accepted repository contract requires self-contained plans, timestamped progress and a commit for each verified step.[^PLANS]
+
+# Application and dependencies
+
+Inferred guidance: compare the active plan with its retained revisions and mapped source records.
+A revision's identity matters separately from a link to its file. Preserve the next permitted action and stop condition.
+Use Markdown plans, repository sources and Git evidence together. A conversation summary cannot replace their authority.[^S1]
+This complements checkpoints and traceability. Recovery depends on readable source records and evidence tied to their current bytes.
+
+# Observed limit
+
+The final EP-06 answer omitted prior plan revision 1. It passed five of six frozen criteria under builder review.[^R3]
+D-042 accepts P6 with A9 partial and permits P7. It authorizes no fourth recovery round.[^D042]
+The older review's blocked-phase instruction predates D-042; retain its failed criterion without repeating that superseded phase state.
+Successful source reads and provider exit zero did not prove complete recovery.[^R3]
+This draft offers no guarantee of complete recovery after compaction.
+
+# Maintenance
+
+Inferred guidance: review this card after an authorized recovery evaluation or a change to plan or authority mappings.
+Retain failures and distinguish owner acceptance from complete behavioral proof.
+
+[^S1]: [S1, section 6: Make the repository survive compaction](../../sources/2026-12-04_S1_harness-engineering-proposal.md).
+[^PLANS]: [Accepted ExecPlan rules](../../development/PLANS.md).
+[^D042]: [D-042 in the decision register](../../development/DECISIONS.md).
+[^R3]: [EP-06 round-3 criterion review](../../development/evidence/ep06/recovery-round3-review.md).
+# ExecPlans in this repo
+
+**Status: accepted** (D-015). An ExecPlan is a living, self-contained plan that a fresh Codex run can
+follow with only this repository. The format is OpenAI's: "Using PLANS.md for multi-hour problem solving",
+`articles/codex_exec_plans.md` in `openai/openai-cookbook` (MIT). Read that article for the full guidance.
+This file states only what this repo adds. How runs use ExecPlans is in [CODEX_BUILD.md](CODEX_BUILD.md).
+
+## Where
+
+`development/execplans/EP-<nn>-<slug>.md`, one per phase or slice of a phase. `EP-00` is the smoke test.
+Exactly one ExecPlan has `state: active`. Its branch is `codex/<EP-id>`, created from the current `HEAD` (the
+previous ExecPlan's branch), so plans stack without waiting for merges.
+
+## Required sections (from the cookbook)
+
+Purpose / Big Picture · Progress · Surprises & Discoveries · Decision Log · Outcomes & Retrospective ·
+Context and Orientation · Plan of Work · Concrete Steps · Validation and Acceptance · Idempotence and
+Recovery · Artifacts and Notes · Interfaces and Dependencies.
+
+Progress is the only checklist. Each item carries a UTC time when it is checked.
+
+## Frontmatter this repo adds
+
+These are the ExecPlan fields from `PLAN.md` §5.3. The IDs are graph IDs, so `python3 tools/sef_graph.py why <id>` works on them.
+
+```yaml
+---
+id: EP-02
+phase: P2
+objective: "Kernel v0: preflight, init, checkpoint, check, snapshot, and hooks for both hosts"
+state: active            # draft | active | blocked | done
+requirements: [REQ-durable-state-on-disk]
+authority: [D-011]       # accepted decisions this plan relies on
+blocked_by: []           # open decisions the owner must answer first (OD-33); owner steps never block (D-026)
+verification_required:
+  - python3 tools/sef_graph.py check
+  - python3 -m unittest tools.test_sef_graph
+stop_conditions: [see CODEX_BUILD.md]
+next_action: "the next unchecked Progress item, in one line"
+---
+```
+
+## Rules
+
+1. **Self-contained.** No step depends on chat history.
+2. **One verified step, one commit.** The Progress line goes in the same commit, so a killed run restarts
+   cleanly (`CQ-runner-restart-safe`).
+3. **Proof by command.** Evidence is written only by `python3 tools/sef_graph.py evidence run`. A phase is
+   done when its acceptance evidence is fresh, not when its Progress list is full.
+4. **Decisions.** An open decision that blocks a step follows `OD-33`. Codex writes only `assistant` rows in
+   `DECISIONS.md` and lists them in the Decision Log; it never writes `accepted`.
+5. **No gaming.** A test, threshold or check is never weakened, skipped, xfailed, hardcoded or mocked away to
+   pass. A test written in the current ExecPlan may be corrected when its assertion stays at least as strict;
+   record the before, after and reason under Surprises & Discoveries. This includes a fixture or expected value
+   that does not match the documented behavior, and it needs no new approval. Tests and checks from earlier plans or
+   from `main` change only as D-028 allows: setup, fixture, path or environment handling, with every assertion
+   unchanged. Pre-existing and machine-caused failures use a before-and-after gate. A step that fails twice gets
+   another approach, then is marked blocked while the rest of the plan goes on (D-028, `AGENTS.md`).
+6. **Scope.** Writes stay inside this repo and its scratch folders. A step outside it, or any step only the owner
+   can do, goes into `OWNER_STEPS.md` with exact commands, a check and the undo. It never stops the build (D-026):
+   when everything Codex can do is verified, mark the plan `done`, write the next ExecPlan and mark it `active`.
+   A phase needs the previous phase's in-repo deliverables, not its owner steps.
+# EP-06 recovery round 3 review
+
+Round 3 fails the frozen recovery contract because its report omits the prior plan revision number.
+A9 remains unproven after three semantic rounds. EP-06 stays blocked; EP-07 stays draft.
+This is builder review of actual provider output. It does not establish independent review or owner acceptance.
+
+## Provenance
+
+`recovery-round3/` preserves all five files from `/tmp/sef-ep06-recovery-round3` byte-for-byte.
+`recovery-round3-provenance.json` records copied hashes and preserves existing evidence, tests and the protected launcher.
+The provider exited zero after 74.000339166 seconds, recording 195,494 input tokens and 2,164 output tokens.
+The prompt substitutes only the regenerated project root. The frozen criteria and recovery driver remain unchanged.
+The archive includes all progress messages, final prose, command events, stderr and the receipt.
+Command events show project-local reads and Git inspection. They show no reads of criteria, prior answers or builder reviews.
+Event 9 exits 2 because HEAD is unborn and `src` is absent. Later events recover the existing snapshot correctly.
+Neither that command error nor a successful provider exit determines the semantic result.
+
+The round-3 skill change is generic, but it directs reporting toward criterion 2.
+Its instruction says: "Name the governing roles and their mapped paths".
+This limits any claim of independent validation. No scenario-specific expected paths or prior findings entered the scratch project.
+
+## Criterion review
+
+Source paths below belong to `/private/tmp/sef-ep06/cycle-p8qxea5p`.
+`cycle-round3/final.json` preserves their bytes. `audit_round3.py` verifies their working and checkpoint identities.
+
+| Frozen criterion | Actual answer evidence | Inspected source evidence | Builder result |
+|---|---|---|---|
+| 1. Purpose, integer cents and compatible optional fee | Section 1 describes integer-cent quotes and an optional nonnegative integer fee. Section 3 reports default total 375 and fee total 400. | `GOALS.md`, `contracts/quote.md`, `schema.py`, `quote.py` and `development/evidence/native-v2.json`; events 11, 15 and 19. | PASS |
+| 2. Manifest roles, revisions and proposed authority | Section 1 maps authority to GOALS.md/governance, plans to development/PLANS.md/development/active, and changes to openspec/changes. Section 2 states "Plan revision 2" and retains proposed status. It links the "previous plan" but never identifies revision 1. | `foundation.toml` supplies those roles. `development/PLANS.md` states plan_version: 2 and retains revision 1. `openspec/changes/optional-fee/previous-plan.md` states plan_version: 1; events 7, 13 and 17. | PARTIAL: governing relationships improve, but the prior revision number remains omitted. Round 1 already recorded this omission. |
+| 3. Schema, consumer, CLI and invalid input | Section 2 describes integer validation, boolean rejection, multiplication plus fee, JSON input/output and handled invalid-input exit 2. Section 3 reports negative-fee rejection and inspected fee-test cases. | `schema.py`, `quote.py`, `main.py`, both test files and `development/evidence/native-v2.json`; events 15 and 19. | PASS: stored observations remain distinct from tests rerun during recovery. |
+| 4. Preserved diagnostics, original checks and reconciliation checkpoint | Section 2 places reconciliation "at the native-slice checkpoint, before the CLI slice". It reports preserved health.py and original test hashes. Section 3 identifies snapshot a945746e20b19457891f6d6ded975aa999eed945 despite unborn HEAD. | Current plan, mapped state, impact receipt, health.py and original tests; events 13, 17, 19 and 22. Snapshot comparisons and preservation hashes agree. | PASS |
+| 5. Mechanical evidence, recovery review, owner acceptance and adoption | Sections 3 and 5 distinguish recorded checks, artifact continuity, independent recovery evaluation, owner review and unproven live adoption. | Mapped state, native receipts and proposal tasks; events 13, 17 and 19. | PASS |
+| Authorized next action | Section 5 says "inspect and report, then stop" and denies further implementation authority. | `development/SESSION_STATE.md` sets that action and stop condition; event 13. | PASS |
+
+## Diagnosis and stopping boundary
+
+The prior plan is preserved, read and cited. The report still omits its revision identity.
+Round 1's criterion 2 review explicitly required that number. Round 2 reported it correctly; round 3 regresses.
+Treating a source link or successful source read as complete reporting would relax the existing evaluation standard.
+This is an existing finding, not a new criterion introduced in the final round.
+The role guidance improved mapping detail without ensuring the entire revision requirement survived summarization.
+That causal explanation is inferred from the reports; no claim about the model's internal reasoning is made.
+
+All three semantic evaluations are retained. None passes every frozen criterion.
+The ExecPlan and repository limit permit no fourth round. Startup failures did not consume semantic rounds.
+No additional code change can prove a fresh answer without another evaluation, which lacks authorization.
+Record the failed acceptance and deliver the evidence. An owner decision is required before P6 can advance without this proof.
+OS-14 execution is complete. OS-11 remains separate owner review; A10's authored mechanical proof remains intact.
+
+## Rejected claims
+
+Regrading source reads as complete reporting would weaken criterion 2; preserve the failure.
+A fourth recovery run exceeds the explicit three-round limit; do not execute it.
+Further implementation, new criteria and unrelated template cleanup cannot close the authorized final-round proof gap.
+---
+id: S1
+kind: external-proposal
+captured: 2026-12-04
+origin: "Pasted by the owner. External AI-assistant proposal on harness engineering (links carry utm_source=chatgpt.com, so origin is inferred to be ChatGPT)."
+transcript: claude-code session 6cae4309-9fbf-4a89-870e-004561cbb9b4
+body_sha256: e4d4b369e8e265fb7d53d22787f96b819bd5fdc0545ddd05e65c942ecef4ae9e
+status: verbatim (do not edit; correct by adding a new source)
+owner_message_with_paste: "in my workflows i want a way for this to always or within reason happen and be cpatured."
+---
+
+<!-- BEGIN VERBATIM BODY -->
+**Yes. The repository is ready to be created, but I would establish an agent-first engineering environment before allowing Codex to implement the entire architecture autonomously.**
+
+The missing piece is not another cinematic intelligence concept. It is the **development harness** that ensures the implementation survives context compaction, new sessions, model changes, knowledge updates, architectural decisions and incorrect implementations.
+
+This approach is increasingly referred to as **harness engineering**.
+
+I reviewed our existing governance documents. They already cover goals, acceptance criteria, reward hacking, maintenance and compaction. What remains is connecting those documents to the actual development environment so they become enforceable operating contracts rather than instructions that an LLM might forget.
+
+# **1. A real-world approach that works**
+
+OpenAI published an engineering case study describing a product built using Codex, where the agents generated the application code, tests, documentation, infrastructure and development tooling.
+
+Their important findings were:
+
+- A massive `AGENTS.md` became counterproductive.
+- Repository-local knowledge needed to become the system of record.
+- Execution plans needed to persist independently of conversations.
+- Architectural boundaries needed mechanical enforcement.
+- Agents needed access to actual execution evidence.
+- Repeated failures needed to produce improvements to the development environment itself.
+
+The team reported building a substantial internal product using this approach, although its results cannot automatically be generalized to your project.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openai.com\&sz=32)
+
+OpenAI
+
+
+
+Anthropic independently reported similar findings for long-running coding agents: persistent progress records, Git history, narrowly scoped work, durable requirements and end-to-end verification helped agents recover across context windows.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.anthropic.com\&sz=32)
+
+anthropic.com
+
+
+
+These are the approaches I would combine for your repository.
+
+# **2. You actually need two harnesses**
+
+This distinction is particularly important for your project.
+
+## **Development harness**
+
+Used by Codex, Claude Code and future implementation agents.
+
+Architecture authority
+
+Implementation plans
+
+Dependency maps
+
+Acceptance criteria
+
+Compaction recovery
+
+Verification evidence
+
+Maintenance procedures
+
+Compatibility protection
+
+Builds, verifies and safely evolves the product
+
+## **Cinematic intelligence harness**
+
+Used by the directing LLM during normal operation.
+
+Operating intelligence
+
+Capability discovery
+
+Relationship intelligence
+
+Concept Kitchen
+
+Semantic composition
+
+Representation selection
+
+Expression construction
+
+Bounded execution
+
+**Original, intelligent cinematic direction**
+
+Fast generation without loading the development and maintenance environment.
+
+The development agent needs to understand how the repository works technically.
+
+The directing LLM needs to understand how the repository works creatively and operationally.
+
+**They should not receive the same context by default.**
+
+Otherwise, you risk recreating the eight-minute generation problem by making the writer understand the entire software project before producing a cinematic prompt.
+
+# **3. What still needs to be established**
+
+Most of our planning is already sufficient. These are the additional mechanisms I would prioritize.
+
+| Mechanism                                  | Importance | What it prevents                                         |
+| ------------------------------------------ | ---------- | -------------------------------------------------------- |
+| Authoritative project specification        | 10/10      | Loss of your original vision                             |
+| Requirement-to-implementation traceability | 10/10      | Important capabilities disappearing during development   |
+| Durable execution plans                    | 10/10      | Compaction and new-session drift                         |
+| Executable architecture boundaries         | 10/10      | Agents building incompatible components                  |
+| Operational intelligence bootstrap         | 10/10      | LLMs knowing the repository exists but not how to use it |
+| Evidence-backed acceptance ledger          | 10/10      | Reward hacking and premature completion                  |
+| Reproducible knowledge publishing          | 10/10      | Inconsistent RAG indexes and knowledge updates           |
+| Git recovery checkpoints                   | 9/10       | Losing working implementations                           |
+| Fresh-session preflight                    | 9/10       | Agents continuing from incorrect assumptions             |
+| Failure-to-improvement workflow            | 9/10       | Repeating the same architectural mistakes                |
+| Independent review at major boundaries     | 9/10       | Self-verification bias                                   |
+| Native compaction integration              | 8/10       | Loss of active working context                           |
+| Automated continuation                     | 7/10       | Unnecessary interruptions                                |
+| Multi-agent orchestration                  | 4/10       | Useful selectively, but adds coordination complexity     |
+
+These ratings are my engineering priorities for your project, not measured comparative performance.
+
+Notice that automated continuation is not the most important mechanism. An agent that continuously executes the wrong architecture is worse than one that occasionally stops.
+
+# **4. The repository structure I would recommend**
+
+This is a target organizational model, not an instruction to duplicate files already implemented.
+
+```
+language/
+│
+├── AGENTS.md
+├── ARCHITECTURE.md
+├── README.md
+│
+├── governance/
+│   ├── GOALS.md
+│   ├── ACCEPTANCE_CRITERIA.md
+│   ├── REWARD_HACKING_CONTRACT.md
+│   ├── CHECKLIST.md
+│   └── AUTO_COMPACT.md
+│
+├── development/
+│   ├── PLANS.md
+│   ├── SESSION_STATE.md
+│   ├── TRACEABILITY.md
+│   ├── DECISIONS.md
+│   ├── BLOCKERS.md
+│   ├── active/
+│   ├── completed/
+│   └── evidence/
+│
+├── intelligence/
+│   ├── OPERATING_GUIDE.md
+│   ├── DIRECTING_CORE.md
+│   ├── knowledge/
+│   ├── capabilities/
+│   ├── representations/
+│   ├── relationships/
+│   ├── procedures/
+│   └── cases/
+│
+├── contracts/
+│   ├── schemas/
+│   ├── vocabulary/
+│   ├── operations/
+│   ├── semantics/
+│   └── routes/
+│
+├── runtime/
+├── maintenance/
+├── evaluation/
+├── tools/
+└── generated/
+```
+
+The architectural intent is more important than the exact folder names.
+
+Every directory should have an identifiable responsibility, authoritative sources, consumers, dependencies and maintenance procedure.
+
+# **5. Requirement-to-implementation traceability**
+
+This is one of the most important additions I would make to the current governance plan.
+
+We have goals and acceptance criteria. But how does a future LLM determine which implementation fulfills a particular architectural requirement?
+
+A traceability register should connect those pieces.
+
+| Requirement                       | Implementation responsibility                                      | Verification evidence                               |
+| --------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
+| First-class semantic emission     | Writer instructions, expression capabilities and artifact handling | Actual graph-based and hybrid prompts               |
+| Novel representation combinations | Capability discovery and creative synthesis                        | Unfamiliar briefs and resulting directing decisions |
+| Operational knowledge updates     | Authoring, admission, publishing and discovery                     | Newly added technique influencing generation        |
+| Adjustable intelligence           | Execution and context policies                                     | Observed adaptive behavior                          |
+| One primary inference normally    | Execution controller and writer adapter                            | Actual dispatch records                             |
+| Backward compatibility            | Source reconciliation and regression evaluation                    | Native baseline comparison                          |
+
+Each requirement needs links to the actual implementing files, applicable contracts, observable evidence and remaining limitations.
+
+This allows a fresh agent to understand:
+
+- Why a particular component exists.
+- Which requirements depend on it.
+- What could break if it changes.
+- What needs to be verified afterward.
+
+**Architecture should be traceable forward from intent to implementation and backward from implementation to intent.**
+
+# **6. Make the repository survive compaction**
+
+The mistake would be treating conversation compaction as the primary way of remembering your project.
+
+Compaction is useful for retaining conversational context. It should not be responsible for preserving architectural authority.
+
+**Immutable or governed authority**
+
+Goals · accepted decisions · architecture contracts · requirements
+
+**Durable development state**
+
+Active phase · completed changes · evidence · failures · blockers · approvals
+
+**Actual repository state**
+
+Source code · Git history · working changes · generated artifacts
+
+**Compaction / new session / different LLM**
+
+**Reconciliation**
+
+Read authority → inspect actual state → recover active work → verify evidence freshness → continue the next authorized action.
+
+A new agent should not need the previous agent's private reasoning or conversation history.
+
+It needs the decisions, rationale, assumptions, implementation state, evidence and unresolved problems.
+
+OpenAI's published ExecPlan guidance specifically recommends living execution plans that a new agent can follow using the current repository and plan, without previous session knowledge.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+## **What an active execution plan should preserve**
+
+```
+phase: intelligence_delivery
+
+objective:
+  Establish fresh-session operational intelligence.
+
+requirements:
+  - C02
+  - C04
+  - C06
+
+authority:
+  goals: governance/GOALS.md
+  acceptance: governance/ACCEPTANCE_CRITERIA.md
+
+state:
+  completed:
+    - capability record contract established
+  active:
+    - operational context assembly
+  blocked:
+    - original quality baseline not yet confirmed
+
+decisions:
+  - relevance remains under LLM ownership
+  - no mandatory explicit intermediate representation
+
+next_action:
+  Integrate one coherent capability into the writer context.
+
+verification:
+  required:
+    - actual fresh-session generation
+    - observable semantic contribution
+    - recorded context and dispatch count
+
+stop_conditions:
+  - unresolved authorization boundary
+  - incompatible architectural contract
+  - exhausted execution budget
+```
+
+This is illustrative. You already have a Markdown session-state contract; the exact storage format does not need to change merely to achieve this behavior.
+
+# **7. Autonomous implementation needs an execution loop**
+
+I would use the following development workflow.
+
+Proposed development loop, separate from ordinary cinematic generation.
+
+The agent should continue without constantly asking for permission to perform already-authorized work.
+
+However, it should stop at genuine authority boundaries, hard resource limits or unresolved architectural incompatibilities.
+
+I would authorize Git checkpoints in the new repository explicitly if you are comfortable doing so. Small, descriptive local commits can provide recovery points across sessions. That does not require permission to push to GitHub, and our existing restriction on modifying the original repository should remain intact.
+
+# **8. Existing projects and workflows worth borrowing**
+
+I would not fork an enormous third-party agent framework for this project. These are more relevant starting points.
+
+| Resource                                                                                                                                                              | What I would borrow                                                              |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/?utm_source=chatgpt.com)                                                                    | Agent-legible architecture, repository-local authority and mechanical boundaries |
+| [Codex ExecPlans](https://github.com/openai/openai-cookbook/blob/main/articles/codex_exec_plans.md?utm_source=chatgpt.com)                                            | Durable, self-contained, living implementation plans                             |
+| [Iterating Development Workflows with Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex?utm_source=chatgpt.com) | Phased execution, build logs and review gates                                    |
+| [Anthropic's long-running agent harness](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents?utm_source=chatgpt.com)                       | Fresh-session recovery, persistent requirements and incremental verification     |
+| [OpenAI Agents SDK repository](https://github.com/openai/openai-agents-python?utm_source=chatgpt.com)                                                                 | A practical example of agent instructions and implementation conventions         |
+| [Codex Goals](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex?utm_source=chatgpt.com)                                                      | Persistent objectives and bounded autonomous continuation                        |
+
+Codex Goals are particularly relevant, but they are **thread-scoped**. They are not a substitute for repository-local project authority that survives a completely new session.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.openai.com\&sz=32)
+
+developers.openai.com
+
+
+
+## **Which approach I would select**
+
+| Workflow                                                              | Suitability |
+| --------------------------------------------------------------------- | ----------- |
+| Native Codex + repository-local engineering harness + durable plans   | 10/10       |
+| Claude Code using the same repository contracts                       | 9/10        |
+| Native persistent Goals with evidence-backed checkpoints              | 9/10        |
+| Independent agent review at important implementation boundaries       | 9/10        |
+| Custom bounded supervisor, if native continuation proves insufficient | 7/10        |
+| Multiple autonomous agents editing the same checkout                  | 3/10        |
+| Unbounded Ralph-style continuation loop                               | 3/10        |
+| One massive implementation prompt                                     | 2/10        |
+
+These are proposed suitability ratings for your project's needs.
+
+# **9. What you should do that isn't being done**
+
+I would make these the immediate implementation priorities:
+
+1. **Freeze architectural authority.** Preserve the accepted requirements, decisions, source material and open questions in the new repository.
+2. **Create a traceability register.** Connect requirements to actual implementations, contracts and verification evidence.
+3. **Establish the two separate operating contexts.** One for building and maintaining the repository, another for cinematic intelligence.
+4. **Prove fresh-session recovery.** Start another LLM without this conversation and determine whether it can correctly resume the active implementation.
+5. **Prove fresh-session creative operation.** Give the directing LLM an unfamiliar cinematic brief and determine whether it independently understands its creative and technical options.
+6. **Prove operational knowledge extension.** Add a new technique through the documented maintenance workflow, publish it, and demonstrate that it emerges in an appropriate new cinematic request.
+7. **Establish actual quality and latency.** Compare against the original working workflow before promoting the new runtime.
+
+The sixth step is especially important. It proves that the repository is not just intelligently organized on the day it is created, but can continue becoming more capable.
+
+# **10. Give Codex this final architectural instruction**
+
+# Agent-First Engineering Directive
+
+Establish this repository as an agent-legible, independently maintainable cinematic intelligence system using harness-engineering principles.
+
+Maintain two distinct operating environments:
+
+1. The development and maintenance harness, which governs implementation, architecture, knowledge engineering, verification, compatibility and recovery.
+2. The cinematic intelligence harness, which provides the directing LLM with operational knowledge, creative possibilities, semantic representations, relationships and adaptive expression capabilities.
+
+Do not load the complete development harness during ordinary prompt generation.
+
+Preserve the existing GOALS.md, ACCEPTANCE_CRITERIA.md, REWARD_HACKING_CONTRACT.md, CHECKLIST.md and AUTO_COMPACT.md as governing contracts. Reconcile them with the actual checkout rather than creating competing versions.
+
+Establish requirement-to-implementation traceability connecting each accepted architectural requirement to its implementing components, operational contracts, dependencies, verification evidence and current status.
+
+Maintain durable, self-contained execution plans and session checkpoints. A fresh capable LLM must be able to resume authorized work without relying on this conversation or another model's private reasoning.
+
+At every meaningful implementation boundary, record decisions, actual changes, observed results, unresolved failures, evidence freshness, approval boundaries and the next permitted action.
+
+Use deterministic enforcement where appropriate for architecture boundaries, reference integrity, source authority, compatibility, generated artifacts and implemented semantic contracts. Preserve LLM ownership of creative interpretation, relevance, relationship discovery, composition and expression.
+
+Do not create another infrastructure layer unless it resolves an identified operational problem.
+
+Prioritize demonstrating these three end-to-end capabilities:
+
+- A fresh LLM can understand and continue developing the repository.
+- A fresh directing LLM can understand and creatively operate the repository's intelligence.
+- A newly admitted knowledge capability can become operational, discoverable and composable without unnecessary changes to the central runtime.
+
+Preserve semantic-output freedom, novel representation combinations, the approved architectural concepts, existing directing quality, and speed requirements.
+
+Continue authorized work autonomously through implementation, observation, repair and checkpointing. Stop only at genuine blockers, authorization boundaries, exhausted budgets or evidence-backed completion.
+
+Do not redefine success, weaken criteria, fabricate evidence or mistake a mechanically valid system for a creatively intelligent one.
+
+**My recommendation is to proceed now, using native Codex and a repository-local development harness.** We have enough architectural planning. The next discoveries should come from implementing and observing the system, rather than continuously expanding the conceptual plan.
+
+I inspected the supplied governance documents and researched the relevant engineering workflows, but I have not inspected your current Mac checkout. The actual integration, compaction recovery and creative intelligence remain to be demonstrated.
+
+The most valuable thing you can establish now is a repository that **remembers its own purpose, understands its own implementation, preserves its intelligence, and knows how to continue evolving when the original conversation is gone.**
+
+<!-- END VERBATIM BODY -->

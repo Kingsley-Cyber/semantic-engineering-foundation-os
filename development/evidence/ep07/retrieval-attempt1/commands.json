@@ -1,0 +1,765 @@
+[
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "index",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:02.048074+00:00",
+    "exit": 0,
+    "stdout": "index.stdout",
+    "stderr": "index.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "harness|runtime|Claude|Codex",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:08.163584+00:00",
+    "exit": 0,
+    "stdout": "Q1-plain-search.stdout",
+    "stderr": "Q1-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "CON-two-harnesses",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:08.178800+00:00",
+    "exit": 0,
+    "stdout": "Q1-graph-node.stdout",
+    "stderr": "Q1-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/harness-separation.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.100289+00:00",
+    "exit": 0,
+    "stdout": "Q1-graph-document-0.stdout",
+    "stderr": "Q1-graph-document-0.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/PLANS.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.975610+00:00",
+    "exit": 0,
+    "stdout": "Q1-plain-candidates.stdout",
+    "stderr": "Q1-plain-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/PLANS.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.980449+00:00",
+    "exit": 0,
+    "stdout": "Q1-plain-returned.stdout",
+    "stderr": "Q1-plain-returned.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.984740+00:00",
+    "exit": 0,
+    "stdout": "Q1-graph-candidates.stdout",
+    "stderr": "Q1-graph-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.988647+00:00",
+    "exit": 0,
+    "stdout": "Q1-graph-returned.stdout",
+    "stderr": "Q1-graph-returned.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "ExecPlan|compaction|recovery|revision",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.992404+00:00",
+    "exit": 0,
+    "stdout": "Q2-plain-search.stdout",
+    "stderr": "Q2-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "CON-execplan",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:09.998566+00:00",
+    "exit": 0,
+    "stdout": "Q2-graph-node.stdout",
+    "stderr": "Q2-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/durable-execplans.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:10.857934+00:00",
+    "exit": 0,
+    "stdout": "Q2-graph-document-0.stdout",
+    "stderr": "Q2-graph-document-0.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.731772+00:00",
+    "exit": 0,
+    "stdout": "Q2-plain-candidates.stdout",
+    "stderr": "Q2-plain-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.736989+00:00",
+    "exit": 0,
+    "stdout": "Q2-plain-returned.stdout",
+    "stderr": "Q2-plain-returned.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/durable-execplans.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.741289+00:00",
+    "exit": 0,
+    "stdout": "Q2-graph-candidates.stdout",
+    "stderr": "Q2-graph-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/durable-execplans.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.746637+00:00",
+    "exit": 0,
+    "stdout": "Q2-graph-returned.stdout",
+    "stderr": "Q2-graph-returned.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "VERIFIED|traceability|observed|reward hacking",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.751029+00:00",
+    "exit": 0,
+    "stdout": "Q3-plain-search.stdout",
+    "stderr": "Q3-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "CON-reward-hacking",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:11.758064+00:00",
+    "exit": 0,
+    "stdout": "Q3-graph-node.stdout",
+    "stderr": "Q3-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:architecture/10-continuity-distribution-governance.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:12.636365+00:00",
+    "exit": 0,
+    "stdout": "Q3-graph-document-0.stdout",
+    "stderr": "Q3-graph-document-0.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/traceability-and-truth.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:13.504973+00:00",
+    "exit": 0,
+    "stdout": "Q3-graph-document-1.stdout",
+    "stderr": "Q3-graph-document-1.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/PLANS.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.372249+00:00",
+    "exit": 0,
+    "stdout": "Q3-plain-candidates.stdout",
+    "stderr": "Q3-plain-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/PLANS.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.377915+00:00",
+    "exit": 0,
+    "stdout": "Q3-plain-returned.stdout",
+    "stderr": "Q3-plain-returned.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "architecture/10-continuity-distribution-governance.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.382628+00:00",
+    "exit": 0,
+    "stdout": "Q3-graph-candidates.stdout",
+    "stderr": "Q3-graph-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "architecture/10-continuity-distribution-governance.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.387670+00:00",
+    "exit": 0,
+    "stdout": "Q3-graph-returned.stdout",
+    "stderr": "Q3-graph-returned.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "edge|inferred|extracted|stale",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.392296+00:00",
+    "exit": 0,
+    "stdout": "Q4-plain-search.stdout",
+    "stderr": "Q4-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "K-vocabulary",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:14.400649+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-node.stdout",
+    "stderr": "Q4-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:architecture/03-graph.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:15.274518+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-document-0.stdout",
+    "stderr": "Q4-graph-document-0.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:architecture/05-architecture.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:16.135745+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-document-1.stdout",
+    "stderr": "Q4-graph-document-1.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/edge-reliability.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.073643+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-document-2.stdout",
+    "stderr": "Q4-graph-document-2.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.904821+00:00",
+    "exit": 0,
+    "stdout": "Q4-plain-candidates.stdout",
+    "stderr": "Q4-plain-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.909817+00:00",
+    "exit": 0,
+    "stdout": "Q4-plain-returned.stdout",
+    "stderr": "Q4-plain-returned.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.914066+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-candidates.stdout",
+    "stderr": "Q4-graph-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.917932+00:00",
+    "exit": 0,
+    "stdout": "Q4-graph-returned.stdout",
+    "stderr": "Q4-graph-returned.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "baseline|upgrade|overrides",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.922551+00:00",
+    "exit": 0,
+    "stdout": "Q5-plain-search.stdout",
+    "stderr": "Q5-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "REQ-baseline-versioning-upgrades",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:17.928555+00:00",
+    "exit": 0,
+    "stdout": "Q5-graph-node.stdout",
+    "stderr": "Q5-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/baseline-upgrades.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:18.803117+00:00",
+    "exit": 0,
+    "stdout": "Q5-graph-document-0.stdout",
+    "stderr": "Q5-graph-document-0.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/baseline-upgrade/SKILL.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.706029+00:00",
+    "exit": 0,
+    "stdout": "Q5-plain-candidates.stdout",
+    "stderr": "Q5-plain-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/baseline-upgrade/SKILL.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.733816+00:00",
+    "exit": 0,
+    "stdout": "Q5-plain-returned.stdout",
+    "stderr": "Q5-plain-returned.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.760632+00:00",
+    "exit": 0,
+    "stdout": "Q5-graph-candidates.stdout",
+    "stderr": "Q5-graph-candidates.stderr"
+  },
+  {
+    "argv": [
+      "cat",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.765320+00:00",
+    "exit": 0,
+    "stdout": "Q5-graph-returned.stdout",
+    "stderr": "Q5-graph-returned.stderr"
+  },
+  {
+    "argv": [
+      "rg",
+      "-l",
+      "-i",
+      "--sort",
+      "path",
+      "ExecPlan|compaction|recovery|revision",
+      "knowledge/_drafts/harness-separation.md",
+      "knowledge/_drafts/durable-execplans.md",
+      "knowledge/_drafts/traceability-and-truth.md",
+      "knowledge/_drafts/edge-reliability.md",
+      "knowledge/_drafts/baseline-upgrades.md",
+      "sources/2026-12-04_S1_harness-engineering-proposal.md",
+      "sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
+      "sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+      "architecture/03-graph.md",
+      "architecture/05-architecture.md",
+      "architecture/10-continuity-distribution-governance.md",
+      "skills/okf-authoring/SKILL.md",
+      "skills/baseline-upgrade/SKILL.md",
+      "development/PLANS.md",
+      "development/evidence/ep06/recovery-round3-review.md"
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.772130+00:00",
+    "exit": 0,
+    "stdout": "Q6-plain-search.stdout",
+    "stderr": "Q6-plain-search.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "CON-execplan",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:19.782724+00:00",
+    "exit": 0,
+    "stdout": "Q6-graph-node.stdout",
+    "stderr": "Q6-graph-node.stderr"
+  },
+  {
+    "argv": [
+      "/tmp/sef-ep07/uv/builds-v0/.tmppCf5zm/bin/python",
+      "sef",
+      "relationships",
+      "F:knowledge/_drafts/durable-execplans.md",
+      "--repo",
+      "."
+    ],
+    "cwd": "/Users/king/Documents/semantic-engineering-foundation-os",
+    "started": "2026-12-06T00:56:20.757393+00:00",
+    "exit": 0,
+    "stdout": "Q6-graph-document-0.stdout",
+    "stderr": "Q6-graph-document-0.stderr"
+  }
+]

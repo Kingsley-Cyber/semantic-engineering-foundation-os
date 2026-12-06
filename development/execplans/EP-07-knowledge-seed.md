@@ -16,7 +16,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Author the five admitted cards; execute the frozen comparison and retain every receipt"
+next_action: "Record verified evidence, deliver the branch PR, inspect CI and activate P8 for the next run"
 ---
 
 # EP-07: Knowledge seed
@@ -37,19 +37,32 @@ Valid Markdown proves structure only. Retrieval must return useful, correctly sc
 
 - [x] 2026-12-06T00:51:09.743808+00:00 Read accepted decisions, inventoried sources, and recorded intent-gap.md. Baseline gates pass.
 - [x] 2026-12-06T00:51:09.743808+00:00 Froze queries.json and source-inventory.json before authoring five cards.
-- [ ] Author cards and compare retrieval methods on the unchanged questions; retain every failure.
+- [x] 2026-12-06T01:06:54.235924+00:00 Authored five draft cards; compared six frozen questions with retained failures and builder review. P8 planning applied retrieved guidance.
 - [ ] Record evidence, run gates, deliver one PR and prepare the P8 plan.
 
 ## Surprises & Discoveries
+
+The first retrieval execution stopped at Q6: the new consumer parser assumed every returned file had YAML frontmatter.
+`development/PLANS.md` has none. Its Markdown separator parsed as a string, causing AttributeError.
+The corrected parser treats files without opening frontmatter as having no admission metadata; they still fail canon admission.
+No assertion, query, source, method or acceptance criterion changed. retrieval-attempt1 preserves its driver and every completed command.
+This execution failure is not a semantic rejection or successful comparison. The next attempt retains the same six questions.
+
 
 EP-05 left graph use optional after its planners did not use the offered graph commands.
 EP-06's authored mechanics pass. Three fresh recovery rounds ran; the final report omitted prior plan revision 1.
 D-042 accepts that partial A9 result. OS-16 retains the limitation; no fourth recovery round is authorized.
 Do not treat either result as knowledge retrieval benefit.
 
+The second execution completed all commands, but rg preserved explicit file-argument order despite --sort path.
+The frozen method requires path order. The final driver sorts the captured identities before applying the unchanged consumer filter.
+`retrieval-attempt2` preserves all results and its driver; no result was dropped or graded as a successful path-order comparison.
+This is the final execution under the repository's three-round fuse. No corpus or query tuning occurred.
+
 ## Decision Log
 
 D-043 admits five cards and six frozen questions using existing graph edges and explicit OKF admission inspection.
+D-044 retains plain search and optional graph retrieval; missing Q6 policy retrieval and recorder corrections remain explicit.
 
 D-013 permits QMD only if P7's evaluation demonstrates a need. Start with available file and graph retrieval.
 D-042 permits this phase without complete A9 proof. Preserve the partial result in any knowledge claim about recovery.
@@ -58,7 +71,10 @@ Record implementation choices as assistant decisions; never mark new knowledge a
 
 ## Outcomes & Retrospective
 
-Not executed. No cards, retrieval results or promotion are claimed.
+Five source-backed cards validate. Both methods find all topic cards and reject unpromoted Q6 candidates.
+Q4 retains an earlier graph distractor; Q6 policy-source retrieval remains missing. review.md reports every observation.
+application.md records builder use in the P8 plan. No independent review, promotion or general retrieval benefit is claimed.
+Delivery and final handoff remain pending.
 
 ## Context and Orientation
 

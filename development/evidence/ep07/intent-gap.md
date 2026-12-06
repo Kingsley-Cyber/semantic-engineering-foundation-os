@@ -1,9 +1,9 @@
 # Codebase Intent Gap Analysis
 
-**Verdict:** FAIL
+**Verdict:** CONCERNS
 **Repository:** /Users/king/Documents/semantic-engineering-foundation-os
 **Plan:** development/execplans/EP-07-knowledge-seed.md
-**Revision:** 626970a2988601eff4b51350c81fd62647103e99 plus EP-07 admission records
+**Revision:** 8c2309c plus EP-07 cards, retrieval, review and P8 draft
 **Audited at:** 2026-12-06
 
 ## Intent Contract
@@ -29,10 +29,10 @@ No chunked RAG consumer was found. It remains unavailable in this comparison.
 
 | ID | Requirement | Expected evidence | Observed evidence | Status | Impact | Dependency | Smallest remediation | Verifier |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | Source-backed draft seed | Five cards, provenance and valid OKF | knowledge directory absent before admission; source-inventory.json preserves source hashes | MISSING | Nothing to retrieve | Frozen questions | Author five cards with index and log | python3 scripts/validate_okf.py knowledge |
-| REQ-002 | Actual retrieval with contrasts | Raw commands, returned identities and semantic review | queries.json freezes six questions, gold sections, corpus, methods and rubric before cards exist | MISSING | Usefulness unproven | REQ-001 | Run plain search and public graph queries; review all outputs | Archived receipts and retrieval review |
-| REQ-003 | Later useful application | Retrieved knowledge changes a concrete task | P8 planning remains pending | MISSING | Retrieval alone cannot prove use | REQ-002 | Apply upgrade and evidence guidance when authoring P8 | Consumer receipt and P8 plan |
-| REQ-004 | Delivery and continuity | Gates, branch PR, queued owner review, next plan | codex/EP-07 created from handoff HEAD; baseline passes | PARTIAL | Phase cannot close yet | REQ-001 through REQ-003 | Verify, deliver, queue owner review, activate P8 | GitHub CI and active-plan selection |
+| REQ-001 | Source-backed draft seed | Five cards, provenance and valid OKF | entrypoint: knowledge/index.md; wiring: five draft links with source footnotes and documents edges; outcome: five proposed cards; verification:PASS validate_okf.py knowledge, seven files, no warnings | WORKING | Seed is readable and discoverable | Frozen questions | Preserve draft status and the recorded proof | python3 scripts/validate_okf.py knowledge |
+| REQ-002 | Actual retrieval with contrasts | Raw commands, returned identities and semantic review | entrypoint: rg and sef relationships; wiring: run_retrieval.py follows frozen methods; outcome: all topic cards found, canon candidates rejected, Q6 policy retrieval missing and Q4 distractor retained; verification:PASS audit.py; review.md grades every question without changing criteria | WORKING | Bounded discoverability proven; wider usefulness unknown | REQ-001 | None; preserve limitations | python3 development/evidence/ep07/audit.py |
+| REQ-003 | Later useful application | Retrieved knowledge changes a concrete task | entrypoint: Q5/Q3 graph receipts; wiring: builder applies retrieved guidance; outcome: EP-08 requires version ownership, reviewable migration, override preservation and observed undo; verification:PASS application.md maps source passages to actual plan sections | WORKING | Later planning use observed, no causal benefit claim | REQ-002 | Preserve the plan application record and its limits | Inspect application.md, Q5/Q3 receipts and EP-08 |
+| REQ-004 | Delivery and continuity | Gates, branch PR, queued owner review, next plan | All unchanged suites pass; OS-17 queues review and P8 is drafted. PR delivery and CI remain pending. | PARTIAL | Phase cannot close yet | REQ-001 through REQ-003 | Deliver and inspect CI before activation | GitHub CI and active-plan selection |
 
 ## Directory Contract
 
@@ -55,16 +55,23 @@ Rollback: revert the isolated EP-07 commits. All host configuration and external
 
 ## Verification Record
 
-Baseline graph check exits 0 with 63 historical stale evidence records and no errors or stale generated files.
+Baseline graph check passed. The resumed check reports 65 historical stale evidence records, no errors and no stale generated files.
 The unchanged frontmatter suites exit 0: 48 prototype, 24 kernel/recovery and seven graph/proposal checks.
 Exact suite output is retained in baseline-prototype.log, baseline-kernel.log and baseline-graph.log.
 Both existing OKF bundles and gitleaks pass. UV_CACHE_DIR=/tmp/sef-ep07/uv keeps downloads inside authorized scratch space.
 Source extraction ran on the local GPU. Direct checks confirmed S1 sections 2/5/6, S4 section 8 and S5 sections 3/7.
 The extraction wrongly inferred absent sources from omitted attachments. That claim is rejected; sources/INDEX.md lists S1 through S9.
 queries.json and source-inventory.json preserve the source headings, comparison rules and 479 protected paths.
+Final unchanged suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks; final-*.log preserves output.
+audit.py exits 0: ten original sources, 479 protected paths, 268 archived files, six questions and 44 final commands.
+The first execution failed parsing missing frontmatter. The second used argument order; final path sorting follows the frozen procedure.
+Every attempt remains archived. No further retrieval round ran; the semantic review retains missing policy retrieval and the earlier distractor.
+The local model supplied leads, not verification. Direct checks rejected its mistaken Q3 distractor identity and Q6 filter-change suggestion.
 
 ## Residual Unknowns
 
 This authored corpus is a bounded seed evaluation, not an independent holdout or proof of general graph superiority.
 A9 remains partial under D-042; OS-16 and all prior owner outcomes remain open.
 Owner knowledge promotion is not authorized. No fresh recovery evaluation or live adoption occurs in EP-07.
+Q6 returns no policy source; its correct rejection uses the predeclared consumer rule. Native graph canon admission is not implemented or claimed.
+P8 is a written consumer artifact, not executed upgrade proof. OS-17 retains owner review; PR delivery remains pending.
