@@ -109,9 +109,11 @@ verified: false
 | EV-ep06-round2-reviewed-archive | python3 development/evidence/ep06/audit_recovery_round2.py | 0 | fresh | C-evidence | 2026-12-06T00:02:42+00:00 |
 | EV-ep06-round3-reviewed-archive | python3 development/evidence/ep06/audit_recovery_round3.py | 0 | fresh | C-evidence | 2026-12-06T00:20:01+00:00 |
 | EV-ep06-round3-reviewed-inputs | python3 development/evidence/ep06/audit_round3.py | 0 | fresh | C-evidence | 2026-12-06T00:19:32+00:00 |
+| EV-ep07-delivery | python3 development/evidence/ep07/delivery.py | 0 | fresh | REQ-evidence-verified-completion | 2026-12-06T01:11:47+00:00 |
+| EV-ep07-final-integrity | python3 development/evidence/ep07/audit.py | 0 | fresh | REQ-knowledge-authoring-contracts, REQ-single-source-integration | 2026-12-06T01:11:50+00:00 |
 | EV-ep07-frozen-contract | python3 -c 'import json,hashlib,pathlib; p=pathlib.Path; i=json.loads(p("development/evidence/ep07/source-inventory.json").read_text()); assert not p("knowledge").exists(); assert hashlib.sha256(p("development/evidence/ep07/queries.json").read_bytes()).hexdigest()==i["queries_sha256"]; assert all(hashlib.sha256(p(k).read_bytes()).hexdigest()==v for k,v in i["protected_sha256"].items()); print("Frozen before authoring; source and protected hashes match")' | 0 | fresh | REQ-knowledge-authoring-contracts | 2026-12-06T00:51:38+00:00 |
 | EV-ep07-knowledge | python3 scripts/validate_okf.py knowledge | 0 | fresh | REQ-knowledge-authoring-contracts | 2026-12-06T01:07:16+00:00 |
-| EV-ep07-retrieval-integrity | python3 development/evidence/ep07/audit.py | 0 | fresh | REQ-knowledge-authoring-contracts, REQ-single-source-integration | 2026-12-06T01:07:18+00:00 |
+| EV-ep07-retrieval-integrity | python3 development/evidence/ep07/audit.py | 0 | STALE: development/execplans/EP-08-audit-upgrade.md | REQ-knowledge-authoring-contracts, REQ-single-source-integration | 2026-12-06T01:07:18+00:00 |
 | EV-graph-check | python3 tools/sef_graph.py check | 0 | STALE: development/DECISIONS.md, development/IDEAS.md | C-compiler | 2026-12-05T09:04:31+00:00 |
 | EV-harness-copy | python3 tools/harness_inventory.py verify-copies | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:43+00:00 |
 | EV-harness-install | python3 -m unittest tools.test_install tools.test_install_recovery | 0 | fresh | G4, REQ-evidence-verified-completion | 2026-12-05T06:45:45+00:00 |

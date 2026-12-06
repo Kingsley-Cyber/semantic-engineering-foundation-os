@@ -1,5 +1,30 @@
 # Session state
 
+EP-07 is done under D-026. EP-08 is the sole active plan for the next bounded run.
+Remain on codex/EP-07 for this handoff; the next run creates codex/EP-08 from current HEAD.
+Do not execute P8 or start another launcher during this EP-07 run.
+
+Five source-backed draft cards validate. Both retrieval methods find every topic card and original gold section for Q1-Q5.
+Q6 correctly rejects all canon candidates but misses its policy source. Q4 retains an earlier graph distractor.
+Both unsuccessful recorder attempts remain archived; no further retrieval round is authorized in this run.
+The frozen questions, ten source files and 479 protected paths remain unchanged.
+Review is builder-only. Plain search suffices; no QMD or knowledge promotion is justified.
+application.md maps retrieved upgrade and traceability guidance to the authored P8 plan.
+
+Local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. All three OKF bundles pass.
+EV-ep07-knowledge records structure; retrieval evidence records receipt integrity and arithmetic, not independent semantics.
+Commit cbb545f passes every implementation job on push 47591479149 and PR 47591483786.
+Draft PR #8: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/8 .
+The owner-acceptance job flags exactly D-022, D-024 through D-028 and supplied D-042; OS-1 retains merging.
+ci-subjects.json binds 773 unchanged behavior and proof paths to the tested commit.
+This final checkpoint records delivery and handoff; its own CI remains visible in PR #8.
+
+OS-17 retains knowledge review and promotion. A9 stays partial under D-042; OS-16 and earlier owner outcomes remain open.
+No original test, frozen criterion, source, runtime implementation, protected launcher, live project or host configuration changed.
+Next: execute development/execplans/EP-08-audit-upgrade.md in the next bounded run; inspect provenance and adoption before migration design.
+
+## Earlier session record
+
 EP-07 remains active on codex/EP-07. Five draft cards validate with no warnings or unresolved links.
 Final retrieval completed six questions through both methods. All topic cards and original gold sections were returned.
 Both canon filters returned nothing; Q6's policy document was not retrieved. Review must preserve that limitation.

@@ -2,7 +2,7 @@
 id: EP-07
 phase: P7
 objective: "Author source-backed OKF knowledge cards and prove retrieval with real questions and contrast cases"
-state: active
+state: done
 requirements: [REQ-knowledge-authoring-contracts, REQ-single-source-integration, REQ-evidence-verified-completion]
 authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
 blocked_by: []
@@ -16,7 +16,7 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Record verified evidence, deliver the branch PR, inspect CI and activate P8 for the next run"
+next_action: "Next bounded run executes EP-08 from current HEAD; preserve OS-17 and prior owner outcomes"
 ---
 
 # EP-07: Knowledge seed
@@ -38,7 +38,7 @@ Valid Markdown proves structure only. Retrieval must return useful, correctly sc
 - [x] 2026-12-06T00:51:09.743808+00:00 Read accepted decisions, inventoried sources, and recorded intent-gap.md. Baseline gates pass.
 - [x] 2026-12-06T00:51:09.743808+00:00 Froze queries.json and source-inventory.json before authoring five cards.
 - [x] 2026-12-06T01:06:54.235924+00:00 Authored five draft cards; compared six frozen questions with retained failures and builder review. P8 planning applied retrieved guidance.
-- [ ] Record evidence, run gates, deliver one PR and prepare the P8 plan.
+- [x] 2026-12-06T01:11:09.715963+00:00 Recorded passing local evidence and implementation CI; delivered draft PR #8. Activated self-contained EP-08 for the next run.
 
 ## Surprises & Discoveries
 
@@ -74,7 +74,10 @@ Record implementation choices as assistant decisions; never mark new knowledge a
 Five source-backed cards validate. Both methods find all topic cards and reject unpromoted Q6 candidates.
 Q4 retains an earlier graph distractor; Q6 policy-source retrieval remains missing. review.md reports every observation.
 application.md records builder use in the P8 plan. No independent review, promotion or general retrieval benefit is claimed.
-Delivery and final handoff remain pending.
+Commit cbb545f passes every implementation job on push 47591479149 and PR 47591483786.
+Draft PR #8 delivers the phase. The owner-acceptance job retains D-022, D-024 through D-028 and D-042 failures.
+OS-17 retains owner review and promotion. P8 is active for its next bounded run; this run executes no P8 work.
+The final checkpoint records delivery and handoff; its own CI remains visible in PR #8.
 
 ## Context and Orientation
 

@@ -3,7 +3,7 @@ id: EP-08
 phase: P8
 x-documents: [W-upgrade, OP-upgrade, OP-audit]
 objective: "Audit registered repositories and apply a reviewed baseline 1.1.0 upgrade while preserving local overrides"
-state: draft
+state: active
 requirements: [REQ-baseline-versioning-upgrades, REQ-staleness-detection-audit, REQ-evidence-verified-completion]
 authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
 blocked_by: []
@@ -17,13 +17,13 @@ verification_required:
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "After activation, inventory baseline provenance and adoption state; freeze upgrade and audit acceptance before implementation"
+next_action: "Create codex/EP-08 from current HEAD; inventory baseline provenance and adoption state before implementation"
 ---
 
 # EP-08: Audit and upgrade
 
 P8 must deliver a working audit and reviewed upgrade. A prepared diff alone cannot prove applied migration.
-This plan starts only after EP-07's verified handoff. Do not execute it in the EP-07 run.
+EP-07's implementation CI passed and its handoff activated this plan. Execute it in the next bounded run.
 
 ## Purpose / Big Picture
 
