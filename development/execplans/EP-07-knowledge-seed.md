@@ -2,32 +2,34 @@
 id: EP-07
 phase: P7
 objective: "Author source-backed OKF knowledge cards and prove retrieval with real questions and contrast cases"
-state: draft
+state: active
 requirements: [REQ-knowledge-authoring-contracts, REQ-single-source-integration, REQ-evidence-verified-completion]
-authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028]
+authority: [D-013, D-015, D-016, D-017, D-018, D-019, D-026, D-028, D-042]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
   - python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  - uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay
+  - uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface
   - uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
   - python3 scripts/validate_okf.py prompts
   - python3 scripts/validate_okf.py architecture
   - python3 scripts/validate_okf.py knowledge
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Activate only after EP-06 has actual fresh recovery evidence; then inspect source-backed knowledge and freeze retrieval questions"
+next_action: "Create codex/EP-07 from current HEAD in the next bounded run; inspect source-backed knowledge and freeze retrieval questions"
 ---
 
 # EP-07: Knowledge seed
 
-This plan is draft. EP-06 still requires actual fresh recovery; do not execute P7 during that blocked run.
+D-042 accepts EP-06 with A9 partial and authorizes P7. This is the sole active plan for the next bounded run.
+Create its branch from the EP-06 handoff HEAD. Do not start another launcher during the handoff run.
 
 ## Purpose / Big Picture
 
 Deliver PLAN P7's knowledge seed and observed retrieval evidence.
 Author 5–10 cards, as PLAN P7 specifies, using the smallest set that covers the admitted questions.
-Candidate topics include harness engineering, ExecPlans, traceability, compaction, reward hacking, two-host operation and baseline upgrades.
+Candidate topics include harness engineering, ExecPlans, traceability, compaction, reward hacking, two-harness separation and baseline upgrades.
+The two-harness rule separates development continuity from product runtime intelligence; it does not mean the two agent hosts.
 Include three views of truth and edge reliability when the source-backed questions require them.
 Valid Markdown proves structure only. Retrieval must return useful, correctly scoped source content.
 
@@ -41,12 +43,14 @@ Valid Markdown proves structure only. Retrieval must return useful, correctly sc
 ## Surprises & Discoveries
 
 EP-05 left graph use optional after its planners did not use the offered graph commands.
-EP-06's authored mechanics pass; fresh recovery remains blocked by runtime access.
+EP-06's authored mechanics pass. Three fresh recovery rounds ran; the final report omitted prior plan revision 1.
+D-042 accepts that partial A9 result. OS-16 retains the limitation; no fourth recovery round is authorized.
 Do not treat either result as knowledge retrieval benefit.
 
 ## Decision Log
 
 D-013 permits QMD only if P7's evaluation demonstrates a need. Start with available file and graph retrieval.
+D-042 permits this phase without complete A9 proof. Preserve the partial result in any knowledge claim about recovery.
 D-026 queues owner review. It does not turn missing executions into successful observations.
 Record implementation choices as assistant decisions; never mark new knowledge accepted or stable without owner authority.
 
@@ -57,6 +61,7 @@ Not executed. No cards, retrieval results or promotion are claimed.
 ## Context and Orientation
 
 Read AGENTS.md, SESSION_STATE.md, PLAN sections 5.7, 5.9, 9 and 10, and accepted D-013.
+Read D-042, OS-16 and the EP-06 round-3 review before describing continuity guarantees.
 Read architecture/09-planning-ideation-knowledge-context.md and the knowledge lifecycle sources it cites.
 Use skills/okf-authoring/SKILL.md, skills/knowledge-integration/SKILL.md and skills/retrieval-eval/SKILL.md.
 Inspect actual knowledge directories, scripts/validate_okf.py, kernel/graph.py and existing graph vocabulary before implementation.
@@ -68,6 +73,7 @@ Create codex/EP-07 from current HEAD after activation. Preserve unrelated change
 Map each question to verbatim sources and accepted decisions. Distinguish explicit, inferred and assumed claims.
 Freeze at least five questions with a negative or contrast case, as the repository retrieval-eval skill requires.
 Keep exact commands, expected source sections, distractors and a reason for each retrieval method.
+Use PLAN P7's card range and retrieval-eval's minimum query count; add no arbitrary ranking cutoff or success threshold.
 Do not infer universal usefulness from a small authored evaluation.
 
 Author the minimum admitted cards under knowledge/_drafts with sources, footnotes, applicability, limits and maintenance implications.
@@ -78,6 +84,7 @@ Measure returned source identities, gold presence, precision and distractor orde
 Review semantic usefulness against the source and question; never grade prose by keyword count.
 
 If plain search satisfies the questions, retain that result and stop adding retrieval machinery.
+Keep recovery remediation outside this phase. Knowledge retrieval evidence cannot close OS-16 or prove A9 recovery.
 If an observed gap requires QMD, document the gap under D-013 before integrating its keyword index.
 Keep any index derived and rebuildable. Prove the same frozen query through the public retrieval path.
 Do not tune questions, drop failures or promote drafts to improve results.

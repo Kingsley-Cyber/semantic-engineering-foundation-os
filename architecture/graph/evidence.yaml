@@ -10435,3 +10435,51 @@ evidence:
   output_tail: "{\n  \"archive_integrity\": \"PASS\",\n  \"artifacts\": 5,\n  \"frozen_files\": 108,\n  \"process_exit\":\
     \ 0,\n  \"answer_present\": true,\n  \"prompt\": \"Only project root substituted\",\n  \"semantic_verdict\": \"Not graded\
     \ here; see recovery-round3-review.md\"\n}"
+- id: EV-ep06-owner-handoff
+  title: D-042 acceptance handoff preserves partial A9 and activates EP-07
+  validates:
+  - REQ-evidence-verified-completion
+  cmd: "python3 -c 'from pathlib import Path\nimport hashlib, subprocess, yaml\nfrom development.codex_build import active_plan,\
+    \ plan_state, security_state\nfrom tools.check_accepted_rows import accepted_rows, read_revision\nroot=Path.cwd()\nbase='\\\
+    ''3ab757d865af309b7be74a54ac8614d8ff37dc4e'\\''\nep6=root/'\\''development/execplans/EP-06-complete-cycle.md'\\''\nep7=root/'\\\
+    ''development/execplans/EP-07-knowledge-seed.md'\\''\nassert plan_state(ep6)=='\\''done'\\''\nassert active_plan(root)==ep7\n\
+    for plan in (ep6,ep7):\n    meta=yaml.safe_load(plan.read_text().split('\\''---'\\'',2)[1])\n    assert '\\''D-042'\\\
+    '' in meta['\\''authority'\\''] and meta['\\''blocked_by'\\'']==[]\nsections=['\\''Purpose / Big Picture'\\'','\\''Progress'\\\
+    '','\\''Surprises & Discoveries'\\'','\\''Decision Log'\\'','\\''Outcomes & Retrospective'\\'','\\''Context and Orientation'\\\
+    '','\\''Plan of Work'\\'','\\''Concrete Steps'\\'','\\''Validation and Acceptance'\\'','\\''Idempotence and Recovery'\\\
+    '','\\''Artifacts and Notes'\\'','\\''Interfaces and Dependencies'\\'']\nfor section in sections:\n    assert '\\''\\\
+    n## '\\''+section+'\\''\\n'\\'' in ep7.read_text(), section\nowner=(root/'\\''development/OWNER_STEPS.md'\\'').read_text()\n\
+    row=next(line for line in owner.splitlines() if line.startswith('\\''| OS-16 |'\\''))\nassert '\\''open known limitation\
+    \ accepted by D-042'\\'' in row\nassert '\\''no fourth round authorized'\\'' in row\ndecisions=root/'\\''development/DECISIONS.md'\\\
+    ''\nassert hashlib.sha256(decisions.read_bytes()).hexdigest()=='\\''a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0'\\\
+    ''\nbefore=accepted_rows(read_revision('\\''origin/main'\\'','\\''development/DECISIONS.md'\\''))\nafter=accepted_rows(decisions.read_text())\n\
+    assert [key for key in after if key not in before]==['\\''D-022'\\'','\\''D-024'\\'','\\''D-025'\\'','\\''D-026'\\'','\\\
+    ''D-027'\\'','\\''D-028'\\'','\\''D-042'\\'']\npaths=subprocess.check_output(['\\''git'\\'','\\''ls-tree'\\'','\\''-r'\\\
+    '','\\''--name-only'\\'',base],text=True).splitlines()\nprotected=[p for p in paths if p.startswith(('\\''kernel/'\\'','\\\
+    ''baseline/'\\'','\\''sources/'\\'','\\''skills/'\\'')) or Path(p).name.startswith('\\''test_'\\'') or p in ('\\''development/codex_build.py'\\\
+    '','\\''tools/check_accepted_rows.py'\\'') or p.startswith('\\''development/evidence/ep06/'\\'') and p!='\\''development/evidence/ep06/intent-gap.md'\\\
+    '']\nchanged=subprocess.check_output(['\\''git'\\'','\\''diff'\\'','\\''--name-only'\\'',base,'\\''--'\\'',*protected],text=True)\n\
+    assert not changed, changed\nassert security_state(root)=='\\''cbb32c6f5227e201e25bf923849625d48137c4847d5953b336991cd9bc96f5e4'\\\
+    ''\nprint('\\''PASS: EP-06 done; EP-07 sole active with required sections; OS-16 retained; supplied D-042 unchanged.'\\\
+    '')\nprint('\\''PASS: '\\''+str(len(protected))+'\\'' source, runtime, skill, frozen evidence, test and launcher paths\
+    \ unchanged from '\\''+base+'\\''.'\\'')\nprint('\\''PASS: hooks and Git security configuration unchanged; owner gate\
+    \ retains all seven supplied decision flags.'\\'')\nprint('\\''LIMIT: A9 remains partial; no semantic evaluation was performed\
+    \ by this handoff verifier.'\\'')\n'"
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T00:41:20+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/execplans/EP-06-complete-cycle.md: 322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688
+    development/execplans/EP-07-knowledge-seed.md: 051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf
+    development/OWNER_STEPS.md: 7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076
+    development/DECISIONS.md: a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0
+    development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
+    tools/check_accepted_rows.py: ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63
+  output_tail: 'PASS: EP-06 done; EP-07 sole active with required sections; OS-16 retained; supplied D-042 unchanged.
+
+    PASS: 402 source, runtime, skill, frozen evidence, test and launcher paths unchanged from 3ab757d865af309b7be74a54ac8614d8ff37dc4e.
+
+    PASS: hooks and Git security configuration unchanged; owner gate retains all seven supplied decision flags.
+
+    LIMIT: A9 remains partial; no semantic evaluation was performed by this handoff verifier.'

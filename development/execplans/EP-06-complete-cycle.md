@@ -2,9 +2,9 @@
 id: EP-06
 phase: P6
 objective: "Prove the full requirement-to-recovery cycle and preserve unrelated work during a mid-slice change"
-state: blocked
+state: done
 requirements: [REQ-repository-local-authority, REQ-design-implementation-observation-separation, REQ-evidence-verified-completion, REQ-bounded-graph-context]
-authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028]
+authority: [D-015, D-016, D-017, D-018, D-019, D-020, D-022, D-026, D-028, D-042]
 blocked_by: []
 verification_required:
   - python3 tools/sef_graph.py check
@@ -15,14 +15,15 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Owner disposition required: A9 failed after three semantic rounds; review recovery-round3-review.md; no fourth round or EP-07 activation is authorized"
+next_action: "EP-06 is done under D-042; execute active EP-07 in the next bounded run; retain OS-16 and no fourth recovery round"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-Round 3 fails the existing prior-revision reporting requirement. A9 remains unproven after all three permitted semantic rounds.
-The actual output is archived and reviewed. EP-06 stays blocked; EP-07 stays draft.
+The owner accepts P6 under D-042 with A9 partial: five of six frozen criteria pass builder review.
+Criterion 2 remains partial because the final answer omits prior plan revision 1.
+EP-06 is done; EP-07 is active for the next bounded run. No fourth recovery round is authorized.
 
 ## Purpose / Big Picture
 
@@ -33,12 +34,16 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 
 ## Progress
 
+- [x] 2026-12-06T00:41:20.530984+00:00: Handoff gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles and graph check pass.
+
+- [x] 2026-12-06T00:39:44.242314+00:00: Recorded partial A9 acceptance, queued OS-16, and refined EP-07 for the next bounded run.
+
 - [x] 2026-12-06T00:20:05.062401+00:00: Archive and input audits pass. All 108 frozen evidence/test/launcher files retain their bytes.
 - [x] 2026-12-06T00:20:05.062401+00:00: Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles pass.
 
 - [x] 2026-12-06T00:18:49.695909+00:00: Archived all five round-3 outputs byte-for-byte and reviewed every frozen criterion.
 - [x] 2026-12-06T00:18:49.695909+00:00: Recorded D-041: criterion 2 remains partial; the final answer omits prior revision 1.
-- [ ] A9 remains unproven after three semantic rounds. Owner disposition is required; no fourth round is authorized.
+- [x] 2026-12-06T00:39:44.242314+00:00: D-042 supplies owner disposition. A9 remains partial after three rounds; full recovery is not proven.
 
 - [x] 2026-12-06T00:10:18.106954+00:00: Completed EV-ep06-finalround-ci after correcting the GitHub log cache location; archived unchanged owner failures.
 
@@ -111,6 +116,12 @@ One evidence registration named a missing kernel/hooks.py subject. Its corrected
 The failed registration ran no child test; gate-invocation-error.log preserves the correction.
 
 ## Decision Log
+
+- Decision (owner, D-042): P6 is accepted with A9 recorded as partial, 5 of 6 frozen criteria after three rounds.
+  Owner's words: "Yes, accept". Next: write the A9 result and the acceptance into Outcomes & Retrospective; add
+  an `OWNER_STEPS.md` row for the known limitation (a fresh agent does not state the prior plan revision number;
+  a possible fix is for `sef resume` to print it); mark EP-06 `done`; refine EP-07 and mark it `active`.
+  No fourth round. Date/Author: 2026-12-06, assistant recording the owner's D-042.
 
 D-041 retains the criterion 2 failure already recorded in round 1. Linking the prior plan does not report its revision.
 The final answer states revision 2 but omits revision 1. Every other frozen criterion passes builder review.
@@ -187,6 +198,18 @@ D-036 records the setup correction and directory-alias integration. No assertion
 D-037 preserves the runtime blocker. Missing recovery is not an owner-review substitute.
 
 ## Outcomes & Retrospective
+
+The owner accepts P6 under D-042 with A9 partial. Five of six frozen criteria pass builder review.
+Criterion 2 remains partial: the round-3 answer never states prior plan revision 1.
+Rounds 2 and 3 recover snapshot provenance after the general recovery-surface correction.
+A10 retains its authored mechanical reconciliation and preservation proof. Owner acceptance does not change any observed result.
+OS-15 is resolved by D-042; OS-16 retains the revision-number limitation. No fourth round is authorized.
+EP-07 is refined and active for the next bounded run. This run makes no runtime or evaluation changes.
+All three answers, reviews, source snapshots and original tests remain unchanged.
+The generic role-reporting guidance also directs reporting toward criterion 2; its review disclosure remains intact.
+Earlier host and live-adoption outcomes remain separate. No independent review is claimed.
+
+### Historical final-round verdict before D-042
 
 Round 3 recovers governing relationships, implementation, preservation, checkpoint provenance, evidence limits and the authorized next action.
 It reads and cites the prior plan but omits its revision number. The same omission failed criterion 2 in round 1.
@@ -286,6 +309,10 @@ Update this plan and SESSION_STATE at verified boundaries; compile, check and co
 Run gitleaks before pushing only codex/EP-06. Open one PR against main and inspect delivered-revision implementation CI.
 
 ## Validation and Acceptance
+
+D-042 accepts P6 with partial A9; it does not declare the original A9 criterion satisfied.
+The handoff must preserve all failed evaluations, record OS-16, and leave EP-07 as the sole active plan.
+The original A9/A10 contract below remains the basis for the recorded evidence.
 
 A9 links the actual requirement, contract, architecture, implementation, index and verification through source-backed evidence.
 A fresh session recovers the correct state without receiving the expected answer.

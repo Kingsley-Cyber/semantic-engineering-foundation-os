@@ -9,13 +9,13 @@
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "94e2b2d9496b8910525df6fa374cea6f98b60cfa7a5766ef10120f4f23bbf2ed",
+   "development/DECISIONS.md": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0",
    "development/IDEAS.md": "cd1ac740a4703d18fac442fbf1968c0924f33e274ef22d05c4bdbd7ad40472a6",
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2179,
-   "edges": 10274
+   "nodes": 2180,
+   "edges": 10281
   }
  },
  "nodes": [
@@ -9611,6 +9611,27 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-ep06-owner-handoff",
+   "kind": "Evidence",
+   "title": "D-042 acceptance handoff preserves partial A9 and activates EP-07",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "python3 -c 'from pathlib import Path\nimport hashlib, subprocess, yaml\nfrom development.codex_build import active_plan, plan_state, security_state\nfrom tools.check_accepted_rows import accepted_rows, read_revision\nroot=Path.cwd()\nbase='\\''3ab757d865af309b7be74a54ac8614d8ff37dc4e'\\''\nep6=root/'\\''development/execplans/EP-06-complete-cycle.md'\\''\nep7=root/'\\''development/execplans/EP-07-knowledge-seed.md'\\''\nassert plan_state(ep6)=='\\''done'\\''\nassert active_plan(root)==ep7\nfor plan in (ep6,ep7):\n    meta=yaml.safe_load(plan.read_text().split('\\''---'\\'',2)[1])\n    assert '\\''D-042'\\'' in meta['\\''authority'\\''] and meta['\\''blocked_by'\\'']==[]\nsections=['\\''Purpose / Big Picture'\\'','\\''Progress'\\'','\\''Surprises & Discoveries'\\'','\\''Decision Log'\\'','\\''Outcomes & Retrospective'\\'','\\''Context and Orientation'\\'','\\''Plan of Work'\\'','\\''Concrete Steps'\\'','\\''Validation and Acceptance'\\'','\\''Idempotence and Recovery'\\'','\\''Artifacts and Notes'\\'','\\''Interfaces and Dependencies'\\'']\nfor section in sections:\n    assert '\\''\\n## '\\''+section+'\\''\\n'\\'' in ep7.read_text(), section\nowner=(root/'\\''development/OWNER_STEPS.md'\\'').read_text()\nrow=next(line for line in owner.splitlines() if line.startswith('\\''| OS-16 |'\\''))\nassert '\\''open known limitation accepted by D-042'\\'' in row\nassert '\\''no fourth round authorized'\\'' in row\ndecisions=root/'\\''development/DECISIONS.md'\\''\nassert hashlib.sha256(decisions.read_bytes()).hexdigest()=='\\''a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0'\\''\nbefore=accepted_rows(read_revision('\\''origin/main'\\'','\\''development/DECISIONS.md'\\''))\nafter=accepted_rows(decisions.read_text())\nassert [key for key in after if key not in before]==['\\''D-022'\\'','\\''D-024'\\'','\\''D-025'\\'','\\''D-026'\\'','\\''D-027'\\'','\\''D-028'\\'','\\''D-042'\\'']\npaths=subprocess.check_output(['\\''git'\\'','\\''ls-tree'\\'','\\''-r'\\'','\\''--name-only'\\'',base],text=True).splitlines()\nprotected=[p for p in paths if p.startswith(('\\''kernel/'\\'','\\''baseline/'\\'','\\''sources/'\\'','\\''skills/'\\'')) or Path(p).name.startswith('\\''test_'\\'') or p in ('\\''development/codex_build.py'\\'','\\''tools/check_accepted_rows.py'\\'') or p.startswith('\\''development/evidence/ep06/'\\'') and p!='\\''development/evidence/ep06/intent-gap.md'\\'']\nchanged=subprocess.check_output(['\\''git'\\'','\\''diff'\\'','\\''--name-only'\\'',base,'\\''--'\\'',*protected],text=True)\nassert not changed, changed\nassert security_state(root)=='\\''cbb32c6f5227e201e25bf923849625d48137c4847d5953b336991cd9bc96f5e4'\\''\nprint('\\''PASS: EP-06 done; EP-07 sole active with required sections; OS-16 retained; supplied D-042 unchanged.'\\'')\nprint('\\''PASS: '\\''+str(len(protected))+'\\'' source, runtime, skill, frozen evidence, test and launcher paths unchanged from '\\''+base+'\\''.'\\'')\nprint('\\''PASS: hooks and Git security configuration unchanged; owner gate retains all seven supplied decision flags.'\\'')\nprint('\\''LIMIT: A9 remains partial; no semantic evaluation was performed by this handoff verifier.'\\'')\n'",
+   "exit": 0,
+   "subjects": {
+    "development/execplans/EP-06-complete-cycle.md": "322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688",
+    "development/execplans/EP-07-knowledge-seed.md": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf",
+    "development/OWNER_STEPS.md": "7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076",
+    "development/DECISIONS.md": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
+    "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
+   },
+   "ran_at": "2026-12-06T00:41:20+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "check"
+  },
+  {
    "id": "EV-ep06-proposal",
    "kind": "Evidence",
    "title": "Public proposal captures real OpenSpec metadata, impact and immutable input",
@@ -11064,7 +11085,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "a858e974ec0f289e5f9c3d77b9048c49dc82f827650bd313771d6a09c8e4ae33"
+   "sha256": "c8e49a1f94956d0e3adf4103b6aa7874555dc2fbd62b859a1ca884e0ae09a391"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -11298,7 +11319,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "94e2b2d9496b8910525df6fa374cea6f98b60cfa7a5766ef10120f4f23bbf2ed"
+   "sha256": "a65fb02f3f5a841203e864bced5fa823619aa8a56c837578b706b4037e347da0"
   },
   {
    "id": "F:development/IDEAS.md",
@@ -11316,7 +11337,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "63e932788f1bf959b195ffb6098730325aeb161013511582bff288ba4903e802"
+   "sha256": "7ee8479736696dee3cec0bc600e8cc009c65dbd2e4d4ea4e9d635b2c248a1076"
   },
   {
    "id": "F:development/PLANS.md",
@@ -11334,7 +11355,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "9bdf70f623dd77c95f72a8c758a0188c502c5c5c804c8b32c89f5c5052fb5f6f"
+   "sha256": "67a77cc56c9b309944bff79b04a9813884814f5bae4bcf5287a7da1566cbed1c"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -12153,7 +12174,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/evidence/ep06/intent-gap.md",
-   "sha256": "18bcaab9196fc1094e2e36690da8aa68cb46cfe457067fdc52a95053d53be29c"
+   "sha256": "e75a488dd4c5c4f5b678ad1f90867bcbef3497482c3f08b83512290944c54551"
   },
   {
    "id": "F:development/evidence/ep06/original-test-integrity.json",
@@ -12558,7 +12579,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-06-complete-cycle.md",
-   "sha256": "bb15a83202cbed34d19af1d866fb90aa2a29f87a24ae5c8994cb1191ad6169fe"
+   "sha256": "322e7f46fdf26a44d6a6692ea781b93d19a974b2cc1f6045986ce7087d60d688"
   },
   {
    "id": "F:development/execplans/EP-07-knowledge-seed.md",
@@ -12567,7 +12588,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/execplans/EP-07-knowledge-seed.md",
-   "sha256": "d33dca2e7197b266977db42131a2c3172428199a465eb5139a857900e741ddea"
+   "sha256": "051a67d5beca299ba9386b3d0fa59421f24071cd02488090603fe7cb5b8408bf"
   },
   {
    "id": "F:development/harness-inventory.json",
@@ -75781,6 +75802,55 @@
   {
    "s": "EV-ep06-kernel-final",
    "t": "C-kernel",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:development/DECISIONS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:development/OWNER_STEPS.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:development/codex_build.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:development/execplans/EP-06-complete-cycle.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:development/execplans/EP-07-knowledge-seed.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "F:tools/check_accepted_rows.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-ep06-owner-handoff",
+   "t": "REQ-evidence-verified-completion",
    "type": "validates",
    "status": "recorded",
    "origin": "observed"

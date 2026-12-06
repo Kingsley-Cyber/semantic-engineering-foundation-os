@@ -1,5 +1,28 @@
 # Session state
 
+EP-06 is done under owner decision D-042. EP-07 is the sole active plan for the next bounded run.
+Remain on `codex/EP-06` through this handoff. The next run creates `codex/EP-07` from current HEAD.
+Do not execute P7 or start another launcher during this EP-06 run.
+
+D-042 accepts P6 with A9 partial: five of six frozen criteria pass builder review.
+Criterion 2 remains partial because the final answer omits prior plan revision 1.
+Rounds 2 and 3 recover snapshot provenance after the general recovery-surface correction.
+A10 retains its authored mechanical reconciliation and preservation proof. No complete A9 or independent review is claimed.
+All three failed evaluations remain unchanged. No fourth recovery round is authorized.
+The generic role-reporting guidance also directs reporting toward criterion 2; the archived review discloses that influence.
+
+OS-11 and OS-15 record P6 owner acceptance under D-042. OS-16 retains the revision-number limitation.
+A dedicated revision summary in `sef resume` is a candidate only; mapped plans are already printed verbatim.
+No runtime, source, original test, frozen criterion, driver, host configuration or protected launcher changes in this handoff.
+The supplied D-042 row remains byte-identical. Earlier owner outcomes remain open.
+
+The handoff updates planning and acceptance records only. Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal.
+Both OKF bundles, the intent-gap report and graph check pass. Delivery verification follows this checkpoint.
+The existing draft PR is #7. The owner-acceptance gate will flag the supplied D-042 alongside earlier accepted decisions.
+Next run: read EP-07, inspect source-backed knowledge and freeze retrieval questions before authoring cards.
+
+## Earlier session record
+
 EP-06 is blocked after three failed semantic recovery rounds. EP-07 remains draft.
 Branch: `codex/EP-06`; existing draft PR #7. This run archives and reviews the supervisor's final permitted output.
 

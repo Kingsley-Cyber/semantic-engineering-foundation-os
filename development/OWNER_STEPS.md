@@ -122,6 +122,9 @@ Undo after evidence is saved: exit hosts and remove `/tmp/sef-ep03-live`; leave 
 
 ## P6 fresh recovery and review
 
+Historical execution procedure: all three semantic rounds have now run. D-042 accepts P6 with A9 partial.
+Do not rerun recovery commands below. The current limitation is OS-16.
+
 OS-10 execution succeeded. The archived answer fails builder review; A9 remains unproven.
 OS-12 records the current runtime prerequisite. Missing recovery is not owner acceptance.
 EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
@@ -129,7 +132,7 @@ EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
 | # | Phase | Step | Commands | Verify | Undo | Status |
 |---|---|---|---|---|---|---|
 | OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | done by the supervising assistant from a normal shell, not by the owner: audit exit 0; recovery exit 0, answer in `/tmp/sef-ep06-recovery-permitted`; review is EP-06's |
-| OS-11 | P6 | Review the authored A9/A10 evidence after recovery succeeds. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Confirm the requirement-to-recovery chain and unchanged unrelated work. Record owner judgment separately from builder proof. | No mutation required; reject or request a scoped correction. | open |
+| OS-11 | P6 | Review the authored A9/A10 evidence. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Record owner judgment separately from builder proof. D-042 accepts P6 while preserving partial A9. | No mutation required; reject or request a scoped correction. | done for P6 acceptance under D-042; no complete A9 proof or independent review claimed |
 | OS-12 | P6 | Execute the remaining frozen recovery evaluation from a permitted runtime. The supplied answer fails review; local startup still returns Operation not permitted. | Run the remaining-evaluation commands below from a normal terminal. | Retain every result and review every unchanged criterion. No criterion, answer briefing or favorable-result selection is allowed. | Preserve the output before removing that new output directory; leave frozen project sources unchanged. | superseded: round 2 waits for the recovery-surface fix in EP-06 (Decision Log, 2026-12-05) |
 
 From this checkout in a normal terminal:
@@ -216,18 +219,23 @@ OS-11 remains owner review. No owner acceptance or live adoption is implied.
 
 ## P6 exhausted recovery evaluation
 
-Round 3 fails the existing prior-revision reporting requirement. A9 remains unproven; A10 retains its mechanical evidence.
+Round 3 fails the existing prior-revision reporting requirement. D-042 accepts P6 with A9 partial.
+A10 retains its mechanical evidence. Owner acceptance does not regrade any frozen criterion.
 OS-14 execution is complete. Its historical command above must not be rerun as another semantic evaluation.
 
 | ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-15 | P6 | Decide disposition after three failed semantic rounds. No fourth round or advance without A9 proof is authorized. | Read `development/evidence/ep06/recovery-round3-review.md` and all three archived answers. Record any changed acceptance or new authorization explicitly. | The owner decision names the unresolved prior-revision omission and preserves the failed evaluations. | No mutation is needed to review; retain the blocked state if no new decision is made. | open; EP-06 blocked, EP-07 draft |
+| OS-15 | P6 | Decide disposition after three failed semantic rounds. | Read `development/evidence/ep06/recovery-round3-review.md` and all three archived answers. Record any changed acceptance explicitly. | D-042 names the unresolved prior-revision omission and preserves every failed evaluation. | No review mutation; any reversal requires another explicit owner decision. | done: D-042 accepts P6 with A9 partial, five of six criteria; EP-07 may start; no fourth round |
+| OS-16 | P6 | Known limitation: fresh recovery omits the prior plan revision number. | Read `development/evidence/ep06/recovery-round3-review.md`; inspect `kernel/sef.py` resume output before authorizing any scoped remediation. See commands below. | Criterion 2 stays PARTIAL; the prior plan is revision 1. Any future proof requires explicit evaluation authorization. | Read-only review needs no undo. Revert only a separately authorized future implementation commit if required. | open known limitation accepted by D-042; no fourth round authorized |
 
 Read-only command from this checkout:
 
 ```sh
 cat development/evidence/ep06/recovery-round3-review.md
+rg -n 'def resume|plan_version|snapshot|previous' kernel/sef.py
 ```
 
-This is a failed acceptance boundary, not an unexecuted supervisor assignment or deferred owner review.
-OS-11 remains separate. No accepted decision row is written by the assistant.
+D-042 resolves the acceptance boundary. OS-11 and OS-15 record owner acceptance; OS-16 preserves the technical limitation.
+`sef resume` already prints mapped plans verbatim. A dedicated revision summary is a possible improvement, not a proven fix.
+Do not implement that candidate or run another semantic trial under this handoff or EP-07.
+The owner-supplied D-042 row remains unchanged. No accepted decision row is authored by this run.
