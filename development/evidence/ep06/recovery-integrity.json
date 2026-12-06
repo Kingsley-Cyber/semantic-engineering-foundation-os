@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "original_test_files": 13,
+  "comparison_base": "f69bf1e",
+  "frozen_files_unchanged_from": "f34285819841dc021ca2515854fdfdacc6a89e00",
+  "sha256": {
+    "development/evidence/ep06/run_cycle.py": "84c7de24208dc2e0aba2a432cb504c33833cef36c33e1da3e42f367dd175463b",
+    "development/evidence/ep06/recover.py": "5a80ef918a207397f5a33f3178907d1d8aa0405f5a2202e02a9ac6b10d041616",
+    "development/evidence/ep06/recovery-criteria.md": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d",
+    "development/evidence/ep06/audit_cycle.py": "eb1c21a66641f43048949085926d318567a69bc9d255fa9aaf73a04ec803952c",
+    "development/evidence/ep06/cycle-integrated/before.json": "b3b1978812e6be8a114d2ecfc5a53187362e06c8f69b9f12a6d9f3d7b113ff41",
+    "development/evidence/ep06/cycle-integrated/commands.json": "e8455f9436aafa440157f698506c6a1a82ac01d003b17d821405f2955c753e52",
+    "development/evidence/ep06/cycle-integrated/final.json": "8a0a4ab9dedc0878c7a96933ce662a6f6f786b879b8840791fe4c6e80412cdd7",
+    "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942",
+    "development/evidence/ep06/recovery/prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+    "development/evidence/ep06/recovery/answer.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery/stderr.txt": "2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473",
+    "development/evidence/ep06/recovery/events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery/receipt.json": "0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978",
+    "development/evidence/ep06/recovery-retry/prompt.txt": "44031a611780feee1b24ae773d633f6bb6eba091f37b2ef2a3be81da98d323ac",
+    "development/evidence/ep06/recovery-retry/answer.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-retry/stderr.txt": "2d8b902fb51c4fb0108c58a40b037f3ed52641f00cdae67901d7cbda9b4b8473",
+    "development/evidence/ep06/recovery-retry/events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-retry/receipt.json": "f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979",
+    "development/evidence/ep06/recovery-local/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "development/evidence/ep06/recovery-local/prompt.txt": "0273c87c27eaeaa971028283ed26f7099f8fc4f97fb3d2b7722ea126d41b64be",
+    "development/evidence/ep06/recovery-local/stderr.txt": "a08cd3c845a15caeeee7aeeefa670f86ccf4718dabdf7bded522b2a38185f690",
+    "development/evidence/ep06/recovery-local/receipt.json": "23eb07c566b53487499e3d39091a8877f73cd6adb00d812e68b27b4a97087678",
+    "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
+    "tools/test_graph_alias.py": "c130eff87d905931deeda101af9c4f3d2ca350e7338aca60dbf2c77ee1720bbe",
+    "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
+  }
+}

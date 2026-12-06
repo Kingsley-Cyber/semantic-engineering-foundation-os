@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--ignore-user-config",
+    "-C",
+    "/private/tmp/sef-ep06/cycle-9ebuo8dk",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6-astra",
+    "--json",
+    "-"
+  ],
+  "exit": 0,
+  "seconds": 63.220573709,
+  "criteria_sha256": "bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d",
+  "answer_present": true,
+  "usage": [
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 241637,
+        "cached_input_tokens": 204288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2043,
+        "reasoning_output_tokens": 86
+      }
+    }
+  ],
+  "status": "AWAITING_REVIEW"
+}

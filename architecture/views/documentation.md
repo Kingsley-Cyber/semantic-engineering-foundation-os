@@ -39,6 +39,6 @@ verified: false
 | development/execplans/EP-04-adopt-continuity.md | C-kernel, C-adapters, K-foundation, K-session-state, W-adopt |
 | development/execplans/EP-05-graph-v0.md | C-query, C-compiler, C-adapters, C-evidence, REQ-bounded-graph-context |
 | development/execplans/EP-06-complete-cycle.md | C-query, C-kernel, C-evidence |
-| kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler |
+| kernel/README.md | C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose |
 
 An impact query on any node lists these documents as possibly stale when the node changes.

@@ -1,5 +1,169 @@
 # Session state
 
+EP-06 is done under owner decision D-042. EP-07 is the sole active plan for the next bounded run.
+Remain on `codex/EP-06` through this handoff. The next run creates `codex/EP-07` from current HEAD.
+Do not execute P7 or start another launcher during this EP-06 run.
+
+D-042 accepts P6 with A9 partial: five of six frozen criteria pass builder review.
+Criterion 2 remains partial because the final answer omits prior plan revision 1.
+Rounds 2 and 3 recover snapshot provenance after the general recovery-surface correction.
+A10 retains its authored mechanical reconciliation and preservation proof. No complete A9 or independent review is claimed.
+All three failed evaluations remain unchanged. No fourth recovery round is authorized.
+The generic role-reporting guidance also directs reporting toward criterion 2; the archived review discloses that influence.
+
+OS-11 and OS-15 record P6 owner acceptance under D-042. OS-16 retains the revision-number limitation.
+A dedicated revision summary in `sef resume` is a candidate only; mapped plans are already printed verbatim.
+No runtime, source, original test, frozen criterion, driver, host configuration or protected launcher changes in this handoff.
+The supplied D-042 row remains byte-identical. Earlier owner outcomes remain open.
+
+The handoff updates planning and acceptance records only. Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal.
+Both OKF bundles, the intent-gap report and graph check pass. Gitleaks reports no findings.
+EV-ep06-owner-handoff verifies launcher selection and preserves 402 source, runtime, skill, evidence, test and launcher paths.
+Commit `e7afdba` passes every implementation job on push 47589137529 and PR 47589143210.
+The owner-acceptance job flags exactly D-022, D-024 through D-028, and supplied D-042; OS-1 retains merging.
+EV-ep06-owner-handoff-ci binds those CI results to the unchanged handoff contract files.
+The final checkpoint changes delivery records only; its own CI remains visible in draft PR #7.
+Next run: read EP-07, inspect source-backed knowledge and freeze retrieval questions before authoring cards.
+
+## Earlier session record
+
+EP-06 is blocked after three failed semantic recovery rounds. EP-07 remains draft.
+Branch: `codex/EP-06`; existing draft PR #7. This run archives and reviews the supervisor's final permitted output.
+
+Round 3 improves role reporting and correctly recovers checkpoint provenance, implementation, preservation and authority limits.
+It reads and cites the prior plan but omits revision 1. Round 1 already identified this criterion 2 failure.
+All other frozen criteria and the authorized next action pass builder review. A9 remains unproven.
+A10 retains its authored mechanical reconciliation proof. No independent review or owner acceptance is claimed.
+
+`development/evidence/ep06/recovery-round3/` preserves all five provider outputs byte-for-byte.
+`recovery-round3-review.md` cites every criterion, answer passage, event line and source record.
+The general skill correction directs reporting toward criterion 2; the review discloses this influence.
+All earlier failures, frozen criteria, drivers, source snapshots, original tests and the protected launcher remain unchanged.
+
+Archive and source audits pass; 108 frozen evidence/test/launcher files retain their bytes.
+Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles pass.
+EV-ep06-round3-reviewed-archive and EV-ep06-round3-reviewed-inputs record integrity only, not semantic success.
+
+D-041 preserves the existing evaluation standard. OS-14 execution and review are complete.
+OS-15 requires owner disposition; the supplied ExecPlan and repository three-round limit forbid another semantic trial.
+No further implementation can close that proof gap without an unauthorized new evaluation.
+Next: owner reviews recovery-round3-review.md and records any explicit change to acceptance or authorization.
+OS-11 and earlier owner outcomes remain separate and open. No live adoption or host configuration changed.
+
+## Earlier session record
+
+EP-06 is blocked on permitted execution of the final recovery round. Round 2 remains incomplete on governing role mappings.
+Branch: `codex/EP-06`; existing draft PR #7. EP-07 remains draft.
+All final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.
+Archive/input audits and secret scanning pass. Commit `5917562` passes every implementation CI job.
+Push 47585951644 and PR 47585953518 preserve the exact results; EV-ep06-finalround-ci binds the tested subjects.
+The owner-acceptance job retains identical inherited failures. This checkpoint changes delivery evidence and planning state only.
+
+Round 2 fixes the prior revision, reconciliation-checkpoint and snapshot errors. Its role-mapping report remains partial.
+recovery-round2-review.md cites every frozen criterion, actual answer passages, event lines and source records.
+The archive preserves all five outputs byte-for-byte. Both failed semantic rounds remain visible.
+D-040 admits two generic reporting sentences in the shared recovery skill. No kernel or grading change is needed.
+The unchanged cycle driver regenerated `/private/tmp/sef-ep06/cycle-p8qxea5p`.
+round3-provenance.json preserves 90 existing evidence/test files and records every changed source hash.
+The unchanged evaluator verifies all 52 files and one alias against working and checkpoint bytes.
+Local recovery exits 1 before app-server initialization: Operation not permitted. No answer or usage was produced.
+
+Next: supervisor executes OS-14 from a permitted runtime, archives every output, and reopens EP-06 for review.
+Two semantic rounds completed and failed. The final permitted round remains unexecuted; startup failures are not semantic evaluations.
+OS-13 execution is complete. OS-11 and earlier owner outcomes remain separate and open.
+No original test, frozen criterion, prompt template, prior evidence, live adoption or protected launcher changed.
+
+## Earlier session record
+
+EP-06 is blocked only on supervisor execution of recovery round 2. The recovery-surface fix is implemented and verified.
+Branch: `codex/EP-06`. Delivered in draft PR #7. EP-07 stays draft.
+Commit `95d97b4` passes all implementation jobs on push 47584426039 and PR 47584429569.
+EV-ep06-recovery-surface-ci matches the changed implementation files to that tested commit.
+The separate owner-acceptance job fails on inherited D-022 and D-024 through D-028. No accepted row was added.
+Gitleaks scanned the delivered history without findings. This final checkpoint changes delivery evidence and planning state only.
+
+The supplied active ExecPlan superseded the earlier no-change conclusion; D-039 records the necessary correction.
+Resume now reports the latest Git snapshot ref independently of HEAD and displays mapped current/prior plans verbatim.
+The baseline entry and shared recovery skill direct fresh sessions to that public command.
+Checkpoint already records ref and commit; no second state store was added.
+EV-ep06-recovery-surface passes 24 kernel/recovery checks, including all 22 unchanged prior checks.
+The unchanged prototype suite passes 48 tests; graph/proposal passes seven. Both OKF bundles pass.
+EV-ep06-round2-inputs audits 52 regenerated source files and one alias against working and checkpoint bytes.
+The new scratch root is `/private/tmp/sef-ep06/cycle-9ebuo8dk`; its snapshot is `555c3203c6b69e5a7792c3f1fcc1cd969eaab396`.
+`round2-provenance.json` records all changed source hashes and preserves 68 original files, including 15 existing test files.
+The driver, prompt template, criteria, original evaluator and round-1 failure remain unchanged.
+
+Next: the supervisor runs OS-13 from a permitted runtime, archives every output, and reopens EP-06 for review.
+One semantic evaluation has failed. Round 2 has not run; startup failures do not count as semantic evaluations.
+A9 remains unproven. No live adoption, owner acceptance, protected launcher, Git configuration or hook changed.
+
+## Earlier session record
+
+EP-06 remains blocked: the permitted fresh answer fails the frozen recovery contract.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 . Branch: `codex/EP-06`.
+EP-07 stays draft. Do not activate it or start another launcher during this run.
+
+## Current contract and proven work
+
+Close A9 only with correct fresh recovery. Preserve the already proven authored A10 reconciliation and unrelated work.
+The permitted answer is archived byte-for-byte in development/evidence/ep06/recovery-permitted/.
+recovery-review.md cites each criterion, actual answer passages, command events and frozen source paths.
+The prompt, criteria, cycle driver, recovery driver, original tests and source snapshots remain unchanged.
+The unchanged cycle audit passes: 52 source files and one alias match working and snapshot commit bytes.
+All local suites pass: 48 prototype, 22 kernel and seven graph/proposal checks. Both OKF bundles and secret scanning pass.
+Dependency tests use the authorized /tmp/sef-ep06/uv cache after the default cache was denied.
+
+EV-ep06-recovery-archive records archive integrity only; recovery-integrity.json records unchanged original tests and frozen inputs.
+Review commit ca43688 passes every implementation job on push 47583260259 and PR 47583265319.
+The separate owner-acceptance job fails on inherited accepted decisions; no new accepted row was written.
+This handoff changes planning state only; its own CI remains visible in draft PR #7. No A9 success is claimed.
+
+## Open contract gap and next action
+
+The answer omits the native-slice reconciliation checkpoint and falsely claims no commit anchors the evidence.
+It identifies the prior plan without its revision number and does not explain the manifest role mappings.
+Snapshot 062a3272ea7104f50fc8cf6f0e7d34a6197d812e exists under refs/sef/snapshots; unborn HEAD does not negate it.
+D-038 retains A9 as unproven. A successful provider exit is not semantic recovery.
+The unchanged recovery driver still fails here before app-server initialization: Operation not permitted, exit 1.
+recovery-review-resume/ preserves that failure, empty answer and absent usage. Local GPU startup also returned HTTP 500.
+Next action: execute OS-12's frozen recovery procedure from a permitted runtime and review all results against the unchanged criteria.
+One semantic evaluation has completed and failed. Preserve it through any remaining evaluation rounds; do not select only favorable results.
+OS-10 is complete for execution only. OS-11 and all earlier owner outcomes remain open.
+No live adoption, owner acceptance, host configuration or protected launcher changed.
+
+## Earlier session record
+
+EP-06 is blocked on fresh recovery. Its mechanics and evidence are delivered in draft PR #7.
+PR: https://github.com/Kingsley-Cyber/semantic-engineering-foundation-os/pull/7 .
+Branch: `codex/EP-06`. P7 is prepared as draft only; do not activate it or start another launcher.
+
+## Proven implementation and delivery
+
+The public OpenSpec proposal adapter preserves source bytes, prior plans and existing graph impact.
+The real baseline now indexes internal directory aliases while rejecting file links and external paths.
+The authored cycle proves mechanical A10 reconciliation. All 52 source files and one alias match working and checkpoint bytes.
+Plan revision 2 retains revision 1, unrelated health work and the original native tests unchanged.
+Local gates pass: 48 prototype, 22 kernel and seven graph/proposal checks, both OKF bundles and secret scans.
+All 13 original test files match the pre-EP-06 commit byte-for-byte.
+Commit d1ca3d5 passes every implementation job on push 47581945673 and PR 47581965596.
+EV-ep06-implementation-ci confirms 435 implementation/proof subjects match that tested commit.
+The separate owner-acceptance job fails on inherited accepted decisions. OS-1 retains review and merging.
+This handoff changes delivery evidence and planning state only; its own CI appears in PR #7.
+Historical stale evidence remains visible. Fresh final EP-06 records cover the delivered behavior.
+
+## Open contract gap and next action
+
+Two fresh Codex sessions fail before app-server initialization: Operation not permitted, exit 1.
+The local GPU alternative returns HTTP 500, exit 2. No answer or model usage exists.
+A9 fresh recovery remains unproven under D-037. This is an execution gap, not owner review.
+Next action: run the frozen recover.py procedure from a permitted runtime and review the actual answer against recovery-criteria.md.
+OS-10 contains exact commands; OS-11 retains separate owner review of A9/A10.
+Do not provide the recovery criteria or builder verdict to the fresh session.
+Keep the source snapshots and failed receipts under development/evidence/ep06 unchanged.
+All earlier owner outcomes remain open. No language evaluation, live adoption, host configuration or protected launcher changed.
+
+## Earlier session record
+
 EP-05 is done. EP-06 is the sole active plan for the next bounded run.
 Remain on `codex/EP-05` for this handoff; the next run creates `codex/EP-06` from current HEAD.
 Do not execute P6 or start another launcher during this EP-05 run.

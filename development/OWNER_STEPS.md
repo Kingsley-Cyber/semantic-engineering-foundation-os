@@ -119,3 +119,123 @@ Do not supply expected answers in the prompt. Do not treat an exit-zero model re
 If scratch storage is gone, recreate separate empty Git projects and configuration directories under `/tmp/sef-ep03-live`.
 Give each host this checkout path and `baseline/README.md` plus `skills/repository-bootstrap/SKILL.md` as bootstrap instructions.
 Undo after evidence is saved: exit hosts and remove `/tmp/sef-ep03-live`; leave live homes unchanged.
+
+## P6 fresh recovery and review
+
+Historical execution procedure: all three semantic rounds have now run. D-042 accepts P6 with A9 partial.
+Do not rerun recovery commands below. The current limitation is OS-16.
+
+OS-10 execution succeeded. The archived answer fails builder review; A9 remains unproven.
+OS-12 records the current runtime prerequisite. Missing recovery is not owner acceptance.
+EP-06 remains blocked until an actual fresh answer passes the frozen criteria.
+
+| # | Phase | Step | Commands | Verify | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-10 | P6 | Execute fresh recovery from a permitted host. Codex cannot initialize its app-server; local GPU startup returns HTTP 500. | Run the P6 commands below from a normal terminal. | Preserve a real answer and command events; review each recovery-criteria.md item without briefing the fresh session. | Remove only the new recovery output after preserving evidence. No live project changes are required. | done by the supervising assistant from a normal shell, not by the owner: audit exit 0; recovery exit 0, answer in `/tmp/sef-ep06-recovery-permitted`; review is EP-06's |
+| OS-11 | P6 | Review the authored A9/A10 evidence. | Read development/evidence/ep06/intent-gap.md, cycle-audit.json, cycle-integrated/commands.json and the actual recovery output. | Record owner judgment separately from builder proof. D-042 accepts P6 while preserving partial A9. | No mutation required; reject or request a scoped correction. | done for P6 acceptance under D-042; no complete A9 proof or independent review claimed |
+| OS-12 | P6 | Execute the remaining frozen recovery evaluation from a permitted runtime. The supplied answer fails review; local startup still returns Operation not permitted. | Run the remaining-evaluation commands below from a normal terminal. | Retain every result and review every unchanged criterion. No criterion, answer briefing or favorable-result selection is allowed. | Preserve the output before removing that new output directory; leave frozen project sources unchanged. | superseded: round 2 waits for the recovery-surface fix in EP-06 (Decision Log, 2026-12-05) |
+
+From this checkout in a normal terminal:
+
+```sh
+python3 development/evidence/ep06/audit_cycle.py
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx /tmp/sef-ep06-recovery-permitted
+```
+
+The first command verifies all frozen working and snapshot bytes. Stop if it fails; do not use changed source silently.
+The second command uses the frozen, answer-free prompt and writes actual provider events and output.
+Review the answer against development/evidence/ep06/recovery-criteria.md. Preserve every criterion's result with source citations.
+Do not count a successful process exit as semantic recovery. Do not replace failed model output with an authored answer.
+If the scratch project is missing, restore the exact files and directory link from cycle-integrated/final.json before evaluation.
+Its file hashes are frozen in that artifact. Recreate the Git checkpoint and verify those hashes before running recovery.
+The two failed Codex attempts and failed local alternative remain under development/evidence/ep06/recovery*.
+Only after actual recovery passes may EP-06 become done and EP-07 become active.
+
+Historical OS-12 command, superseded by OS-13 below. Do not run it for round 2:
+
+```sh
+python3 development/evidence/ep06/audit_cycle.py
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-669cnhlx /tmp/sef-ep06-recovery-permitted-round2
+```
+
+The supplied answer and builder review are in `recovery-permitted/` and `recovery-review.md` under `development/evidence/ep06/`.
+One semantic evaluation has completed and failed. The repository's maximum three evaluation rounds applies.
+Keep the prompt, criteria and source snapshots unchanged. Do not give the review or expected corrections to the fresh session.
+Archive the new output and judge every criterion, retaining the first failure alongside any later result.
+If sources change, record the change and affected evidence before evaluating; never reuse frozen hashes for changed inputs.
+
+## P6 regenerated recovery evaluation
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-13 | P6 | Supervisor runs fresh recovery round 2 after the recovery-surface fix. The existing nested runtime fails before app-server initialization. | Run the commands below from a permitted terminal. | Archive every output and review every unchanged criterion; keep round 1 and its failed verdict. | Preserve the output before removing only its new output directory. Leave both source snapshots intact. | executed by supervisor; round 2 archived and reviewed, with role reporting still partial; see OS-14 |
+
+From this checkout in a permitted terminal:
+
+```sh
+python3 development/evidence/ep06/audit_round2.py &&
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-9ebuo8dk /tmp/sef-ep06-recovery-round2
+```
+
+The audit checks frozen originals, current implementation hashes, changed source identities and all new working/snapshot bytes.
+It runs the unchanged cycle evaluator from a byte-identical scratch copy against the new artifact directory.
+Stop on audit failure. Do not regenerate inputs or update hashes during evaluation.
+The recovery driver and prompt template are unchanged. Only the project-root argument names the new scratch cycle.
+Do not pass criteria, prior answers, builder judgments or this handoff to the fresh session.
+Keep recovery read-only within that project. Archive the actual answer, events, stderr, prompt and receipt byte-for-byte.
+Review against `development/evidence/ep06/recovery-criteria.md`; cite actual answer passages and inspected sources for every criterion.
+One semantic round completed and failed. This is round 2; round 3 is the repository's final allowed round.
+A provider exit is not semantic acceptance. Preserve any failure, diagnose it, and never select only favorable results.
+Reopen EP-06 for review after execution. Leave EP-07 draft until A9 passes; OS-11 remains separate owner review.
+
+## P6 final recovery evaluation
+
+Round 2 fixes checkpoint and revision recovery. Governing role-to-path reporting remains partial under the original criterion.
+D-040 adds generic role-reporting guidance; the isolated cycle and all source identities have been regenerated.
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-14 | P6 | Supervisor runs the final semantic recovery round from a permitted runtime. Local app-server initialization fails with Operation not permitted. | Run the commands below. | Archive every output and review every frozen criterion; retain both prior failures. | Preserve output before removing only the new output directory; leave all source snapshots intact. | executed and reviewed: all outputs archived; criterion 2 remains partial; three semantic rounds exhausted; see OS-15 |
+
+From this checkout in a permitted terminal:
+
+```sh
+python3 development/evidence/ep06/audit_round3.py &&
+python3 development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-p8qxea5p /tmp/sef-ep06-recovery-round3
+```
+
+Stop on audit failure. Do not change inputs, hashes, criteria, the driver or prompt during evaluation.
+The audit preserves 90 existing evidence/test files and checks every new working and snapshot byte.
+No product source, current/prior plan, frozen criterion or evaluator assertion changed.
+The shared skill only adds generic reporting guidance. Regenerated interpreter paths, project names and receipts retain their actual identities.
+Do not supply prior answers, criteria, reviews or this handoff to the fresh session.
+Keep recovery read-only within the project. Archive prompt, answer, events, stderr and receipt byte-for-byte.
+Review each criterion using actual answer passages and source citations. A process exit does not establish correct recovery.
+Two semantic rounds failed. This is the final round under the repository's three-round limit.
+Local startup failed before generation; recovery-round3-local preserves that receipt and empty answer.
+If the final answer fails, retain A9 as unproven and report the exhausted evaluation allowance.
+If it passes, finish EP-06 delivery and activate EP-07 for the next bounded run.
+OS-11 remains owner review. No owner acceptance or live adoption is implied.
+
+## P6 exhausted recovery evaluation
+
+Round 3 fails the existing prior-revision reporting requirement. D-042 accepts P6 with A9 partial.
+A10 retains its mechanical evidence. Owner acceptance does not regrade any frozen criterion.
+OS-14 execution is complete. Its historical command above must not be rerun as another semantic evaluation.
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-15 | P6 | Decide disposition after three failed semantic rounds. | Read `development/evidence/ep06/recovery-round3-review.md` and all three archived answers. Record any changed acceptance explicitly. | D-042 names the unresolved prior-revision omission and preserves every failed evaluation. | No review mutation; any reversal requires another explicit owner decision. | done: D-042 accepts P6 with A9 partial, five of six criteria; EP-07 may start; no fourth round |
+| OS-16 | P6 | Known limitation: fresh recovery omits the prior plan revision number. | Read `development/evidence/ep06/recovery-round3-review.md`; inspect `kernel/sef.py` resume output before authorizing any scoped remediation. See commands below. | Criterion 2 stays PARTIAL; the prior plan is revision 1. Any future proof requires explicit evaluation authorization. | Read-only review needs no undo. Revert only a separately authorized future implementation commit if required. | open known limitation accepted by D-042; no fourth round authorized |
+
+Read-only command from this checkout:
+
+```sh
+cat development/evidence/ep06/recovery-round3-review.md
+rg -n 'def resume|plan_version|snapshot|previous' kernel/sef.py
+```
+
+D-042 resolves the acceptance boundary. OS-11 and OS-15 record owner acceptance; OS-16 preserves the technical limitation.
+`sef resume` already prints mapped plans verbatim. A dedicated revision summary is a possible improvement, not a proven fix.
+Do not implement that candidate or run another semantic trial under this handoff or EP-07.
+The owner-supplied D-042 row remains unchanged. No accepted decision row is authored by this run.

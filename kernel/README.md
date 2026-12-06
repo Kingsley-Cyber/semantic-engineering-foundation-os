@@ -1,5 +1,5 @@
 ---
-x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler]
+x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, C-query, C-adapters, C-compiler, C-intake, OP-change-propose]
 ---
 # Continuity kernel
 
@@ -61,6 +61,8 @@ Git's policy: [core.bigFileThreshold](https://git-scm.com/docs/git-config#Docume
 ## Optional graph
 
 Build from Git-visible working files. Indexing needs the pinned provider; queries use Python 3.11's standard library.
+Internal directory aliases retain their link-text hash; canonical files enter separately without alias traversal.
+This supports the baseline's `.claude/skills` alias. File links and paths escaping the project remain rejected.
 
 ```sh
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python sef index --repo /path/to/project
@@ -94,3 +96,26 @@ Changed sources make queries return a failing exit with explicit freshness metad
 Edges retain source paths, hashes, provider version and reliability. Changed supporting files qualify affected edges as stale.
 Source changes during building or packaging fail; failed rebuilds preserve the previous database.
 Graph use stays optional until the A11 planning comparison establishes its value.
+
+## Proposed changes
+
+Capture a project-relative input file after indexing its working bytes:
+
+```sh
+./sef change propose optional-label --repo /path/to/project \
+  --source changes/label.txt --plan development/PLANS.md \
+  --target contracts/record.md --target schema.py \
+  --classification 'compatible extension' --delta 'Add an optional label' \
+  --compatibility 'Existing callers remain valid' --urgency 'Next checkpoint'
+```
+
+The command requires Node.js 22.20.0 or later and uses pinned OpenSpec 2.3.0 through `npx`.
+OpenSpec creates the change metadata. SEF adds the verbatim source, previous plan, proposal, design and hashed impact receipt.
+The plan must belong to the manifest's plan role. Targets must resolve in a fresh graph.
+Duplicate identities fail without overwriting history. Provider failures publish no proposal; interrupted publication retains an `INCOMPLETE` marker.
+
+Classification remains proposed. Independent additions continue work; critical corrections pause affected work immediately.
+Compatible extensions enter at the next checkpoint. Future possibilities remain in the discovery backlog.
+The host interprets the change and supplies these fields. The command never accepts decisions or edits the active plan.
+Reconcile authorized changes in the mapped plan, with explicit acceptance changes and a revision log.
+Complete domain spec deltas and tasks inside the OpenSpec change before implementation. Re-index after new proposal files appear.

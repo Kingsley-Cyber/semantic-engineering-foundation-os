@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "cycle": {
+    "status": "PASS",
+    "source_files": 52,
+    "directory_links": 1,
+    "snapshot_commit": "a945746e20b19457891f6d6ded975aa999eed945",
+    "preserved": {
+      "health.py": "867dba41eab7fde7d7de729e33a055540b22e319bbaab8c82a6fe4e564623296",
+      "tests/test_quote.py": "bcf75cab7490effffd1def67615c17d9b27564cfed6695a04bab31506cb20446"
+    },
+    "a10": "Mechanical reconciliation and preservation proven on the authored scenario",
+    "a9": "Mechanical chain proven; actual fresh recovery remains unproven",
+    "owner_review": "PENDING"
+  },
+  "round2_archive": {
+    "archive_integrity": "PASS",
+    "artifacts": 5,
+    "frozen_files": 82,
+    "process_exit": 0,
+    "answer_present": true,
+    "prompt": "Only project root substituted",
+    "semantic_verdict": "Not graded here; see recovery-round2-review.md"
+  },
+  "frozen_files": 90,
+  "semantic_verdict": "Not graded; review actual fresh output separately"
+}

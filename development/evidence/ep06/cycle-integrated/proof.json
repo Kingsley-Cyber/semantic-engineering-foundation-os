@@ -1,0 +1,63 @@
+{
+  "authored": true,
+  "root": "/private/tmp/sef-ep06/cycle-669cnhlx",
+  "affected": [
+    "F:ARCHITECTURE.md",
+    "F:GOALS.md",
+    "F:contracts/quote.md",
+    "F:development/PLANS.md",
+    "F:development/evidence/native-v1.md",
+    "F:quote.py"
+  ],
+  "preserved": {
+    "health.py": "867dba41eab7fde7d7de729e33a055540b22e319bbaab8c82a6fe4e564623296",
+    "tests/test_quote.py": "bcf75cab7490effffd1def67615c17d9b27564cfed6695a04bab31506cb20446"
+  },
+  "old_plan_sha256": "f4c6d55fff86c50bd0439170944dcc39f3a2db719b19a07ba14535b70ce56b17",
+  "checkpoint": {
+    "at": "20261205T231335.698154Z",
+    "transcript_path": null,
+    "status": "complete",
+    "head": null,
+    "dirty": [
+      "?? .agents/",
+      "?? .claude/",
+      "?? .copier-answers.yml",
+      "?? .gitignore",
+      "?? AGENTS.md",
+      "?? ARCHITECTURE.md",
+      "?? CLAUDE.md",
+      "?? GOALS.md",
+      "?? README.md",
+      "?? changes/",
+      "?? contracts/",
+      "?? development/",
+      "?? foundation.toml",
+      "?? governance/",
+      "?? health.py",
+      "?? main.py",
+      "?? openspec/",
+      "?? quote.py",
+      "?? schema.py",
+      "?? tests/",
+      ""
+    ],
+    "changed_since_state": [],
+    "user_prompts": [],
+    "snapshot": {
+      "ref": "refs/sef/snapshots/20261205T231336.463502Z-b565b64e805e42b6a81890697da7816c",
+      "commit": "062a3272ea7104f50fc8cf6f0e7d34a6197d812e",
+      "head": null,
+      "excluded": [],
+      "large_file_policy": {
+        "source": "git core.bigFileThreshold",
+        "bytes": 536870912
+      },
+      "metadata": "/private/tmp/sef-ep06/cycle-669cnhlx/.sef/local/snapshot-20261205T231336.463502Z-b565b64e805e42b6a81890697da7816c.json"
+    },
+    "capture": "/private/tmp/sef-ep06/cycle-669cnhlx/.sef/local/capture-20261205T231335.698154Z.json"
+  },
+  "mechanical": "PASS",
+  "recovery": "NOT_RUN",
+  "owner_review": "PENDING"
+}

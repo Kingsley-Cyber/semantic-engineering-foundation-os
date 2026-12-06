@@ -1,0 +1,20 @@
+{
+  "observed_commands": [
+    {
+      "argv": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
+      "suite": "prototype",
+      "exit": 0,
+      "output": "development/evidence/ep06/round2-prototype.log",
+      "sha256": "cfb39d8e0ceda6a43647145bd66915f2cb7f644fcb4db8fbf76fe982eae903ef"
+    },
+    {
+      "argv": "env UV_CACHE_DIR=/tmp/sef-ep06/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_change_cli tools.test_graph_alias",
+      "suite": "graph",
+      "exit": 0,
+      "output": "development/evidence/ep06/round2-graph.log",
+      "sha256": "84ec856bcaa534c40369d90ff17807fb656b65637eb45df3604c98fa218044e3"
+    }
+  ],
+  "kernel": "EV-ep06-recovery-surface records exit 0 and 24 tests",
+  "okf": "prompts and architecture both exit 0"
+}

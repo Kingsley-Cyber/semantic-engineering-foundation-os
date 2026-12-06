@@ -1,0 +1,16 @@
+..............................EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+EV-t: exit 0; 1 subjects hashed; recorded in architecture/graph/evidence.yaml
+{"at": "2026-12-05T23:46:52Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "b3602f8cd", "head_after": "62fafde77", "outcome": "exited", "exit": 0, "seconds": 5, "check": 1, "push": "skip: no remote"}
+{"at": "2026-12-05T23:46:52Z", "stop": "graph check failed after the run", "tail": ""}
+..{"at": "2026-12-05T23:46:57Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "31cf5b2a2", "head_after": "31cf5b2a2", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: on main, not a codex/ branch"}
+{"at": "2026-12-05T23:46:57Z", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
+.{"at": "2026-12-05T23:47:03Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "489756f74", "head_after": "7124f0b3b", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed during the run"}
+.{"at": "2026-12-05T23:47:08Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "7efb37650", "head_after": "245deb03a", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed during the run"}
+..{"at": "2026-12-05T23:47:13Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "e88c4c48e", "head_after": "08f455540", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+{"at": "2026-12-05T23:47:23Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "08f455540", "head_after": "4d48b5b94", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits": [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
+{"at": "2026-12-05T23:47:23Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md": "done", "EP-01-x.md": "done"}}
+............
+----------------------------------------------------------------------
+Ran 48 tests in 44.859s
+
+OK
