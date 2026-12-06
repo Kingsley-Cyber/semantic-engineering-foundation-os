@@ -1,0 +1,119 @@
+{
+ "directed": true,
+ "nodes": [
+  {
+   "id": "welcome_email",
+   "label": "Welcome email",
+   "type": "Touchpoint",
+   "area": "onboarding"
+  },
+  {
+   "id": "setup_wizard",
+   "label": "Setup wizard",
+   "type": "Touchpoint",
+   "area": "onboarding"
+  },
+  {
+   "id": "first-week_check-in",
+   "label": "First-week check-in",
+   "type": "Touchpoint",
+   "area": "onboarding"
+  },
+  {
+   "id": "skipped_setup",
+   "label": "Skipped setup",
+   "type": "Failure",
+   "area": "onboarding"
+  },
+  {
+   "id": "invoice_email",
+   "label": "Invoice email",
+   "type": "Touchpoint",
+   "area": "billing"
+  },
+  {
+   "id": "card_expiry_notice",
+   "label": "Card expiry notice",
+   "type": "Touchpoint",
+   "area": "billing"
+  },
+  {
+   "id": "dunning_sequence",
+   "label": "Dunning sequence",
+   "type": "Touchpoint",
+   "area": "billing"
+  },
+  {
+   "id": "silent_churn",
+   "label": "Silent churn",
+   "type": "Failure",
+   "area": "billing"
+  },
+  {
+   "id": "ticket_auto-reply",
+   "label": "Ticket auto-reply",
+   "type": "Touchpoint",
+   "area": "support"
+  },
+  {
+   "id": "status_page",
+   "label": "Status page",
+   "type": "Touchpoint",
+   "area": "support"
+  },
+  {
+   "id": "post-ticket_survey",
+   "label": "Post-ticket survey",
+   "type": "Touchpoint",
+   "area": "support"
+  },
+  {
+   "id": "repeat_ticket",
+   "label": "Repeat ticket",
+   "type": "Failure",
+   "area": "support"
+  }
+ ],
+ "links": [
+  {
+   "source": "welcome_email",
+   "target": "setup_wizard",
+   "relation": "leads_to"
+  },
+  {
+   "source": "setup_wizard",
+   "target": "first-week_check-in",
+   "relation": "leads_to"
+  },
+  {
+   "source": "first-week_check-in",
+   "target": "skipped_setup",
+   "relation": "prevents"
+  },
+  {
+   "source": "invoice_email",
+   "target": "card_expiry_notice",
+   "relation": "leads_to"
+  },
+  {
+   "source": "card_expiry_notice",
+   "target": "dunning_sequence",
+   "relation": "leads_to"
+  },
+  {
+   "source": "ticket_auto-reply",
+   "target": "status_page",
+   "relation": "leads_to"
+  },
+  {
+   "source": "status_page",
+   "target": "post-ticket_survey",
+   "relation": "leads_to"
+  },
+  {
+   "source": "post-ticket_survey",
+   "target": "repeat_ticket",
+   "relation": "prevents"
+  }
+ ]
+}

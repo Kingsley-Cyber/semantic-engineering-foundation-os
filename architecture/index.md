@@ -32,7 +32,7 @@ fields stay `proposed`: only the owner accepts a design.
 | `C-records`, `C-vocab`, `C-compiler`, `C-query`, `C-evidence` for SEF itself | `tools/sef_graph.py` and `architecture/graph/` | P0b prototype; CI since EP-00 |
 | `C-kernel` | `kernel/sef.py`, `kernel/hooks/continuity.py` | EP-02 |
 | `C-cli` | `sef` and the `kernel/` modules | EP-02…EP-09 |
-| `C-skills` and harness distribution | `skills/`, `agents/`, `global/`, `scripts/`, `install.py` | EP-01, EP-03 |
+| `C-skills` and harness distribution | `skills/`, `agents/`, `global/`, `scripts/`, `install.py`, `tools/harness_inventory.py` | EP-01, EP-03; hub commands D-049 |
 | `C-baseline` | `baseline/`: Copier template 1.1.0, `audit.py`, `upgrade.py` | EP-03, EP-08 |
 | `C-adapters` (code graph) | `kernel/graph.py` on code-review-graph 2.4.0 (optional) | EP-05 |
 | `C-intake` | `kernel/change.py`: `sef change propose` with OpenSpec 2.3.0 | EP-06 |

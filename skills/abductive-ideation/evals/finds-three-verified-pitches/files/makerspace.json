@@ -1,0 +1,162 @@
+{
+ "directed": true,
+ "nodes": [
+  {
+   "id": "table_saw",
+   "label": "Table saw",
+   "type": "Tool",
+   "area": "wood"
+  },
+  {
+   "id": "joinery_class",
+   "label": "Joinery class",
+   "type": "Class",
+   "area": "wood"
+  },
+  {
+   "id": "push_stick_rule",
+   "label": "Push stick rule",
+   "type": "Rule",
+   "area": "wood"
+  },
+  {
+   "id": "offcut_bin",
+   "label": "Offcut bin",
+   "type": "Resource",
+   "area": "wood"
+  },
+  {
+   "id": "soldering_iron",
+   "label": "Soldering iron",
+   "type": "Tool",
+   "area": "electronics"
+  },
+  {
+   "id": "circuit_basics_class",
+   "label": "Circuit basics class",
+   "type": "Class",
+   "area": "electronics"
+  },
+  {
+   "id": "fume_extraction_rule",
+   "label": "Fume extraction rule",
+   "type": "Rule",
+   "area": "electronics"
+  },
+  {
+   "id": "component_drawers",
+   "label": "Component drawers",
+   "type": "Resource",
+   "area": "electronics"
+  },
+  {
+   "id": "industrial_sewing_machine",
+   "label": "Industrial sewing machine",
+   "type": "Tool",
+   "area": "textiles"
+  },
+  {
+   "id": "pattern_drafting_class",
+   "label": "Pattern drafting class",
+   "type": "Class",
+   "area": "textiles"
+  },
+  {
+   "id": "needle_guard_rule",
+   "label": "Needle guard rule",
+   "type": "Rule",
+   "area": "textiles"
+  },
+  {
+   "id": "fabric_remnants",
+   "label": "Fabric remnants",
+   "type": "Resource",
+   "area": "textiles"
+  },
+  {
+   "id": "membership_tiers",
+   "label": "Membership tiers",
+   "type": "Policy",
+   "area": "admin"
+  },
+  {
+   "id": "tool_sign-off",
+   "label": "Tool sign-off",
+   "type": "Policy",
+   "area": "admin"
+  },
+  {
+   "id": "open_night",
+   "label": "Open night",
+   "type": "Event",
+   "area": "admin"
+  }
+ ],
+ "links": [
+  {
+   "source": "joinery_class",
+   "target": "table_saw",
+   "relation": "teaches"
+  },
+  {
+   "source": "push_stick_rule",
+   "target": "table_saw",
+   "relation": "governs"
+  },
+  {
+   "source": "table_saw",
+   "target": "offcut_bin",
+   "relation": "produces"
+  },
+  {
+   "source": "circuit_basics_class",
+   "target": "soldering_iron",
+   "relation": "teaches"
+  },
+  {
+   "source": "fume_extraction_rule",
+   "target": "soldering_iron",
+   "relation": "governs"
+  },
+  {
+   "source": "soldering_iron",
+   "target": "component_drawers",
+   "relation": "consumes"
+  },
+  {
+   "source": "pattern_drafting_class",
+   "target": "industrial_sewing_machine",
+   "relation": "teaches"
+  },
+  {
+   "source": "needle_guard_rule",
+   "target": "industrial_sewing_machine",
+   "relation": "governs"
+  },
+  {
+   "source": "industrial_sewing_machine",
+   "target": "fabric_remnants",
+   "relation": "produces"
+  },
+  {
+   "source": "tool_sign-off",
+   "target": "table_saw",
+   "relation": "gates"
+  },
+  {
+   "source": "tool_sign-off",
+   "target": "soldering_iron",
+   "relation": "gates"
+  },
+  {
+   "source": "membership_tiers",
+   "target": "open_night",
+   "relation": "funds"
+  },
+  {
+   "source": "open_night",
+   "target": "joinery_class",
+   "relation": "promotes"
+  }
+ ]
+}

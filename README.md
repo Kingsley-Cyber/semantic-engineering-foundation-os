@@ -89,14 +89,60 @@ Run these commands from the repository root.
 
 [kernel/README.md](kernel/README.md) explains every command. [baseline/README.md](baseline/README.md) explains the template.
 
-To link the harness into a home folder (owner step OS-2), preview the change first, then link:
+## The harness hub
 
-```bash
-python3 install.py --home "$HOME" --dry-run
-python3 install.py --home "$HOME"
-```
+This repo is the versioned home of the personal harness: skills, agents, hooks, scripts and global rules (I-081).
+[development/harness-inventory.json](development/harness-inventory.json) maps each home path to its copy here.
+For example, `~/.claude/skills/agent-reach` maps to `skills/agent-reach`.
 
-The installer keeps the replaced originals. `python3 install.py --home "$HOME" --uninstall` restores them.
+### Link it (owner step OS-2)
+
+The live links point at a separate checkout of `main`, `~/.sef-hub` (D-049).
+Branch work in another checkout therefore never changes the live harness.
+
+1. From this checkout, make the hub checkout once. `main` must not be checked out here.
+
+   ```bash
+   git worktree add ~/.sef-hub main
+   ```
+
+2. Compare every live path with its copy. `status` exits 0 when nothing differs and nothing is new.
+
+   ```bash
+   python3 ~/.sef-hub/tools/harness_inventory.py status
+   ```
+
+3. Preview the links, then link:
+
+   ```bash
+   python3 ~/.sef-hub/install.py --home "$HOME" --dry-run
+   python3 ~/.sef-hub/install.py --home "$HOME"
+   ```
+
+- The installer keeps each replaced original in `~/.sef-install/backups/`.
+- `python3 ~/.sef-hub/install.py --home "$HOME" --uninstall` puts the originals back.
+- A home path that links into another repository stays with that repository. The installer skips it and says so.
+  Today that applies to `local-gpu-offload` (local-ai-stack) and `video-playbook`.
+
+### Grow it
+
+After the link, each home path is a link into `~/.sef-hub`. An edit through it is an edit in the repo.
+Run these commands in `~/.sef-hub`:
+
+| To | Run |
+|---|---|
+| See what differs, what is missing and what is new | `python3 tools/harness_inventory.py status` |
+| Commit your edits with the regenerated graph | `python3 tools/harness_inventory.py save -m "message"` |
+| Add a new live skill, agent, hook or script | `python3 tools/harness_inventory.py add ~/.claude/skills/<name>`, then `python3 install.py --home "$HOME"` |
+| Copy newer live files of unlinked paths into the repo | `python3 tools/harness_inventory.py sync` |
+
+- `save` compiles the graph, runs `check`, and commits only the harness and the generated files.
+- `save` refuses while other files have changes, so the generated graph always matches the commit.
+- `save` commits on the hub's current branch. Push that branch, or open a pull request first to run CI.
+- The second `install.py` run links only the new bindings and leaves the others alone.
+- local-ai-stack's installer edits a managed block inside `CLAUDE.md` and `AGENTS.md` in place.
+  After the link, those edits land in the hub, and `save` commits them.
+- Gemini (`~/.gemini/GEMINI.md`) and OpenCode files are not in the hub yet.
 
 ## Check
 
@@ -105,7 +151,7 @@ CI runs the same suites, except the gitleaks scan, in [.github/workflows/check.y
 
 ```bash
 python3 tools/sef_graph.py check
-python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub tools.test_evidence_replay
 uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity
@@ -136,7 +182,7 @@ semantic-engineering-foundation-os/
 ├── global/              the global AGENTS.md and CLAUDE.md for both hosts
 ├── scripts/             validate_okf.py and the session scripts
 ├── knowledge/           OKF knowledge bundle; _drafts/ holds the P7 cards
-├── tools/               sef_graph.py (the graph of SEF itself), guards and every test suite
+├── tools/               sef_graph.py (the graph of SEF itself), harness_inventory.py (the hub), guards, tests
 ├── architecture/        design package (OKF): 13 chapters, graph/, views/, registries/
 ├── development/
 │   ├── SESSION_STATE.md     current state and next action
@@ -150,7 +196,7 @@ semantic-engineering-foundation-os/
 │   ├── execplans/           EP-00 … EP-09
 │   ├── CODEX_BUILD.md       the build contract
 │   ├── codex_build.py       the launcher that ran the build
-│   ├── harness-inventory.json   the 56 host paths that install.py links
+│   ├── harness-inventory.json   every host path that install.py links, with file hashes
 │   ├── adoption/            P4 patches for other repos
 │   └── evidence/            receipts from each ExecPlan
 ├── prompts/             prompt index (OKF bundle)

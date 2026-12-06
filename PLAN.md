@@ -2,7 +2,7 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.13.1
+plan_version: 0.14.0
 updated: 2026-12-06
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9]
 ---
@@ -256,6 +256,11 @@ current `SKILL.md` files already use name/description frontmatter (`inferred`). 
 **Global instructions.** `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` move to `global/` under git;
 `install.py` links them back. Git history replaces the `.bak` copies.
 
+**Growth (I-081; D-049, proposed).** After the link, the harness grows in place. An edit through a linked home
+path is an edit in the hub checkout, and `tools/harness_inventory.py save` commits it with the regenerated graph.
+`add` copies a new live item in and records it; `install.py` then links it without an uninstall. A home path that
+links into another repository stays with that repository, and the installer skips it.
+
 **Knowledge (OKF).** The OS keeps its own OKF bundle:
 
 ```
@@ -337,6 +342,8 @@ blockers, authority boundaries, exhausted budgets or evidence-backed completion.
 
 - **Install.** The OS repo is cloned once per machine; `install.py` links kernel hooks, skills,
   agents and global instructions into `~/.claude` and `~/.codex`. Uninstall restores the previous files.
+  The links point at a separate `main` worktree, `~/.sef-hub`, so branch work never changes the live
+  harness (D-049, proposed).
 - **New projects.** `sef init` copies `baseline/` (works offline and on existing repos). Proposed
   engine: Copier, which generates projects from a template and later updates them as the template
   evolves ([S6], OD-18). A GitHub template repo ([S4] §3) is optional, for the "Use this template" button.
@@ -1120,3 +1127,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.12.0 | 2026-12-05 | EP-01 delivered its in-repo work (PR #2), then the build stopped at P1's owner-only link step because P2 required all of P1. Owner: owner steps must not stop the build (D-026): they go into `development/OWNER_STEPS.md`, and each phase needs only the previous phase's in-repo deliverables. | D-026, I-077 |
 | 0.13.0 | 2026-12-06 | The build finished: EP-00…EP-09 are done (PRs #1–#10). Owner: analyze the repo end to end, fix it and finish its documentation (I-080). Updated the status block, the P0 and P0b status, §9.1 tense, and added §9.2 build outcome. No goal, acceptance criterion or decision changed. | I-080, D-048 |
 | 0.13.1 | 2026-12-06 | The PR stack is merged to `main` in order, on the owner's word: "merge them all in order" (OS-1). The status block says so. No goal, criterion or decision changed. | OS-1 |
+| 0.14.0 | 2026-12-06 | Owner: make this repo the skill hub, then "Yes, build and link" (I-081). Added the growth paragraph to §5.2 and the hub worktree to §5.4. The hub commands are `status`, `add`, `sync` and `save`; `install.py` links new bindings and skips home paths owned by other repositories (D-049). No goal or acceptance criterion changed. | I-081, D-049 |

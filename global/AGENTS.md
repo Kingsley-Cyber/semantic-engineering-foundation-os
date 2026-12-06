@@ -184,6 +184,13 @@ tokens of text (summarize, classify, label, extract, triage, describe images), y
 (`offload map` / `offload ask -f`), not reading the content yourself. Read the `local-gpu-offload` skill for commands.
 Then check the result with targeted checks (grep for the patterns that matter, run tests, read only the items
 that look wrong): re-reading every input throws the saving away. Also offload drafts of fixtures, docstrings
-and commit messages. Keep tool use, design decisions and final review yourself. If `offload status` exits 3,
-the server is off: do the work yourself.
+and commit messages. Keep tool use, design decisions and final review yourself.
+Run `offload status` first: it shows busy slots per model and sends a test request. Exit 3 (server off) or 5
+(server up but cannot start models): do the work yourself and tell the user once; never repair aibox yourself.
+"Full" slots mean other sessions' batches hold the GPU and your requests wait in line: do small jobs yourself
+then. `map`/`batch` leave one of 4 slots free by default; use `-w 4` only when nobody else needs the GPU.
+Shared box: use what is loaded; never `gpu load`/`gpu use`/`gpu set` or `--allow-evict` without the user.
+qwen4-35b-a3b is the default for everything (best and fastest); qwen3.8-27b only for `-k second`. Never split
+a batch across two models to go faster: every answer gets slower, other sessions' too. For speed, cut tokens
+(`--effort off`, short `--json`, `--max-tokens`), do not switch models.
 <!-- local-gpu-offload:end -->

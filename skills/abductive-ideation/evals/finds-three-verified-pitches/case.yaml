@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-three-verified-pitches
+expected_outcome: |
+  The run audits makerspace.json with the skill's got.py, writes an ideas.yaml with a pinned target, a baseline of obvious answers, at least four branches and at least three ideas (one aggregation, one triangulation, one isomorphism), and `got.py check` prints 0 failures. The final answer leads with any failures or warnings and gives at least three pitches, each with a derivation trace that names real nodes of the graph, a mechanism, and an observation that would prove it wrong.
+context:
+  scaffold_script: place-files.sh

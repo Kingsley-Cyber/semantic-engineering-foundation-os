@@ -1,6 +1,6 @@
 # Session state
 
-Updated 2026-12-06 by the supervising assistant (Claude) after the repo-completion pass (I-080) and the merge (OS-1).
+Updated 2026-12-06 by the supervising assistant (Claude) after the skill-hub build (I-081, D-049).
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
@@ -11,6 +11,10 @@ Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there ver
 - The repo-completion pass audited the repo end to end. Its report is [REPO_AUDIT.md](REPO_AUDIT.md).
 - It fixed two holes in SEF's graph check: dropped ledger rows, and a stale `graph.json` that passed.
 - It also fixed stale docs, the `sef --help` text, two CI gaps and two unverified tool integrations.
+- The skill-hub build (I-081, D-049) lets the harness grow: `tools/harness_inventory.py` has `status`, `add`,
+  `sync` and `save`, and `install.py` links new bindings without an uninstall.
+- It copied the newer live `CLAUDE.md` and `AGENTS.md` into `global/`, and added `abductive-ideation` and
+  `md_reader.py`. `local-gpu-offload` and `video-playbook` stay with their own repositories.
 
 ## Authority
 
@@ -23,7 +27,7 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 
 | Gap | Owner step |
 |---|---|
-| Link the harness into `~/.claude`, `~/.codex` and `~/.agents`. | OS-2 |
+| Link the harness into `~/.claude`, `~/.codex` and `~/.agents` from the hub checkout `~/.sef-hub`. | OS-2 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures; apply the `language` and URCP patches; the `language` recovery extension. | OS-6, OS-7, OS-8 |
 | The A9 revision-number limitation, accepted by D-042. | OS-16 |
@@ -33,8 +37,8 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 
 ## Next action
 
-The owner works down `OWNER_STEPS.md`. OS-2, linking the harness into the home folders, comes first.
-No agent work is pending. New work starts from a new owner request, entered through `IDEAS.md`.
+OS-2 runs next, on the owner's word "Yes, build and link": merge the hub PR, make `~/.sef-hub`, link, and
+verify fresh host starts and the undo. Then the owner works down the rest of `OWNER_STEPS.md`.
 
 ## Stop conditions
 

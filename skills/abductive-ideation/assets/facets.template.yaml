@@ -1,0 +1,14 @@
+# One facet = one question asked of every node of a type, with a closed set of answers.
+# Values are mechanisms (what the node does), not topics (what it is about).
+facets:
+  <facet_name>:
+    question: <the question>
+    applies_to: [<NodeType>]
+    values: [<value_a>, <value_b>, <value_c>]
+    definitions:
+      <value_a>: <one line; how it differs from its nearest value>
+      <value_b>: <...>
+      <value_c>: <...>
+    opposes: [[<value_a>, <value_b>]]
+labels:
+  <node_id>: {<facet_name>: <value_a>}

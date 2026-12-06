@@ -1,0 +1,64 @@
+run:
+  title: Abductive ideation over <source>
+  goal: <what the user wants more of, in their vocabulary>
+  graph: graph.json
+  facets: facets.yaml
+  cluster_by: <attribute>
+target:
+  t0: <the end state, as a paradox>
+  t_minus_1: <what must be true the moment before>
+  law: <the invariant that turns T-1 into T0>
+baseline:
+  - <obvious answer 1>
+  - <obvious answer 2>
+  - <obvious answer 3>
+  - <obvious answer 4>
+  - <obvious answer 5>
+branches:
+  - {id: A, lens: <field>, claim: <how T-1 comes about, in the lens's terms, 45 words at most>, predicts: <what else must hold if true>, status: kept}
+  - {id: B, lens: <field>, claim: <...>, predicts: <...>, status: kept}
+  - {id: C, lens: <field>, claim: <...>, predicts: <...>, status: kept}
+  - {id: D, lens: <field>, claim: <...>, predicts: <...>, status: kept}
+not_done: []
+rejected: []
+findings: []   # facts about the source that a rejected idea exposed; not new concepts
+ideas:
+  - id: I1
+    operator: aggregation
+    from_branches: [A, C]
+    title: <high-concept title>
+    logline: <one paradoxical sentence>
+    surprising_fact: <from the audit>
+    trace: {inputs: [<Node A>, <Node B>]}
+    emergent: {name: <New Name>, kind: <node type>, property: <what exists only in the combination>}
+    mechanics: [<step 1>, <step 2>, <step 3>]
+    non_obviousness: <why a walk along edges misses it>
+    falsifier: <the observation that would count against it>
+    provenance: inferred
+    q_next: <one self-contained question or statement>
+  - id: I2
+    operator: triangulation
+    title: <...>
+    logline: <...>
+    surprising_fact: <...>
+    trace: {poles: [<Node A>, <Node B>], loop_return: <what the last step feeds back into the first>, opposition: <only if the graph does not mark it>}
+    emergent: {name: <Bridge Name>, kind: <node type>, property: <...>}
+    mechanics: [<step 1>, <step 2>, <step 3>]
+    non_obviousness: <...>
+    falsifier: <...>
+    provenance: inferred
+    q_next: <...>
+  - id: I3
+    operator: isomorphism
+    title: <...>
+    logline: <...>
+    surprising_fact: <...>
+    trace:
+      source_pattern: [[<S>, <relation>, <O>]]
+      mapping: {<S>: <T>, <O>: "NEW: <name>"}
+    emergent: {name: <name>, kind: <node type>, property: <...>}
+    mechanics: [<step 1>, <step 2>, <step 3>]
+    non_obviousness: <...>
+    falsifier: <...>
+    provenance: inferred
+    q_next: <...>
