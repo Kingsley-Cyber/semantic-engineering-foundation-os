@@ -1,5 +1,30 @@
 # Session state
 
+EP-06 is blocked after three failed semantic recovery rounds. EP-07 remains draft.
+Branch: `codex/EP-06`; existing draft PR #7. This run archives and reviews the supervisor's final permitted output.
+
+Round 3 improves role reporting and correctly recovers checkpoint provenance, implementation, preservation and authority limits.
+It reads and cites the prior plan but omits revision 1. Round 1 already identified this criterion 2 failure.
+All other frozen criteria and the authorized next action pass builder review. A9 remains unproven.
+A10 retains its authored mechanical reconciliation proof. No independent review or owner acceptance is claimed.
+
+`development/evidence/ep06/recovery-round3/` preserves all five provider outputs byte-for-byte.
+`recovery-round3-review.md` cites every criterion, answer passage, event line and source record.
+The general skill correction directs reporting toward criterion 2; the review discloses this influence.
+All earlier failures, frozen criteria, drivers, source snapshots, original tests and the protected launcher remain unchanged.
+
+Archive and source audits pass; 108 frozen evidence/test/launcher files retain their bytes.
+Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles pass.
+EV-ep06-round3-reviewed-archive and EV-ep06-round3-reviewed-inputs record integrity only, not semantic success.
+
+D-041 preserves the existing evaluation standard. OS-14 execution and review are complete.
+OS-15 requires owner disposition; the supplied ExecPlan and repository three-round limit forbid another semantic trial.
+No further implementation can close that proof gap without an unauthorized new evaluation.
+Next: owner reviews recovery-round3-review.md and records any explicit change to acceptance or authorization.
+OS-11 and earlier owner outcomes remain separate and open. No live adoption or host configuration changed.
+
+## Earlier session record
+
 EP-06 is blocked on permitted execution of the final recovery round. Round 2 remains incomplete on governing role mappings.
 Branch: `codex/EP-06`; existing draft PR #7. EP-07 remains draft.
 All final local suites pass: 48 prototype, 24 kernel/recovery and seven graph/proposal checks. Both OKF bundles pass.

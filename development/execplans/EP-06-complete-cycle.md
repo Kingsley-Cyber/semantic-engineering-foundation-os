@@ -15,13 +15,14 @@ verification_required:
   - python3 scripts/validate_okf.py architecture
   - gitleaks git --no-banner --redact .
 stop_conditions: [development/CODEX_BUILD.md, "Stop conditions"]
-next_action: "Supervisor executes OS-14 final recovery round on audited regenerated inputs; archive and review every frozen criterion; keep EP-07 draft until A9 passes"
+next_action: "Owner disposition required: A9 failed after three semantic rounds; review recovery-round3-review.md; no fourth round or EP-07 activation is authorized"
 x-documents: [C-query, C-kernel, C-evidence]
 ---
 
 # EP-06: Complete cycle
 
-Round 2 remains incomplete on role reporting. The generic correction and final-round inputs are ready; permitted execution is blocked locally.
+Round 3 fails the existing prior-revision reporting requirement. A9 remains unproven after all three permitted semantic rounds.
+The actual output is archived and reviewed. EP-06 stays blocked; EP-07 stays draft.
 
 ## Purpose / Big Picture
 
@@ -31,6 +32,13 @@ Introduce a new requirement during implementation. Reconcile affected work while
 Owner review remains separate from mechanical proof. Authored scenarios do not establish independent production adoption.
 
 ## Progress
+
+- [x] 2026-12-06T00:20:05.062401+00:00: Archive and input audits pass. All 108 frozen evidence/test/launcher files retain their bytes.
+- [x] 2026-12-06T00:20:05.062401+00:00: Local gates pass: 48 prototype, 24 kernel/recovery, seven graph/proposal; both OKF bundles pass.
+
+- [x] 2026-12-06T00:18:49.695909+00:00: Archived all five round-3 outputs byte-for-byte and reviewed every frozen criterion.
+- [x] 2026-12-06T00:18:49.695909+00:00: Recorded D-041: criterion 2 remains partial; the final answer omits prior revision 1.
+- [ ] A9 remains unproven after three semantic rounds. Owner disposition is required; no fourth round is authorized.
 
 - [x] 2026-12-06T00:10:18.106954+00:00: Completed EV-ep06-finalround-ci after correcting the GitHub log cache location; archived unchanged owner failures.
 
@@ -54,12 +62,15 @@ Owner review remains separate from mechanical proof. Authored scenarios do not e
 - [x] 2026-12-05T23:09:46.558850+00:00: Public proposal adapter passes real OpenSpec/CRG integration; EV-ep06-proposal records preservation and rejection checks.
 - [x] 2026-12-05T23:13:36Z: Authored mechanical cycle passes; source snapshots, proposal impact, native checks and checkpoint preserved.
 - [x] 2026-12-05T23:33:50.312262+00:00: Archived the permitted recovery and reviewed every frozen criterion in evidence/ep06/recovery-review.md.
-- [ ] A9 remains unproven: round 2 corrects revisions and checkpoint provenance but omits governing role-to-path relationships.
+- [x] 2026-12-06T00:18:49.695909+00:00: Reviewed the historical round-2 gap in round 3. Role reporting improved; prior-revision reporting regressed.
 - [x] 2026-12-05T23:33:50.312262+00:00: The unchanged recovery driver still fails before app-server initialization here. OS-12 records permitted-runtime execution.
 - [x] 2026-12-05T23:24:09.224216+00:00: Delivered draft PR #7. d1ca3d5 passes all implementation jobs on push 47581945673 and PR 47581965596. Owner-acceptance remains failed.
 - [x] 2026-12-05T23:20:22.351024+00:00: Prepared EP-07 as draft; activation waits for actual EP-06 recovery.
 
 ## Surprises & Discoveries
+
+Concurrent evidence registrations lost the first record during replacement. Re-registering the archive sequentially restored both successful records.
+Both recorded child exits are zero. The semantic verdict remains failed. No original evidence or assertion changed.
 
 GitHub log retrieval failed because its default cache was outside the writable sandbox.
 Checkpoint fb821cb recorded confirmed CI results before the evidence registration finished.
@@ -100,6 +111,23 @@ One evidence registration named a missing kernel/hooks.py subject. Its corrected
 The failed registration ran no child test; gate-invocation-error.log preserves the correction.
 
 ## Decision Log
+
+D-041 retains the criterion 2 failure already recorded in round 1. Linking the prior plan does not report its revision.
+The final answer states revision 2 but omits revision 1. Every other frozen criterion passes builder review.
+The generic skill correction directs reporting toward criterion 2; that influence is explicit in recovery-round3-review.md.
+OS-14 execution is complete. All three semantic rounds failed; owner disposition is required before any further recovery evaluation.
+Do not alter the answer, frozen criteria, tests, prior evidence or EP-07 draft state.
+
+- Decision: OS-14 round 3 (the last) is executed. The supervising assistant ran it outside the sandbox on
+  2026-12-06: `python3 development/evidence/ep06/audit_round3.py` (exit 0), then `python3
+  development/evidence/ep06/recover.py /private/tmp/sef-ep06/cycle-p8qxea5p /tmp/sef-ep06-recovery-round3` (exit 0,
+  74 s, `answer.md` 5,001 bytes). A search of the new scratch project found no prior findings, review text or
+  criteria. Note for the review: the round-3 skill change ("Name the governing roles and their mapped paths") is a
+  general recovery requirement, but it pushes toward criterion 2; say so in the A9 record.
+  If round 3 passes every criterion, record A9 as passed, mark EP-06 `done` and activate EP-07. If it fails, record
+  A9 as failed after three rounds with the diagnosis, keep EP-06 `blocked`, and end the run: the acceptance requires a
+  correct fresh recovery, no fourth round is allowed, and only the owner can accept P6 without it.
+  Date/Author: 2026-12-06, assistant.
 
 D-040 records the round-2 judgment and generic reporting correction. The unresolved finding already existed in round 1.
 No new criterion, kernel behavior or prose-grading rule is admitted. OS-13 execution is complete, not semantic acceptance.
@@ -159,6 +187,16 @@ D-036 records the setup correction and directory-alias integration. No assertion
 D-037 preserves the runtime blocker. Missing recovery is not an owner-review substitute.
 
 ## Outcomes & Retrospective
+
+Round 3 recovers governing relationships, implementation, preservation, checkpoint provenance, evidence limits and the authorized next action.
+It reads and cites the prior plan but omits its revision number. The same omission failed criterion 2 in round 1.
+A9 therefore remains unproven. The repository permits no fourth semantic round, so EP-06 remains blocked.
+recovery-round3-review.md cites every frozen criterion, answer passage, event line and relevant source.
+The archive preserves all five actual outputs. Both earlier failed rounds, original tests and the protected launcher remain unchanged.
+A10 retains its authored mechanical proof. OS-11 and earlier owner outcomes remain separate and open.
+No implementation change is admitted. The remaining action is owner disposition, not another model retry.
+
+### Historical pre-execution checkpoint
 
 Round 2 passes purpose, implementation, checkpoint, evidence-limit and next-action review. Manifest role reporting remains partial.
 The archived answer and all previous failures remain intact. A9 stays unproven; EP-07 stays draft.

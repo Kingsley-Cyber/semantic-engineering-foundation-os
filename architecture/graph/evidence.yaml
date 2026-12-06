@@ -10395,3 +10395,43 @@ evidence:
     Owner acceptance retains exit 1
 
     Changed implementation and audit subjects match the tested commit; semantic recovery remains unproven'
+- id: EV-ep06-round3-reviewed-inputs
+  title: Final-round unchanged source and prior-evidence audit; not semantic acceptance
+  validates:
+  - C-evidence
+  cmd: python3 development/evidence/ep06/audit_round3.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T00:19:32+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep06/audit_round3.py: b1993f60fe060f8252e7d7d25568416e8848b7651421da94f5278f74ca60245a
+    development/evidence/ep06/round3-provenance.json: b929b000c71d5fff12147883946b5dbb7579ef7d63f84491a122c97bc80eaced
+    development/evidence/ep06/cycle-round3/final.json: 64c366d9c12513e6f9de2919ec6b25b439da654e584c0a88ab4ce1663aba8e7b
+    development/evidence/ep06/cycle-round3/proof.json: daace24c4e85e63261ed81a0e4e695e273ca0a8c38fb86339bb47b9015e5dac5
+  output_tail: "  \"round2_archive\": {\n    \"archive_integrity\": \"PASS\",\n    \"artifacts\": 5,\n    \"frozen_files\"\
+    : 82,\n    \"process_exit\": 0,\n    \"answer_present\": true,\n    \"prompt\": \"Only project root substituted\",\n \
+    \   \"semantic_verdict\": \"Not graded here; see recovery-round2-review.md\"\n  },\n  \"frozen_files\": 90,\n  \"semantic_verdict\"\
+    : \"Not graded; review actual fresh output separately\"\n}"
+- id: EV-ep06-round3-reviewed-archive
+  title: Final recovery archive integrity; semantic review remains failed
+  validates:
+  - C-evidence
+  cmd: python3 development/evidence/ep06/audit_recovery_round3.py
+  exit: 0
+  kind: check
+  ran_at: '2026-12-06T00:20:01+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    development/evidence/ep06/audit_recovery_round3.py: 0ba4a40bed6e2f76e01adf338f8ecbc3ecb37d22b42d68aeee64b9fd45a24395
+    development/evidence/ep06/recovery-round3-provenance.json: 3172f6b5a068d169c9a3c884da973b54f1f623995d3797b172515acbba5b7c8b
+    development/evidence/ep06/recovery-round3-review.md: 0476ce97d074004108c885aff38996e0b4948d938613e7e43e47619e6a0429fe
+    development/evidence/ep06/recovery-criteria.md: bbbfd103f359b6db951a8d36156795edc5b414c0eac87ba031e1c277ced7918d
+    development/evidence/ep06/recovery-round3/answer.md: eb42ea56fab1b7472f0aa0bd64568a07440ee6839e0d86c9ab4994554733b62e
+    development/evidence/ep06/recovery-round3/events.jsonl: ad33d086c88de5172df07ef1ac12249a9e7c96eff699db85727573a00838c8ab
+    development/evidence/ep06/recovery-round3/receipt.json: 80babee26c6f877bb6a0fbc00e013ad7211d72dfdda4e2c7388bed5ebd487fc2
+    development/evidence/ep06/recovery-round3/prompt.txt: 11570e76c9ba75c07a744a3d9b568168c678a690a6ff932d53ec64bab25ec72f
+    development/evidence/ep06/recovery-round3/stderr.txt: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  output_tail: "{\n  \"archive_integrity\": \"PASS\",\n  \"artifacts\": 5,\n  \"frozen_files\": 108,\n  \"process_exit\":\
+    \ 0,\n  \"answer_present\": true,\n  \"prompt\": \"Only project root substituted\",\n  \"semantic_verdict\": \"Not graded\
+    \ here; see recovery-round3-review.md\"\n}"

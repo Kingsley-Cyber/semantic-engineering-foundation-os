@@ -192,7 +192,7 @@ D-040 adds generic role-reporting guidance; the isolated cycle and all source id
 
 | ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
 |---|---|---|---|---|---|---|
-| OS-14 | P6 | Supervisor runs the final semantic recovery round from a permitted runtime. Local app-server initialization fails with Operation not permitted. | Run the commands below. | Archive every output and review every frozen criterion; retain both prior failures. | Preserve output before removing only the new output directory; leave all source snapshots intact. | supervisor runs; execution prerequisite, not owner judgment |
+| OS-14 | P6 | Supervisor runs the final semantic recovery round from a permitted runtime. Local app-server initialization fails with Operation not permitted. | Run the commands below. | Archive every output and review every frozen criterion; retain both prior failures. | Preserve output before removing only the new output directory; leave all source snapshots intact. | executed and reviewed: all outputs archived; criterion 2 remains partial; three semantic rounds exhausted; see OS-15 |
 
 From this checkout in a permitted terminal:
 
@@ -213,3 +213,21 @@ Local startup failed before generation; recovery-round3-local preserves that rec
 If the final answer fails, retain A9 as unproven and report the exhausted evaluation allowance.
 If it passes, finish EP-06 delivery and activate EP-07 for the next bounded run.
 OS-11 remains owner review. No owner acceptance or live adoption is implied.
+
+## P6 exhausted recovery evaluation
+
+Round 3 fails the existing prior-revision reporting requirement. A9 remains unproven; A10 retains its mechanical evidence.
+OS-14 execution is complete. Its historical command above must not be rerun as another semantic evaluation.
+
+| ID | Phase | Owner step / boundary | Exact command or procedure | Verification | Undo | Status |
+|---|---|---|---|---|---|---|
+| OS-15 | P6 | Decide disposition after three failed semantic rounds. No fourth round or advance without A9 proof is authorized. | Read `development/evidence/ep06/recovery-round3-review.md` and all three archived answers. Record any changed acceptance or new authorization explicitly. | The owner decision names the unresolved prior-revision omission and preserves the failed evaluations. | No mutation is needed to review; retain the blocked state if no new decision is made. | open; EP-06 blocked, EP-07 draft |
+
+Read-only command from this checkout:
+
+```sh
+cat development/evidence/ep06/recovery-round3-review.md
+```
+
+This is a failed acceptance boundary, not an unexecuted supervisor assignment or deferred owner review.
+OS-11 remains separate. No accepted decision row is written by the assistant.
