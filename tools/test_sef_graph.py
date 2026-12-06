@@ -297,6 +297,18 @@ class GraphTests(unittest.TestCase):
         self.assertTrue(any("OP-gone" in x for x in gaps))
         self.assertFalse(any("OP-ok" in x for x in gaps))
 
+    def test_check_compares_the_whole_graph_json(self):
+        """meta.inputs hashes only record files, so a new document leaves it unchanged; graph.json is still stale."""
+        root = make_fixture(self.tmp)
+        gj = root / "architecture/graph/graph.json"
+        gj.write_text(sef_graph.graph_text(sef_graph.load(root, quiet=True)), encoding="utf-8")
+        self.assertIsNone(sef_graph.stale_graph_json(root, sef_graph.load(root, quiet=True)))
+        inputs = json.loads(gj.read_text(encoding="utf-8"))["meta"]["inputs"]
+        (root / "NOTES.md").write_text("# Notes\n\nSee [the plan](PLAN.md).\n")
+        g = sef_graph.load(root, quiet=True)
+        self.assertEqual(g.to_json()["meta"]["inputs"], inputs)
+        self.assertIn("not what compile would write", sef_graph.stale_graph_json(root, g))
+
     # --- the real repository
     def test_real_repo_compiles_without_errors(self):
         g = sef_graph.Graph(REPO).load()

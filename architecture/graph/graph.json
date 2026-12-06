@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "cf6608c452f355727ca4f95081b47a72222df053aa6134802914c9b220398d72"
   },
   "counts": {
-   "nodes": 2454,
-   "edges": 11137
+   "nodes": 2457,
+   "edges": 11147
   }
  },
  "nodes": [
@@ -1180,16 +1180,13 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
-   "ran_at": "2026-12-06T02:59:51+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py",
-    ".github/workflows/check.yml"
-   ],
+   "ran_at": "2026-12-06T03:55:42+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -1219,12 +1216,12 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
-   "ran_at": "2026-12-06T03:24:37+00:00",
+   "ran_at": "2026-12-06T03:59:15+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -1622,8 +1619,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
@@ -1633,7 +1630,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae"
    },
-   "ran_at": "2026-12-06T03:26:40+00:00",
+   "ran_at": "2026-12-06T04:01:05+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -1649,14 +1646,14 @@
    "subjects": {
     "sef": "2cf57cddec989589d175e219c59abfa34eea4ea7bcaef97cec1b88c36adaaf86",
     "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-06T03:27:31+00:00",
+   "ran_at": "2026-12-06T04:01:49+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -2014,11 +2011,11 @@
    "cmd": "python3 -m unittest tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:21:13+00:00",
+   "ran_at": "2026-12-06T03:56:21+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -2065,11 +2062,11 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-06T03:28:15+00:00",
+   "ran_at": "2026-12-06T04:02:40+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -2120,12 +2117,12 @@
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "scripts/update_tree.py": "03f4aa3ae979833472edd7102c04b4150b48402b46b3d28858389da88ad74c1a",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
-   "ran_at": "2026-12-06T03:28:59+00:00",
+   "ran_at": "2026-12-06T04:03:30+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -2189,7 +2186,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -2459,14 +2456,14 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:29:52+00:00",
+   "ran_at": "2026-12-06T04:04:24+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -3197,7 +3194,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -3467,16 +3464,16 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:32:31+00:00",
+   "ran_at": "2026-12-06T04:05:20+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "compatibility"
@@ -3542,7 +3539,7 @@
    "subjects": {
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/10-continuity-distribution-governance.md": "22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/01-premise.md": "dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
@@ -3557,7 +3554,7 @@
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
-   "ran_at": "2026-12-06T03:21:39+00:00",
+   "ran_at": "2026-12-06T03:56:49+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -3605,18 +3602,16 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "development/adoption/ep04/README.md": "b2be4ede4ff10d51b03f5da8d22f56fd8bf7ce767491bc11a270b5cf08b86c21",
     "development/adoption/ep04/intent-gap.md": "2b03615dd226833a5e8b08f57bc1b26ced8f9b7fdbf2678baf6571c19064b324",
     "development/execplans/EP-04-adopt-continuity.md": "f45393cfeb8ab52e9eddae71f4434ba8aa9109d90a8deb44bdc3ba299b798822",
     "development/adoption/ep04/adoption.py": "ff07d81c1883eac8060fcecfbf652f39cb138956e311a3c7d93c049e32533f33",
     "development/adoption/ep04/run_native.py": "e303c507c4fb339f5717ea8e33c495128f1204a7cc0d630f5365e8cc99291e05"
    },
-   "ran_at": "2026-12-06T03:00:20+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:56:12+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -4275,7 +4270,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -4545,16 +4540,16 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:33:34+00:00",
+   "ran_at": "2026-12-06T04:06:15+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -4772,7 +4767,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -5115,7 +5110,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -5126,9 +5121,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:34:47+00:00",
+   "ran_at": "2026-12-06T04:06:30+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -5615,7 +5610,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -5958,7 +5953,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -5969,9 +5964,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:36:38+00:00",
+   "ran_at": "2026-12-06T04:08:24+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -5997,7 +5992,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6340,7 +6335,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -6351,9 +6346,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:36:55+00:00",
+   "ran_at": "2026-12-06T04:08:42+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6379,7 +6374,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -6722,7 +6717,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -6733,9 +6728,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:36:46+00:00",
+   "ran_at": "2026-12-06T04:08:33+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -6778,7 +6773,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -7121,7 +7116,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -7132,9 +7127,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:35:42+00:00",
+   "ran_at": "2026-12-06T04:07:25+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -7579,7 +7574,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -7934,7 +7929,7 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
@@ -7945,9 +7940,9 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc",
     "tools/test_kernel_capture.py": "744e2cdeb41a2ed28913fac3965525bbb49c3bda5c6e15121204a016da5e7cc2",
     "tools/test_kernel_hooks.py": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:38:44+00:00",
+   "ran_at": "2026-12-06T04:10:34+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -9385,11 +9380,11 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "install.py": "e3fc423c8c430eb22171d5a2ee2ad89111529a97aab379db106a54768194b35f",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
@@ -9398,7 +9393,7 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
-   "ran_at": "2026-12-06T03:23:27+00:00",
+   "ran_at": "2026-12-06T03:58:38+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10014,10 +10009,10 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
@@ -10025,7 +10020,7 @@
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
-   "ran_at": "2026-12-06T03:22:33+00:00",
+   "ran_at": "2026-12-06T03:57:44+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10508,11 +10503,11 @@
    "exit": 0,
    "subjects": {
     "development/execplans/EP-09-observed-learning.md": "004ecc8e510a7088794914f6cd1d570d22e7975113f7fc69887f84a37092d87d",
-    "development/SESSION_STATE.md": "7bf4695dfc61d3357cbc66f6508232684e4d59bfd60c43ad5b58f3b8c747f23f",
+    "development/SESSION_STATE.md": "2e78e08dfee0a42c80ebb6c0a66325bb305040198a9c904080ed0582ddc8a05c",
     "development/OWNER_STEPS.md": "645c89c992ede9ae746179df0175ce6b23d94597293531bd1a1a895581760b07",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:24:09+00:00",
+   "ran_at": "2026-12-06T03:58:47+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10546,12 +10541,12 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:44:19+00:00",
+   "ran_at": "2026-12-06T04:11:29+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10585,12 +10580,12 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:45:47+00:00",
+   "ran_at": "2026-12-06T04:13:10+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10624,12 +10619,12 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T03:46:08+00:00",
+   "ran_at": "2026-12-06T04:13:33+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -10643,10 +10638,10 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10663,18 +10658,14 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:55:41+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:51:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10686,10 +10677,10 @@
    "cmd": "python3 scripts/validate_okf.py prompts",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10706,18 +10697,14 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:55:45+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:51:10+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10729,10 +10716,10 @@
    "cmd": "python3 scripts/validate_okf.py architecture",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10749,18 +10736,14 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:55:49+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:51:19+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10772,10 +10755,10 @@
    "cmd": "python3 scripts/validate_okf.py knowledge",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10792,18 +10775,14 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:55:53+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:51:28+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10815,10 +10794,10 @@
    "cmd": "gitleaks git --no-banner --redact .",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10835,18 +10814,14 @@
     "tools/test_observed_check.py": "ad26d5d966edacf4f42d229155986af2bb00fcd25c72b27c3646e957b9987fa6",
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:56:02+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:51:44+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -10962,10 +10937,10 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -10983,18 +10958,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:56:52+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:52:38+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11006,10 +10977,10 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11027,18 +10998,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:17+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:54:10+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11050,10 +11017,10 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11071,18 +11038,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:33+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:54:30+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11094,10 +11057,10 @@
    "cmd": "env UV_CACHE_DIR=/tmp/sef-ep09/uv uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11115,18 +11078,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:43+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:54:45+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11138,10 +11097,10 @@
    "cmd": "python3 scripts/validate_okf.py prompts",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11159,18 +11118,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:47+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:54:54+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11182,10 +11137,10 @@
    "cmd": "python3 scripts/validate_okf.py architecture",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11203,18 +11158,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:50+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:55:02+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11226,10 +11177,10 @@
    "cmd": "python3 scripts/validate_okf.py knowledge",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11247,18 +11198,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:58:54+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:55:11+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11270,10 +11217,10 @@
    "cmd": "gitleaks git --no-banner --redact .",
    "exit": 0,
    "subjects": {
-    "kernel/sef.py": "82e2b5f79d46f54749ed2f84d19fee18f410e8b0e96b52808a6a0333daeb411d",
+    "kernel/sef.py": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e",
     "kernel/graph.py": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b",
     "kernel/observed.py": "99825b8590b2f2c674285d187b898065ae976b62f5d76e7bacc072cd9f36ad5b",
-    ".github/workflows/check.yml": "5f022f87a5d14ad27a35db40515b00e350d7978a7df2123c7a22e5deffa8c336",
+    ".github/workflows/check.yml": "344cea2bd03d430a8e4f2664978c31fad55ed82865faa642971b1c78920ca16e",
     "tools/test_audit_cli.py": "3bc203fa86c07136973cd63d3f868e8a86c80c35636456f8235a3ac9589cc25e",
     "tools/test_baseline.py": "598498809f36d6825700fab77e088cd93732467c116b664996e64fb47cbda43a",
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5",
@@ -11291,18 +11238,14 @@
     "tools/test_observed_cli.py": "646f20dceec8d819a4bdf9df8eb4c1ea183d26d92f4e95ae43cbc9358bffaece",
     "tools/test_observed_identity.py": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a",
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "tools/test_upgrade_cli.py": "a19a519f7b7d3f567393dfa3eae95745511dff1e448cd48fd9c74663dd8d816c",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
-   "ran_at": "2026-12-06T02:59:04+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "kernel/sef.py",
-    ".github/workflows/check.yml",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:55:28+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "test"
   },
   {
@@ -11339,29 +11282,22 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "30a7bb1a65c71500d85c934ae1add7bb6d75fe9db18b4d29a3015ca6a0e431e5",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
-    "architecture/graph/operations.yaml": "c0f1f634edfe3c8af3a9a22ba6f0884e06d422941aff9ba220e69350b32f8db1",
+    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "9668946f9dc35721f6645729a4fd7eb3820f8b5df44316ce799f689cbc904afa",
-    "development/DECISIONS.md": "924ec802dddff40b820a2461a6e54e9c57f236617d8c80b52b7d5bc4c9fe261a",
-    "development/IDEAS.md": "59b8090c1d73bf09fb6d20422d0f87916c106b413d3aefc2d5c1bb5cecab26a5",
+    "PLAN.md": "245ce4ffa07b609f5417f9680609728295e65e8cafc0b2cf06bc363aaeab0c17",
+    "development/DECISIONS.md": "2dbeb1075336d6de06cabf0a15b4cc95f769815b86dbe33366fec94ca08f34a8",
+    "development/IDEAS.md": "e0c585324e0042b03c4af27d5e7518c6d48ef1ea9000b42d64a0cc107fd4b5e8",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
-    "tools/test_sef_graph.py": "86629673cc1d3331259f937c68988fceb8253d44409e7ae6b60a7aa0351ef239"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:00:06+00:00",
-   "fresh": false,
-   "stale_subjects": [
-    "tools/sef_graph.py",
-    "architecture/graph/operations.yaml",
-    "PLAN.md",
-    "development/DECISIONS.md",
-    "development/IDEAS.md",
-    "tools/test_sef_graph.py"
-   ],
+   "ran_at": "2026-12-06T03:55:57+00:00",
+   "fresh": true,
+   "stale_subjects": [],
    "evidence_kind": "check"
   },
   {
@@ -11910,7 +11846,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12180,14 +12116,14 @@
     "skills/video-stack/references/pipelines.md": "23e7b7c053830d8c242d41072d28a71062ef84f91043e1d1479ae36da830d711",
     "skills/video-stack/references/remotion.md": "661997fa0a5eec68f1d0f772e8ee0db4f5218231858045afdc774e30a2f0f7ca",
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4",
     "tools/test_harness_portability.py": "a9b44e4c7f167c45fb24b17dff10fbf4e58b1e94f7c585202c479ac14f4f94ae",
     "tools/test_install.py": "a26f962c2b124d82dbcdf26ff654f4c9286c20b04e16c646e87fcde988091f34",
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T03:25:46+00:00",
+   "ran_at": "2026-12-06T04:00:11+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -12239,7 +12175,7 @@
     "architecture/02-register.md": "d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b",
     "architecture/03-graph.md": "b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb",
     "architecture/04-gap-analysis.md": "f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02",
-    "architecture/05-architecture.md": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5",
+    "architecture/05-architecture.md": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29",
     "architecture/06-registries-and-operations.md": "837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e",
     "architecture/07-upstream-matrix.md": "58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196",
     "architecture/08-adoption-documentation-change.md": "0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2",
@@ -12253,9 +12189,9 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778"
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
-   "ran_at": "2026-12-06T03:21:21+00:00",
+   "ran_at": "2026-12-06T03:56:31+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -12278,9 +12214,9 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778"
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
-   "ran_at": "2026-12-06T03:21:30+00:00",
+   "ran_at": "2026-12-06T03:56:40+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "check"
@@ -12311,11 +12247,11 @@
    "cmd": "python3 -m unittest tools.test_sef_graph",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778",
-    "tools/test_sef_graph.py": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
+    "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
-   "ran_at": "2026-12-06T03:24:22+00:00",
+   "ran_at": "2026-12-06T03:59:00+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -12363,7 +12299,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "836d23fcc1f7d3d525b66ef406b3f6db9438b540999c57d44323a07948d7cb75"
+   "sha256": "67ebc421bdfd8e1cb15499b5b039ae67051fdcbc258727004d66ac16f4a22179"
   },
   {
    "id": "F:agents/builder.md",
@@ -12453,7 +12389,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/05-architecture.md",
-   "sha256": "033f705a0c845504bdafc8a1421142fa0e6aa2b01da443e012a29ca63b07dbd5"
+   "sha256": "62517605dcc34ad3c1fc0da659e3cd8bcb53148bcadbb05d0ab22bfc814cfb29"
   },
   {
    "id": "F:architecture/06-registries-and-operations.md",
@@ -12543,7 +12479,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "e9ac6f52a07c84e646b3f4041a79676330faf110c52398d9a5bc9e74c3a7ec19"
+   "sha256": "47fc673d1cd6e981bfd5044d2cca04acd79fe70d5e0b03a9cd60f347cd91e8cc"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -12840,7 +12776,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/REPO_AUDIT.md",
-   "sha256": "1a24983cc769738e21c8a87050d85dff52ae83d463ae11e1b26a851cf839329b"
+   "sha256": "773a9a712747815b04bd103248e032ec06bd93b1a2d3a345e08fe3e8c6ae7703"
   },
   {
    "id": "F:development/SESSION_LOG.md",
@@ -12858,7 +12794,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "7bf4695dfc61d3357cbc66f6508232684e4d59bfd60c43ad5b58f3b8c747f23f"
+   "sha256": "2e78e08dfee0a42c80ebb6c0a66325bb305040198a9c904080ed0582ddc8a05c"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -17133,7 +17069,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "sha256": "b2c839e201580d755cab64f54e1ce73bbe5cf41bc5bfecc2060ca63bfb579778"
+   "sha256": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
   },
   {
    "id": "F:tools/test_audit_cli.py",
@@ -17295,7 +17231,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "sha256": "7c174c35412c0d1cbb204d06acb93eac08135d64a37ac536dd350db7aeb13abb"
+   "sha256": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
   },
   {
    "id": "F:tools/test_upgrade_cli.py",
@@ -26716,83 +26652,83 @@
   {
    "id": "PY:tools/sef_graph.py::cmd_check",
    "kind": "Function",
-   "title": "cmd_check (tools/sef_graph.py:1121)",
+   "title": "cmd_check (tools/sef_graph.py:1138)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1121
+   "line": 1138
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_compile",
    "kind": "Function",
-   "title": "cmd_compile (tools/sef_graph.py:1072)",
+   "title": "cmd_compile (tools/sef_graph.py:1089)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1072
+   "line": 1089
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_context",
    "kind": "Function",
-   "title": "cmd_context (tools/sef_graph.py:1236)",
+   "title": "cmd_context (tools/sef_graph.py:1253)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1236
+   "line": 1253
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_evidence_run",
    "kind": "Function",
-   "title": "cmd_evidence_run (tools/sef_graph.py:1272)",
+   "title": "cmd_evidence_run (tools/sef_graph.py:1289)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1272
+   "line": 1289
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_gaps",
    "kind": "Function",
-   "title": "cmd_gaps (tools/sef_graph.py:1245)",
+   "title": "cmd_gaps (tools/sef_graph.py:1262)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1245
+   "line": 1262
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_impact",
    "kind": "Function",
-   "title": "cmd_impact (tools/sef_graph.py:1227)",
+   "title": "cmd_impact (tools/sef_graph.py:1244)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1227
+   "line": 1244
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_ladder",
    "kind": "Function",
-   "title": "cmd_ladder (tools/sef_graph.py:1259)",
+   "title": "cmd_ladder (tools/sef_graph.py:1276)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1259
+   "line": 1276
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_show",
    "kind": "Function",
-   "title": "cmd_show (tools/sef_graph.py:1209)",
+   "title": "cmd_show (tools/sef_graph.py:1226)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1209
+   "line": 1226
   },
   {
    "id": "PY:tools/sef_graph.py::cmd_why",
    "kind": "Function",
-   "title": "cmd_why (tools/sef_graph.py:1218)",
+   "title": "cmd_why (tools/sef_graph.py:1235)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1218
+   "line": 1235
   },
   {
    "id": "PY:tools/sef_graph.py::first_sentence",
@@ -26822,6 +26758,15 @@
    "line": 839
   },
   {
+   "id": "PY:tools/sef_graph.py::graph_text",
+   "kind": "Function",
+   "title": "graph_text (tools/sef_graph.py:1072)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1072
+  },
+  {
    "id": "PY:tools/sef_graph.py::load",
    "kind": "Function",
    "title": "load (tools/sef_graph.py:1062)",
@@ -26833,11 +26778,11 @@
   {
    "id": "PY:tools/sef_graph.py::main",
    "kind": "Function",
-   "title": "main (tools/sef_graph.py:1304)",
+   "title": "main (tools/sef_graph.py:1321)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1304
+   "line": 1321
   },
   {
    "id": "PY:tools/sef_graph.py::md_sections",
@@ -26869,11 +26814,11 @@
   {
    "id": "PY:tools/sef_graph.py::need",
    "kind": "Function",
-   "title": "need (tools/sef_graph.py:1146)",
+   "title": "need (tools/sef_graph.py:1163)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1146
+   "line": 1163
   },
   {
    "id": "PY:tools/sef_graph.py::norm_ws",
@@ -26905,56 +26850,56 @@
   {
    "id": "PY:tools/sef_graph.py::render_context",
    "kind": "Function",
-   "title": "render_context (tools/sef_graph.py:1188)",
+   "title": "render_context (tools/sef_graph.py:1205)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1188
+   "line": 1205
   },
   {
    "id": "PY:tools/sef_graph.py::render_impact",
    "kind": "Function",
-   "title": "render_impact (tools/sef_graph.py:1176)",
+   "title": "render_impact (tools/sef_graph.py:1193)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1176
+   "line": 1193
   },
   {
    "id": "PY:tools/sef_graph.py::render_show",
    "kind": "Function",
-   "title": "render_show (tools/sef_graph.py:1154)",
+   "title": "render_show (tools/sef_graph.py:1171)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1154
+   "line": 1171
   },
   {
    "id": "PY:tools/sef_graph.py::render_why",
    "kind": "Function",
-   "title": "render_why (tools/sef_graph.py:1164)",
+   "title": "render_why (tools/sef_graph.py:1181)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1164
+   "line": 1181
   },
   {
    "id": "PY:tools/sef_graph.py::replay_command",
    "kind": "Function",
-   "title": "replay_command (tools/sef_graph.py:1115)",
+   "title": "replay_command (tools/sef_graph.py:1132)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1115
+   "line": 1132
   },
   {
    "id": "PY:tools/sef_graph.py::replay_evidence",
    "kind": "Function",
-   "title": "replay_evidence (tools/sef_graph.py:1091)",
+   "title": "replay_evidence (tools/sef_graph.py:1108)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/sef_graph.py",
-   "line": 1091
+   "line": 1108
   },
   {
    "id": "PY:tools/sef_graph.py::settled_ids",
@@ -27000,6 +26945,15 @@
    "origin": "extracted",
    "path": "tools/sef_graph.py",
    "line": 66
+  },
+  {
+   "id": "PY:tools/sef_graph.py::stale_graph_json",
+   "kind": "Function",
+   "title": "stale_graph_json (tools/sef_graph.py:1077)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/sef_graph.py",
+   "line": 1077
   },
   {
    "id": "PY:tools/sef_graph.py::table",
@@ -28037,6 +27991,15 @@
    "line": 91
   },
   {
+   "id": "PY:tools/test_sef_graph.py::GraphTests.test_check_compares_the_whole_graph_json",
+   "kind": "Function",
+   "title": "GraphTests.test_check_compares_the_whole_graph_json (tools/test_sef_graph.py:300)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_sef_graph.py",
+   "line": 300
+  },
+  {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_context_respects_budget_and_priority",
    "kind": "Function",
    "title": "GraphTests.test_context_respects_budget_and_priority (tools/test_sef_graph.py:140)",
@@ -28201,11 +28164,11 @@
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_real_repo_compiles_without_errors",
    "kind": "Function",
-   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:301)",
+   "title": "GraphTests.test_real_repo_compiles_without_errors (tools/test_sef_graph.py:313)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
-   "line": 301
+   "line": 313
   },
   {
    "id": "PY:tools/test_sef_graph.py::GraphTests.test_source_body_tamper_fails",
@@ -89886,6 +89849,13 @@
    "origin": "extracted"
   },
   {
+   "s": "F:architecture/05-architecture.md",
+   "t": "F:development/REPO_AUDIT.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/06-registries-and-operations.md",
    "t": "C-opreg",
    "type": "documents",
@@ -104202,13 +104172,6 @@
   },
   {
    "s": "PY:tools/sef_graph.py::cmd_check",
-   "t": "PY:tools/sef_graph.py::Graph.to_json",
-   "type": "calls",
-   "status": "implemented",
-   "origin": "inferred"
-  },
-  {
-   "s": "PY:tools/sef_graph.py::cmd_check",
    "t": "PY:tools/sef_graph.py::generate",
    "type": "calls",
    "status": "implemented",
@@ -104224,6 +104187,13 @@
   {
    "s": "PY:tools/sef_graph.py::cmd_check",
    "t": "PY:tools/sef_graph.py::replay_evidence",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::cmd_check",
+   "t": "PY:tools/sef_graph.py::stale_graph_json",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -104259,6 +104229,13 @@
   {
    "s": "PY:tools/sef_graph.py::cmd_compile",
    "t": "PY:tools/sef_graph.py::generate",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::cmd_compile",
+   "t": "PY:tools/sef_graph.py::graph_text",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -104663,6 +104640,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/sef_graph.py::graph_text",
+   "t": "PY:tools/sef_graph.py::Graph.to_json",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::graph_text",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/sef_graph.py::load",
    "t": "PY:tools/sef_graph.py::Graph",
    "type": "calls",
@@ -104944,6 +104935,27 @@
   },
   {
    "s": "PY:tools/sef_graph.py::split_frontmatter",
+   "t": "F:tools/sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::stale_graph_json",
+   "t": "PY:tools/sef_graph.py::Graph.to_json",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::stale_graph_json",
+   "t": "PY:tools/sef_graph.py::graph_text",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/sef_graph.py::stale_graph_json",
    "t": "F:tools/sef_graph.py",
    "type": "part_of",
    "status": "implemented",
@@ -106477,6 +106489,27 @@
   },
   {
    "s": "PY:tools/test_sef_graph.py::GraphTests.test_accepted_without_owner_decision_fails",
+   "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_check_compares_the_whole_graph_json",
+   "t": "PY:tools/test_sef_graph.py::GraphTests.load",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "inferred"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_check_compares_the_whole_graph_json",
+   "t": "PY:tools/test_sef_graph.py::make_fixture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_sef_graph.py::GraphTests.test_check_compares_the_whole_graph_json",
    "t": "F:tools/test_sef_graph.py",
    "type": "part_of",
    "status": "implemented",

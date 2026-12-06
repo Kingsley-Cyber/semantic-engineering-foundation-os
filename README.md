@@ -17,7 +17,7 @@ The owner has not merged the work or accepted the designs yet.
 | Nothing is on `main`. PRs #1 to #10 and the repo-completion PR wait for a merge, oldest first. | OS-1 |
 | The harness is not linked into `~/.claude`, `~/.codex` and `~/.agents`. | OS-2 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
-| The continuity patches for `language` and URCP are prepared, not applied. | OS-6, OS-7, OS-8 |
+| URCP's 3 pre-existing test failures. The `language` and URCP continuity patches are prepared, not applied. | OS-6, OS-7, OS-8 |
 | The five draft knowledge cards wait for review. Nothing is promoted to canon. | OS-17 |
 | The live baseline upgrade (A5) and the weekly audit scheduler. | OS-18, OS-19 |
 | A later real failure caught by the failure-derived check (P9). | OS-20 |
@@ -34,7 +34,7 @@ Every design stays `proposed` until the owner accepts it.
 
 | Phase | ExecPlan, PR | Delivered in this repo | Result |
 |---|---|---|---|
-| P0 Build loop | EP-00, #1 | CI, the accepted-row guard, the Codex launcher | The launcher's restart test passed in all 7 launcher starts |
+| P0 Build loop | EP-00, #1 | CI, the accepted-row guard, `.gitignore` for run output | The launcher's restart test passed in all 7 launcher starts |
 | P1 Harness under git | EP-01, #2 | 56 host paths in `skills/`, `agents/`, `global/`, `scripts/`, `kernel/hooks/`; reversible `install.py` | Live link not run (OS-2) |
 | P2 Kernel v0 | EP-02, #3 | `sef` continuity commands and hooks for both hosts | Codex live proofs pass; Claude live proofs open (OS-3) |
 | P3 Baseline v1 | EP-03, #4 | `baseline/`: Copier template, `foundation.toml`, governance files | Scratch init passes; real init on both hosts open (OS-5) |
@@ -101,8 +101,8 @@ The installer keeps the replaced originals. `python3 install.py --home "$HOME" -
 
 ## Check
 
-These are the gates that every ExecPlan ran, from the repository root.
-CI runs the same suites in [.github/workflows/check.yml](.github/workflows/check.yml).
+These are the final gates (EP-09). Run them from the repository root.
+CI runs the same suites, except the gitleaks scan, in [.github/workflows/check.yml](.github/workflows/check.yml).
 
 ```bash
 python3 tools/sef_graph.py check
@@ -116,8 +116,8 @@ python3 scripts/validate_okf.py knowledge
 gitleaks git --no-banner --redact .
 ```
 
-`tools/sef_graph.py check` also reports evidence records whose subject files changed (`STALE`).
-Those records are history; `python3 tools/sef_graph.py evidence run` writes a fresh one.
+`tools/sef_graph.py check` also counts evidence records whose subject files changed after they ran.
+A stale record is older proof, not a failure. `python3 tools/sef_graph.py evidence run` writes a fresh one.
 
 ## Layout
 
@@ -151,6 +151,7 @@ semantic-engineering-foundation-os/
 │   ├── execplans/           EP-00 … EP-09
 │   ├── CODEX_BUILD.md       the build contract
 │   ├── codex_build.py       the launcher that ran the build
+│   ├── harness-inventory.json   the 56 host paths that install.py links
 │   ├── adoption/            P4 patches for other repos
 │   └── evidence/            receipts from each ExecPlan
 ├── prompts/             prompt index (OKF bundle)

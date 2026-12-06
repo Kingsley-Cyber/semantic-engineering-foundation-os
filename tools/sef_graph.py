@@ -1069,6 +1069,23 @@ def load(root: Path, quiet: bool = False) -> Graph:
     return g
 
 
+def graph_text(g: Graph) -> str:
+    """The exact text compile writes to graph.json; check compares against the same text."""
+    return json.dumps(g.to_json(), indent=1, ensure_ascii=False) + "\n"
+
+
+def stale_graph_json(root: Path, g: Graph) -> Optional[str]:
+    """Why graph.json differs from what compile would write, or None when it matches.
+    meta.inputs hashes only the record files, but documents and evidence subjects also shape the graph,
+    so the whole text is compared (closed world)."""
+    text = (root / GRAPH / "graph.json").read_text(encoding="utf-8")
+    if json.loads(text).get("meta", {}).get("inputs") != g.to_json()["meta"]["inputs"]:
+        return "graph.json is older than its inputs: run compile"
+    if text != graph_text(g):
+        return "graph.json is not what compile would write (a document or evidence subject changed): run compile"
+    return None
+
+
 def cmd_compile(args) -> int:
     """sef-implements: C-compiler, C-docs, OP-graph-compile"""
     root = Path(args.root)
@@ -1077,7 +1094,7 @@ def cmd_compile(args) -> int:
         print(f"FAIL: {len(g.errors)} errors; nothing written.")
         return 1
     out = root / GRAPH / "graph.json"
-    out.write_text(json.dumps(g.to_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(graph_text(g), encoding="utf-8")
     files = generate(g)
     for rel, content in files.items():
         p = root / rel
@@ -1125,9 +1142,9 @@ def cmd_check(args) -> int:
     stale = []
     gj = root / GRAPH / "graph.json"
     if gj.is_file():
-        old = json.loads(gj.read_text(encoding="utf-8"))
-        if old.get("meta", {}).get("inputs") != g.to_json()["meta"]["inputs"]:
-            stale.append("graph.json is older than its inputs: run compile")
+        reason = stale_graph_json(root, g)
+        if reason:
+            stale.append(reason)
         for rel, content in generate(g).items():
             p = root / rel
             if not p.is_file() or p.read_text(encoding="utf-8") != content:

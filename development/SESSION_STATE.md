@@ -7,8 +7,9 @@ Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there ver
 
 - The build is complete. ExecPlans EP-00 to EP-09 are `done`. No ExecPlan is active and no launcher runs.
 - Per-phase results are in [README.md](../README.md#what-each-phase-delivered) and `PLAN.md` §9.2.
-- The repo-completion pass audited the repo end to end. It fixed stale docs, the `sef --help` text, two CI gaps
-  and two unverified tool integrations. Its report is [REPO_AUDIT.md](REPO_AUDIT.md).
+- The repo-completion pass audited the repo end to end. Its report is [REPO_AUDIT.md](REPO_AUDIT.md).
+- It fixed two holes in SEF's graph check: dropped ledger rows, and a stale `graph.json` that passed.
+- It also fixed stale docs, the `sef --help` text, two CI gaps and two unverified tool integrations.
 
 ## Authority
 
