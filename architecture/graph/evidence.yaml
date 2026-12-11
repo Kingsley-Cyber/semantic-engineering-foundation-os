@@ -7382,42 +7382,6 @@ evidence:
     Errors: 0  Warnings: 0  Stubs: 0
 
     Result: PASS'
-- id: EV-okf-architecture
-  title: python3 scripts/validate_okf.py architecture
-  validates:
-  - C-docs
-  cmd: python3 scripts/validate_okf.py architecture
-  exit: 0
-  kind: check
-  ran_at: '2026-12-06T06:06:34+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    architecture/01-premise.md: dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0
-    architecture/02-register.md: d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b
-    architecture/03-graph.md: b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb
-    architecture/04-gap-analysis.md: f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02
-    architecture/05-architecture.md: aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4
-    architecture/06-registries-and-operations.md: 837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e
-    architecture/07-upstream-matrix.md: 58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196
-    architecture/08-adoption-documentation-change.md: 0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2
-    architecture/09-planning-ideation-knowledge-context.md: cc7bb2919304e340d41c745b694590f0d68288b9c7ae05d8b2c70449b4beeb12
-    architecture/10-continuity-distribution-governance.md: 22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9
-    architecture/11-roadmap.md: a947ceaabe254b889912439f50f1df01d77fe727224f7918c860ddf28953aad2
-    architecture/12-scenarios.md: 42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7
-    architecture/13-open-items-and-adversarial.md: d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435
-    architecture/index.md: bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36
-    architecture/log.md: ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4
-    scripts/_okf.py: 5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53
-    scripts/_paths.py: 73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634
-    scripts/validate_okf.py: 4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b
-    tools/sef_graph.py: 0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966
-  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
-
-    Files checked: 31
-
-    Errors: 0  Warnings: 0  Stubs: 0
-
-    Result: PASS'
 - id: EV-ideation-board
   title: 'ideation-session board checker (I-082): 12 mutation cases and a partial board fail or pass as designed'
   validates:
@@ -11465,31 +11429,6 @@ evidence:
     development/OWNER_STEPS.md: 51dcc4a7e91aa63d1686cab8baae1a3c0a11a69905effe3c2b5ff6c015dbcdf5
     development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
   output_tail: 'PASS: final roadmap phase done; no active plan; OS-20 remains open'
-- id: EV-graph-check
-  title: python3 tools/sef_graph.py check
-  validates:
-  - C-compiler
-  cmd: python3 tools/sef_graph.py check
-  exit: 0
-  kind: check
-  ran_at: '2026-12-06T14:44:42+00:00'
-  host: Darwin 25.4.0, Python 3.9.6
-  subjects:
-    tools/sef_graph.py: 0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966
-    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
-    architecture/graph/intent.yaml: c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85
-    architecture/graph/architecture.yaml: eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d
-    architecture/graph/operations.yaml: 8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904
-    architecture/graph/planning.yaml: 93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4
-    architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
-    PLAN.md: c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7
-    development/DECISIONS.md: 5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612
-    development/IDEAS.md: 5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e
-    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
-    tools/test_sef_graph.py: 8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f
-  output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
-
-    OK: 0 errors, 0 warnings, 0 stale generated files, 48 stale evidence records.'
 - id: EV-harness-copy
   title: Complete harness copy with original bytes and modes
   validates:
@@ -12236,6 +12175,81 @@ evidence:
 
 
     OK'
+- id: EV-knowledge-gate
+  title: Mechanical knowledge gate, typed concept schemas, OKF index bridge, specificity retrieval and forced-consumption
+    A11 tests
+  validates:
+  - REQ-knowledge-authoring-contracts
+  - C-records
+  - C-query
+  - C-adapters
+  - C-evidence
+  cmd: uv run --python 3.11 --with pyyaml --with code-review-graph==2.4.0 python -m unittest tools.test_knowledge_gate tools.test_forced_graph_eval
+  exit: 0
+  kind: test
+  ran_at: '2026-12-11T01:30:14+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    kernel/knowledge.py: 20cd231fdd9afa4877772b70b534295f5287d0b6e4062cddaf8502dbae385b55
+    kernel/graph.py: 4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57
+    tools/test_knowledge_gate.py: 1cc1a162009bf7759ae5a03f9f96a7dfe563d378937755631413cff0e0bb2e2f
+    tools/eval_forced_graph.py: 74b6bd5842c3706e32892b9e2f81a61212efeb949dfc6d5976d06eb7c9535fdb
+    tools/test_forced_graph_eval.py: 80b7470ada14bbd6af3ac83e26c7dcbab228cc5809eeef3ab59242fc2e62cd5e
+    development/evidence/forced-a11/receipt.json: 2fee0ee6d624ae4b3822702e8a455d3f0e29c273fce17c34b40d43e2eb9a9b54
+    knowledge/index.md: bcb01cb4d6061503befc9e2a09fc3204080ee1b9d1b007df360cdadf316189db
+    knowledge/_canon/baseline-upgrades.md: 3228ff0db43bdd22619b86c309db50971a30f3ea76a048041bb860743c6216a0
+    knowledge/_canon/continuity-thresholds.md: 945e5e7606dbec8fe786d08a6659903c155e599e1337f9cd124a769f144d3651
+    knowledge/_canon/durable-execplans.md: bdfdb0cae4e4dac426b3fdf45f12bd015749db1276a8329139cba0aaca2c4e43
+    knowledge/_canon/edge-reliability.md: ccee5cd193010df2003b6104970983bfe06f3234854de5c85c96921c3146530d
+    knowledge/_canon/engineering-policy-schema.md: 18681ab4fb30a8458bbc8c7f8fb2a46c0a5ce106a3868638d39a649d862921bb
+    knowledge/_canon/harness-separation.md: 13bc01209dbae23f9b1a0b3f7df5e6577a981d490e8160cbbba05f463f088a08
+    knowledge/_canon/traceability-and-truth.md: 159cd6d08ea13126c0e6ca2daf767d6dc389baa65b47b633349ae3badb2668c3
+    knowledge/_drafts/observed-launch-failures.md: 330c015cead0cf2c4b763535aab5c69c31b53bd67b3b2994acfd5de335e6c390
+  output_tail: '.....
+
+    ----------------------------------------------------------------------
+
+    Ran 5 tests in 3.945s
+
+
+    OK'
+- id: EV-okf-architecture
+  title: python3 scripts/validate_okf.py architecture
+  validates:
+  - C-docs
+  cmd: python3 scripts/validate_okf.py architecture
+  exit: 0
+  kind: test
+  ran_at: '2026-12-11T01:30:18+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    architecture/01-premise.md: dbc7f1b0f8d009f3c12f4bb35b77ce36479580200e7f475846af290d0cebe3b0
+    architecture/02-register.md: d66b15e46745b45e65dda3a1606f4427d5129afee9b38b5f2d5e74f7b374560b
+    architecture/03-graph.md: b59e2710832340882b9e022ef54bf3dc7ff45481c3dee0498a18e9ce386204eb
+    architecture/04-gap-analysis.md: f69b82471b0ec0ec85ef69e85a84f9f3d1aa928983d1442a2543ca89b86bec02
+    architecture/05-architecture.md: aa599fa8215525ee32f249000e40506c88df90ec94fe0f7c5e7b3e33633ebdc4
+    architecture/06-registries-and-operations.md: 837f1b592fad87447c8905d11064f935d18256e1462a393979f3d9b0b341084e
+    architecture/07-upstream-matrix.md: 58f6b2dbbcd53f18c9c7401ffe23d5e511387fbc56c7434bb973e048b9e45196
+    architecture/08-adoption-documentation-change.md: 0d0f0ed8500113067a6d0fbeeb1eecc6a3f3bfe500c78a8c8b7a9605423889f2
+    architecture/09-planning-ideation-knowledge-context.md: cc7bb2919304e340d41c745b694590f0d68288b9c7ae05d8b2c70449b4beeb12
+    architecture/10-continuity-distribution-governance.md: 22688bde3ba6d8bf46e385dcb34c3bd0816a5846c3fa2c49c5c081c673aeeac9
+    architecture/11-roadmap.md: a947ceaabe254b889912439f50f1df01d77fe727224f7918c860ddf28953aad2
+    architecture/12-scenarios.md: 42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7
+    architecture/13-open-items-and-adversarial.md: d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435
+    architecture/14-mechanical-promotion-and-counters.md: 26ecfd2c534eea60a99f781d7678ff6edb4f8ae1ac69b5e49b3837816eb5b86b
+    architecture/index.md: ef129448eca09154f1ef891555ca4c0b1aa548fdf5eb8291c8fadfc33f9b2e6f
+    architecture/log.md: b8187a5164bd1e01e3f1aa2e4a2821da627958339ea836d24d88f4aaffd58118
+    scripts/_okf.py: 5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53
+    scripts/_paths.py: 73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634
+    scripts/validate_okf.py: 4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b
+    tools/sef_graph.py: 0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966
+  output_tail: 'OKF bundle: /Users/king/Documents/semantic-engineering-foundation-os/architecture
+
+    Files checked: 32
+
+    Errors: 0  Warnings: 0  Stubs: 0
+
+    Result: PASS'
 - id: EV-harness-integration
   title: 'EP-01 full suite: graph, guard, launcher, installer recovery and relocated hooks with rejection and reversal'
   validates:
@@ -12245,11 +12259,11 @@ evidence:
     tools.test_install_recovery tools.test_harness_portability
   exit: 0
   kind: test
-  ran_at: '2026-12-06T14:46:09+00:00'
+  ran_at: '2026-12-11T01:31:08+00:00'
   host: Darwin 25.4.0, Python 3.9.6
   subjects:
-    .github/workflows/check.yml: d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be
-    PLAN.md: c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7
+    .github/workflows/check.yml: 809798707f02aa61d3b946684eb9306a6c854aa389f51c4d43d7b8c4fbd0bfc4
+    PLAN.md: 40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070
     agents/builder.md: b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618
     agents/cpcs-stage.md: 42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b
     agents/kr-librarian.md: 5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965
@@ -12273,11 +12287,11 @@ evidence:
     architecture/graph/operations.yaml: 8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904
     architecture/graph/planning.yaml: 93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4
     architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
-    architecture/index.md: bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36
-    architecture/log.md: ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4
+    architecture/index.md: ef129448eca09154f1ef891555ca4c0b1aa548fdf5eb8291c8fadfc33f9b2e6f
+    architecture/log.md: b8187a5164bd1e01e3f1aa2e4a2821da627958339ea836d24d88f4aaffd58118
     architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
-    development/DECISIONS.md: 5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612
-    development/IDEAS.md: 5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e
+    development/DECISIONS.md: b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0
+    development/IDEAS.md: f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d
     development/codex_build.py: 3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c
     development/harness-inventory.json: 030b9c1d0e2f96fb7d7c382d4d13b726e2995b1f2f5d35dcecdf30b8bff2a259
     development/test_codex_build.py: a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51
@@ -12635,29 +12649,54 @@ evidence:
     tools/test_sef_graph.py: 8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f
   output_tail: '", "stop": "no progress on EP-00-x.md (no new commit, plan still active)"}
 
-    {"at": "2026-12-06T14:45:45Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "4f48557ec", "head_after":
-    "9c933144d", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    {"at": "2026-12-11T01:30:43Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "b8de0a8fd", "head_after":
+    "d79d71e50", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
     during the run"}
 
-    {"at": "2026-12-06T14:45:50Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "98cc64394", "head_after":
-    "5cd54f6ec", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
+    {"at": "2026-12-11T01:30:48Z", "run": 1, "plan": "EP-00-x.md", "branch": "main", "head_before": "cebb8e7f7", "head_after":
+    "0aafdbb2b", "outcome": "exited", "exit": 0, "seconds": 5, "stop": "SECURITY: .git/hooks, git config or the launcher changed
     during the run"}
 
-    {"at": "2026-12-06T14:45:55Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "3ced1959a", "head_after":
-    "cf287a08f", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
+    {"at": "2026-12-11T01:30:54Z", "run": 1, "plan": "EP-00-x.md", "branch": "codex/EP-00", "head_before": "0c05488f0", "head_after":
+    "6767c0a04", "outcome": "exited", "exit": 0, "seconds": 5, "check": 0, "push": "skip: no remote"}
 
-    {"at": "2026-12-06T14:46:06Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "cf287a08f", "head_after":
-    "08374b276", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
+    {"at": "2026-12-11T01:31:04Z", "run": 2, "plan": "EP-01-x.md", "branch": "codex/EP-01", "head_before": "6767c0a04", "head_after":
+    "74a7872f3", "outcome": "killed for restart test", "exit": -15, "seconds": 5, "restart_test": "pass", "duplicate_commits":
     [], "restart_run": {"outcome": "exited", "exit": 0, "seconds": 5}, "check": 0, "push": "skip: no remote"}
 
-    {"at": "2026-12-06T14:46:06Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
+    {"at": "2026-12-11T01:31:04Z", "stop": "no single active ExecPlan (done, blocked or needs the owner)", "plans": {"EP-00-x.md":
     "done", "EP-01-x.md": "done"}}
 
     ...................................................
 
     ----------------------------------------------------------------------
 
-    Ran 51 tests in 45.154s
+    Ran 51 tests in 47.054s
 
 
     OK'
+- id: EV-graph-check
+  title: python3 tools/sef_graph.py check
+  validates:
+  - C-compiler
+  cmd: python3 tools/sef_graph.py check
+  exit: 0
+  kind: test
+  ran_at: '2026-12-11T01:31:21+00:00'
+  host: Darwin 25.4.0, Python 3.9.6
+  subjects:
+    PLAN.md: 40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070
+    architecture/graph/architecture.yaml: eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d
+    architecture/graph/intent.yaml: c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85
+    architecture/graph/operations.yaml: 8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904
+    architecture/graph/planning.yaml: 93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4
+    architecture/graph/vocabulary.yaml: b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818
+    architecture/register/register.yaml: d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721
+    development/DECISIONS.md: b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0
+    development/IDEAS.md: f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d
+    tools/sef_graph.py: 0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966
+    tools/test_evidence_replay.py: 256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968
+    tools/test_sef_graph.py: 8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f
+  output_tail: 'REPLAY EV-ep02-evidence-replay: recorded=0 observed=0
+
+    OK: 0 errors, 0 warnings, 0 stale generated files, 93 stale evidence records.'

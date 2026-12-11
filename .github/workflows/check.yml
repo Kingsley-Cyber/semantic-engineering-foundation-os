@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml code-review-graph==2.4.0
-      - run: python -m unittest tools.test_graph_cli
+      - run: python -m unittest tools.test_graph_cli tools.test_knowledge_gate tools.test_forced_graph_eval
       - uses: actions/setup-node@v4
         with:
           node-version: "22.20.0"

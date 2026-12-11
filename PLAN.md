@@ -2,8 +2,8 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.15.0
-updated: 2026-12-06
+plan_version: 0.17.0
+updated: 2026-12-10
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10]
 ---
 
@@ -280,7 +280,13 @@ Authoring contract for every knowledge record, from [S4] §5: meaning and purpos
 where it applies; capabilities and affordances; relationships, dependencies and conflicts; operational
 applications; limitations and alternatives; provenance and evidence. Records follow the owner's OKF
 v0.3 rules: frontmatter, `[^id]` footnotes, SKOS `broader` / `narrower` / `related`, provenance tags,
-canon in `_canon/` and drafts in `_drafts/`.
+canon in `_canon/` and drafts in `_drafts/`. `sef knowledge verify` and `sef knowledge promote --auto`
+(`kernel/knowledge.py`, I-084, D-050) mechanically verify citations, in-repo source SHA-256 digests and
+`x-documents` graph anchors, promoting grounded cards into `_canon/` while holding cards with open empirical
+waits (`x-awaiting`) or disputes (`x-contested`) in `_drafts/` unless overridden by `--decision D-###`.
+`type: Schema` cards and inline `schema` field definitions validate closed-world typed `data` blocks and
+`x-relations` edges (including SKOS `broader`/`narrower`/`related`), which Python and JSON consumers load
+directly via `kernel.knowledge.load_concepts()` and `sef knowledge export` (I-085, D-051).
 
 Knowledge-driven projects add their own types, for example [S4]'s `concepts/`, `capabilities/`,
 `relationships/`, `procedures/`, `evidence/`, `cases/`. The `language` project would add Laban, VDL,
@@ -914,8 +920,8 @@ security stop, and its restart test passed in all 7 launcher starts. Per-phase r
 | P4 resume in `language` | patches prepared and checked on captured copies; not applied | OS-7, OS-8 |
 | A9 complete cycle | partial: 5 of 6 frozen criteria; accepted by D-042 | OS-16 |
 | A10 change during implementation | mechanical reconciliation and preservation proof | — |
-| A11 graph earns its place | no graph-assisted savings: both graph-enabled planners chose plain exploration; graph use stays optional | — |
-| P7 retrieval | the five draft cards validate; Q4 returns a graph distractor; Q6 misses the policy source | OS-17 |
+| A11 graph earns its place | EP-05 voluntary CLI prompt: 0 graph calls; Per-Protocol forced-consumption `sef context` (`tools/eval_forced_graph.py`, I-084): 100% gold recall in 7 and 8 files (`-80.6%` and `-69.2%` vs 36 and 26 plain reads) and `-91.2%` tokens; graph stays optional | — |
+| P7 retrieval | five verified topic cards mechanically promoted to `knowledge/_canon/` (`observed-launch-failures.md` held in `_drafts/` awaiting OS-20); `sef knowledge retrieve` fixes Q4 specificity ordering and Q6 canon-policy attachment (I-084, D-050) | OS-17 |
 | A5 upgrade without overwrite | in-repo upgrade, preservation and undo verified; live upgrade not observed | OS-18 |
 | A12 three views of truth | passes for the frozen mechanical contract; a later natural recurrence is still needed | OS-20 |
 
@@ -1132,3 +1138,5 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.13.1 | 2026-12-06 | The PR stack is merged to `main` in order, on the owner's word: "merge them all in order" (OS-1). The status block says so. No goal, criterion or decision changed. | OS-1 |
 | 0.14.0 | 2026-12-06 | Owner: make this repo the skill hub, then "Yes, build and link" (I-081). Added the growth paragraph to §5.2 and the hub worktree to §5.4. The hub commands are `status`, `add`, `sync` and `save`; `install.py` links new bindings and skips home paths owned by other repositories (D-049). No goal or acceptance criterion changed. | I-081, D-049 |
 | 0.15.0 | 2026-12-06 | Owner: "i need a elite ideation skill created for this repo" (I-082, S10). Added the `ideation-session` skill to the hub, one shared copy for `~/.claude/skills` and `~/.agents/skills`, and a sentence on it to §5.2. No goal, criterion or decision changed. | I-082 |
+| 0.16.0 | 2026-12-09 | Owner: "i dont want things to be centered only on my approving but fix what you recoomned" (I-084, D-050). Added `kernel/knowledge.py` (`sef knowledge census`, `verify`, `promote`, `retrieve`), bridged OKF tiers and source-hash staleness into `kernel/graph.py` (`sef index` and `sef gaps`), updated `baseline-upgrades.md` to EP-08 as-built, mechanically promoted the five verified topic cards to `knowledge/_canon/` while holding `observed-launch-failures.md` (`x-awaiting: OS-20`) in `_drafts/`, added `architecture/14-mechanical-promotion-and-counters.md`, and measured Per-Protocol forced-consumption A11 packets (`tools/eval_forced_graph.py`, `development/evidence/forced-a11/receipt.json`). | I-084, D-050 |
+| 0.17.0 | 2026-12-10 | Owner: "do we have typed fields for it to free text concepts to be used in code ??" and "ok a it is." (I-085, D-051). Added closed-world `type: Schema` slot validation (`int`, `float`, `bool`, `str`, `enum`, `list`, `dict`, `node_ref`, `card_ref`), typed `x-relations` edges (including SKOS `broader`/`narrower`/`related`), `sef knowledge export`, and Python `load_concepts()` / `get_concept()`; promoted `SCHEMA-engineering-policy` and `POL-continuity-thresholds` into `knowledge/_canon/`. | I-085, D-051 |

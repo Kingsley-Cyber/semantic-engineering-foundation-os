@@ -80,8 +80,8 @@ The schema's meaning is the vocabulary: every relationship type states its direc
 
 ```text
 C-compiler (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:tools/sef_graph.py, tools/sef_graph.py::cmd_check, tools/sef_graph.py::cmd_compile
-C-query (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, tools/sef_graph.py::cmd_context, tools/sef_graph.py::cmd_gaps, tools/sef_graph.py::cmd_impact, tools/sef_graph.py::cmd_ladder, tools/sef_graph.py::cmd_show, tools/sef_graph.py::cmd_why
-C-adapters (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, tools/sef_graph.py::Graph._load_files, tools/sef_graph.py::Graph._load_inventories, tools/sef_graph.py::Graph._load_python, tools/sef_graph.py::Graph.parse_help
+C-query (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/knowledge.py, F:tools/eval_forced_graph.py, tools/sef_graph.py::cmd_context, tools/sef_graph.py::cmd_gaps, tools/sef_graph.py::cmd_impact, tools/sef_graph.py::cmd_ladder, tools/sef_graph.py::cmd_show, tools/sef_graph.py::cmd_why
+C-adapters (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/knowledge.py, tools/sef_graph.py::Graph._load_files, tools/sef_graph.py::Graph._load_inventories, tools/sef_graph.py::Graph._load_python, tools/sef_graph.py::Graph.parse_help
 OP-graph-compile (Operation) consumes K-vocabulary; code implementing it: tools/sef_graph.py::cmd_compile
 ```
 
@@ -106,8 +106,9 @@ OP-observe: set=public tool=— version=— upstream=—  [no inventory check (n
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 131 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 135 nodes are affected (depth 3):
   caller affected:
+    [3] F:tools/test_forced_graph_eval.py — tools/test_forced_graph_eval.py [Code, implemented]   via F:tools/test_forced_graph_eval.py --calls--> F:tools/eval_forced_graph.py
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
   consumer affected:
@@ -127,9 +128,10 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 131 nodes are 
   doc may be stale:
     [1] F:architecture/03-graph.md — architecture/03-graph.md [Doc, implemented]   via F:architecture/03-graph.md --documents--> K-vocabulary
     [1] F:architecture/05-architecture.md — architecture/05-architecture.md [Doc, implemented]   via F:architecture/05-architecture.md --documents--> K-vocabulary
-    [1] F:knowledge/_drafts/edge-reliability.md — knowledge/_drafts/edge-reliability.md [Doc, implemented]   via F:knowledge/_drafts/edge-reliability.md --documents--> K-vocabulary
+    [1] F:knowledge/_canon/edge-reliability.md — knowledge/_canon/edge-reliability.md [Doc, implemented]   via F:knowledge/_canon/edge-reliability.md --documents--> K-vocabulary
     [2] F:architecture/06-registries-and-operations.md — architecture/06-registries-and-operations.md [Doc, implemented]   via F:architecture/06-registries-and-operations.md --documents--> OP-graph-compile
     [2] F:architecture/08-adoption-documentation-change.md — architecture/08-adoption-documentation-change.md [Doc, implemented]   via F:architecture/08-adoption-documentation-change.md --documents--> C-adapters
+    [2] F:architecture/14-mechanical-promotion-and-counters.md — architecture/14-mechanical-promotion-and-counters.md [Doc, implemented]   via F:architecture/14-mechanical-promotion-and-counters.md --documents--> C-query
     [2] F:development/adoption/ep04/README.md — development/adoption/ep04/README.md [Doc, implemented]   via F:development/adoption/ep04/README.md --documents--> C-adapters
     [2] F:development/execplans/EP-04-adopt-continuity.md — development/execplans/EP-04-adopt-continuity.md [Doc, implemented]   via F:development/execplans/EP-04-adopt-continuity.md --documents--> C-adapters
     [2] F:development/execplans/EP-05-graph-v0.md — development/execplans/EP-05-graph-v0.md [Doc, implemented]   via F:development/execplans/EP-05-graph-v0.md --documents--> C-compiler
@@ -149,9 +151,7 @@ base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-impleme
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
     [2] EV-ep05-a11-review — Frozen A11 receipts audited; builder review retains optional graph status [Evidence, recorded]   via EV-ep05-a11-review --validates--> C-query
     [2] EV-ep05-bakeoff — python3 development/evidence/ep05/verify_bakeoff.py [Evidence, recorded]   via EV-ep05-bakeoff --validates--> C-adapters
-    [2] EV-ep05-graph-cli — /tmp/sef-ep05/crg-env/bin/python -m unittest tools.test_graph_cli [Evidence, recorded]   via EV-ep05-graph-cli --validates--> C-query
-    [2] EV-ep05-implementation-ci — Recorded CI implementation jobs and current source equality [Evidence, recorded]   via EV-ep05-implementation-ci --validates--> C-compiler
-… 102 more lines (run the command for all)
+… 106 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -166,12 +166,13 @@ architecture/06-registries-and-operations.md
 architecture/07-upstream-matrix.md
 architecture/08-adoption-documentation-change.md
 architecture/09-planning-ideation-knowledge-context.md
+architecture/14-mechanical-promotion-and-counters.md
 development/adoption/ep04/README.md
 development/execplans/EP-04-adopt-continuity.md
 development/execplans/EP-05-graph-v0.md
 development/execplans/EP-06-complete-cycle.md
 kernel/README.md
-knowledge/_drafts/edge-reliability.md
+knowledge/_canon/edge-reliability.md
 ```
 
 Documents declare what they explain with `x-documents` frontmatter; when a documented node or anything it depends on changes, the document is listed for review. Generated views are rewritten by `compile` instead.
@@ -307,10 +308,10 @@ print(f"PASS: implementation jobs on push and PR; {len(subjects)} implementation
   EV-ep06-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph
   EV-ep00-unit-tests: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows
-  EV-ep00-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
-  EV-ep02-regression: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
-  EV-ep04-prototype-final: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-ep05-prototype: exit=0 fresh  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep00-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
+  EV-ep02-regression: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
+  EV-ep04-prototype-final: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
+  EV-ep05-prototype: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
 ```
 
@@ -352,5 +353,5 @@ failing evidence: 17  e.g. EV-ep01-owner-acceptance
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 43  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
+stale evidence (subject changed since it ran): 92  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
 ```

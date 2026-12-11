@@ -126,7 +126,27 @@ Graph commands never change role mappings or `resume` behavior.
 Changed sources make queries return a failing exit with explicit freshness metadata. Context requires a fresh index.
 Edges retain source paths, hashes, provider version and reliability. Changed supporting files qualify affected edges as stale.
 Source changes during building or packaging fail; failed rebuilds preserve the previous database.
-Graph use stays optional: the A11 planning comparison (EP-05) found no graph-assisted savings.
+Graph use stays optional: the A11 planning comparison (EP-05) found no voluntary graph-assisted savings when planners ignored the CLI, whereas forced-consumption `sef context` packets (`tools/eval_forced_graph.py`) recall 100% of A11 gold targets in 7–8 files (vs 36 and 26 plain reads).
+
+## Knowledge gate and OKF retrieval
+
+```sh
+./sef knowledge census --repo /path/to/project
+./sef knowledge verify --write --repo /path/to/project
+./sef knowledge promote --auto --repo /path/to/project
+./sef knowledge promote pending-card.md --decision D-050 --repo /path/to/project
+./sef knowledge export --type EngineeringPolicy --repo /path/to/project
+./sef knowledge retrieve --method graph --node K-vocabulary --scope draft-permitted --repo /path/to/project
+./sef knowledge retrieve --method graph --node CON-execplan --scope canon --repo /path/to/project
+```
+
+`verify` checks OKF v0.3 schema, closed-world `type: Schema` or inline `schema` field specs (`int`, `float`, `bool`, `str`, `enum`, `list`, `dict`, `node_ref`, `card_ref`), `x-relations` edges (including SKOS `broader`/`narrower`/`related`), footnote closure, cited source files, SHA-256 digests, internal links, optional `x-quotes` verbatim substrings and `x-documents` graph node anchors.
+`verify --write` marks passing drafts `verified: true` and refreshes `x-source-hashes` on passing drafts and canonical cards whose source checks still pass.
+`promote --auto` promotes `type: Schema` drafts ahead of governed instance drafts into `knowledge/_canon/`, sets `status: stable`, updates `knowledge/index.md` and `knowledge/log.md`, and holds cards carrying `x-awaiting` or `x-contested` in `_drafts/` unless an accepted `--decision D-###` overrides the hold.
+`export` and Python `kernel.knowledge.load_concepts()` / `get_concept()` return deterministic, schema-validated `data` records from `knowledge/_canon/` for direct runtime code use (failing closed when upstream source hashes are stale).
+`sef index` maps OKF frontmatter tiers, concept ID aliases, `typed_data`, `x-relations`, `x-documents` edges and `x-source-hashes` subjects onto `knowledge` view nodes so upstream source edits mark affected canonical cards `stale`.
+`sef gaps` embeds `knowledge_tiers` counts (`canon`, `verified_draft`, `unverified_draft`, `deprecated`, `stale_canon`) and active holds.
+`retrieve` orders results by epistemic and role specificity (`_canon` before `_drafts` before primary sources before broad multi-node overview chapters) and attaches governing admission policy (`skills/okf-authoring/SKILL.md`) when `canon` scope rejects unpromoted candidates.
 
 ## Proposed changes
 

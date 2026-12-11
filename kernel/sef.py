@@ -514,14 +514,15 @@ def hook_configuration(host: str) -> dict:
 
 
 def main(argv=None) -> int:
-    from kernel import change, graph, observed
+    from kernel import change, graph, knowledge, observed
     from baseline import audit, upgrade
 
     parser = argparse.ArgumentParser(
         prog="sef", description="SEF continuity kernel: keep a project's development state on disk. "
-        "Graph, change, observation, audit and upgrade commands are optional modules.")
+        "Graph, knowledge, change, observation, audit and upgrade commands are optional modules.")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
+    knowledge.register(subs)
     observed.register(subs)
     change.register(subs)
     audit.register(subs)
@@ -555,6 +556,10 @@ def main(argv=None) -> int:
         if args.command in observed.COMMANDS:
             result, exit_code = observed.dispatch(args, root)
             print(graph.encode(result))
+            return exit_code
+        if args.command in knowledge.COMMANDS:
+            result, exit_code = knowledge.dispatch(args, root)
+            print(json.dumps(result, indent=2))
             return exit_code
         if args.command == "upgrade":
             result, exit_code = upgrade.dispatch(args, root)

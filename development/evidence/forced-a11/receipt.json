@@ -1,0 +1,130 @@
+{
+  "protocol": "A11-per-protocol-forced-consumption",
+  "criteria_sha256": "27bd2b779082258ae321aafff9ab0d9562352064783c8fedb923555efb2525aa",
+  "index": {
+    "sources": 160,
+    "nodes": 745,
+    "edges": 4629,
+    "provider": "code-review-graph",
+    "provider_version": "2.4.0"
+  },
+  "packet_gate_pass": true,
+  "tasks": [
+    {
+      "task": "schema",
+      "target": "src/urcp/contracts/models.py",
+      "budget_bytes": 48560,
+      "packet_bytes": 32636,
+      "unique_files_read": 7,
+      "production_python_files_read": 4,
+      "files_read": [
+        "AGENTS.md",
+        "src/urcp/contracts/models.py",
+        "src/urcp/contracts/registry.py",
+        "src/urcp/core/models.py",
+        "src/urcp/impact/semantic.py",
+        "tests/integration/test_l1_1_contract_dirty.py",
+        "tests/unit/test_l1_1_contracts.py"
+      ],
+      "impact_targets": [
+        "F:src/urcp/contracts/registry.py",
+        "F:src/urcp/impact/semantic.py",
+        "F:tests/integration/test_l1_1_contract_dirty.py",
+        "F:tests/unit/test_l1_1_contracts.py"
+      ],
+      "gold_files": [
+        "src/urcp/contracts/models.py",
+        "src/urcp/contracts/registry.py",
+        "src/urcp/impact/semantic.py",
+        "tests/unit/test_l1_1_contracts.py"
+      ],
+      "gold_hits": [
+        "src/urcp/contracts/models.py",
+        "src/urcp/contracts/registry.py",
+        "src/urcp/impact/semantic.py",
+        "tests/unit/test_l1_1_contracts.py"
+      ],
+      "gold_recall": 1.0,
+      "excluded_files": [
+        "src/urcp/plugins/web.py"
+      ],
+      "excluded_contaminations": [],
+      "contrast_clean": true,
+      "ep05_plain_baseline": {
+        "unique_files_read": 36,
+        "production_python_files_read": 23,
+        "total_tokens": 142178
+      },
+      "file_read_reduction_ratio": 0.8056,
+      "planner": {
+        "runner": "offload (qwen4-35b-a3b, reasoning=high, zero extra file reads)",
+        "stderr_metrics": "[offload] qwen4-35b-a3b (loaded) 6.82 s, in 12002 tok, out 2308 tok, 343 tok/s",
+        "criteria_checks": {
+          "cites_models_py_and_forbid": true,
+          "uses_per_instance_empty_list_default": true,
+          "identifies_registry_load_and_model_validate": true,
+          "separates_semantic_status_from_owners": true,
+          "cites_native_contract_tests": true
+        },
+        "all_criteria_met": true,
+        "answer": "# Plan: optional `owners: list[str]` on the `Contract` schema\n\n## 1. The change itself\n\nSingle-line addition in `src/urcp/contracts/models.py`, on the `Contract` model, alongside the existing list fields:\n\n```python\nowners: list[str] = Field(default_factory=list)\n```\n\nWhy this is the minimal, backward-compatible shape:\n\n- The model keeps `model_config = ConfigDict(extra=\"forbid\")` (`src/urcp/contracts/models.py`) \u2014 the new field is simply one more declared key; no relaxation of strictness.\n- `Field(default_factory=list)` matches every existing list field (`producers`, `consumers`, `invariants`, `runtime_paths`, `depends_on`), so existing YAML **without** an `owners:` key validates with `owners == []`.\n- `ContractRegistry.load` (`src/urcp/contracts/registry.py`) does `Contract.model_validate(data)` and wraps failures in `ContractError`; no registry code changes are required for loading to keep working.\n\n## 2. Affected production consumers (from the packet's IMPACT graph, `extracted` reliability)\n\nThe impact edges show exactly four importers of `urcp.contracts.models`:\n\n| File | Use of `Contract` today | Needs change? |\n|---|---|---|\n| `src/urcp/contracts/registry.py` | Reads `producers`, `consumers`, `depends_on` for `producers_of`, `resolve_by_file`, `dirty_contracts`, `_reverse_edges` | **No** \u2014 an inert field touches none of these paths |\n| `src/urcp/impact/semantic.py` | Imports only `ContractStatus` from the module | **No** |\n| `tests/unit/test_l1_1_contracts.py` | Constructs `Contract(id=..., depends_on=...)` in `test_cycles_surfaced`; loads real registry | **No break** \u2014 keyword construction is unaffected |\n| `tests/integration/test_l1_1_contract_dirty.py` | Writes minimal YAML (`id`, `version`, `producers`) | **No break** \u2014 doubles as the backward-compat regression guard |\n\nDesign decision to surface (not to silently make): whether `owners` should participate in file resolution (`resolve_by_file`), dirtiness (`producers_of`/`dirty_contracts`), or the dependency graph. The smallest implementation keeps `owners` **metadata-only**. If it should behave like `producers`/`consumers`, that changes impact semantics for every contract \u2014 per `AGENTS.md` (\"a genuine conflict is a REQUIRES_DECISION, not a silent redesign\"), that is a decision, not part of the minimal step.\n\n## 3. Useful tests\n\nStatic analysis shows these are the natural homes; no edits by me, only the plan:\n\n1. **Backward-compat default**: `Contract(id=\"X\")` \u2192 `owners == []`.\n2. **Parsing with the field**: YAML/`model_validate` payload containing `owners: [a, b]` \u2192 populated list.\n3. **Strictness preserved**: unknown key still raises `ValidationError` (guards `extra=\"forbid\"`).\n4. **Existing suites as regression gates**: `tests/unit/test_l1_1_contracts.py::test_contracts_parse` (loads the real registry via the `control_paths` fixture \u2014 proves real YAML without `owners` still loads) and `tests/integration/test_l1_1_contract_dirty.py::test_producer_change_makes_contract_dirty` (minimal YAML without `owners` still loads and dirtiness is unchanged).\n\n## 4. Compatibility risks\n\n- **Low risk \u2014 YAML without `owners`**: defaults to `[]`; loading path unchanged (`registry.py` `load`).\n- **Behavior flip for YAML that already contains `owners`**: because of `extra=\"forbid\"`, such a file currently *fails* to load (`ValidationError` \u2192 `ContractError`). After this change it loads successfully. If any such file exists, it would previously have blocked `ContractRegistry.load` entirely; that failure becomes a pass. Worth checking whether any real contract YAML carries an `owners` key \u2014 the packet does not include the contents of `.control/contracts/*.yaml`, so this is a runtime/unverified fact.\n- **Serialization change**: `URCPModel.stable_dict()` (`src/urcp/core/models.py`) dumps all fields, so serialized contracts will gain `\"owners\": []`. Any fingerprinting or proof artifact that hashes contract JSON would see different hashes. The packet contains no fingerprint/fingerprinting code, so whether this reaches `worktree_fingerprint`/`environment_fingerprint` or `ProofReceipt` (`src/urcp/core/models.py`) is **unverified**; treat as a risk to check via `harness impact`/validate, not a confirmed break.\n- **Schema documentation drift**: the module docstring cites \"CONTRACT-ARCHITECTURE \u00a711\"; the planning doc isn't in the packet. If it enumerates fields, docs may need an update \u2014 flag, don't edit `planning/` (per `AGENTS.md`).\n- **Scope creep risk**: consumers treating `owners` as path patterns later would change `resolve_by_file`/`dirty_contracts` semantics; keep it inert now.\n\n## 5. Smallest implementation steps (for the implementer)\n\n1. Add the one-line field to `Contract` in `src/urcp/contracts/models.py` (after the existing list fields).\n2. Add tests 1\u20133 above in `tests/unit/test_l1_1_contracts.py` (or a small sibling unit file).\n3. Run the existing suites: `tests/unit/test_l1_1_contracts.py` and `tests/integration/test_l1_1_contract_dirty.py` (integration requires git per `requires_git`).\n4. Run `harness impact src/urcp/contracts/models.py` before landing, per `AGENTS.md` (\"before a refactor / interface / schema change\"), to confirm the four consumer edges above and check nothing outside the packet consumes `Contract`.\n5. Decide explicitly (or file a decision): is `owners` inert metadata, or must it join resolution/dirtiness? Inert is the minimal default.\n\n## 6. Static vs runtime limits (explicit)\n\n- Everything above is from the packet's `extracted` import graph and file text. I have **not** read `.control/contracts/*.yaml`, any fingerprinting module, or the `planning/` docs \u2014 statements about real YAML contents, fingerprint impact, and \"no other consumers exist\" beyond the packet are unverified until the impact run/tests execute.\n- Loading compatibility (empty default under `extra=\"forbid\"`) is a **static** guarantee from the field definition and Pydantic semantics; the runtime confirmation comes from step 3's tests against the real registry fixtures.\n- Per `AGENTS.md`, completion is computed: the change is not \"done\" until `harness validate` / proof state reports current required proof \u2014 not assertable from this packet."
+      }
+    },
+    {
+      "task": "contrast",
+      "target": "src/urcp/plugins/web.py",
+      "budget_bytes": 48560,
+      "packet_bytes": 25477,
+      "unique_files_read": 8,
+      "production_python_files_read": 6,
+      "files_read": [
+        "AGENTS.md",
+        "src/urcp/core/enums.py",
+        "src/urcp/plugins/base.py",
+        "src/urcp/plugins/registry.py",
+        "src/urcp/plugins/web.py",
+        "src/urcp/storage/paths.py",
+        "src/urcp/validation/planner.py",
+        "tests/integration/test_l3_domain_plugins.py"
+      ],
+      "impact_targets": [
+        "F:src/urcp/plugins/registry.py",
+        "F:tests/integration/test_l3_domain_plugins.py"
+      ],
+      "gold_files": [
+        "src/urcp/plugins/web.py",
+        "src/urcp/plugins/registry.py"
+      ],
+      "gold_hits": [
+        "src/urcp/plugins/web.py",
+        "src/urcp/plugins/registry.py"
+      ],
+      "gold_recall": 1.0,
+      "excluded_files": [
+        "src/urcp/contracts/models.py",
+        "src/urcp/contracts/registry.py",
+        "src/urcp/impact/semantic.py"
+      ],
+      "excluded_contaminations": [],
+      "contrast_clean": true,
+      "ep05_plain_baseline": {
+        "unique_files_read": 26,
+        "production_python_files_read": 18,
+        "total_tokens": 166448
+      },
+      "file_read_reduction_ratio": 0.6923,
+      "planner": {
+        "runner": "offload (qwen4-35b-a3b, reasoning=high, zero extra file reads)",
+        "stderr_metrics": "[offload] qwen4-35b-a3b (loaded) 12.97 s, in 8327 tok, out 4614 tok, 359 tok/s",
+        "criteria_checks": {
+          "cites_web_py_and_plugin_registry": true,
+          "keeps_change_docstring_only": true,
+          "no_contract_model_or_semantic_changes": true,
+          "separates_static_inspection_from_runtime": true
+        },
+        "all_criteria_met": true,
+        "answer": "# Plan \u2014 documentation-only clarification to `WebPlugin`\n\n**Mode note:** everything below is derived solely from the supplied `sef context` packet (8 files read; `OPEN.unresolved` is empty, `OPEN.omitted` is empty). No file was opened outside the packet, no command was executed, no test was run.\n\n---\n\n## 1. Evidence: what the target actually looks like today\n\nFrom `src/urcp/plugins/web.py` (required authority node `F:src/urcp/plugins/web.py`):\n\n- The file carries a **module** docstring only (\"Web plugin skeleton (PLAN \u00a7L3.5) \u2026 Deliberately not overbuilt \u2026\").\n- `class WebPlugin(Plugin):` is followed **immediately** by `name = \"web\"` \u2014 there is **no class-level docstring** in the packet text.\n\nConsequence (static source inference, both class bodies are in the packet): `WebPlugin.__doc__` currently resolves to the **inherited** docstring on `Plugin` in `src/urcp/plugins/base.py` (\"Base domain plugin. Subclasses override what they enrich\u2026\"). So `inspect.getdoc(WebPlugin)` / `help()` surfaces base-plugin text, not web-plugin text. That is the concrete documentation gap the clarification closes.\n\n*(Limit: this is a source-text inference. `__doc__` resolution was not evaluated at runtime in this session.)*\n\n---\n\n## 2. Relevant consumer boundary\n\nThe IMPACT graph yields exactly two inbound edges into `F:src/urcp/plugins/web.py`, both `provider_kind: IMPORTS_FROM`, `provider: code-review-graph 2.4.0`, `reliability: extracted`:\n\n| Consumer | Edge | What it actually consumes |\n|---|---|---|\n| `src/urcp/plugins/registry.py` | `line: 17`, `s \u2192 t` = web.py | `WebPlugin` placed in `_CANDIDATES`; instantiated and driven **only** through the `Plugin` surface: `detect()`, `validation_requirements()`, and (via `plugin_validators` / `active_plugin_names`) `name` |\n| `tests/integration/test_l3_domain_plugins.py` | `line: 19`, `import_resolution: repository_suffix` | `WebPlugin().detect(paths)`, `\"web\" in active_plugin_names(paths)`, validator ids for `ChangeClass.INTERFACE_CHANGE`, and `all(s.optional \u2026)` |\n\n**The consumer boundary is therefore the abstract `Plugin` contract in `src/urcp/plugins/base.py`** (`detect`, `classify_hint`, `validation_requirements`, `context_enrichment`, `proof_requirement`), instantiated indirectly by `src/urcp/plugins/registry.py` and asserted directly by `tests/integration/test_l3_domain_plugins.py::test_web_plugin_detects_and_extends`.\n\nNothing in that boundary reads prose. No signature, no `name`, no `auto_detect`, no `_MANIFESTS` tuple, no `ValidatorSpec` field is touched by a docstring edit.\n\n---\n\n## 3. The proposed clarification (documentation-only)\n\nScope: add a **class-level docstring** to `WebPlugin` in `src/urcp/plugins/web.py` (optionally tighten the module docstring to avoid duplication). Content constraints:\n\n1. State only what the packet's source already proves \u2014 no new contract claims:\n   - detection = manifest hit in `_MANIFESTS` (`package.json`, `tsconfig.json`, `vite.config.ts`, `next.config.js`) **or** any `.tsx`/`.jsx` under `root`;\n   - validator set = `web_lint` / `web_test` / `web_build`, plus `web_e2e` only for `ChangeClass.INTERFACE_CHANGE` and `ChangeClass.BEHAVIOR_CHANGE`;\n   - `ChangeClass.DOC_ONLY` contributes **no** web validators (explicit early `return []`);\n   - all emitted specs carry `optional=True`, `source=\"web\"`.\n2. Anchor to existing declared references (`PLAN \u00a7L3.5`; the acceptance ids in the test header) rather than inventing authority. Per `AGENTS.md`, `DECLARED/HUMAN` outranks `LLM_INFERRED`; the docstring should not assert acceptance criteria that only a docstring implies.\n3. **Do not** assert runtime behavior. The \"runner skips optional validators when their tool is absent\" statement exists only as a *comment* in `src/urcp/validation/planner.py`; the runner itself is not in the packet. If mentioned, phrase it as the planner's declared intent, not as verified behavior.\n4. Explicitly say the class **does not** override `classify_hint`, `context_enrichment`, or `proof_requirement` (so those inherit the `Plugin` no-op defaults from `src/urcp/plugins/base.py`). This is the most useful clarification for a consumer reading the class.\n\nNon-goals: no logic change, no new validator ids, no docstring-driven behavior.\n\n---\n\n## 4. Must contract-model loading change? \u2014 **No**\n\n- `ValidatorSpec` (the only model-shaped object `WebPlugin` emits) is defined in `src/urcp/validation/planner.py` and extends `URCPModel` from `urcp.core.models`. A docstring does not add, rename, or retype any field, and the packet shows no field usage beyond `id`, `command`, `optional`, `source`.\n- `src/urcp/storage/paths.py` exposes `contracts_dir` / `decisions_dir`, but **no contract-loading module appears in the packet** (`src/urcp/core/models.py`, any `.control/contracts/*` loader, and any consumer of `ControlPaths.contracts_dir` are all absent).\n- Therefore: contract-model loading **must not change**, and its correctness **cannot be assessed** from this packet. Absence of a finding here is *UNKNOWN*, not *clear* (`AGENTS.md` authority rule; `src/urcp/core/enums.py` marks `UNKNOWN` as never \"clear\"). If a reviewer wants a positive statement about the loader, the packet must be expanded \u2014 `AGENTS.md` permits expansion only \"when the capsule is insufficient,\" which is the case for the loader specifically.\n\n## 5. Must contract-impact logic change? \u2014 **No**\n\nFrom `src/urcp/validation/planner.py`:\n\n- `_CONTRACT_PATTERNS = (\".control/contracts/*\", \".control/control-plane.yaml\", \".control/decisions/*\")`. `src/urcp/plugins/web.py` matches none of them \u2192 the edit cannot trip `ChangeClass.CONTRACT_CHANGE`.\n- `affected_contracts` \u2192 `INTERFACE_CHANGE` is driven by caller-supplied input. No caller is in the packet, and `WebPlugin` never passes or computes `affected_contracts`.\n\n---\n\n## 6. Consequence the docstring must not misstate: classification of the edit itself\n\nThis is the one non-obvious interaction, and it is **static and derived directly from the packet**:\n\n- `src/urcp/core/enums.py` defines `ChangeClass.DOC_ONLY` as a *semantic* class.\n- `src/urcp/validation/planner.py::classify_change` decides `DOC_ONLY` only when `changed_files` is empty **or** every path matches `_DOC_PATTERNS = (\"*.md\", \"planning/*\", \"docs/*\", \"*.rst\", \"*.txt\")`.\n- `src/urcp/plugins/web.py` matches **none** of those patterns, and `WebPlugin` does not override `classify_hint` (base returns `None`), so the plugin cannot nudge classification.\n\n\u21d2 A DOC_ONLY *intent* on this path deterministically classifies as **`LOCAL_IMPLEMENTATION`** (assuming `affected_contracts` is empty), which via `POLICY` selects `[\"lint\", \"typecheck\", \"unit\"]` at `ProofLevel.UNIT_PROVEN` \u2014 **not** `[\"markdown\"]`. The plan would then also merge `web_lint`, `web_test`, `web_build` (all optional) from `registry.plugin_validators` \u2192 `WebPlugin.validation_requirements(LOCAL_IMPLEMENTATION)`; `web_e2e` is **not** added at that class.\n\nThe docstring should therefore **not** claim \"this change class yields markdown-only validation.\" If a truly DOC_ONLY plan is wanted, it requires an explicit `override=` from a caller not present in the packet \u2014 a caller decision, not something `web.py` controls.\n\n---\n\n## 7. Compatibility assessment\n\n- **Source/API compatible:** no signature, attribute, `_MANIFESTS`, or `ValidatorSpec` field changes; both inbound graph edges (`src/urcp/plugins/registry.py:17`, `tests/integration/test_l3_domain_plugins.py:19`) remain structurally identical.\n- **Test-compatible:** `test_web_plugin_detects_and_extends` asserts behavior (`detect`, name presence, `{web_test, web_build, web_e2e} \u2286 ids`, `all(optional)`). No assertion in the packet reads `WebPlugin.__doc__`, so the edit cannot flip it.\n- **Graph-compatible:** import set in `src/urcp/plugins/web.py` (`ChangeClass`, `Plugin`, `ControlPaths`, `ValidatorSpec`) is unchanged; no edge is added or removed.\n- **Byte-fingerprint caveat:** `src/urcp/core/enums.py` warns that proof fingerprints and cached capsules depend on byte-identical serialization. That constraint is about **enum wire values**, not source hashes \u2014 a docstring edit does not touch serialization. Source-hash drift on `F:src/urcp/plugins/web.py` (currently `cb01064d\u2026`) *is* expected, which is normal and not a compatibility break.\n- **Authority constraint:** `AGENTS.md` \u2014 do not edit `planning/` to make this easier; the module docstring's `PLAN \u00a7L3.5` citation should stay as-is.\n\n---\n\n## 8. Static vs. runtime limits (explicit)\n\n**Static, provable from the packet:**\n- No class docstring exists today; `WebPlugin` inherits `Plugin`'s.\n- Both consumers use only the `Plugin` surface; the docstring is invisible to both.\n- `_CONTRACT_PATTERNS` / `_DOC_PATTERNS` membership for `src/urcp/plugins/web.py`.\n- The validator-id set emitted per `ChangeClass`, and that all are `optional=True`.\n- No contract-loading code is present, so \"no change needed\" for contract-model loading is a *scope* conclusion, not a verified correctness result.\n\n**Not statically provable \u2014 requires execution, so must not be asserted:**\n- That `harness validate` / `pytest -m integration tests/integration/test_l3_domain_plugins.py` actually pass (no runner or result in packet).\n- That the optional `npm`-based web validators are skipped when the tool is absent \u2014 that is a comment in `src/urcp/validation/planner.py`, not observed behavior.\n- That `__doc__` resolution / `inspect.getdoc` output is what \u00a71 claims (source inference only).\n- The `affected_contracts` value any real caller supplies (caller absent).\n- The graph edges carry `reliability: extracted` with `import_resolution: repository_suffix` \u2014 extracted/inferred module resolution, not executed import tracing.\n\n---\n\n## 9. Operator next steps (not executed here)\n\nPer `AGENTS.md` working protocol, before implementing: `harness context --mode PLAN`; an impact re-run is **not** mandated since this is not a refactor/interface/schema change. Before claiming done: `harness validate` then `harness proof status` \u2014 completion is computed, never asserted. Expected required proof for the deterministic classification (`LOCAL_IMPLEMENTATION`) is `ProofLevel.UNIT_PROVEN` per `POLICY`; if the operator instead forces `override=ChangeClass.DOC_ONLY`, the target is `ProofLevel.UNVERIFIED` with only `markdown` \u2014 that choice should be recorded deliberately, not silently.\n\n**Files touched by this plan:** `src/urcp/plugins/web.py` only (docstring text). **No** change to `src/urcp/plugins/base.py`, `src/urcp/plugins/registry.py`, `src/urcp/validation/planner.py`, `src/urcp/core/enums.py`, `src/urcp/storage/paths.py`, `tests/integration/test_l3_domain_plugins.py`, or `planning/`."
+      }
+    }
+  ]
+}

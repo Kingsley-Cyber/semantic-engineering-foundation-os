@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7",
+   "PLAN.md": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070",
    "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
-   "development/IDEAS.md": "5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e",
+   "development/DECISIONS.md": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0",
+   "development/IDEAS.md": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d",
    "sources/MANIFEST.json": "7c6db4cf8776f435ace3a48988daa28a5e7b5d3dda93bf95c313dfdcb8cd719f"
   },
   "counts": {
-   "nodes": 2653,
-   "edges": 12329
+   "nodes": 2716,
+   "edges": 12504
   }
  },
  "nodes": [
@@ -1155,6 +1155,24 @@
    "statement": "Skill hub (I-081). tools/harness_inventory.py gains status, add, sync and save. install.py links bindings added after an installation without an uninstall. A home path that links outside the host folders (.claude, .codex, .agents) and outside the checkout stays with its own repository: the installer skips it. The live links point at a dedicated main worktree, ~/.sef-hub. Gemini and OpenCode files wait for a later pass."
   },
   {
+   "id": "D-050",
+   "kind": "Decision",
+   "title": "Mechanical knowledge gate and forced-consumption counter (I-084).",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Mechanical knowledge gate and forced-consumption counter (I-084). Add kernel/knowledge.py (sef knowledge census, verify, promote, retrieve), bridge OKF frontmatter tiers and x-source-hashes subjects into kernel/graph.py (sef index and sef gaps), update baseline-upgrades.md to EP-08 as-built, mechanically promote the five verified topic cards into knowledge/_canon/ while holding observed-launch-failures.md (x-awaiting: OS-20) as a verified draft, and record Per-Protocol forced-consumption A11 packet measurements (tools/eval_forced_graph.py, development/evidence/forced-a11/receipt.json)."
+  },
+  {
+   "id": "D-051",
+   "kind": "Decision",
+   "title": "Typed concept schemas, relations and code export (I-085).",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Typed concept schemas, relations and code export (I-085). Extend kernel/knowledge.py and kernel/graph.py with closed-world type: Schema validation (int, float, bool, str, enum, list, dict, node_ref, card_ref), schema-first promotion ordering, typed x-relations edges (including SKOS broader, narrower, related), ./sef knowledge export and Python load_concepts() / get_concept(). Author and mechanically promote SCHEMA-engineering-policy and POL-continuity-thresholds so runtime code can import verified typed parameters directly from OKF cards while failing closed on stale source hashes."
+  },
+  {
    "id": "EV-ep00-ci",
    "kind": "Evidence",
    "title": "EP-00 Python 3.9/3.11 CI passed; non-required owner-acceptance flags D-022",
@@ -1194,8 +1212,10 @@
     "tools/check_accepted_rows.py": "ba35bea4a14d9a960b6ceac152cd463efb815f08f24a2f7720f2d82a5109ef63"
    },
    "ran_at": "2026-12-06T05:37:08+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1212,8 +1232,10 @@
     "tools/test_check_accepted_rows.py": "cd7614bacde92ff637fc908c1e3ebdf2d1e2ef66e87b62ba186a4fb67b84a6e4"
    },
    "ran_at": "2026-12-06T05:28:49+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -1667,8 +1689,10 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T04:01:49+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2084,8 +2108,10 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T04:02:40+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2140,8 +2166,10 @@
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634"
    },
    "ran_at": "2026-12-06T04:03:30+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2179,8 +2207,10 @@
     "tools/test_kernel.py": "286f5b3e3fcd281ab130c11598fa5be5e76f12fb4c2e7b6b20b995d4418073cc"
    },
    "ran_at": "2026-12-06T03:26:55+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2552,8 +2582,15 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:38:21+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2594,8 +2631,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T03:31:36+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -2659,8 +2698,11 @@
     "skills/knowledge-integration/SKILL.md": "9369809ec740077f70acd6ff6d61f51bcbb177fd36e52ab2c76b3929d6ab74a1"
    },
    "ran_at": "2026-12-06T03:30:12+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/README.md",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -2743,8 +2785,10 @@
     "development/evidence/ep03/intent-gap.md": "df265f55aa0f490660a2645eb88833203d98a9f500597e97316c72f04c0767b7"
    },
    "ran_at": "2026-12-06T05:28:58+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/index.md"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -3637,8 +3681,15 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:39:16+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3687,8 +3738,10 @@
     "baseline/template/{% if 'governance' in modules %}governance{% endif %}/ACCEPTANCE_CRITERIA.md": "2f25f70b0cb74a78d6536005934ff8a3ce3a65455fbb9ae9d6cb7025ec21b45a"
    },
    "ran_at": "2026-12-06T03:30:39+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "compatibility"
   },
   {
@@ -3718,8 +3771,11 @@
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b"
    },
    "ran_at": "2026-12-06T06:00:36+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/log.md",
+    "architecture/index.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4240,8 +4296,10 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T03:34:32+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -4788,8 +4846,15 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:40:10+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -5433,8 +5498,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:40:26+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6351,8 +6426,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:41:20+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -6804,8 +6889,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:41:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -7257,8 +7352,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:41:39+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -7727,8 +7832,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:42:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -8615,8 +8730,18 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-06T14:44:18+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    ".github/workflows/check.yml",
+    "PLAN.md",
+    "architecture/index.md",
+    "architecture/log.md",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
+    "kernel/README.md",
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -9953,8 +10078,11 @@
     "development/evidence/ep06/cycle-integrated/proof.json": "79a5f82fc380257c0c8224d7e37a3fc46dc898f44937579f17a381d0f9533942"
    },
    "ran_at": "2026-12-06T03:39:05+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "run"
   },
   {
@@ -10029,8 +10157,10 @@
     "tools/test_recovery_surface.py": "fa985093f5878072c5d6944e5fedb6520fd8cb69c343c06d2e13ca218db1e2a1"
    },
    "ran_at": "2026-12-06T03:42:31+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10051,8 +10181,11 @@
     "skills/session-recovery/SKILL.md": "d4a4d5570a0b22e5012e85edb30b4bf15272ead45510f50b92fc42b288a16fc4"
    },
    "ran_at": "2026-12-06T03:42:54+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10100,8 +10233,11 @@
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818"
    },
    "ran_at": "2026-12-06T03:39:24+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10618,8 +10754,11 @@
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
    },
    "ran_at": "2026-12-06T03:40:29+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10684,8 +10823,11 @@
     "tools/test_change_cli.py": "3767374637960fb655eb00c5c9e6262924eba822d9267dc48d30c6d89fc494a5"
    },
    "ran_at": "2026-12-06T03:38:56+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10779,8 +10921,11 @@
     ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be"
    },
    "ran_at": "2026-12-06T05:29:52+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -10972,6 +11117,11 @@
    "ran_at": "2026-12-06T01:11:50+00:00",
    "fresh": false,
    "stale_subjects": [
+    "knowledge/_drafts/baseline-upgrades.md",
+    "knowledge/_drafts/durable-execplans.md",
+    "knowledge/_drafts/edge-reliability.md",
+    "knowledge/_drafts/harness-separation.md",
+    "knowledge/_drafts/traceability-and-truth.md",
     "development/execplans/EP-08-audit-upgrade.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -11016,8 +11166,16 @@
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53"
    },
    "ran_at": "2026-12-06T02:52:49+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "knowledge/index.md",
+    "knowledge/log.md",
+    "knowledge/_drafts/harness-separation.md",
+    "knowledge/_drafts/durable-execplans.md",
+    "knowledge/_drafts/traceability-and-truth.md",
+    "knowledge/_drafts/edge-reliability.md",
+    "knowledge/_drafts/baseline-upgrades.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11057,6 +11215,11 @@
    "ran_at": "2026-12-06T01:07:18+00:00",
    "fresh": false,
    "stale_subjects": [
+    "knowledge/_drafts/baseline-upgrades.md",
+    "knowledge/_drafts/durable-execplans.md",
+    "knowledge/_drafts/edge-reliability.md",
+    "knowledge/_drafts/harness-separation.md",
+    "knowledge/_drafts/traceability-and-truth.md",
     "development/execplans/EP-08-audit-upgrade.md",
     "kernel/graph.py",
     "kernel/sef.py",
@@ -11177,6 +11340,7 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
+    "kernel/graph.py",
     ".github/workflows/check.yml"
    ],
    "evidence_kind": "test"
@@ -11196,8 +11360,11 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T14:44:27+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/SESSION_STATE.md",
+    "development/OWNER_STEPS.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11235,8 +11402,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:30:46+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11274,8 +11445,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:32:12+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11313,8 +11488,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:32:31+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11352,8 +11531,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:32:45+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11391,8 +11574,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:32:54+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11430,8 +11617,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:33:03+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11469,8 +11660,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:33:11+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11508,8 +11703,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:33:26+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11542,6 +11741,7 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
+    "kernel/graph.py",
     ".github/workflows/check.yml"
    ],
    "evidence_kind": "test"
@@ -11561,8 +11761,11 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904"
    },
    "ran_at": "2026-12-06T03:23:50+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/graph.py",
+    "kernel/sef.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11585,8 +11788,11 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T03:43:24+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "knowledge/_drafts/observed-launch-failures.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11612,8 +11818,11 @@
     "development/evidence/ep06/recovery-permitted/receipt.json": "136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f"
    },
    "ran_at": "2026-12-06T03:43:14+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11652,8 +11861,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:34:20+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11692,8 +11905,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:35:43+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11732,8 +11949,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:01+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11772,8 +11993,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:16+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11812,8 +12037,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:24+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11852,8 +12081,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:33+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11892,8 +12125,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:41+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11932,8 +12169,12 @@
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c"
    },
    "ran_at": "2026-12-06T05:36:55+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/sef.py",
+    "kernel/graph.py",
+    ".github/workflows/check.yml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -11970,23 +12211,23 @@
    "cmd": "python3 tools/sef_graph.py check",
    "exit": 0,
    "subjects": {
-    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
-    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
+    "PLAN.md": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070",
     "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
+    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
+    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "PLAN.md": "c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7",
-    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
-    "development/IDEAS.md": "5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e",
+    "development/DECISIONS.md": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0",
+    "development/IDEAS.md": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d",
+    "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966",
     "tools/test_evidence_replay.py": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T14:44:42+00:00",
+   "ran_at": "2026-12-11T01:31:21+00:00",
    "fresh": true,
    "stale_subjects": [],
-   "evidence_kind": "check"
+   "evidence_kind": "test"
   },
   {
    "id": "EV-harness-copy",
@@ -12738,8 +12979,8 @@
    "cmd": "python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability",
    "exit": 0,
    "subjects": {
-    ".github/workflows/check.yml": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be",
-    "PLAN.md": "c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7",
+    ".github/workflows/check.yml": "809798707f02aa61d3b946684eb9306a6c854aa389f51c4d43d7b8c4fbd0bfc4",
+    "PLAN.md": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070",
     "agents/builder.md": "b847655bdca1861ff54f54924fb7af9b1a62514f60995dc595ae24405c031618",
     "agents/cpcs-stage.md": "42cf9aa6b9da589a922010357d1d0d068f386da3c9db82a35f8988b57445435b",
     "agents/kr-librarian.md": "5ce9eb97b6afd014d8159f5ae73e8348d3b1de2971fee8671cdc31b9e936a965",
@@ -12763,11 +13004,11 @@
     "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
     "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
     "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
-    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
-    "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
+    "architecture/index.md": "ef129448eca09154f1ef891555ca4c0b1aa548fdf5eb8291c8fadfc33f9b2e6f",
+    "architecture/log.md": "b8187a5164bd1e01e3f1aa2e4a2821da627958339ea836d24d88f4aaffd58118",
     "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-    "development/DECISIONS.md": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612",
-    "development/IDEAS.md": "5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e",
+    "development/DECISIONS.md": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0",
+    "development/IDEAS.md": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d",
     "development/codex_build.py": "3b68da1ac9c11dd727838da9a0a304e0f6e6cf919b7a1e5062e1468d48862e9c",
     "development/harness-inventory.json": "030b9c1d0e2f96fb7d7c382d4d13b726e2995b1f2f5d35dcecdf30b8bff2a259",
     "development/test_codex_build.py": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51",
@@ -13124,7 +13365,7 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46",
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
-   "ran_at": "2026-12-06T14:46:09+00:00",
+   "ran_at": "2026-12-11T01:31:08+00:00",
    "fresh": true,
    "stale_subjects": [],
    "evidence_kind": "test"
@@ -13168,6 +13409,36 @@
    "evidence_kind": "test"
   },
   {
+   "id": "EV-knowledge-gate",
+   "kind": "Evidence",
+   "title": "Mechanical knowledge gate, typed concept schemas, OKF index bridge, specificity retrieval and forced-consumption A11 tests",
+   "status": "recorded",
+   "origin": "observed",
+   "cmd": "uv run --python 3.11 --with pyyaml --with code-review-graph==2.4.0 python -m unittest tools.test_knowledge_gate tools.test_forced_graph_eval",
+   "exit": 0,
+   "subjects": {
+    "kernel/knowledge.py": "20cd231fdd9afa4877772b70b534295f5287d0b6e4062cddaf8502dbae385b55",
+    "kernel/graph.py": "4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57",
+    "tools/test_knowledge_gate.py": "1cc1a162009bf7759ae5a03f9f96a7dfe563d378937755631413cff0e0bb2e2f",
+    "tools/eval_forced_graph.py": "74b6bd5842c3706e32892b9e2f81a61212efeb949dfc6d5976d06eb7c9535fdb",
+    "tools/test_forced_graph_eval.py": "80b7470ada14bbd6af3ac83e26c7dcbab228cc5809eeef3ab59242fc2e62cd5e",
+    "development/evidence/forced-a11/receipt.json": "2fee0ee6d624ae4b3822702e8a455d3f0e29c273fce17c34b40d43e2eb9a9b54",
+    "knowledge/index.md": "bcb01cb4d6061503befc9e2a09fc3204080ee1b9d1b007df360cdadf316189db",
+    "knowledge/_canon/baseline-upgrades.md": "3228ff0db43bdd22619b86c309db50971a30f3ea76a048041bb860743c6216a0",
+    "knowledge/_canon/continuity-thresholds.md": "945e5e7606dbec8fe786d08a6659903c155e599e1337f9cd124a769f144d3651",
+    "knowledge/_canon/durable-execplans.md": "bdfdb0cae4e4dac426b3fdf45f12bd015749db1276a8329139cba0aaca2c4e43",
+    "knowledge/_canon/edge-reliability.md": "ccee5cd193010df2003b6104970983bfe06f3234854de5c85c96921c3146530d",
+    "knowledge/_canon/engineering-policy-schema.md": "18681ab4fb30a8458bbc8c7f8fb2a46c0a5ce106a3868638d39a649d862921bb",
+    "knowledge/_canon/harness-separation.md": "13bc01209dbae23f9b1a0b3f7df5e6577a981d490e8160cbbba05f463f088a08",
+    "knowledge/_canon/traceability-and-truth.md": "159cd6d08ea13126c0e6ca2daf767d6dc389baa65b47b633349ae3badb2668c3",
+    "knowledge/_drafts/observed-launch-failures.md": "330c015cead0cf2c4b763535aab5c69c31b53bd67b3b2994acfd5de335e6c390"
+   },
+   "ran_at": "2026-12-11T01:30:14+00:00",
+   "fresh": true,
+   "stale_subjects": [],
+   "evidence_kind": "test"
+  },
+  {
    "id": "EV-launcher-tests",
    "kind": "Evidence",
    "title": "Codex build launcher against a fake Codex (planted hook, remote, launcher edit, no progress, failing check, main push, restart)",
@@ -13206,17 +13477,18 @@
     "architecture/11-roadmap.md": "a947ceaabe254b889912439f50f1df01d77fe727224f7918c860ddf28953aad2",
     "architecture/12-scenarios.md": "42ff7341e75e61e9dfce6273087d01954a762a960944ef196460c71c9e27c0a7",
     "architecture/13-open-items-and-adversarial.md": "d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435",
-    "architecture/index.md": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36",
-    "architecture/log.md": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4",
+    "architecture/14-mechanical-promotion-and-counters.md": "26ecfd2c534eea60a99f781d7678ff6edb4f8ae1ac69b5e49b3837816eb5b86b",
+    "architecture/index.md": "ef129448eca09154f1ef891555ca4c0b1aa548fdf5eb8291c8fadfc33f9b2e6f",
+    "architecture/log.md": "b8187a5164bd1e01e3f1aa2e4a2821da627958339ea836d24d88f4aaffd58118",
     "scripts/_okf.py": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
     "scripts/_paths.py": "73d5a2696f4fff73ff8c23d6c832dc592ee2b42dea7d1fd6189f7eec9e882634",
     "scripts/validate_okf.py": "4f58903f4040d1a6a6697aa2915e297c05d18cee67f0e460c30f4744b34b432b",
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
-   "ran_at": "2026-12-06T06:06:34+00:00",
+   "ran_at": "2026-12-11T01:30:18+00:00",
    "fresh": true,
    "stale_subjects": [],
-   "evidence_kind": "check"
+   "evidence_kind": "test"
   },
   {
    "id": "EV-okf-prompts",
@@ -13285,7 +13557,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "d40c886cf944863e74cd4df9f24006d19bbe0c084ce9b708681c5257b35d27be"
+   "sha256": "809798707f02aa61d3b946684eb9306a6c854aa389f51c4d43d7b8c4fbd0bfc4"
   },
   {
    "id": "F:AGENTS.md",
@@ -13312,7 +13584,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "c077ba40d82c3372f176f2748db61bb8f54e51d6f7c3122d3111c1a3c6f5d6b7"
+   "sha256": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070"
   },
   {
    "id": "F:README.md",
@@ -13486,6 +13758,15 @@
    "sha256": "d2b6b648ddc4b118184dcd75404dae16b94d9038267abf568fa8def8bad13435"
   },
   {
+   "id": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "kind": "Doc",
+   "title": "architecture/14-mechanical-promotion-and-counters.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "architecture/14-mechanical-promotion-and-counters.md",
+   "sha256": "26ecfd2c534eea60a99f781d7678ff6edb4f8ae1ac69b5e49b3837816eb5b86b"
+  },
+  {
    "id": "F:architecture/graph/architecture.yaml",
    "kind": "Data",
    "title": "architecture/graph/architecture.yaml",
@@ -13501,7 +13782,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/evidence.yaml",
-   "sha256": "223597ae251dc733d77b47223cf0ce58a7674092852e9f0350ccc22dbb0a2d38"
+   "sha256": "889132871eaa2ba7db3515d0026338fcdb04ae584059591affe8d661f9b4e9a9"
   },
   {
    "id": "F:architecture/graph/intent.yaml",
@@ -13546,7 +13827,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/index.md",
-   "sha256": "bacd5c87a55767666cc631a4b747a4a4cbf9a915977efcc76e4225be937b8b36"
+   "sha256": "ef129448eca09154f1ef891555ca4c0b1aa548fdf5eb8291c8fadfc33f9b2e6f"
   },
   {
    "id": "F:architecture/log.md",
@@ -13555,7 +13836,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/log.md",
-   "sha256": "ad4e8f55c8a81c0bbc26ea13445597d459ef5d843e64f414ff936a3ee81e4bc4"
+   "sha256": "b8187a5164bd1e01e3f1aa2e4a2821da627958339ea836d24d88f4aaffd58118"
   },
   {
    "id": "F:architecture/register/register.yaml",
@@ -13753,7 +14034,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "5964341fc825891eb1da458c03c5b86b6bdf1f619b642d10b28cefb5c5d37612"
+   "sha256": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0"
   },
   {
    "id": "F:development/FAILURES.md",
@@ -13771,7 +14052,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "5741480dcf49f1d048f63e4f4213a30faab150b50c2cdb9b9b5c69952df8e86e"
+   "sha256": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -13780,7 +14061,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/OWNER_STEPS.md",
-   "sha256": "51dcc4a7e91aa63d1686cab8baae1a3c0a11a69905effe3c2b5ff6c015dbcdf5"
+   "sha256": "290f310a6d356c1ca33c9a44865716a9e764287c3598eeff1b3e4e4427181a8d"
   },
   {
    "id": "F:development/PLANS.md",
@@ -13816,7 +14097,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "7447d11ab823026fdb47b061db449329a921b8cca9883488c72731f3f57cf780"
+   "sha256": "d9949fd5cc1e6d0f7f81f21b7ad0ac367865d34b2235cc9489a43f4a1e398dd1"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -15772,6 +16053,15 @@
    "sha256": "c71c225662d2426a2cbcab07cc9e39e553c1e19306ff1632d4289fbad9d44303"
   },
   {
+   "id": "F:development/evidence/forced-a11/receipt.json",
+   "kind": "Data",
+   "title": "development/evidence/forced-a11/receipt.json",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "development/evidence/forced-a11/receipt.json",
+   "sha256": "2fee0ee6d624ae4b3822702e8a455d3f0e29c273fce17c34b40d43e2eb9a9b54"
+  },
+  {
    "id": "F:development/execplans/EP-00-prove-the-loop.md",
    "kind": "Doc",
    "title": "development/execplans/EP-00-prove-the-loop.md",
@@ -15913,7 +16203,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "d98ea02c2f10ba6d49417a21b67c4fb50b3113b3a9244f48e608c83d06c912fb"
+   "sha256": "3bddaac867e85ca2e2827ceab76374ead73e4ef4cb5f46286b8622db89504f36"
   },
   {
    "id": "F:kernel/change.py",
@@ -15931,7 +16221,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "sha256": "9da950e8c4b595aa7716059d35924f797f86edb53bc01927452ef3938f8dc77b"
+   "sha256": "4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57"
   },
   {
    "id": "F:kernel/hooks/continuity.py",
@@ -15970,6 +16260,15 @@
    "sha256": "1293dc4a9d01cd72c8e355bd0206e94e6dd679408689595031ea10211d6a2781"
   },
   {
+   "id": "F:kernel/knowledge.py",
+   "kind": "Code",
+   "title": "kernel/knowledge.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "sha256": "20cd231fdd9afa4877772b70b534295f5287d0b6e4062cddaf8502dbae385b55"
+  },
+  {
    "id": "F:kernel/observed.py",
    "kind": "Code",
    "title": "kernel/observed.py",
@@ -15985,43 +16284,70 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "162b2ef282ba0357931f461aca2c2f68bda92cb1dfbf924855c32a76872d976e"
+   "sha256": "6bac1cc913a389d04b452eed4b3750bd548019138a180a58af5a4b95e1322309"
   },
   {
-   "id": "F:knowledge/_drafts/baseline-upgrades.md",
+   "id": "F:knowledge/_canon/baseline-upgrades.md",
    "kind": "Doc",
-   "title": "knowledge/_drafts/baseline-upgrades.md",
+   "title": "knowledge/_canon/baseline-upgrades.md",
    "status": "implemented",
    "origin": "extracted",
-   "path": "knowledge/_drafts/baseline-upgrades.md",
-   "sha256": "b8e380e13feb8a0b2688b2dcc296e0634e0bd81c5da4188b284495da36dce156"
+   "path": "knowledge/_canon/baseline-upgrades.md",
+   "sha256": "3228ff0db43bdd22619b86c309db50971a30f3ea76a048041bb860743c6216a0"
   },
   {
-   "id": "F:knowledge/_drafts/durable-execplans.md",
+   "id": "F:knowledge/_canon/continuity-thresholds.md",
    "kind": "Doc",
-   "title": "knowledge/_drafts/durable-execplans.md",
+   "title": "knowledge/_canon/continuity-thresholds.md",
    "status": "implemented",
    "origin": "extracted",
-   "path": "knowledge/_drafts/durable-execplans.md",
-   "sha256": "17bd0a11440fa257e491eaaf2ffcc36e878afe30b70a1db9786e9007f3b0acc5"
+   "path": "knowledge/_canon/continuity-thresholds.md",
+   "sha256": "945e5e7606dbec8fe786d08a6659903c155e599e1337f9cd124a769f144d3651"
   },
   {
-   "id": "F:knowledge/_drafts/edge-reliability.md",
+   "id": "F:knowledge/_canon/durable-execplans.md",
    "kind": "Doc",
-   "title": "knowledge/_drafts/edge-reliability.md",
+   "title": "knowledge/_canon/durable-execplans.md",
    "status": "implemented",
    "origin": "extracted",
-   "path": "knowledge/_drafts/edge-reliability.md",
-   "sha256": "f17b97c5129df57743918790208eb5425dace05e820c2575ddfffdc9a0c09142"
+   "path": "knowledge/_canon/durable-execplans.md",
+   "sha256": "bdfdb0cae4e4dac426b3fdf45f12bd015749db1276a8329139cba0aaca2c4e43"
   },
   {
-   "id": "F:knowledge/_drafts/harness-separation.md",
+   "id": "F:knowledge/_canon/edge-reliability.md",
    "kind": "Doc",
-   "title": "knowledge/_drafts/harness-separation.md",
+   "title": "knowledge/_canon/edge-reliability.md",
    "status": "implemented",
    "origin": "extracted",
-   "path": "knowledge/_drafts/harness-separation.md",
-   "sha256": "0a232b542e2dbb878b58ad9e27af3bb9af0f6541ed14d4e0f13debde434f1d98"
+   "path": "knowledge/_canon/edge-reliability.md",
+   "sha256": "ccee5cd193010df2003b6104970983bfe06f3234854de5c85c96921c3146530d"
+  },
+  {
+   "id": "F:knowledge/_canon/engineering-policy-schema.md",
+   "kind": "Doc",
+   "title": "knowledge/_canon/engineering-policy-schema.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "knowledge/_canon/engineering-policy-schema.md",
+   "sha256": "18681ab4fb30a8458bbc8c7f8fb2a46c0a5ce106a3868638d39a649d862921bb"
+  },
+  {
+   "id": "F:knowledge/_canon/harness-separation.md",
+   "kind": "Doc",
+   "title": "knowledge/_canon/harness-separation.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "knowledge/_canon/harness-separation.md",
+   "sha256": "13bc01209dbae23f9b1a0b3f7df5e6577a981d490e8160cbbba05f463f088a08"
+  },
+  {
+   "id": "F:knowledge/_canon/traceability-and-truth.md",
+   "kind": "Doc",
+   "title": "knowledge/_canon/traceability-and-truth.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "knowledge/_canon/traceability-and-truth.md",
+   "sha256": "159cd6d08ea13126c0e6ca2daf767d6dc389baa65b47b633349ae3badb2668c3"
   },
   {
    "id": "F:knowledge/_drafts/observed-launch-failures.md",
@@ -16030,16 +16356,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_drafts/observed-launch-failures.md",
-   "sha256": "4839b4d55202d9597d3599a5802b8c40119b80c62a38ad8e396f8b40cff9a729"
-  },
-  {
-   "id": "F:knowledge/_drafts/traceability-and-truth.md",
-   "kind": "Doc",
-   "title": "knowledge/_drafts/traceability-and-truth.md",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "knowledge/_drafts/traceability-and-truth.md",
-   "sha256": "6c11e6d8565855fc94992026f09aa01db49b26d14494515b328a4e0940914408"
+   "sha256": "330c015cead0cf2c4b763535aab5c69c31b53bd67b3b2994acfd5de335e6c390"
   },
   {
    "id": "F:knowledge/index.md",
@@ -16048,7 +16365,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/index.md",
-   "sha256": "3fe32a8d20dd523192b173399a055076e86b3241d32e35b44e8a1b84d5ad8418"
+   "sha256": "bcb01cb4d6061503befc9e2a09fc3204080ee1b9d1b007df360cdadf316189db"
   },
   {
    "id": "F:knowledge/log.md",
@@ -16057,7 +16374,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/log.md",
-   "sha256": "3e9f0f47b577ac1e3b704b3f5efbf05843c6bfecbad494a6be0b2a2fa2235441"
+   "sha256": "e4307384cd737bedddff8f8005062e0f905f3ef068385678159951a869e9bc17"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -16120,7 +16437,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "registry.toml",
-   "sha256": "d2346029199fa4b18aea3e1fe9b68b63c4be04a6593a6bc4987082802435af60"
+   "sha256": "e268215ffbc3e1cefecad531ecf50b798ce78e5d280e4f7d943a009d52aaf1f8"
   },
   {
    "id": "F:scripts/_okf.py",
@@ -18949,6 +19266,15 @@
    "sha256": "ba0e3facf6648778ec4cbdf089b36af27bbf1882b37f151a61eedcbcea5b1bde"
   },
   {
+   "id": "F:tools/eval_forced_graph.py",
+   "kind": "Code",
+   "title": "tools/eval_forced_graph.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "sha256": "74b6bd5842c3706e32892b9e2f81a61212efeb949dfc6d5976d06eb7c9535fdb"
+  },
+  {
    "id": "F:tools/harness_inventory.py",
    "kind": "Code",
    "title": "tools/harness_inventory.py",
@@ -19010,6 +19336,15 @@
    "origin": "extracted",
    "path": "tools/test_evidence_replay.py",
    "sha256": "256f00f97381279e007c34da1273e643f0d4064cfd079136747f8130dc92e968"
+  },
+  {
+   "id": "F:tools/test_forced_graph_eval.py",
+   "kind": "Code",
+   "title": "tools/test_forced_graph_eval.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_forced_graph_eval.py",
+   "sha256": "80b7470ada14bbd6af3ac83e26c7dcbab228cc5809eeef3ab59242fc2e62cd5e"
   },
   {
    "id": "F:tools/test_graph_alias.py",
@@ -19091,6 +19426,15 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "sha256": "c53a7b72f004412100c4028b8b4a026271e8e7e48c0e31358ff7e5e723b6bb14"
+  },
+  {
+   "id": "F:tools/test_knowledge_gate.py",
+   "kind": "Code",
+   "title": "tools/test_knowledge_gate.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "sha256": "1cc1a162009bf7759ae5a03f9f96a7dfe563d378937755631413cff0e0bb2e2f"
   },
   {
    "id": "F:tools/test_observed_check.py",
@@ -19972,6 +20316,24 @@
    "origin": "extracted",
    "class": "compatible extension",
    "plan": "I-082, `skills/ideation-session/`"
+  },
+  {
+   "id": "I-084",
+   "kind": "Idea",
+   "title": "\"i dont want things to be centered only on my approving but fix what you recoomned\".",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§5.2, §9.2, D-050, `kernel/knowledge.py`, `kernel/graph.py`, `tools/eval_forced_graph.py`"
+  },
+  {
+   "id": "I-085",
+   "kind": "Idea",
+   "title": "\"do we have typed fields for it to free text concepts to be used in code ??\" then \"ok a it is.\" Add closed-world type: …",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§5.2, D-051, `kernel/knowledge.py`, `kernel/graph.py`, `knowledge/_canon/engineering-policy-schema.md`, `knowledge/_canon/continuity-thresholds.md`"
   },
   {
    "id": "K-adapter-output",
@@ -24542,74 +24904,74 @@
   {
    "id": "PY:kernel/graph.py::Index",
    "kind": "Function",
-   "title": "Index (kernel/graph.py:242)",
+   "title": "Index (kernel/graph.py:288)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 242
+   "line": 288
   },
   {
    "id": "PY:kernel/graph.py::Index.__init__",
    "kind": "Function",
-   "title": "Index.__init__ (kernel/graph.py:243)",
+   "title": "Index.__init__ (kernel/graph.py:289)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 243
+   "line": 289
   },
   {
    "id": "PY:kernel/graph.py::Index.context",
    "kind": "Function",
-   "title": "Index.context (kernel/graph.py:327)",
+   "title": "Index.context (kernel/graph.py:374)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 327
+   "line": 374
   },
   {
    "id": "PY:kernel/graph.py::Index.impact",
    "kind": "Function",
-   "title": "Index.impact (kernel/graph.py:303)",
+   "title": "Index.impact (kernel/graph.py:350)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 303
+   "line": 350
   },
   {
    "id": "PY:kernel/graph.py::Index.missing_roles",
    "kind": "Function",
-   "title": "Index.missing_roles (kernel/graph.py:275)",
+   "title": "Index.missing_roles (kernel/graph.py:322)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 275
+   "line": 322
   },
   {
    "id": "PY:kernel/graph.py::Index.related",
    "kind": "Function",
-   "title": "Index.related (kernel/graph.py:300)",
+   "title": "Index.related (kernel/graph.py:347)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 300
+   "line": 347
   },
   {
    "id": "PY:kernel/graph.py::Index.resolve",
    "kind": "Function",
-   "title": "Index.resolve (kernel/graph.py:284)",
+   "title": "Index.resolve (kernel/graph.py:331)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 284
+   "line": 331
   },
   {
    "id": "PY:kernel/graph.py::Index.status",
    "kind": "Function",
-   "title": "Index.status (kernel/graph.py:271)",
+   "title": "Index.status (kernel/graph.py:318)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 271
+   "line": 318
   },
   {
    "id": "PY:kernel/graph.py::digest",
@@ -24623,11 +24985,11 @@
   {
    "id": "PY:kernel/graph.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/graph.py:409)",
+   "title": "dispatch (kernel/graph.py:456)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 409
+   "line": 456
   },
   {
    "id": "PY:kernel/graph.py::encode",
@@ -24668,11 +25030,11 @@
   {
    "id": "PY:kernel/graph.py::register",
    "kind": "Function",
-   "title": "register (kernel/graph.py:439)",
+   "title": "register (kernel/graph.py:487)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 439
+   "line": 487
   },
   {
    "id": "PY:kernel/graph.py::roles",
@@ -24907,6 +25269,312 @@
    "origin": "extracted",
    "path": "kernel/hooks/stop_gate.py",
    "line": 113
+  },
+  {
+   "id": "PY:kernel/knowledge.py::_exact_in_enum",
+   "kind": "Function",
+   "title": "_exact_in_enum (kernel/knowledge.py:293)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 293
+  },
+  {
+   "id": "PY:kernel/knowledge.py::_is_schema_card",
+   "kind": "Function",
+   "title": "_is_schema_card (kernel/knowledge.py:1423)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1423
+  },
+  {
+   "id": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "kind": "Function",
+   "title": "_refresh_bundle_index_and_log (kernel/knowledge.py:1367)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1367
+  },
+  {
+   "id": "PY:kernel/knowledge.py::_rewrite_relative_links_for_move",
+   "kind": "Function",
+   "title": "_rewrite_relative_links_for_move (kernel/knowledge.py:1336)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1336
+  },
+  {
+   "id": "PY:kernel/knowledge.py::_specificity_key",
+   "kind": "Function",
+   "title": "_specificity_key (kernel/knowledge.py:1570)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1570
+  },
+  {
+   "id": "PY:kernel/knowledge.py::accepted_decisions",
+   "kind": "Function",
+   "title": "accepted_decisions (kernel/knowledge.py:144)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 144
+  },
+  {
+   "id": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "kind": "Function",
+   "title": "build_bundle_catalog (kernel/knowledge.py:300)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 300
+  },
+  {
+   "id": "PY:kernel/knowledge.py::card_tier",
+   "kind": "Function",
+   "title": "card_tier (kernel/knowledge.py:167)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 167
+  },
+  {
+   "id": "PY:kernel/knowledge.py::census",
+   "kind": "Function",
+   "title": "census (kernel/knowledge.py:945)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 945
+  },
+  {
+   "id": "PY:kernel/knowledge.py::dispatch",
+   "kind": "Function",
+   "title": "dispatch (kernel/knowledge.py:1738)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1738
+  },
+  {
+   "id": "PY:kernel/knowledge.py::dump_frontmatter",
+   "kind": "Function",
+   "title": "dump_frontmatter (kernel/knowledge.py:91)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 91
+  },
+  {
+   "id": "PY:kernel/knowledge.py::export_command",
+   "kind": "Function",
+   "title": "export_command (kernel/knowledge.py:1219)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1219
+  },
+  {
+   "id": "PY:kernel/knowledge.py::extract_body_schema_fields",
+   "kind": "Function",
+   "title": "extract_body_schema_fields (kernel/knowledge.py:202)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 202
+  },
+  {
+   "id": "PY:kernel/knowledge.py::get_concept",
+   "kind": "Function",
+   "title": "get_concept (kernel/knowledge.py:1211)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1211
+  },
+  {
+   "id": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "kind": "Function",
+   "title": "inspect_okf_for_graph (kernel/knowledge.py:1043)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1043
+  },
+  {
+   "id": "PY:kernel/knowledge.py::is_within",
+   "kind": "Function",
+   "title": "is_within (kernel/knowledge.py:71)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 71
+  },
+  {
+   "id": "PY:kernel/knowledge.py::iter_cards",
+   "kind": "Function",
+   "title": "iter_cards (kernel/knowledge.py:190)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 190
+  },
+  {
+   "id": "PY:kernel/knowledge.py::known_graph_nodes",
+   "kind": "Function",
+   "title": "known_graph_nodes (kernel/knowledge.py:116)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 116
+  },
+  {
+   "id": "PY:kernel/knowledge.py::load_concepts",
+   "kind": "Function",
+   "title": "load_concepts (kernel/knowledge.py:1134)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1134
+  },
+  {
+   "id": "PY:kernel/knowledge.py::normalize_ws",
+   "kind": "Function",
+   "title": "normalize_ws (kernel/knowledge.py:83)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 83
+  },
+  {
+   "id": "PY:kernel/knowledge.py::promote_command",
+   "kind": "Function",
+   "title": "promote_command (kernel/knowledge.py:1428)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1428
+  },
+  {
+   "id": "PY:kernel/knowledge.py::register",
+   "kind": "Function",
+   "title": "register (kernel/knowledge.py:1770)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1770
+  },
+  {
+   "id": "PY:kernel/knowledge.py::resolve_bundle",
+   "kind": "Function",
+   "title": "resolve_bundle (kernel/knowledge.py:99)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 99
+  },
+  {
+   "id": "PY:kernel/knowledge.py::resolve_target_reference",
+   "kind": "Function",
+   "title": "resolve_target_reference (kernel/knowledge.py:374)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 374
+  },
+  {
+   "id": "PY:kernel/knowledge.py::retrieve_command",
+   "kind": "Function",
+   "title": "retrieve_command (kernel/knowledge.py:1597)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1597
+  },
+  {
+   "id": "PY:kernel/knowledge.py::sha256_bytes",
+   "kind": "Function",
+   "title": "sha256_bytes (kernel/knowledge.py:79)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 79
+  },
+  {
+   "id": "PY:kernel/knowledge.py::tier_summary",
+   "kind": "Function",
+   "title": "tier_summary (kernel/knowledge.py:1028)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1028
+  },
+  {
+   "id": "PY:kernel/knowledge.py::today_iso",
+   "kind": "Function",
+   "title": "today_iso (kernel/knowledge.py:87)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 87
+  },
+  {
+   "id": "PY:kernel/knowledge.py::validate_data_mapping",
+   "kind": "Function",
+   "title": "validate_data_mapping (kernel/knowledge.py:552)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 552
+  },
+  {
+   "id": "PY:kernel/knowledge.py::validate_field_spec",
+   "kind": "Function",
+   "title": "validate_field_spec (kernel/knowledge.py:219)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 219
+  },
+  {
+   "id": "PY:kernel/knowledge.py::validate_fields_mapping",
+   "kind": "Function",
+   "title": "validate_fields_mapping (kernel/knowledge.py:280)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 280
+  },
+  {
+   "id": "PY:kernel/knowledge.py::validate_typed_value",
+   "kind": "Function",
+   "title": "validate_typed_value (kernel/knowledge.py:415)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 415
+  },
+  {
+   "id": "PY:kernel/knowledge.py::verify_card",
+   "kind": "Function",
+   "title": "verify_card (kernel/knowledge.py:600)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 600
+  },
+  {
+   "id": "PY:kernel/knowledge.py::verify_command",
+   "kind": "Function",
+   "title": "verify_command (kernel/knowledge.py:1269)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/knowledge.py",
+   "line": 1269
   },
   {
    "id": "PY:kernel/observed.py::archive_path",
@@ -28644,6 +29312,60 @@
    "line": 8
   },
   {
+   "id": "PY:tools/eval_forced_graph.py::check_planner_answer",
+   "kind": "Function",
+   "title": "check_planner_answer (tools/eval_forced_graph.py:148)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 148
+  },
+  {
+   "id": "PY:tools/eval_forced_graph.py::evaluate_packets",
+   "kind": "Function",
+   "title": "evaluate_packets (tools/eval_forced_graph.py:68)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 68
+  },
+  {
+   "id": "PY:tools/eval_forced_graph.py::main",
+   "kind": "Function",
+   "title": "main (tools/eval_forced_graph.py:196)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 196
+  },
+  {
+   "id": "PY:tools/eval_forced_graph.py::run_planner_with_offload",
+   "kind": "Function",
+   "title": "run_planner_with_offload (tools/eval_forced_graph.py:166)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 166
+  },
+  {
+   "id": "PY:tools/eval_forced_graph.py::run_sef",
+   "kind": "Function",
+   "title": "run_sef (tools/eval_forced_graph.py:58)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 58
+  },
+  {
+   "id": "PY:tools/eval_forced_graph.py::sha256_bytes",
+   "kind": "Function",
+   "title": "sha256_bytes (tools/eval_forced_graph.py:54)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/eval_forced_graph.py",
+   "line": 54
+  },
+  {
    "id": "PY:tools/harness_inventory.py::add",
    "kind": "Function",
    "title": "add (tools/harness_inventory.py:393)",
@@ -29787,6 +30509,24 @@
    "line": 14
   },
   {
+   "id": "PY:tools/test_forced_graph_eval.py::ForcedGraphEvalTests",
+   "kind": "Function",
+   "title": "ForcedGraphEvalTests (tools/test_forced_graph_eval.py:13)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_forced_graph_eval.py",
+   "line": 13
+  },
+  {
+   "id": "PY:tools/test_forced_graph_eval.py::ForcedGraphEvalTests.test_forced_consumption_recalls_impact_targets_and_excludes_unrelated_modules",
+   "kind": "Function",
+   "title": "ForcedGraphEvalTests.test_forced_consumption_recalls_impact_targets_and_excludes_unrelated_modules (tools/test_forced_graph_eval.py:14)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_forced_graph_eval.py",
+   "line": 14
+  },
+  {
    "id": "PY:tools/test_graph_alias.py::DirectoryAlias",
    "kind": "Function",
    "title": "DirectoryAlias (tools/test_graph_alias.py:13)",
@@ -30469,6 +31209,78 @@
    "origin": "extracted",
    "path": "tools/test_kernel_hooks.py",
    "line": 55
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI (tools/test_knowledge_gate.py:18)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 18
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.cli",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.cli (tools/test_knowledge_gate.py:48)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 48
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.setUp",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.setUp (tools/test_knowledge_gate.py:19)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 19
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_graph_index_okf_bridge_staleness_and_retrieval_fixes",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.test_graph_index_okf_bridge_staleness_and_retrieval_fixes (tools/test_knowledge_gate.py:119)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 119
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_repository_canonical_engineering_policy_matches_runtime_kernel",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.test_repository_canonical_engineering_policy_matches_runtime_kernel (tools/test_knowledge_gate.py:302)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 302
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_two_stage_mechanical_promotion_holds_and_decision_override",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.test_two_stage_mechanical_promotion_holds_and_decision_override (tools/test_knowledge_gate.py:59)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 59
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_typed_schema_validation_relations_export_and_python_loader",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.test_typed_schema_validation_relations_export_and_python_loader (tools/test_knowledge_gate.py:171)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 171
+  },
+  {
+   "id": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "kind": "Function",
+   "title": "KnowledgeGateCLI.write (tools/test_knowledge_gate.py:42)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_knowledge_gate.py",
+   "line": 42
   },
   {
    "id": "PY:tools/test_observed_check.py::ObservedCheck",
@@ -87374,41 +88186,6 @@
   },
   {
    "s": "EV-ep07-final-integrity",
-   "t": "F:knowledge/_drafts/baseline-upgrades.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-final-integrity",
-   "t": "F:knowledge/_drafts/durable-execplans.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-final-integrity",
-   "t": "F:knowledge/_drafts/edge-reliability.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-final-integrity",
-   "t": "F:knowledge/_drafts/harness-separation.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-final-integrity",
-   "t": "F:knowledge/_drafts/traceability-and-truth.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-final-integrity",
    "t": "F:tools/sef_graph.py",
    "type": "observes",
    "status": "recorded",
@@ -87446,41 +88223,6 @@
    "s": "EV-ep07-frozen-contract",
    "t": "REQ-knowledge-authoring-contracts",
    "type": "validates",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-knowledge",
-   "t": "F:knowledge/_drafts/baseline-upgrades.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-knowledge",
-   "t": "F:knowledge/_drafts/durable-execplans.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-knowledge",
-   "t": "F:knowledge/_drafts/edge-reliability.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-knowledge",
-   "t": "F:knowledge/_drafts/harness-separation.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-knowledge",
-   "t": "F:knowledge/_drafts/traceability-and-truth.md",
-   "type": "observes",
    "status": "recorded",
    "origin": "observed"
   },
@@ -87599,41 +88341,6 @@
   {
    "s": "EV-ep07-retrieval-integrity",
    "t": "F:kernel/sef.py",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-retrieval-integrity",
-   "t": "F:knowledge/_drafts/baseline-upgrades.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-retrieval-integrity",
-   "t": "F:knowledge/_drafts/durable-execplans.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-retrieval-integrity",
-   "t": "F:knowledge/_drafts/edge-reliability.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-retrieval-integrity",
-   "t": "F:knowledge/_drafts/harness-separation.md",
-   "type": "observes",
-   "status": "recorded",
-   "origin": "observed"
-  },
-  {
-   "s": "EV-ep07-retrieval-integrity",
-   "t": "F:knowledge/_drafts/traceability-and-truth.md",
    "type": "observes",
    "status": "recorded",
    "origin": "observed"
@@ -98139,6 +98846,146 @@
    "origin": "observed"
   },
   {
+   "s": "EV-knowledge-gate",
+   "t": "F:development/evidence/forced-a11/receipt.json",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:kernel/graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:kernel/knowledge.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/baseline-upgrades.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/continuity-thresholds.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/durable-execplans.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/edge-reliability.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/engineering-policy-schema.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/harness-separation.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_canon/traceability-and-truth.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/_drafts/observed-launch-failures.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:knowledge/index.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:tools/test_forced_graph_eval.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "C-adapters",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "C-evidence",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "C-query",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "C-records",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-knowledge-gate",
+   "t": "REQ-knowledge-authoring-contracts",
+   "type": "validates",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
    "s": "EV-launcher-tests",
    "t": "F:development/codex_build.py",
    "type": "observes",
@@ -98253,6 +99100,13 @@
   {
    "s": "EV-okf-architecture",
    "t": "F:architecture/13-open-items-and-adversarial.md",
+   "type": "observes",
+   "status": "recorded",
+   "origin": "observed"
+  },
+  {
+   "s": "EV-okf-architecture",
+   "t": "F:architecture/14-mechanical-promotion-and-counters.md",
    "type": "observes",
    "status": "recorded",
    "origin": "observed"
@@ -100505,6 +101359,55 @@
    "origin": "extracted"
   },
   {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "C-adapters",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "C-evidence",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "C-query",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "C-records",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "REQ-knowledge-authoring-contracts",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "t": "F:sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:architecture/index.md",
    "t": "F:architecture/01-premise.md",
    "type": "references",
@@ -100689,6 +101592,27 @@
   {
    "s": "F:architecture/index.md",
    "t": "F:architecture/13-open-items-and-adversarial.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/index.md",
+   "t": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/log.md",
+   "t": "F:architecture/14-mechanical-promotion-and-counters.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:architecture/log.md",
+   "t": "F:architecture/14-mechanical-promotion-and-counters.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -101429,6 +102353,41 @@
    "origin": "extracted"
   },
   {
+   "s": "F:kernel/knowledge.py",
+   "t": "F:kernel/graph.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/knowledge.py",
+   "t": "F:kernel/sef.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/knowledge.py",
+   "t": "C-adapters",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/knowledge.py",
+   "t": "C-query",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/knowledge.py",
+   "t": "C-records",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:kernel/observed.py",
    "t": "F:kernel/sef.py",
    "type": "calls",
@@ -101450,99 +102409,183 @@
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/baseline-upgrades.md",
+   "s": "F:knowledge/_canon/baseline-upgrades.md",
    "t": "REQ-baseline-versioning-upgrades",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
   },
   {
-   "s": "F:knowledge/_drafts/baseline-upgrades.md",
+   "s": "F:knowledge/_canon/baseline-upgrades.md",
    "t": "F:PLAN.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/baseline-upgrades.md",
+   "s": "F:knowledge/_canon/baseline-upgrades.md",
    "t": "F:skills/baseline-upgrade/SKILL.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/baseline-upgrades.md",
+   "s": "F:knowledge/_canon/baseline-upgrades.md",
    "t": "F:sources/2026-12-04_S4_agent-ready-baseline-proposal.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/durable-execplans.md",
+   "s": "F:knowledge/_canon/continuity-thresholds.md",
+   "t": "C-kernel",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_canon/continuity-thresholds.md",
+   "t": "K-session-state",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_canon/continuity-thresholds.md",
+   "t": "F:PLAN.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/continuity-thresholds.md",
+   "t": "F:kernel/sef.py",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/durable-execplans.md",
    "t": "CON-execplan",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
   },
   {
-   "s": "F:knowledge/_drafts/durable-execplans.md",
+   "s": "F:knowledge/_canon/durable-execplans.md",
    "t": "F:development/DECISIONS.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/durable-execplans.md",
+   "s": "F:knowledge/_canon/durable-execplans.md",
    "t": "F:development/PLANS.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/durable-execplans.md",
+   "s": "F:knowledge/_canon/durable-execplans.md",
    "t": "F:development/evidence/ep06/recovery-round3-review.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/durable-execplans.md",
+   "s": "F:knowledge/_canon/durable-execplans.md",
    "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/edge-reliability.md",
+   "s": "F:knowledge/_canon/edge-reliability.md",
    "t": "K-vocabulary",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
   },
   {
-   "s": "F:knowledge/_drafts/edge-reliability.md",
+   "s": "F:knowledge/_canon/edge-reliability.md",
    "t": "F:kernel/graph.py",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/edge-reliability.md",
+   "s": "F:knowledge/_canon/edge-reliability.md",
    "t": "F:sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/harness-separation.md",
+   "s": "F:knowledge/_canon/engineering-policy-schema.md",
+   "t": "C-kernel",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_canon/engineering-policy-schema.md",
+   "t": "C-records",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_canon/engineering-policy-schema.md",
+   "t": "F:skills/kr-modeling/SKILL.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/engineering-policy-schema.md",
+   "t": "F:skills/okf-authoring/SKILL.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/harness-separation.md",
    "t": "CON-two-harnesses",
    "type": "documents",
    "status": "proposed",
    "origin": "declared"
   },
   {
-   "s": "F:knowledge/_drafts/harness-separation.md",
+   "s": "F:knowledge/_canon/harness-separation.md",
    "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/traceability-and-truth.md",
+   "t": "CON-reward-hacking",
+   "type": "documents",
+   "status": "proposed",
+   "origin": "declared"
+  },
+  {
+   "s": "F:knowledge/_canon/traceability-and-truth.md",
+   "t": "F:AGENTS.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/traceability-and-truth.md",
+   "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/_canon/traceability-and-truth.md",
+   "t": "F:sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -101590,34 +102633,6 @@
    "origin": "extracted"
   },
   {
-   "s": "F:knowledge/_drafts/traceability-and-truth.md",
-   "t": "CON-reward-hacking",
-   "type": "documents",
-   "status": "proposed",
-   "origin": "declared"
-  },
-  {
-   "s": "F:knowledge/_drafts/traceability-and-truth.md",
-   "t": "F:AGENTS.md",
-   "type": "references",
-   "status": "implemented",
-   "origin": "extracted"
-  },
-  {
-   "s": "F:knowledge/_drafts/traceability-and-truth.md",
-   "t": "F:sources/2026-12-04_S1_harness-engineering-proposal.md",
-   "type": "references",
-   "status": "implemented",
-   "origin": "extracted"
-  },
-  {
-   "s": "F:knowledge/_drafts/traceability-and-truth.md",
-   "t": "F:sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md",
-   "type": "references",
-   "status": "implemented",
-   "origin": "extracted"
-  },
-  {
    "s": "F:knowledge/index.md",
    "t": "F:development/evidence/ep07/queries.json",
    "type": "references",
@@ -101626,28 +102641,49 @@
   },
   {
    "s": "F:knowledge/index.md",
-   "t": "F:knowledge/_drafts/baseline-upgrades.md",
+   "t": "F:knowledge/_canon/baseline-upgrades.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
    "s": "F:knowledge/index.md",
-   "t": "F:knowledge/_drafts/durable-execplans.md",
+   "t": "F:knowledge/_canon/continuity-thresholds.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
    "s": "F:knowledge/index.md",
-   "t": "F:knowledge/_drafts/edge-reliability.md",
+   "t": "F:knowledge/_canon/durable-execplans.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
   },
   {
    "s": "F:knowledge/index.md",
-   "t": "F:knowledge/_drafts/harness-separation.md",
+   "t": "F:knowledge/_canon/edge-reliability.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/index.md",
+   "t": "F:knowledge/_canon/engineering-policy-schema.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/index.md",
+   "t": "F:knowledge/_canon/harness-separation.md",
+   "type": "references",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:knowledge/index.md",
+   "t": "F:knowledge/_canon/traceability-and-truth.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -101655,13 +102691,6 @@
   {
    "s": "F:knowledge/index.md",
    "t": "F:knowledge/_drafts/observed-launch-failures.md",
-   "type": "references",
-   "status": "implemented",
-   "origin": "extracted"
-  },
-  {
-   "s": "F:knowledge/index.md",
-   "t": "F:knowledge/_drafts/traceability-and-truth.md",
    "type": "references",
    "status": "implemented",
    "origin": "extracted"
@@ -102108,6 +103137,20 @@
    "origin": "extracted"
   },
   {
+   "s": "F:tools/eval_forced_graph.py",
+   "t": "C-evidence",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:tools/eval_forced_graph.py",
+   "t": "C-query",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "F:tools/sef_graph.py",
    "t": "C-compiler",
    "type": "implements",
@@ -102117,6 +103160,13 @@
   {
    "s": "F:tools/test_evidence_replay.py",
    "t": "F:tools/test_sef_graph.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:tools/test_forced_graph_eval.py",
+   "t": "F:tools/eval_forced_graph.py",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -107115,6 +108165,797 @@
   {
    "s": "PY:kernel/hooks/stop_gate.py::main",
    "t": "F:kernel/hooks/stop_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_exact_in_enum",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_is_schema_card",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "t": "PY:kernel/knowledge.py::dump_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "t": "PY:kernel/knowledge.py::iter_cards",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "t": "PY:kernel/knowledge.py::today_iso",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_rewrite_relative_links_for_move",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_rewrite_relative_links_for_move",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::_specificity_key",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::accepted_decisions",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "t": "PY:kernel/knowledge.py::card_tier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "t": "PY:kernel/knowledge.py::extract_body_schema_fields",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "t": "PY:kernel/knowledge.py::iter_cards",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::card_tier",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::iter_cards",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::known_graph_nodes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "PY:kernel/knowledge.py::verify_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::census",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "PY:kernel/knowledge.py::census",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "PY:kernel/knowledge.py::export_command",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "PY:kernel/knowledge.py::promote_command",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "PY:kernel/knowledge.py::retrieve_command",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "PY:kernel/knowledge.py::verify_command",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dispatch",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::dump_frontmatter",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::export_command",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::export_command",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::export_command",
+   "t": "PY:kernel/knowledge.py::load_concepts",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::export_command",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::export_command",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::extract_body_schema_fields",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::get_concept",
+   "t": "PY:kernel/knowledge.py::load_concepts",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::get_concept",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::card_tier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::resolve_target_reference",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "PY:kernel/knowledge.py::sha256_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::inspect_okf_for_graph",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::is_within",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::iter_cards",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::known_graph_nodes",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::known_graph_nodes",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "PY:kernel/knowledge.py::iter_cards",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "PY:kernel/knowledge.py::known_graph_nodes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "PY:kernel/knowledge.py::verify_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::load_concepts",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::normalize_ws",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::_is_schema_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::_refresh_bundle_index_and_log",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::_rewrite_relative_links_for_move",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::accepted_decisions",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::census",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::dump_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::known_graph_nodes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::today_iso",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "PY:kernel/knowledge.py::verify_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::promote_command",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::register",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::resolve_bundle",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::resolve_bundle",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::resolve_target_reference",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::resolve_target_reference",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::_specificity_key",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::known_graph_nodes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "PY:kernel/knowledge.py::verify_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::retrieve_command",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::sha256_bytes",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::tier_summary",
+   "t": "PY:kernel/knowledge.py::census",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::tier_summary",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::today_iso",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_data_mapping",
+   "t": "PY:kernel/knowledge.py::validate_typed_value",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_data_mapping",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_field_spec",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_fields_mapping",
+   "t": "PY:kernel/knowledge.py::validate_field_spec",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_fields_mapping",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_typed_value",
+   "t": "PY:kernel/knowledge.py::_exact_in_enum",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_typed_value",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_typed_value",
+   "t": "PY:kernel/knowledge.py::resolve_target_reference",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_typed_value",
+   "t": "PY:kernel/knowledge.py::validate_data_mapping",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::validate_typed_value",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::card_tier",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::extract_body_schema_fields",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::normalize_ws",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::resolve_target_reference",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::sha256_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::validate_data_mapping",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "PY:kernel/knowledge.py::validate_fields_mapping",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_card",
+   "t": "F:kernel/knowledge.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::build_bundle_catalog",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::dump_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::is_within",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::iter_cards",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::known_graph_nodes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::resolve_bundle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::today_iso",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "PY:kernel/knowledge.py::verify_card",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/knowledge.py::verify_command",
+   "t": "F:kernel/knowledge.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -113511,6 +115352,83 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/eval_forced_graph.py::check_planner_answer",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::evaluate_packets",
+   "t": "PY:tools/eval_forced_graph.py::run_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::evaluate_packets",
+   "t": "PY:tools/eval_forced_graph.py::sha256_bytes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::evaluate_packets",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::main",
+   "t": "PY:tools/eval_forced_graph.py::evaluate_packets",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::main",
+   "t": "PY:tools/eval_forced_graph.py::run_planner_with_offload",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::main",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::run_planner_with_offload",
+   "t": "PY:tools/eval_forced_graph.py::check_planner_answer",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::run_planner_with_offload",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::run_sef",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/eval_forced_graph.py::sha256_bytes",
+   "t": "F:tools/eval_forced_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/harness_inventory.py::add",
    "t": "PY:tools/harness_inventory.py::digest",
    "type": "calls",
@@ -116017,6 +117935,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:tools/test_forced_graph_eval.py::ForcedGraphEvalTests",
+   "t": "F:tools/test_forced_graph_eval.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_forced_graph_eval.py::ForcedGraphEvalTests.test_forced_consumption_recalls_impact_targets_and_excludes_unrelated_modules",
+   "t": "F:tools/test_forced_graph_eval.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:tools/test_graph_alias.py::DirectoryAlias",
    "t": "F:tools/test_graph_alias.py",
    "type": "part_of",
@@ -117146,6 +119078,111 @@
   {
    "s": "PY:tools/test_kernel_hooks.py::HookTests.test_trivial_explanation_and_stale_nudge",
    "t": "F:tools/test_kernel_hooks.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.cli",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.setUp",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.setUp",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_graph_index_okf_bridge_staleness_and_retrieval_fixes",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_graph_index_okf_bridge_staleness_and_retrieval_fixes",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_graph_index_okf_bridge_staleness_and_retrieval_fixes",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_repository_canonical_engineering_policy_matches_runtime_kernel",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_two_stage_mechanical_promotion_holds_and_decision_override",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_two_stage_mechanical_promotion_holds_and_decision_override",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_two_stage_mechanical_promotion_holds_and_decision_override",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_typed_schema_validation_relations_export_and_python_loader",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_typed_schema_validation_relations_export_and_python_loader",
+   "t": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.test_typed_schema_validation_relations_export_and_python_loader",
+   "t": "F:tools/test_knowledge_gate.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_knowledge_gate.py::KnowledgeGateCLI.write",
+   "t": "F:tools/test_knowledge_gate.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

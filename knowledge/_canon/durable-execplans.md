@@ -1,30 +1,45 @@
 ---
 type: Concept
-title: "ExecPlans and compaction recovery"
-description: "Explicit proposal: recover authority, inspect actual repository state, recover active work, check evidence freshness and continue the next authorized action.[^S1]"
-tags: [sef, knowledge]
-status: draft
+title: ExecPlans and compaction recovery
+description: 'Explicit proposal: recover authority, inspect actual repository state,
+  recover active work, check evidence freshness and continue the next authorized action.[^S1]'
+tags:
+- sef
+- knowledge
+status: stable
 generated: false
-verified: false
+verified: true
 x-claim-status: inferred
 x-design-status: proposed
-x-documents: [CON-execplan]
-x-applies-when: "Resuming after compaction, a new session or a plan revision"
-x-applies-where: "Repository authority, mapped plans and state"
-x-representations: [Markdown, source links, graph documents edges]
+x-documents:
+- CON-execplan
+x-applies-when: Resuming after compaction, a new session or a plan revision
+x-applies-where: Repository authority, mapped plans and state
+x-representations:
+- Markdown
+- source links
+- graph documents edges
 sources:
-  - id: S1
-    title: "Harness engineering proposal"
-    url: ../../sources/2026-12-04_S1_harness-engineering-proposal.md
-  - id: PLANS
-    title: "Accepted ExecPlan contract"
-    url: ../../development/PLANS.md
-  - id: D042
-    title: "Owner partial acceptance"
-    url: ../../development/DECISIONS.md
-  - id: R3
-    title: "Final recovery review"
-    url: ../../development/evidence/ep06/recovery-round3-review.md
+- id: S1
+  title: Harness engineering proposal
+  url: ../../sources/2026-12-04_S1_harness-engineering-proposal.md
+- id: PLANS
+  title: Accepted ExecPlan contract
+  url: ../../development/PLANS.md
+- id: D042
+  title: Owner partial acceptance
+  url: ../../development/DECISIONS.md
+- id: R3
+  title: Final recovery review
+  url: ../../development/evidence/ep06/recovery-round3-review.md
+verified_at: '2026-12-10'
+promoted_at: '2026-12-09'
+x-promoted-by: mechanical-gate
+x-source-hashes:
+  S1: 2e2c7dc87f48c33ff9a27e8e022b7b2be5ea15cc50b3f011ceb3e01e6ad8058c
+  PLANS: 035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667
+  D042: b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0
+  R3: 0476ce97d074004108c885aff38996e0b4948d938613e7e43e47619e6a0429fe
 ---
 
 # Recovery contract
