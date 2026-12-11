@@ -176,9 +176,21 @@ The objective is not the most comprehensive implementation.
 
 The objective is the **smallest proven implementation that completely satisfies the requested outcome**.
 
+## How to explain things to the user
+
+- **Centralized top-to-bottom story (minimize back-and-forth):** Put the full picture in one structured response that reads smoothly downwards from cause to effect. Do not split answers across unnecessary turns.
+- **Blend relationships explicitly:** Connect parts in order (`A → B → C`: what happened → why it matters → how parts link → what changes next) rather than listing isolated facts.
+- **ADHD-friendly visual layout:**
+  - **BLUF first:** State the result or main choice in the first 1–2 lines.
+  - **Scannable hierarchy:** Use **tables** for comparisons/mappings, **numbered lists** for ordered steps or causal chains, and **bullets with bold lead-ins** for items.
+  - **Color status cues:** Use clear markers (`🟢 Done / Pass`, `🟡 Caution / Partial`, `🔴 Blocker / Fail`, `🔵 Next / Info`) and Mermaid/HTML visuals for complex maps.
+  - **Plain prose:** Use everyday words in prose; keep raw file paths, line numbers, and code identifiers inside tables or code blocks instead of crowding sentences.
+- **ASD-STE100 Simplified Technical English (~80% strict):** Short sentences (20 words or fewer, one idea each), active voice, consistent words, zero filler (`leverage`, `seamless`, `delve`, `tapestry`, `testament`, `load-bearing`, `worth noting`). Keep code, commands, paths, and logs exact.
+
 <!-- local-gpu-offload:start (managed by local-ai-stack/skills/local-gpu-offload/install.py; edit there) -->
 ## Local GPU offload (free tokens): a rule, not a hint
-The user has a free local GPU server (aibox, 96 GB: Qwen4 35B-A3B at about 230 tok/s, 262k context, vision).
+The user has a free local GPU server (aibox, 96 GB: Qwen4 35B-A3B on Basalt, about 390 tok/s prose and 780 tok/s
+JSON per request, up to 64 requests at once, 262k context, vision).
 Rule: when a task needs the same reading or judgment over more than 5 files or items, or more than about 30k
 tokens of text (summarize, classify, label, extract, triage, describe images), your first step is `offload`
 (`offload map` / `offload ask -f`), not reading the content yourself. Read the `local-gpu-offload` skill for commands.
@@ -188,9 +200,12 @@ and commit messages. Keep tool use, design decisions and final review yourself.
 Run `offload status` first: it shows busy slots per model and sends a test request. Exit 3 (server off) or 5
 (server up but cannot start models): do the work yourself and tell the user once; never repair aibox yourself.
 "Full" slots mean other sessions' batches hold the GPU and your requests wait in line: do small jobs yourself
-then. `map`/`batch` leave one of 4 slots free by default; use `-w 4` only when nobody else needs the GPU.
+then. `map`/`batch` default to a fair share (8 workers on qwen4); raise `-w` only when nobody else needs the GPU.
 Shared box: use what is loaded; never `gpu load`/`gpu use`/`gpu set` or `--allow-evict` without the user.
 qwen4-35b-a3b is the default for everything (best and fastest); qwen3.8-27b only for `-k second`. Never split
 a batch across two models to go faster: every answer gets slower, other sessions' too. For speed, cut tokens
-(`--effort off`, short `--json`, `--max-tokens`), do not switch models.
+(short `--json`, `--max-tokens`, many requests at once), do not switch models; `--effort off` only for copy and
+format work. Before a bulk job, read the skill's "4b. Recipes by workload". Extraction for a knowledge graph
+(KAG, GraphRAG): `-k extract --json`, effort `low`, one chunk per request, 16-32 at once when the box is free;
+spot-check recall on 20 chunks against Claude first, and tell the user the numbers.
 <!-- local-gpu-offload:end -->

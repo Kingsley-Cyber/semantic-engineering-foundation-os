@@ -353,5 +353,5 @@ failing evidence: 17  e.g. EV-ep01-owner-acceptance
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 92  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
+stale evidence (subject changed since it ran): 96  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
 ```

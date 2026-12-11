@@ -5632,7 +5632,7 @@
       "source": "/Users/king/.claude/CLAUDE.md",
       "canonical_source": "/Users/king/.claude/CLAUDE.md",
       "destination": "global/CLAUDE.md",
-      "sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+      "sha256": "22cb304d15c4a5fca6fa43383a8c8805764b686c51e492ab2ae6ebdc9df12e18",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -5645,7 +5645,7 @@
       "source": "/Users/king/.codex/AGENTS.md",
       "canonical_source": "/Users/king/.codex/AGENTS.md",
       "destination": "global/AGENTS.md",
-      "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+      "sha256": "fefacdf2a4c4422642baeb800de6edd15004965fef34644f1d7c9fa74317d3dc",
       "mode": 420,
       "executable": false,
       "host_consumers": [
@@ -7895,6 +7895,20 @@
       "sha256": "7ef3dd5fbaf12224c52f17154af6c590212ed933b34d049f76dd9d9f8b5c6a34",
       "authority": "D-049",
       "reason": "Changed in the live harness after its record; copied into the hub before linking (I-081)."
+    },
+    {
+      "destination": "global/CLAUDE.md",
+      "previous_sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90",
+      "sha256": "22cb304d15c4a5fca6fa43383a8c8805764b686c51e492ab2ae6ebdc9df12e18",
+      "authority": "D-049",
+      "reason": "Edited live through the linked hub harness; inventory digest updated before save."
+    },
+    {
+      "destination": "global/AGENTS.md",
+      "previous_sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768",
+      "sha256": "fefacdf2a4c4422642baeb800de6edd15004965fef34644f1d7c9fa74317d3dc",
+      "authority": "D-049",
+      "reason": "Edited live through the linked hub harness; inventory digest updated before save."
     }
   ]
 }

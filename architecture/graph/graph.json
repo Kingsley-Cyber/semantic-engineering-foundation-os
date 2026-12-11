@@ -2589,7 +2589,10 @@
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
-    "development/IDEAS.md"
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
    ],
    "evidence_kind": "test"
   },
@@ -3688,7 +3691,10 @@
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
-    "development/IDEAS.md"
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
    ],
    "evidence_kind": "compatibility"
   },
@@ -4853,7 +4859,10 @@
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
-    "development/IDEAS.md"
+    "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
    ],
    "evidence_kind": "test"
   },
@@ -5506,6 +5515,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -6434,6 +6446,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -6897,6 +6912,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -7360,6 +7378,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -7840,6 +7861,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -8738,6 +8762,9 @@
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py"
@@ -12585,8 +12612,12 @@
     "skills/ideation-session/evals/works-outside-the-lenses/prompt.md": "d69600c0feef1e953056aa383990ecbc9657c26606ec4d91973569255f9c7150"
    },
    "ran_at": "2026-12-06T14:44:51+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -12604,8 +12635,10 @@
     "tools/test_harness_hub.py": "710cf10d4a1b8e735e8504503f3f158908ea4346cc5f105e8142a5a2a5ead182"
    },
    "ran_at": "2026-12-06T14:45:04+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/harness-inventory.json"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -12966,8 +12999,12 @@
     "tools/test_install_recovery.py": "758cd2964738d76c3851e4e068c5441fa5f5f4e039ad5c28c371ca352cdf2f46"
    },
    "ran_at": "2026-12-06T14:45:14+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -13366,8 +13403,12 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-11T01:31:08+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "development/harness-inventory.json",
+    "global/AGENTS.md",
+    "global/CLAUDE.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -16158,7 +16199,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/harness-inventory.json",
-   "sha256": "030b9c1d0e2f96fb7d7c382d4d13b726e2995b1f2f5d35dcecdf30b8bff2a259"
+   "sha256": "9127ce62f40cb46fc5050a0a5286e82a8149c793a76584a95ee66126f10b0113"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -16176,7 +16217,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "global/AGENTS.md",
-   "sha256": "26ef37b516add2140c863fdf7c7c6543b8a04d98db0c4887898b9c56388f5768"
+   "sha256": "fefacdf2a4c4422642baeb800de6edd15004965fef34644f1d7c9fa74317d3dc"
   },
   {
    "id": "F:global/CLAUDE.md",
@@ -16185,7 +16226,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "global/CLAUDE.md",
-   "sha256": "d9431fa52263b7cd758baac616f8d14640db8dc59dd68e2208162ee7d4ab4a90"
+   "sha256": "22cb304d15c4a5fca6fa43383a8c8805764b686c51e492ab2ae6ebdc9df12e18"
   },
   {
    "id": "F:install.py",
