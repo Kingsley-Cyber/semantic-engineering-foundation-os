@@ -1,24 +1,37 @@
 ---
 type: Concept
-title: "Graph edge reliability"
-description: "Explicit proposal: an edge's origin and supporting evidence determine what it can establish.[^S5]"
-tags: [sef, knowledge]
-status: draft
+title: Graph edge reliability
+description: 'Explicit proposal: an edge''s origin and supporting evidence determine
+  what it can establish.[^S5]'
+tags:
+- sef
+- knowledge
+status: stable
 generated: false
-verified: false
+verified: true
 x-claim-status: inferred
 x-design-status: proposed
-x-documents: [K-vocabulary]
-x-applies-when: "Interpreting a graph relationship or changed supporting source"
-x-applies-where: "Source-backed graph queries and architectural decisions"
-x-representations: [Markdown, source links, graph documents edges]
+x-documents:
+- K-vocabulary
+x-applies-when: Interpreting a graph relationship or changed supporting source
+x-applies-where: Source-backed graph queries and architectural decisions
+x-representations:
+- Markdown
+- source links
+- graph documents edges
 sources:
-  - id: S5
-    title: "Architecture intelligence proposal"
-    url: ../../sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md
-  - id: GRAPH
-    title: "Graph query implementation"
-    url: ../../kernel/graph.py
+- id: S5
+  title: Architecture intelligence proposal
+  url: ../../sources/2026-12-04_S5_architecture-intelligence-graph-proposal.md
+- id: GRAPH
+  title: Graph query implementation
+  url: ../../kernel/graph.py
+verified_at: '2026-12-10'
+promoted_at: '2026-12-09'
+x-promoted-by: mechanical-gate
+x-source-hashes:
+  S5: 13396445a0e6ef7f34a8b0a9d2eea8d242c18c3070020ce400d441d1b9a70da6
+  GRAPH: 4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57
 ---
 
 # Meaning and evidence

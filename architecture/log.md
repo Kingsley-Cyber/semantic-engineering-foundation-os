@@ -28,6 +28,12 @@ updated: "2026-12-06"
   silently skipped). Ladder levels of C-adapters, C-docs and C-opreg rose to `implemented` as a result.
 - 2026-12-04 — S9 added (compose an agent control plane): 42 register claims, 8 repos checked upstream,
   9 Tool nodes, OD-29 and OD-30, tension S9 vs NG-3; documents 02, 07, 09, 11 and 13 updated.
+- 2026-12-09 — Added [14-mechanical-promotion-and-counters.md](14-mechanical-promotion-and-counters.md) (I-084, D-050):
+  two-stage mechanical OKF admission (`kernel/knowledge.py`), OKF tier and hash-drift bridge in `kernel/graph.py`,
+  specificity retrieval with canon-policy fallback, and Per-Protocol forced-consumption A11 benchmark (`tools/eval_forced_graph.py`).
+- 2026-12-10 — Extended [14-mechanical-promotion-and-counters.md](14-mechanical-promotion-and-counters.md) (I-085, D-051):
+  closed-world `type: Schema` slot validation, typed `x-relations` edges (including SKOS), `sef knowledge export` and Python
+  `load_concepts()` / `get_concept()` with canonical `SCHEMA-engineering-policy` and `POL-continuity-thresholds`.
 - 2026-12-04 — v0.5.0 + v0.6.0 committed (D-008, `03df01c`). Owner approved the S9 recommendations:
   OD-19, OD-27, OD-28, OD-29, OD-30 decided (D-009…D-013), S9 tool verdicts accepted (D-014); OD-26 held back.
   Compiler: accepted "Settles OD-n" rows supersede the question; three of four contradictions settled.

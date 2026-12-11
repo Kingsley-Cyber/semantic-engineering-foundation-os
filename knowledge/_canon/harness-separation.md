@@ -1,21 +1,33 @@
 ---
 type: Concept
-title: "Development and product harnesses"
-description: "Explicit proposal: the development harness builds and maintains the product. The product harness supplies operating intelligence during normal use.[^S1]"
-tags: [sef, knowledge]
-status: draft
+title: Development and product harnesses
+description: 'Explicit proposal: the development harness builds and maintains the
+  product. The product harness supplies operating intelligence during normal use.[^S1]'
+tags:
+- sef
+- knowledge
+status: stable
 generated: false
-verified: false
+verified: true
 x-claim-status: inferred
 x-design-status: proposed
-x-documents: [CON-two-harnesses]
-x-applies-when: "Selecting context for implementation or product operation"
-x-applies-where: "Development agents and product runtime context assembly"
-x-representations: [Markdown, source links, graph documents edges]
+x-documents:
+- CON-two-harnesses
+x-applies-when: Selecting context for implementation or product operation
+x-applies-where: Development agents and product runtime context assembly
+x-representations:
+- Markdown
+- source links
+- graph documents edges
 sources:
-  - id: S1
-    title: "Harness engineering proposal"
-    url: ../../sources/2026-12-04_S1_harness-engineering-proposal.md
+- id: S1
+  title: Harness engineering proposal
+  url: ../../sources/2026-12-04_S1_harness-engineering-proposal.md
+verified_at: '2026-12-10'
+promoted_at: '2026-12-09'
+x-promoted-by: mechanical-gate
+x-source-hashes:
+  S1: 2e2c7dc87f48c33ff9a27e8e022b7b2be5ea15cc50b3f011ceb3e01e6ad8058c
 ---
 
 # Meaning and purpose

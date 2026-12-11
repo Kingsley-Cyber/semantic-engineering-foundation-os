@@ -37,7 +37,7 @@ fields stay `proposed`: only the owner accepts a design.
 | `C-adapters` (code graph) | `kernel/graph.py` on code-review-graph 2.4.0 (optional) | EP-05 |
 | `C-intake` | `kernel/change.py`: `sef change propose` with OpenSpec 2.3.0 | EP-06 |
 | Observed view for projects | `kernel/observed.py`: `sef observe`, `flow`, `drift` | EP-09 |
-| Knowledge seed | `knowledge/_drafts/`: five draft cards | EP-07 |
+| Knowledge seed and mechanical gate | `kernel/knowledge.py` (`sef knowledge`), `knowledge/_canon/` (7 cards incl. `Schema` and typed `EngineeringPolicy`) + `_drafts/` (1 held card), [14-mechanical-promotion-and-counters.md](14-mechanical-promotion-and-counters.md) | EP-07; I-084, I-085, D-050, D-051 |
 | Adoption of other repos | `development/adoption/`: patches, not applied | EP-04 |
 
 ## Read in this order

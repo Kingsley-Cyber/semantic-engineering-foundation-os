@@ -1,27 +1,41 @@
 ---
 type: Concept
-title: "Reviewed baseline upgrades"
-description: "Explicit proposal: a template alone cannot propagate improvements to existing projects. Upgrades must preserve project-specific decisions and customizations.[^S4]"
-tags: [sef, knowledge]
-status: draft
+title: Reviewed baseline upgrades
+description: 'Explicit proposal: a template alone cannot propagate improvements to
+  existing projects. Upgrades must preserve project-specific decisions and customizations.[^S4]'
+tags:
+- sef
+- knowledge
+status: stable
 generated: false
-verified: false
+verified: true
 x-claim-status: inferred
 x-design-status: proposed
-x-documents: [REQ-baseline-versioning-upgrades]
-x-applies-when: "Preparing a baseline change for an existing project"
-x-applies-where: "Adopted repositories and authorized migration workspaces"
-x-representations: [Markdown, source links, graph documents edges]
+x-documents:
+- REQ-baseline-versioning-upgrades
+x-applies-when: Preparing a baseline change for an existing project
+x-applies-where: Adopted repositories and authorized migration workspaces
+x-representations:
+- Markdown
+- source links
+- graph documents edges
 sources:
-  - id: S4
-    title: "Agent-ready baseline proposal"
-    url: ../../sources/2026-12-04_S4_agent-ready-baseline-proposal.md
-  - id: SKILL
-    title: "Baseline upgrade procedure"
-    url: ../../skills/baseline-upgrade/SKILL.md
-  - id: PLAN
-    title: "Accepted baseline direction"
-    url: ../../PLAN.md
+- id: S4
+  title: Agent-ready baseline proposal
+  url: ../../sources/2026-12-04_S4_agent-ready-baseline-proposal.md
+- id: SKILL
+  title: Baseline upgrade procedure
+  url: ../../skills/baseline-upgrade/SKILL.md
+- id: PLAN
+  title: Accepted baseline direction
+  url: ../../PLAN.md
+verified_at: '2026-12-10'
+promoted_at: '2026-12-09'
+x-promoted-by: mechanical-gate
+x-source-hashes:
+  S4: 4a0bd96173143e5e33182287e630b2fe5c2493c445ef85e35639c463b2767074
+  SKILL: 42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c
+  PLAN: 40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070
 ---
 
 # Purpose and source contract
@@ -40,8 +54,7 @@ Take a snapshot before an authorized application. Run sef check afterward and pr
 
 # Current capability and dependencies
 
-The v1 skill prepares migrations. It explicitly states that sef upgrade has no implementation.[^SKILL]
-P8 must implement and exercise audit and upgrade, bump the baseline to 1.1.0, and preserve local overrides.[^PLAN]
+`sef audit` and `sef upgrade` (`--prepare`, `--apply`, `--undo`) are implemented in `baseline/` through Copier 9.19.1 at baseline `1.1.0`, while the v1 skill prepares migrations.[^SKILL][^PLAN]
 Preparation alone does not prove a migration reached an adopted repository.
 External writes remain subject to owner authorization. D-026 queues owner application without claiming that application succeeded.[^PLAN]
 Inferred guidance: combine compatibility review with observed checks of the migrated paths and unchanged overrides.

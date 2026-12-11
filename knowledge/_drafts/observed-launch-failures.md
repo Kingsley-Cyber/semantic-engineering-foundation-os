@@ -1,27 +1,40 @@
 ---
 type: Concept
 title: Observed launch failures must block verified claims
-description: "Inferred lesson: require matching observed receipts before marking a mechanically governed requirement VERIFIED."
-tags: [sef, knowledge, failure]
+description: 'Inferred lesson: require matching observed receipts before marking a
+  mechanically governed requirement VERIFIED.'
+tags:
+- sef
+- knowledge
+- failure
 status: draft
 generated: false
-verified: false
+verified: true
 x-claim-status: inferred
 x-design-status: proposed
-x-documents: [OP-check, OP-drift]
+x-awaiting: 'OS-20: natural failure recurrence in live use'
+x-documents:
+- OP-check
+- OP-drift
 sources:
-  - id: FIRST
-    title: First actual startup failure
-    url: ../../development/evidence/ep06/recovery/receipt.json
-  - id: SECOND
-    title: Repeated actual startup failure
-    url: ../../development/evidence/ep06/recovery-retry/receipt.json
-  - id: CONTRAST
-    title: Permitted process completion
-    url: ../../development/evidence/ep06/recovery-permitted/receipt.json
-  - id: CONTRACT
-    title: Frozen mechanical launch contract
-    url: ../../development/evidence/ep09/recovery-launch.json
+- id: FIRST
+  title: First actual startup failure
+  url: ../../development/evidence/ep06/recovery/receipt.json
+- id: SECOND
+  title: Repeated actual startup failure
+  url: ../../development/evidence/ep06/recovery-retry/receipt.json
+- id: CONTRAST
+  title: Permitted process completion
+  url: ../../development/evidence/ep06/recovery-permitted/receipt.json
+- id: CONTRACT
+  title: Frozen mechanical launch contract
+  url: ../../development/evidence/ep09/recovery-launch.json
+verified_at: '2026-12-10'
+x-source-hashes:
+  FIRST: 0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978
+  SECOND: f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979
+  CONTRAST: 136219b65df7be20cef90332022a328477bf20c8eeb9a2dd47b437ab9fea564f
+  CONTRACT: 31821d23262ac62aaf6a789362c9632af2b4e93ec4631d37920de051ffce30fd
 ---
 
 # Observed failure

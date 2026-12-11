@@ -1,10 +1,29 @@
 # Session state
 
-Updated 2026-12-06 by the supervising assistant (Claude) after making the `ideation-session` skill work for anyone (I-083).
+Updated 2026-12-10 after adding closed-world typed OKF concept schemas, `x-relations` graph edges,
+`sef knowledge export` and `load_concepts()` (I-085, D-051) onto the mechanical knowledge gate (I-084, D-050).
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
+- I-085 / D-051 extends `kernel/knowledge.py` and `kernel/graph.py` with closed-world `type: Schema` validation
+  (`int`, `float`, `bool`, `str`, `enum`, `list`, `dict`, `node_ref`, `card_ref`), typed `x-relations` edges
+  (including SKOS `broader`/`narrower`/`related`), `./sef knowledge export`, and Python `load_concepts()` /
+  `get_concept()`. `SCHEMA-engineering-policy` and `POL-continuity-thresholds` are mechanically promoted into
+  `knowledge/_canon/` (7 canonical cards total, 1 held verified draft).
+- I-084 / D-050 adds `kernel/knowledge.py` (`sef knowledge census`, `verify`, `promote`, `retrieve`) so grounded,
+  hash-backed cards promote mechanically (`promote --auto`) without bottlenecking on manual owner micro-approval,
+  while cards with open empirical waits (`x-awaiting`, such as `observed-launch-failures.md` waiting on OS-20) or
+  disputes (`x-contested`) stay held in `knowledge/_drafts/` as verified drafts unless overridden by `--decision D-###`.
+- Five verified topic cards now live in `knowledge/_canon/` (after updating `baseline-upgrades.md` to EP-08 as-built);
+  `observed-launch-failures.md` remains a verified draft awaiting OS-20.
+- `kernel/graph.py` (`sef index` and `sef gaps`) natively indexes OKF tiers, `x-documents` edges, `x-source-hashes`
+  staleness subjects and `knowledge_tiers` counts.
+- `sef knowledge retrieve` ranks by epistemic and role specificity (fixing Q4's alphabetical distractor) and attaches
+  governing canon-quarantine policy (`skills/okf-authoring/SKILL.md`) when canon queries reject drafts (fixing Q6).
+- `tools/eval_forced_graph.py` (`development/evidence/forced-a11/receipt.json`) evaluates forced `sef context`
+  packets on the frozen URCP A11 tasks: 100% gold recall and all 9 criteria met in 7 and 8 files (`-80.6%` and
+  `-69.2%` vs 36 and 26 plain reads; `-91.2%` tokens).
 - I-083 makes `ideation-session` work for anyone: any language, age, skill level, field and setup. It needs
   no other skill, and its board file is optional. Its new test cases are in its `evals/` folder.
 - I-082 adds the `ideation-session` skill to the hub (`skills/ideation-session/`, source S10). After the merge,
@@ -36,7 +55,7 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures; apply the `language` and URCP patches; the `language` recovery extension. | OS-6, OS-7, OS-8 |
 | The A9 revision-number limitation, accepted by D-042. | OS-16 |
-| Review the five draft knowledge cards and decide any promotion. | OS-17 |
+| Optional owner semantic spot-check of the five mechanically promoted `knowledge/_canon/` cards (I-084, D-050). | OS-17 |
 | The live upgrade (A5) and the weekly audit scheduler. | OS-18, OS-19 |
 | A later natural failure caught by the P9 check. | OS-20 |
 

@@ -15,7 +15,7 @@ import sqlite3
 import tempfile
 
 from kernel.sef import KernelError, git, load_manifest, local_dir, project_path
-from kernel import observed
+from kernel import knowledge, observed
 
 PROVIDER = "code-review-graph"
 PROVIDER_VERSION = "2.4.0"
@@ -145,7 +145,10 @@ def index(root):
         nodes = {key: n for key, n in nodes.items() if not key.startswith("PY:")}
 
     role_views = {"authority": "intent", "decisions": "intent", "plan": "planning", "state": "planning",
-                  "evidence": "evidence", "architecture": "architecture", "contracts": "semantic"}
+                  "evidence": "evidence", "architecture": "architecture", "contracts": "semantic",
+                  "knowledge": "knowledge", "knowledge_engineering": "knowledge"}
+    has_authored_vocab = (root / "architecture/graph/vocabulary.yaml").is_file()
+    okf_edges = []
     for name, data in content.items():
         kind = "Data" if (root / name).is_symlink() else "Code" if name.endswith(".py") else "Doc" if name.endswith(".md") else "Data"
         node = dict(id="F:" + name, kind=kind, title=name, path=name, origin="extracted", status="implemented")
@@ -154,7 +157,49 @@ def index(root):
         for role, view in role_views.items():
             if name in mapped_files(mapping, content, role):
                 node["graph_view"] = view
+        if name.endswith(".md") and not (root / name).is_symlink():
+            if not has_authored_vocab:
+                meta, _, err = knowledge.split_frontmatter(data.decode("utf-8", errors="replace"))
+                if not err and isinstance(meta, dict):
+                    for tgt in (meta.get("x-documents") or []):
+                        if tgt:
+                            okf_edges.append(("F:" + name, str(tgt), "documents", name, "declared", {}))
+            okf = knowledge.inspect_okf_for_graph(root, name, data, hashes)
+            if okf is not None:
+                node["graph_view"] = "knowledge"
+                node["okf_tier"] = okf["okf_tier"]
+                node["okf_status"] = okf["okf_status"]
+                node["verified"] = okf["verified"]
+                node["status"] = okf["node_status"]
+                if okf.get("concept_type"):
+                    node["concept_type"] = okf["concept_type"]
+                if okf.get("concept_id"):
+                    cid = okf["concept_id"]
+                    node["concept_id"] = cid
+                    if cid not in nodes:
+                        existing_aliases = list(node.get("aliases") or [])
+                        if cid not in existing_aliases:
+                            node["aliases"] = sorted(set(existing_aliases) | {cid})
+                if okf.get("typed_data") is not None:
+                    node["typed_data"] = okf["typed_data"]
+                if okf.get("promoted_by"):
+                    node["promoted_by"] = okf["promoted_by"]
+                if okf.get("hold"):
+                    node["hold"] = okf["hold"]
+                if okf.get("recorded_subjects"):
+                    node["subjects"] = dict(node.get("subjects", {}), **okf["recorded_subjects"])
+                if not okf["hashes_fresh"]:
+                    node["reliability"] = "stale"
+                for edge_kind, target_id, skos_label in okf.get("relation_edges", []):
+                    attrs = {"skos": skos_label} if skos_label else {}
+                    okf_edges.append(("F:" + name, target_id, edge_kind, name, "declared", attrs))
+                for src_rel, _ in okf["source_edges"]:
+                    if src_rel in content and src_rel != name:
+                        okf_edges.append(("F:" + name, "F:" + src_rel, "references", name, "extracted", {}))
         add_node(node, name)
+
+    for s, t, edge_kind, path, rel_tier, attrs in okf_edges:
+        add_edge(s, t, edge_kind, path, rel_tier, **attrs)
 
     # Extract declared document links without inferring intent from filenames.
     for name, data in content.items():
@@ -225,6 +270,7 @@ def index(root):
             metadata = {"format": 1, "provider": PROVIDER, "provider_version": PROVIDER_VERSION,
                         "roles": mapping, "vocabulary": vocab, "optional": True,
                         "adapter_hash": digest(Path(__file__).read_bytes()),
+                        "knowledge_adapter_hash": digest(Path(knowledge.__file__).read_bytes()),
                         "observed_adapter_hash": digest(Path(observed.__file__).read_bytes()),
                         "vocabulary_hash": digest(VOCABULARY.read_bytes())}
             db.executemany("INSERT INTO meta VALUES (?,?)", [(k, encode(v)) for k, v in metadata.items()])
@@ -257,6 +303,7 @@ class Index:
         self.changed = sorted(name for name in set(current) | set(self.hashes)
                               if current.get(name) != self.hashes.get(name))
         self.adapter_changed = (self.meta["adapter_hash"] != digest(Path(__file__).read_bytes())
+                                or self.meta.get("knowledge_adapter_hash") != digest(Path(knowledge.__file__).read_bytes())
                                 or self.meta.get("observed_adapter_hash") != digest(Path(observed.__file__).read_bytes())
                                 or self.meta["vocabulary_hash"] != digest(VOCABULARY.read_bytes()))
         for n in self.nodes.values():
@@ -418,7 +465,8 @@ def dispatch(args, root):
     elif args.command == "gaps":
         result = {"missing_roles": graph.missing_roles(),
                   "edges": [e for e in graph.edges if e["reliability"] in {"unresolved", "stale", "inferred"}],
-                  "open": [n for n in graph.nodes.values() if n.get("status") == "open"]}
+                  "open": [n for n in graph.nodes.values() if n.get("status") == "open"],
+                  "knowledge_tiers": knowledge.tier_summary(root)}
     else:
         nid = graph.resolve(args.reference)
         if args.command == "context":
