@@ -101,7 +101,10 @@ def extract_python(root, content, scratch):
 
 
 def index(root):
-    import yaml
+    try:
+        import yaml
+    except ModuleNotFoundError as exc:
+        raise KernelError("Indexing requires PyYAML; run ./sef or install pyyaml") from exc
 
     content = sources(root)
     hashes = {name: digest(data) for name, data in content.items()}
@@ -463,9 +466,30 @@ def dispatch(args, root):
                   "roles": graph.meta["roles"], "provider": graph.meta["provider"],
                   "provider_version": graph.meta["provider_version"]}
     elif args.command == "gaps":
+        gap_edges = [e for e in graph.edges if e["reliability"] in {"unresolved", "stale", "inferred"}]
+        open_nodes = [n for n in graph.nodes.values() if n.get("status") == "open"]
+        full = bool(getattr(args, "full", False))
+        limit = getattr(args, "limit", None)
+        if limit is not None and (not isinstance(limit, int) or isinstance(limit, bool) or limit < 1):
+            raise KernelError("gaps --limit must be a positive integer")
+        if not full and limit is None:
+            limit = 10
+            if (root / "foundation.toml").is_file():
+                configured = load_manifest(root).get("graph", {}).get("gaps_example_limit")
+                if configured is not None:
+                    if not isinstance(configured, int) or isinstance(configured, bool) or configured < 1:
+                        raise KernelError("graph.gaps_example_limit must be a positive integer")
+                    limit = configured
+        counts = dict(Counter(e["reliability"] for e in gap_edges))
+        counts["total"] = len(gap_edges)
+        edges_out = gap_edges if full or limit is None else gap_edges[:limit]
+        open_out = open_nodes if full or limit is None else open_nodes[:limit]
         result = {"missing_roles": graph.missing_roles(),
-                  "edges": [e for e in graph.edges if e["reliability"] in {"unresolved", "stale", "inferred"}],
-                  "open": [n for n in graph.nodes.values() if n.get("status") == "open"],
+                  "edge_counts": counts,
+                  "edges": edges_out,
+                  "edges_truncated": (not full) and len(gap_edges) > len(edges_out),
+                  "open_count": len(open_nodes),
+                  "open": open_out,
                   "knowledge_tiers": knowledge.tier_summary(root)}
     else:
         nid = graph.resolve(args.reference)
@@ -493,3 +517,7 @@ def register(subs):
         if command == "context":
             sub.add_argument("--task", required=True)
             sub.add_argument("--budget-bytes", type=int, required=True)
+        if command == "gaps":
+            sub.add_argument("--full", action="store_true", help="Print every gap edge instead of a summary")
+            sub.add_argument("--limit", type=int, help="Cap example edges and open nodes in the default summary")
+            sub.add_argument("--output", help="Write the JSON report to this path")

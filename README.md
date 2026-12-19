@@ -17,7 +17,7 @@ On the owner's word, the PR stack is merged to `main` in order (OS-1). The owner
 | A fresh Codex session through the linked harness, after its usage limit resets. | OS-21 |
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures. The `language` and URCP continuity patches are prepared, not applied. | OS-6, OS-7, OS-8 |
-| The five draft knowledge cards wait for review. Nothing is promoted to canon. | OS-17 |
+| Optional owner semantic spot-check of the seven mechanically promoted `knowledge/_canon/` cards. One verified draft stays held. | OS-17 |
 | The live baseline upgrade (A5) and the weekly audit scheduler. | OS-18, OS-19 |
 | A later real failure caught by the failure-derived check (P9). | OS-20 |
 
@@ -40,7 +40,7 @@ Every design stays `proposed` until the owner accepts it.
 | P4 Adopt continuity | EP-04, #5 | Patches for `language` and URCP in `development/adoption/` | Pass on captured copies; not applied (OS-7) |
 | P5 Graph v0 | EP-05, #6 | `sef index` and graph queries on code-review-graph | Impact matches source inspection and graft; no savings (A11) |
 | P6 Complete cycle | EP-06, #7 | The full cycle on a scratch project; a recovery-surface fix | A9 5 of 6 (D-042); A10 mechanical proof |
-| P7 Knowledge seed | EP-07, #8 | Five draft cards in `knowledge/_drafts/` | Cards validate; Q4 returns a distractor, Q6 misses the policy source |
+| P7 Knowledge seed | EP-07, #8 | Seven canon cards in `knowledge/_canon/` and one held draft in `knowledge/_drafts/` | Mechanical gate promotes grounded cards; Q4/Q6 retrieval fixes landed with I-084 |
 | P8 Audit and upgrade | EP-08, #9 | `sef audit`, `sef upgrade` with undo, baseline 1.1.0 | In-repo upgrade and undo verified; live A5 open |
 | P9 Observed view | EP-09, #10 | `sef observe`, `flow`, `drift`; a failure-derived check | A12 passes for the mechanical contract; OS-20 open |
 
@@ -50,7 +50,7 @@ Every design stays `proposed` until the owner accepts it.
 |---|---|
 | git | everything |
 | Python 3.9+ with PyYAML | `tools/`, `scripts/`, `install.py` and the prototype test suites |
-| [uv](https://docs.astral.sh/uv/) | `./sef`: uv supplies Python 3.11+ and Copier 9.19.1 |
+| [uv](https://docs.astral.sh/uv/) | `./sef`: uv supplies Python 3.11+, PyYAML and Copier 9.19.1 |
 | code-review-graph 2.4.0 | the optional graph commands (`sef index`, `impact`, `context` and the others) |
 | Node 22 with `npx` | `sef change propose`, which runs OpenSpec 2.3.0 |
 | gitleaks | the secret scan before each push |
@@ -65,11 +65,12 @@ Run these commands from the repository root.
    ./sef --help
    ```
 
-2. Initialize a project from the baseline, then read its next action:
+2. Initialize a project from the baseline, then read its next action. This repository already has `foundation.toml`, so `./sef resume --repo .` works here:
 
    ```bash
    ./sef init --repo /path/to/project
    ./sef resume --repo /path/to/project
+   ./sef resume --repo .
    ```
 
 3. Check the project, then save a checkpoint and a recovery snapshot:
@@ -151,8 +152,8 @@ CI runs the same suites, except the gitleaks scan, in [.github/workflows/check.y
 
 ```bash
 python3 tools/sef_graph.py check
-python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub tools.test_evidence_replay
-uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli
+python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub tools.test_evidence_replay tools.test_okf_fallback
+uv run --python 3.11 --with copier==9.19.1 --with pyyaml python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_baseline tools.test_evidence_replay tools.test_recovery_surface tools.test_audit_cli tools.test_upgrade_cli tools.test_pr1_cleanup
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_graph_cli tools.test_graph_alias tools.test_change_cli
 uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python -m unittest tools.test_observed_cli tools.test_observed_check tools.test_observed_identity
 python3 scripts/validate_okf.py prompts
@@ -170,7 +171,8 @@ A stale record is older proof, not a failure. `python3 tools/sef_graph.py eviden
 semantic-engineering-foundation-os/
 ├── AGENTS.md            rules for agents in this repo (CLAUDE.md imports it)
 ├── PLAN.md              the plan: goals, architecture, roadmap, acceptance criteria
-├── sef                  the CLI entry point (a uv script)
+├── sef                  the CLI entry point (a uv script with PyYAML)
+├── foundation.toml      this repo's self-hosted role mapping
 ├── install.py           links the harness into a home folder; --uninstall reverses it
 ├── registry.toml        the project paths that `sef audit` inspects
 ├── .github/workflows/   CI: check, kernel, graph, owner-acceptance
@@ -181,7 +183,7 @@ semantic-engineering-foundation-os/
 ├── agents/              harness subagents
 ├── global/              the global AGENTS.md and CLAUDE.md for both hosts
 ├── scripts/             validate_okf.py and the session scripts
-├── knowledge/           OKF knowledge bundle; _drafts/ holds the P7 cards
+├── knowledge/           OKF knowledge bundle; _canon/ holds 7 cards, _drafts/ holds 1 held card
 ├── tools/               sef_graph.py (the graph of SEF itself), harness_inventory.py (the hub), guards, tests
 ├── architecture/        design package (OKF): 13 chapters, graph/, views/, registries/
 ├── development/

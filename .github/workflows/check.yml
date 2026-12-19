@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install pyyaml
       - run: python tools/sef_graph.py check
-      - run: python -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub
+      - run: python -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_harness_hub tools.test_okf_fallback
       - run: python scripts/validate_okf.py prompts
       - run: python scripts/validate_okf.py architecture
       - run: python scripts/validate_okf.py knowledge
@@ -37,7 +37,7 @@ jobs:
       - run: pip install pyyaml
       - run: pip install copier==9.19.1
       - run: python -m unittest tools.test_baseline
-      - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay
+      - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay tools.test_pr1_cleanup
       - run: python -m unittest tools.test_recovery_surface
       - run: python -m unittest tools.test_audit_cli tools.test_upgrade_cli
 

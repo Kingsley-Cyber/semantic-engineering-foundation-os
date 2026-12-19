@@ -3,7 +3,7 @@
   "vocabulary": "0.1.0",
   "inputs": {
    "PLAN.md": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070",
-   "architecture/graph/architecture.yaml": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d",
+   "architecture/graph/architecture.yaml": "d423fc8fc06804036c9a3b0ac47385675af8f4a3655973dd7530ddb0a59c1329",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
@@ -14,8 +14,8 @@
    "sources/MANIFEST.json": "7c6db4cf8776f435ace3a48988daa28a5e7b5d3dda93bf95c313dfdcb8cd719f"
   },
   "counts": {
-   "nodes": 2716,
-   "edges": 12504
+   "nodes": 2730,
+   "edges": 12524
   }
  },
  "nodes": [
@@ -199,7 +199,7 @@
    "kind": "Component",
    "title": "Continuity kernel",
    "status": "proposed",
-   "impl": "none",
+   "impl": "kernel/sef.py",
    "responsibility": "Hooks and session state that survive compaction and new sessions: SessionStart re-anchor, PreCompact capture, Stop gate, UserPromptSubmit intake nudge, snapshot refs, resume. Host-independent contract with per-host adapters.",
    "origin": "declared"
   },
@@ -1572,6 +1572,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -1581,6 +1582,7 @@
     "global/AGENTS.md",
     "global/CLAUDE.md",
     "install.py",
+    "scripts/_okf.py",
     "tools/sef_graph.py",
     "tools/test_sef_graph.py"
    ],
@@ -1691,6 +1693,7 @@
    "ran_at": "2026-12-06T04:01:49+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -2027,6 +2030,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -2037,6 +2041,8 @@
     "global/CLAUDE.md",
     "install.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "tools/sef_graph.py",
     "tools/test_kernel_capture.py",
     "tools/test_sef_graph.py"
@@ -2110,6 +2116,7 @@
    "ran_at": "2026-12-06T04:02:40+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -2140,6 +2147,7 @@
    "ran_at": "2026-12-05T08:56:03+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "run"
@@ -2168,6 +2176,7 @@
    "ran_at": "2026-12-06T04:03:30+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -2209,6 +2218,7 @@
    "ran_at": "2026-12-06T03:26:55+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -2586,13 +2596,15 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -2636,6 +2648,7 @@
    "ran_at": "2026-12-06T03:31:36+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
@@ -2703,6 +2716,7 @@
    "ran_at": "2026-12-06T03:30:12+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/README.md",
     "kernel/sef.py"
    ],
@@ -2768,6 +2782,7 @@
    "ran_at": "2026-12-05T09:30:43+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py",
     "tools/test_kernel_capture.py",
     "tools/test_baseline.py"
@@ -3206,6 +3221,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -3221,6 +3237,8 @@
     "install.py",
     "kernel/README.md",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
@@ -3285,6 +3303,7 @@
    "ran_at": "2026-12-05T09:19:33+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/README.md",
     "kernel/sef.py",
     "baseline/BASELINE_VERSION",
@@ -3688,13 +3707,15 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "compatibility"
   },
@@ -3746,6 +3767,7 @@
    "ran_at": "2026-12-06T03:30:39+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "compatibility"
@@ -4258,6 +4280,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -4275,6 +4298,8 @@
     "install.py",
     "kernel/README.md",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
@@ -4304,6 +4329,7 @@
    "ran_at": "2026-12-06T03:34:32+00:00",
    "fresh": false,
    "stale_subjects": [
+    "sef",
     "kernel/sef.py"
    ],
    "evidence_kind": "test"
@@ -4329,7 +4355,8 @@
    "fresh": false,
    "stale_subjects": [
     "development/adoption/ep04/prove_adoption.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "sef"
    ],
    "evidence_kind": "compatibility"
   },
@@ -4354,7 +4381,8 @@
    "fresh": false,
    "stale_subjects": [
     "development/adoption/ep04/prove_adoption.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "sef"
    ],
    "evidence_kind": "compatibility"
   },
@@ -4378,7 +4406,8 @@
    "ran_at": "2026-12-05T22:00:40+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "sef"
    ],
    "evidence_kind": "compatibility"
   },
@@ -4856,13 +4885,15 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
     "development/IDEAS.md",
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -4924,7 +4955,8 @@
     "development/adoption/ep04/prove_adoption.py",
     "development/adoption/ep04/urcp-patch.json",
     "development/adoption/ep04/urcp.patch",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "sef"
    ],
    "evidence_kind": "compatibility"
   },
@@ -4948,7 +4980,8 @@
    "ran_at": "2026-12-05T21:58:21+00:00",
    "fresh": false,
    "stale_subjects": [
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "sef"
    ],
    "evidence_kind": "compatibility"
   },
@@ -5511,6 +5544,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -5520,7 +5554,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -5963,6 +6000,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -5981,10 +6019,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
@@ -6442,6 +6483,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -6451,7 +6493,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -6908,6 +6953,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -6917,7 +6963,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -7374,6 +7423,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -7383,7 +7433,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -7857,6 +7910,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -7866,7 +7920,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -8266,6 +8323,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -8284,10 +8342,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
@@ -8758,6 +8819,7 @@
    "stale_subjects": [
     ".github/workflows/check.yml",
     "PLAN.md",
+    "architecture/graph/architecture.yaml",
     "architecture/index.md",
     "architecture/log.md",
     "development/DECISIONS.md",
@@ -8767,7 +8829,10 @@
     "global/CLAUDE.md",
     "kernel/README.md",
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -9201,6 +9266,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -9219,10 +9285,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
@@ -9636,6 +9705,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -9654,10 +9724,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
@@ -10058,6 +10131,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -10076,10 +10150,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "test"
@@ -10211,7 +10288,8 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
-    "kernel/graph.py"
+    "kernel/graph.py",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -10263,7 +10341,8 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/graph.py",
-    "kernel/sef.py"
+    "kernel/sef.py",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -10734,6 +10813,7 @@
     "architecture/11-roadmap.md",
     "architecture/12-scenarios.md",
     "architecture/13-open-items-and-adversarial.md",
+    "architecture/graph/architecture.yaml",
     "architecture/graph/operations.yaml",
     "architecture/index.md",
     "architecture/log.md",
@@ -10752,10 +10832,13 @@
     "kernel/README.md",
     "kernel/graph.py",
     "kernel/sef.py",
+    "scripts/_okf.py",
+    "sef",
     "skills/baseline-upgrade/SKILL.md",
     "skills/session-recovery/SKILL.md",
     "tools/sef_graph.py",
     "tools/test_baseline.py",
+    "tools/test_graph_cli.py",
     "tools/test_sef_graph.py"
    ],
    "evidence_kind": "compatibility"
@@ -11201,7 +11284,8 @@
     "knowledge/_drafts/durable-execplans.md",
     "knowledge/_drafts/traceability-and-truth.md",
     "knowledge/_drafts/edge-reliability.md",
-    "knowledge/_drafts/baseline-upgrades.md"
+    "knowledge/_drafts/baseline-upgrades.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -11433,7 +11517,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11476,7 +11561,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11519,7 +11605,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11562,7 +11649,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11605,7 +11693,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11648,7 +11737,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11691,7 +11781,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11734,7 +11825,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11848,7 +11940,8 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/sef.py",
-    "kernel/graph.py"
+    "kernel/graph.py",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11892,7 +11985,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11936,7 +12030,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -11980,7 +12075,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12024,7 +12120,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12068,7 +12165,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12112,7 +12210,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12156,7 +12255,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12200,7 +12300,8 @@
    "stale_subjects": [
     "kernel/sef.py",
     "kernel/graph.py",
-    ".github/workflows/check.yml"
+    ".github/workflows/check.yml",
+    "tools/test_graph_cli.py"
    ],
    "evidence_kind": "test"
   },
@@ -12252,8 +12353,10 @@
     "tools/test_sef_graph.py": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
    },
    "ran_at": "2026-12-11T01:31:21+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "architecture/graph/architecture.yaml"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -12616,7 +12719,8 @@
    "stale_subjects": [
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -13003,7 +13107,8 @@
    "stale_subjects": [
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -13405,9 +13510,12 @@
    "ran_at": "2026-12-11T01:31:08+00:00",
    "fresh": false,
    "stale_subjects": [
+    ".github/workflows/check.yml",
+    "architecture/graph/architecture.yaml",
     "development/harness-inventory.json",
     "global/AGENTS.md",
-    "global/CLAUDE.md"
+    "global/CLAUDE.md",
+    "scripts/_okf.py"
    ],
    "evidence_kind": "test"
   },
@@ -13475,8 +13583,12 @@
     "knowledge/_drafts/observed-launch-failures.md": "330c015cead0cf2c4b763535aab5c69c31b53bd67b3b2994acfd5de335e6c390"
    },
    "ran_at": "2026-12-11T01:30:14+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "kernel/graph.py",
+    "knowledge/_canon/continuity-thresholds.md",
+    "knowledge/_canon/edge-reliability.md"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -13527,8 +13639,10 @@
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
    "ran_at": "2026-12-11T01:30:18+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "scripts/_okf.py"
+   ],
    "evidence_kind": "test"
   },
   {
@@ -13552,8 +13666,10 @@
     "tools/sef_graph.py": "0edf2b97fa432516dae909480e976585752e5183180e502c9ce72779889db966"
    },
    "ran_at": "2026-12-06T03:56:40+00:00",
-   "fresh": true,
-   "stale_subjects": [],
+   "fresh": false,
+   "stale_subjects": [
+    "scripts/_okf.py"
+   ],
    "evidence_kind": "check"
   },
   {
@@ -13598,7 +13714,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "809798707f02aa61d3b946684eb9306a6c854aa389f51c4d43d7b8c4fbd0bfc4"
+   "sha256": "930a73bd05616a89755163aa3bb056149b004f336f284fafccb959b60ef38477"
   },
   {
    "id": "F:AGENTS.md",
@@ -13634,7 +13750,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "348ba67f68da3a41bbbf502d3a5e539a4d1b9c1fee4a553ae5174f3d819c934b"
+   "sha256": "e377dd85b5283ba14b65f96c2973e04e8ef4d621ce2e8a9850c6ccdbc47a02b8"
   },
   {
    "id": "F:agents/builder.md",
@@ -13814,7 +13930,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/architecture.yaml",
-   "sha256": "eb38e6105c25f03a88017a55b69cda061da0b34c1681abf13e2aed37c0d1f07d"
+   "sha256": "d423fc8fc06804036c9a3b0ac47385675af8f4a3655973dd7530ddb0a59c1329"
   },
   {
    "id": "F:architecture/graph/evidence.yaml",
@@ -14138,7 +14254,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "d9949fd5cc1e6d0f7f81f21b7ad0ac367865d34b2235cc9489a43f4a1e398dd1"
+   "sha256": "85c09ba23e41cbf806ee48bd305c47690d7a79c4f0a19c23a16a5b6d9820f580"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -16199,7 +16315,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/harness-inventory.json",
-   "sha256": "9127ce62f40cb46fc5050a0a5286e82a8149c793a76584a95ee66126f10b0113"
+   "sha256": "029368f1a4a88c93f890e759fa27f7293120e32324ac5c651ebe9c8f7926b6e2"
   },
   {
    "id": "F:development/test_codex_build.py",
@@ -16209,6 +16325,15 @@
    "origin": "extracted",
    "path": "development/test_codex_build.py",
    "sha256": "a32dd3b6671ca6be555b5656c0aa95660d921aabfc724b861e118d0f7faedb51"
+  },
+  {
+   "id": "F:foundation.toml",
+   "kind": "Data",
+   "title": "foundation.toml",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "foundation.toml",
+   "sha256": "8e35d8376abb714ca27a8779ccbf7b042a8534ba53c781da35148a9d9e517c1f"
   },
   {
    "id": "F:global/AGENTS.md",
@@ -16244,7 +16369,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "3bddaac867e85ca2e2827ceab76374ead73e4ef4cb5f46286b8622db89504f36"
+   "sha256": "a5b139131d937e2a2def2a776767d6a7e729e02a18b4016a1c5cf8786130d036"
   },
   {
    "id": "F:kernel/change.py",
@@ -16262,7 +16387,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "sha256": "4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57"
+   "sha256": "8945de242383af1a6b307cd445681a34f671c7a9e8f7e634ce4f9fc04f509f7a"
   },
   {
    "id": "F:kernel/hooks/continuity.py",
@@ -16325,7 +16450,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "6bac1cc913a389d04b452eed4b3750bd548019138a180a58af5a4b95e1322309"
+   "sha256": "4e44bbaa8221058c9a2006e1d5ac0b7fb4d0c4b7149c04b2b602bfd2dd11b290"
   },
   {
    "id": "F:knowledge/_canon/baseline-upgrades.md",
@@ -16343,7 +16468,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/continuity-thresholds.md",
-   "sha256": "945e5e7606dbec8fe786d08a6659903c155e599e1337f9cd124a769f144d3651"
+   "sha256": "1c09d67806f5963a78007abca947378abab730215f34ece74e4c9cf063f373b9"
   },
   {
    "id": "F:knowledge/_canon/durable-execplans.md",
@@ -16361,7 +16486,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/edge-reliability.md",
-   "sha256": "ccee5cd193010df2003b6104970983bfe06f3234854de5c85c96921c3146530d"
+   "sha256": "03b2574ea565076bedae47038a919e17c9d0b38083903c1d44bb54812be0b3ba"
   },
   {
    "id": "F:knowledge/_canon/engineering-policy-schema.md",
@@ -16487,7 +16612,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "sha256": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53"
+   "sha256": "07e27fd6fa5025c67bc5523bb55230cc78a47815921850098fa7044cf26c88ed"
   },
   {
    "id": "F:scripts/_paths.py",
@@ -19403,7 +19528,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_graph_cli.py",
-   "sha256": "9aea683254b939545774b40daf7ab69dce12be4626b83ec6f72037fd15c5969a"
+   "sha256": "ac865149210b4137819caca4d89663059ef67394059389acbccc89792001ab34"
   },
   {
    "id": "F:tools/test_harness_hub.py",
@@ -19503,6 +19628,24 @@
    "origin": "extracted",
    "path": "tools/test_observed_identity.py",
    "sha256": "6f416d752fb610f3ef989f4fa92497f22d70ac20b7082f50d3ce9da7db2f709a"
+  },
+  {
+   "id": "F:tools/test_okf_fallback.py",
+   "kind": "Code",
+   "title": "tools/test_okf_fallback.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_okf_fallback.py",
+   "sha256": "0192de42c20c3cb7db0443bb0658e1265557486d86ea2f909e57efb4820a258a"
+  },
+  {
+   "id": "F:tools/test_pr1_cleanup.py",
+   "kind": "Code",
+   "title": "tools/test_pr1_cleanup.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "sha256": "e651d68e48214e7bcc273699b26d11c2448c69e25912fbc3a302e09785105cf9"
   },
   {
    "id": "F:tools/test_recovery_surface.py",
@@ -24945,74 +25088,74 @@
   {
    "id": "PY:kernel/graph.py::Index",
    "kind": "Function",
-   "title": "Index (kernel/graph.py:288)",
+   "title": "Index (kernel/graph.py:291)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 288
+   "line": 291
   },
   {
    "id": "PY:kernel/graph.py::Index.__init__",
    "kind": "Function",
-   "title": "Index.__init__ (kernel/graph.py:289)",
+   "title": "Index.__init__ (kernel/graph.py:292)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 289
+   "line": 292
   },
   {
    "id": "PY:kernel/graph.py::Index.context",
    "kind": "Function",
-   "title": "Index.context (kernel/graph.py:374)",
+   "title": "Index.context (kernel/graph.py:377)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 374
+   "line": 377
   },
   {
    "id": "PY:kernel/graph.py::Index.impact",
    "kind": "Function",
-   "title": "Index.impact (kernel/graph.py:350)",
+   "title": "Index.impact (kernel/graph.py:353)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/graph.py",
+   "line": 353
+  },
+  {
+   "id": "PY:kernel/graph.py::Index.missing_roles",
+   "kind": "Function",
+   "title": "Index.missing_roles (kernel/graph.py:325)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/graph.py",
+   "line": 325
+  },
+  {
+   "id": "PY:kernel/graph.py::Index.related",
+   "kind": "Function",
+   "title": "Index.related (kernel/graph.py:350)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
    "line": 350
   },
   {
-   "id": "PY:kernel/graph.py::Index.missing_roles",
-   "kind": "Function",
-   "title": "Index.missing_roles (kernel/graph.py:322)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/graph.py",
-   "line": 322
-  },
-  {
-   "id": "PY:kernel/graph.py::Index.related",
-   "kind": "Function",
-   "title": "Index.related (kernel/graph.py:347)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/graph.py",
-   "line": 347
-  },
-  {
    "id": "PY:kernel/graph.py::Index.resolve",
    "kind": "Function",
-   "title": "Index.resolve (kernel/graph.py:331)",
+   "title": "Index.resolve (kernel/graph.py:334)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 331
+   "line": 334
   },
   {
    "id": "PY:kernel/graph.py::Index.status",
    "kind": "Function",
-   "title": "Index.status (kernel/graph.py:318)",
+   "title": "Index.status (kernel/graph.py:321)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 318
+   "line": 321
   },
   {
    "id": "PY:kernel/graph.py::digest",
@@ -25026,11 +25169,11 @@
   {
    "id": "PY:kernel/graph.py::dispatch",
    "kind": "Function",
-   "title": "dispatch (kernel/graph.py:456)",
+   "title": "dispatch (kernel/graph.py:459)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 456
+   "line": 459
   },
   {
    "id": "PY:kernel/graph.py::encode",
@@ -25071,11 +25214,11 @@
   {
    "id": "PY:kernel/graph.py::register",
    "kind": "Function",
-   "title": "register (kernel/graph.py:487)",
+   "title": "register (kernel/graph.py:511)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/graph.py",
-   "line": 487
+   "line": 511
   },
   {
    "id": "PY:kernel/graph.py::roles",
@@ -25764,245 +25907,254 @@
   {
    "id": "PY:kernel/sef.py::KernelError",
    "kind": "Function",
-   "title": "KernelError (kernel/sef.py:37)",
+   "title": "KernelError (kernel/sef.py:55)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 37
+   "line": 55
   },
   {
    "id": "PY:kernel/sef.py::cell_paths",
    "kind": "Function",
-   "title": "cell_paths (kernel/sef.py:329)",
+   "title": "cell_paths (kernel/sef.py:392)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 329
+   "line": 392
   },
   {
    "id": "PY:kernel/sef.py::changed_paths",
    "kind": "Function",
-   "title": "changed_paths (kernel/sef.py:157)",
+   "title": "changed_paths (kernel/sef.py:219)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 219
+  },
+  {
+   "id": "PY:kernel/sef.py::check",
+   "kind": "Function",
+   "title": "check (kernel/sef.py:400)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 400
+  },
+  {
+   "id": "PY:kernel/sef.py::checkpoint",
+   "kind": "Function",
+   "title": "checkpoint (kernel/sef.py:371)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 371
+  },
+  {
+   "id": "PY:kernel/sef.py::continuity_policy",
+   "kind": "Function",
+   "title": "continuity_policy (kernel/sef.py:103)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 103
+  },
+  {
+   "id": "PY:kernel/sef.py::existing_systems",
+   "kind": "Function",
+   "title": "existing_systems (kernel/sef.py:157)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
    "line": 157
   },
   {
-   "id": "PY:kernel/sef.py::check",
-   "kind": "Function",
-   "title": "check (kernel/sef.py:337)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 337
-  },
-  {
-   "id": "PY:kernel/sef.py::checkpoint",
-   "kind": "Function",
-   "title": "checkpoint (kernel/sef.py:308)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 308
-  },
-  {
-   "id": "PY:kernel/sef.py::existing_systems",
-   "kind": "Function",
-   "title": "existing_systems (kernel/sef.py:95)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 95
-  },
-  {
    "id": "PY:kernel/sef.py::file_identities",
    "kind": "Function",
-   "title": "file_identities (kernel/sef.py:405)",
+   "title": "file_identities (kernel/sef.py:469)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 405
+   "line": 469
   },
   {
    "id": "PY:kernel/sef.py::git",
    "kind": "Function",
-   "title": "git (kernel/sef.py:53)",
+   "title": "git (kernel/sef.py:71)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 53
+   "line": 71
   },
   {
    "id": "PY:kernel/sef.py::hook",
    "kind": "Function",
-   "title": "hook (kernel/sef.py:444)",
+   "title": "hook (kernel/sef.py:508)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 444
+   "line": 508
   },
   {
    "id": "PY:kernel/sef.py::hook_configuration",
    "kind": "Function",
-   "title": "hook_configuration (kernel/sef.py:503)",
+   "title": "hook_configuration (kernel/sef.py:578)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 503
+   "line": 578
   },
   {
    "id": "PY:kernel/sef.py::init",
    "kind": "Function",
-   "title": "init (kernel/sef.py:109)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 109
-  },
-  {
-   "id": "PY:kernel/sef.py::load_manifest",
-   "kind": "Function",
-   "title": "load_manifest (kernel/sef.py:61)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 61
-  },
-  {
-   "id": "PY:kernel/sef.py::local_dir",
-   "kind": "Function",
-   "title": "local_dir (kernel/sef.py:204)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 204
-  },
-  {
-   "id": "PY:kernel/sef.py::main",
-   "kind": "Function",
-   "title": "main (kernel/sef.py:516)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 516
-  },
-  {
-   "id": "PY:kernel/sef.py::observe_changes",
-   "kind": "Function",
-   "title": "observe_changes (kernel/sef.py:425)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 425
-  },
-  {
-   "id": "PY:kernel/sef.py::project_path",
-   "kind": "Function",
-   "title": "project_path (kernel/sef.py:41)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 41
-  },
-  {
-   "id": "PY:kernel/sef.py::resume",
-   "kind": "Function",
-   "title": "resume (kernel/sef.py:171)",
+   "title": "init (kernel/sef.py:171)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
    "line": 171
   },
   {
-   "id": "PY:kernel/sef.py::role_paths",
+   "id": "PY:kernel/sef.py::load_manifest",
    "kind": "Function",
-   "title": "role_paths (kernel/sef.py:80)",
+   "title": "load_manifest (kernel/sef.py:79)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 80
+   "line": 79
+  },
+  {
+   "id": "PY:kernel/sef.py::local_dir",
+   "kind": "Function",
+   "title": "local_dir (kernel/sef.py:266)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 266
+  },
+  {
+   "id": "PY:kernel/sef.py::main",
+   "kind": "Function",
+   "title": "main (kernel/sef.py:592)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 592
+  },
+  {
+   "id": "PY:kernel/sef.py::observe_changes",
+   "kind": "Function",
+   "title": "observe_changes (kernel/sef.py:489)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 489
+  },
+  {
+   "id": "PY:kernel/sef.py::project_path",
+   "kind": "Function",
+   "title": "project_path (kernel/sef.py:59)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 59
+  },
+  {
+   "id": "PY:kernel/sef.py::resume",
+   "kind": "Function",
+   "title": "resume (kernel/sef.py:233)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 233
+  },
+  {
+   "id": "PY:kernel/sef.py::role_paths",
+   "kind": "Function",
+   "title": "role_paths (kernel/sef.py:98)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 98
   },
   {
    "id": "PY:kernel/sef.py::sections",
    "kind": "Function",
-   "title": "sections (kernel/sef.py:85)",
+   "title": "sections (kernel/sef.py:147)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 85
+   "line": 147
   },
   {
    "id": "PY:kernel/sef.py::snapshot",
    "kind": "Function",
-   "title": "snapshot (kernel/sef.py:229)",
+   "title": "snapshot (kernel/sef.py:291)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 229
+   "line": 291
   },
   {
    "id": "PY:kernel/sef.py::state_text",
    "kind": "Function",
-   "title": "state_text (kernel/sef.py:150)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 150
-  },
-  {
-   "id": "PY:kernel/sef.py::transcript_prompts",
-   "kind": "Function",
-   "title": "transcript_prompts (kernel/sef.py:285)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "kernel/sef.py",
-   "line": 285
-  },
-  {
-   "id": "PY:kernel/sef.py::write_json",
-   "kind": "Function",
-   "title": "write_json (kernel/sef.py:212)",
+   "title": "state_text (kernel/sef.py:212)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
    "line": 212
   },
   {
+   "id": "PY:kernel/sef.py::transcript_prompts",
+   "kind": "Function",
+   "title": "transcript_prompts (kernel/sef.py:348)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 348
+  },
+  {
+   "id": "PY:kernel/sef.py::write_json",
+   "kind": "Function",
+   "title": "write_json (kernel/sef.py:274)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/sef.py",
+   "line": 274
+  },
+  {
    "id": "PY:scripts/_okf.py::Issue",
    "kind": "Function",
-   "title": "Issue (scripts/_okf.py:378)",
+   "title": "Issue (scripts/_okf.py:477)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 378
+   "line": 477
   },
   {
    "id": "PY:scripts/_okf.py::ValidationReport",
    "kind": "Function",
-   "title": "ValidationReport (scripts/_okf.py:386)",
+   "title": "ValidationReport (scripts/_okf.py:485)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 386
+   "line": 485
   },
   {
    "id": "PY:scripts/_okf.py::ValidationReport.add",
    "kind": "Function",
-   "title": "ValidationReport.add (scripts/_okf.py:394)",
+   "title": "ValidationReport.add (scripts/_okf.py:493)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 394
+   "line": 493
   },
   {
    "id": "PY:scripts/_okf.py::ValidationReport.to_dict",
    "kind": "Function",
-   "title": "ValidationReport.to_dict (scripts/_okf.py:403)",
+   "title": "ValidationReport.to_dict (scripts/_okf.py:502)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 403
+   "line": 502
   },
   {
    "id": "PY:scripts/_okf.py::YamlSubsetError",
@@ -26016,38 +26168,47 @@
   {
    "id": "PY:scripts/_okf.py::_is_external_href",
    "kind": "Function",
-   "title": "_is_external_href (scripts/_okf.py:414)",
+   "title": "_is_external_href (scripts/_okf.py:513)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 414
+   "line": 513
   },
   {
    "id": "PY:scripts/_okf.py::_parse_inline_dict",
    "kind": "Function",
-   "title": "_parse_inline_dict (scripts/_okf.py:137)",
+   "title": "_parse_inline_dict (scripts/_okf.py:162)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 137
+   "line": 162
   },
   {
    "id": "PY:scripts/_okf.py::_parse_inline_list",
    "kind": "Function",
-   "title": "_parse_inline_list (scripts/_okf.py:130)",
+   "title": "_parse_inline_list (scripts/_okf.py:155)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 130
+   "line": 155
+  },
+  {
+   "id": "PY:scripts/_okf.py::_quoted_closed",
+   "kind": "Function",
+   "title": "_quoted_closed (scripts/_okf.py:65)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 65
   },
   {
    "id": "PY:scripts/_okf.py::_split_top_level",
    "kind": "Function",
-   "title": "_split_top_level (scripts/_okf.py:99)",
+   "title": "_split_top_level (scripts/_okf.py:124)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 99
+   "line": 124
   },
   {
    "id": "PY:scripts/_okf.py::_strip_comment",
@@ -26061,101 +26222,101 @@
   {
    "id": "PY:scripts/_okf.py::_unquote",
    "kind": "Function",
-   "title": "_unquote (scripts/_okf.py:65)",
+   "title": "_unquote (scripts/_okf.py:86)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
-   "line": 65
+   "line": 86
   },
   {
    "id": "PY:scripts/_okf.py::collect_date_fields",
    "kind": "Function",
-   "title": "collect_date_fields (scripts/_okf.py:332)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 332
-  },
-  {
-   "id": "PY:scripts/_okf.py::extract_source_ids",
-   "kind": "Function",
-   "title": "extract_source_ids (scripts/_okf.py:351)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 351
-  },
-  {
-   "id": "PY:scripts/_okf.py::is_rfc3339",
-   "kind": "Function",
-   "title": "is_rfc3339 (scripts/_okf.py:318)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 318
-  },
-  {
-   "id": "PY:scripts/_okf.py::iter_md_files",
-   "kind": "Function",
-   "title": "iter_md_files (scripts/_okf.py:363)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 363
-  },
-  {
-   "id": "PY:scripts/_okf.py::load_yaml",
-   "kind": "Function",
-   "title": "load_yaml (scripts/_okf.py:274)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 274
-  },
-  {
-   "id": "PY:scripts/_okf.py::looks_like_date",
-   "kind": "Function",
-   "title": "looks_like_date (scripts/_okf.py:325)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 325
-  },
-  {
-   "id": "PY:scripts/_okf.py::parse_yaml_subset",
-   "kind": "Function",
-   "title": "parse_yaml_subset (scripts/_okf.py:150)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 150
-  },
-  {
-   "id": "PY:scripts/_okf.py::resolve_md_target",
-   "kind": "Function",
-   "title": "resolve_md_target (scripts/_okf.py:419)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 419
-  },
-  {
-   "id": "PY:scripts/_okf.py::split_frontmatter",
-   "kind": "Function",
-   "title": "split_frontmatter (scripts/_okf.py:288)",
-   "status": "implemented",
-   "origin": "extracted",
-   "path": "scripts/_okf.py",
-   "line": 288
-  },
-  {
-   "id": "PY:scripts/_okf.py::validate_bundle",
-   "kind": "Function",
-   "title": "validate_bundle (scripts/_okf.py:431)",
+   "title": "collect_date_fields (scripts/_okf.py:431)",
    "status": "implemented",
    "origin": "extracted",
    "path": "scripts/_okf.py",
    "line": 431
+  },
+  {
+   "id": "PY:scripts/_okf.py::extract_source_ids",
+   "kind": "Function",
+   "title": "extract_source_ids (scripts/_okf.py:450)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 450
+  },
+  {
+   "id": "PY:scripts/_okf.py::is_rfc3339",
+   "kind": "Function",
+   "title": "is_rfc3339 (scripts/_okf.py:417)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 417
+  },
+  {
+   "id": "PY:scripts/_okf.py::iter_md_files",
+   "kind": "Function",
+   "title": "iter_md_files (scripts/_okf.py:462)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 462
+  },
+  {
+   "id": "PY:scripts/_okf.py::load_yaml",
+   "kind": "Function",
+   "title": "load_yaml (scripts/_okf.py:373)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 373
+  },
+  {
+   "id": "PY:scripts/_okf.py::looks_like_date",
+   "kind": "Function",
+   "title": "looks_like_date (scripts/_okf.py:424)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 424
+  },
+  {
+   "id": "PY:scripts/_okf.py::parse_yaml_subset",
+   "kind": "Function",
+   "title": "parse_yaml_subset (scripts/_okf.py:175)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 175
+  },
+  {
+   "id": "PY:scripts/_okf.py::resolve_md_target",
+   "kind": "Function",
+   "title": "resolve_md_target (scripts/_okf.py:518)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 518
+  },
+  {
+   "id": "PY:scripts/_okf.py::split_frontmatter",
+   "kind": "Function",
+   "title": "split_frontmatter (scripts/_okf.py:387)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 387
+  },
+  {
+   "id": "PY:scripts/_okf.py::validate_bundle",
+   "kind": "Function",
+   "title": "validate_bundle (scripts/_okf.py:530)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "scripts/_okf.py",
+   "line": 530
   },
   {
    "id": "PY:scripts/_paths.py::env_project_dir",
@@ -30642,11 +30803,11 @@
   {
    "id": "PY:tools/test_graph_cli.py::GraphCLI.test_rebuild_reproduces_rows_and_missing_authority_fails",
    "kind": "Function",
-   "title": "GraphCLI.test_rebuild_reproduces_rows_and_missing_authority_fails (tools/test_graph_cli.py:105)",
+   "title": "GraphCLI.test_rebuild_reproduces_rows_and_missing_authority_fails (tools/test_graph_cli.py:110)",
    "status": "implemented",
    "origin": "extracted",
    "path": "tools/test_graph_cli.py",
-   "line": 105
+   "line": 110
   },
   {
    "id": "PY:tools/test_graph_cli.py::GraphCLI.test_stale_support_and_atomic_failed_rebuild",
@@ -31475,6 +31636,87 @@
    "origin": "extracted",
    "path": "tools/test_observed_identity.py",
    "line": 31
+  },
+  {
+   "id": "PY:tools/test_okf_fallback.py::OkfFallbackParser",
+   "kind": "Function",
+   "title": "OkfFallbackParser (tools/test_okf_fallback.py:28)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_okf_fallback.py",
+   "line": 28
+  },
+  {
+   "id": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_repo_canon_cards_keep_status_and_sources",
+   "kind": "Function",
+   "title": "OkfFallbackParser.test_repo_canon_cards_keep_status_and_sources (tools/test_okf_fallback.py:36)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_okf_fallback.py",
+   "line": 36
+  },
+  {
+   "id": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_unparsed_content_fails_loudly",
+   "kind": "Function",
+   "title": "OkfFallbackParser.test_unparsed_content_fails_loudly (tools/test_okf_fallback.py:47)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_okf_fallback.py",
+   "line": 47
+  },
+  {
+   "id": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_wrapped_quoted_description_keeps_later_fields",
+   "kind": "Function",
+   "title": "OkfFallbackParser.test_wrapped_quoted_description_keeps_later_fields (tools/test_okf_fallback.py:29)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_okf_fallback.py",
+   "line": 29
+  },
+  {
+   "id": "PY:tools/test_pr1_cleanup.py::CleanupTests",
+   "kind": "Function",
+   "title": "CleanupTests (tools/test_pr1_cleanup.py:16)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "line": 16
+  },
+  {
+   "id": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_missing_yaml_is_a_clean_sef_error",
+   "kind": "Function",
+   "title": "CleanupTests.test_missing_yaml_is_a_clean_sef_error (tools/test_pr1_cleanup.py:22)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "line": 22
+  },
+  {
+   "id": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_policy_card_change_alters_stop_threshold_without_python_edit",
+   "kind": "Function",
+   "title": "CleanupTests.test_policy_card_change_alters_stop_threshold_without_python_edit (tools/test_pr1_cleanup.py:64)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "line": 64
+  },
+  {
+   "id": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_sef_script_declares_pyyaml",
+   "kind": "Function",
+   "title": "CleanupTests.test_sef_script_declares_pyyaml (tools/test_pr1_cleanup.py:17)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "line": 17
+  },
+  {
+   "id": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_self_hosted_resume_and_check",
+   "kind": "Function",
+   "title": "CleanupTests.test_self_hosted_resume_and_check (tools/test_pr1_cleanup.py:47)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_pr1_cleanup.py",
+   "line": 47
   },
   {
    "id": "PY:tools/test_recovery_surface.py::RecoverySurfaceTests",
@@ -102437,6 +102679,13 @@
   },
   {
    "s": "F:kernel/sef.py",
+   "t": "F:kernel/knowledge.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/sef.py",
    "t": "F:kernel/observed.py",
    "type": "calls",
    "status": "implemented",
@@ -109360,6 +109609,13 @@
   },
   {
    "s": "PY:kernel/sef.py::check",
+   "t": "PY:kernel/sef.py::continuity_policy",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::check",
    "t": "PY:kernel/sef.py::load_manifest",
    "type": "calls",
    "status": "implemented",
@@ -109471,6 +109727,20 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:kernel/sef.py::continuity_policy",
+   "t": "PY:kernel/sef.py::KernelError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::continuity_policy",
+   "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:kernel/sef.py::existing_systems",
    "t": "F:kernel/sef.py",
    "type": "part_of",
@@ -109515,6 +109785,13 @@
   {
    "s": "PY:kernel/sef.py::hook",
    "t": "PY:kernel/sef.py::checkpoint",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::hook",
+   "t": "PY:kernel/sef.py::continuity_policy",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -109572,6 +109849,13 @@
    "s": "PY:kernel/sef.py::hook",
    "t": "F:kernel/sef.py",
    "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::hook_configuration",
+   "t": "PY:kernel/sef.py::continuity_policy",
+   "type": "calls",
    "status": "implemented",
    "origin": "extracted"
   },
@@ -109857,6 +110141,13 @@
   },
   {
    "s": "PY:kernel/sef.py::snapshot",
+   "t": "PY:kernel/sef.py::continuity_policy",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/sef.py::snapshot",
    "t": "PY:kernel/sef.py::git",
    "type": "calls",
    "status": "implemented",
@@ -110017,6 +110308,13 @@
    "origin": "extracted"
   },
   {
+   "s": "PY:scripts/_okf.py::_quoted_closed",
+   "t": "F:scripts/_okf.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
    "s": "PY:scripts/_okf.py::_split_top_level",
    "t": "F:scripts/_okf.py",
    "type": "part_of",
@@ -110032,6 +110330,13 @@
   },
   {
    "s": "PY:scripts/_okf.py::_unquote",
+   "t": "PY:scripts/_okf.py::YamlSubsetError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:scripts/_okf.py::_unquote",
    "t": "PY:scripts/_okf.py::_parse_inline_dict",
    "type": "calls",
    "status": "implemented",
@@ -110040,6 +110345,13 @@
   {
    "s": "PY:scripts/_okf.py::_unquote",
    "t": "PY:scripts/_okf.py::_parse_inline_list",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:scripts/_okf.py::_unquote",
+   "t": "PY:scripts/_okf.py::_quoted_closed",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -110110,6 +110422,13 @@
   {
    "s": "PY:scripts/_okf.py::parse_yaml_subset",
    "t": "PY:scripts/_okf.py::YamlSubsetError",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:scripts/_okf.py::parse_yaml_subset",
+   "t": "PY:scripts/_okf.py::_quoted_closed",
    "type": "calls",
    "status": "implemented",
    "origin": "extracted"
@@ -119441,6 +119760,69 @@
   {
    "s": "PY:tools/test_observed_identity.py::ObservedIdentity.test_explicit_ignored_sources_have_real_freshness",
    "t": "F:tools/test_observed_identity.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_okf_fallback.py::OkfFallbackParser",
+   "t": "F:tools/test_okf_fallback.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_repo_canon_cards_keep_status_and_sources",
+   "t": "F:tools/test_okf_fallback.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_unparsed_content_fails_loudly",
+   "t": "F:tools/test_okf_fallback.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_okf_fallback.py::OkfFallbackParser.test_wrapped_quoted_description_keeps_later_fields",
+   "t": "F:tools/test_okf_fallback.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_pr1_cleanup.py::CleanupTests",
+   "t": "F:tools/test_pr1_cleanup.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_missing_yaml_is_a_clean_sef_error",
+   "t": "F:tools/test_pr1_cleanup.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_policy_card_change_alters_stop_threshold_without_python_edit",
+   "t": "F:tools/test_pr1_cleanup.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_sef_script_declares_pyyaml",
+   "t": "F:tools/test_pr1_cleanup.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_pr1_cleanup.py::CleanupTests.test_self_hosted_resume_and_check",
+   "t": "F:tools/test_pr1_cleanup.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

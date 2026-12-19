@@ -13,7 +13,7 @@ nodes:
      responsibility: "Read authored records and extracted facts, enforce the vocabulary closed-world, and emit graph.json plus generated views and registries. Reproducible: same inputs, same output, no timestamps."}
   - {id: C-query, kind: Component, title: Query and context engine, status: proposed, impl: prototype,
      responsibility: "Answer why / impact / context / gaps / ladder over the compiled graph and assemble bounded, role-specific context packages with pointers to deeper sources."}
-  - {id: C-kernel, kind: Component, title: Continuity kernel, status: proposed, impl: none,
+  - {id: C-kernel, kind: Component, title: Continuity kernel, status: proposed, impl: kernel/sef.py,
      responsibility: "Hooks and session state that survive compaction and new sessions: SessionStart re-anchor, PreCompact capture, Stop gate, UserPromptSubmit intake nudge, snapshot refs, resume. Host-independent contract with per-host adapters."}
   - {id: C-intake, kind: Component, title: Change intake and reconciliation, status: proposed, impl: partial,
      responsibility: "Capture owner ideas without interrupting work, classify them, analyse impact through the graph, choose a response, revise the pinned plan and tell running agents at their next checkpoint."}

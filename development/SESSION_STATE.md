@@ -1,11 +1,16 @@
 # Session state
 
-Updated 2026-12-10 after adding closed-world typed OKF concept schemas, `x-relations` graph edges,
-`sef knowledge export` and `load_concepts()` (I-085, D-051) onto the mechanical knowledge gate (I-084, D-050).
+Updated 2026-12-19 after PR 1 cleanup: `./sef` loads PyYAML, the OKF fallback parser reads wrapped canon cards,
+the kernel reads `POL-continuity-thresholds` at runtime, `sef gaps` prints a summary, and this repo has `foundation.toml`.
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
+- PR 1 cleanup is in review. `./sef` declares PyYAML. Missing optional packages exit with a `sef:` message.
+  The `_okf.py` fallback parser keeps wrapped quoted descriptions, `status` and `sources`.
+  `kernel/sef.py` loads continuity thresholds from `POL-continuity-thresholds`. A new project with no card uses the D-019 fallback.
+  `sef gaps` prints counts and examples by default. `--full` writes the raw edge dump.
+  `foundation.toml` lets `./sef resume --repo .` and `./sef check --repo .` run on this repository.
 - I-085 / D-051 extends `kernel/knowledge.py` and `kernel/graph.py` with closed-world `type: Schema` validation
   (`int`, `float`, `bool`, `str`, `enum`, `list`, `dict`, `node_ref`, `card_ref`), typed `x-relations` edges
   (including SKOS `broader`/`narrower`/`related`), `./sef knowledge export`, and Python `load_concepts()` /
@@ -15,7 +20,7 @@ Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there ver
   hash-backed cards promote mechanically (`promote --auto`) without bottlenecking on manual owner micro-approval,
   while cards with open empirical waits (`x-awaiting`, such as `observed-launch-failures.md` waiting on OS-20) or
   disputes (`x-contested`) stay held in `knowledge/_drafts/` as verified drafts unless overridden by `--decision D-###`.
-- Five verified topic cards now live in `knowledge/_canon/` (after updating `baseline-upgrades.md` to EP-08 as-built);
+- Seven canonical cards live in `knowledge/_canon/`, including `SCHEMA-engineering-policy` and `POL-continuity-thresholds`.
   `observed-launch-failures.md` remains a verified draft awaiting OS-20.
 - `kernel/graph.py` (`sef index` and `sef gaps`) natively indexes OKF tiers, `x-documents` edges, `x-source-hashes`
   staleness subjects and `knowledge_tiers` counts.
@@ -55,7 +60,7 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 | Live Claude-host proofs for the kernel (P2) and the baseline (P3). | OS-3, OS-5 |
 | URCP's 3 pre-existing test failures; apply the `language` and URCP patches; the `language` recovery extension. | OS-6, OS-7, OS-8 |
 | The A9 revision-number limitation, accepted by D-042. | OS-16 |
-| Optional owner semantic spot-check of the five mechanically promoted `knowledge/_canon/` cards (I-084, D-050). | OS-17 |
+| Optional owner semantic spot-check of the seven mechanically promoted `knowledge/_canon/` cards (I-084, D-050, D-051). | OS-17 |
 | The live upgrade (A5) and the weekly audit scheduler. | OS-18, OS-19 |
 | A later natural failure caught by the P9 check. | OS-20 |
 

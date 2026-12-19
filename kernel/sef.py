@@ -32,6 +32,24 @@ DEFAULT_ROLES = {
     "checklist": ["governance/CHECKLIST.md", "CHECKLIST.md"],
     "failures": ["development/FAILURES.md"],
 }
+CONTINUITY_POLICY_ID = "POL-continuity-thresholds"
+CONTINUITY_POLICY_KEYS = (
+    "stop_changed_files",
+    "snapshot_retention",
+    "codex_session_end_timeout_sec",
+    "bypass_prefix",
+    "block_mode",
+    "enforce_observed_runs",
+)
+# Used only when a project has no continuity policy card.
+CONTINUITY_FALLBACK = {
+    "stop_changed_files": 3,  # D-019
+    "snapshot_retention": 20,
+    "codex_session_end_timeout_sec": 3,
+    "bypass_prefix": "SEF trivial:",
+    "block_mode": "block_once",
+    "enforce_observed_runs": True,
+}
 
 
 class KernelError(Exception):
@@ -80,6 +98,50 @@ def load_manifest(root: Path) -> dict:
 def role_paths(doc: dict, role: str) -> list[str]:
     value = doc["roles"].get(role, [])
     return [value] if isinstance(value, str) else value
+
+
+def continuity_policy(root: Path) -> dict:
+    """Load continuity thresholds from the live canon policy card.
+
+    A brand-new project with no policy card uses CONTINUITY_FALLBACK.
+    A present but invalid or stale card fails closed.
+    """
+    from kernel.knowledge import load_concepts, resolve_bundle
+
+    bundle = resolve_bundle(root)
+    if not bundle.is_dir():
+        return dict(CONTINUITY_FALLBACK)
+    records = load_concepts(root, concept_type="EngineeringPolicy")
+    record = records.get(CONTINUITY_POLICY_ID)
+    if record is None:
+        for candidate in records.values():
+            if candidate.get("data", {}).get("domain") == "continuity":
+                record = candidate
+                break
+    if record is None:
+        return dict(CONTINUITY_FALLBACK)
+    data = record.get("data") or {}
+    missing = [key for key in CONTINUITY_POLICY_KEYS if key not in data]
+    if missing:
+        raise KernelError(
+            f"Continuity policy {record.get('id', CONTINUITY_POLICY_ID)} is missing: " + ", ".join(missing)
+        )
+    policy = {key: data[key] for key in CONTINUITY_POLICY_KEYS}
+    if not isinstance(policy["stop_changed_files"], int) or isinstance(policy["stop_changed_files"], bool) or policy["stop_changed_files"] < 1:
+        raise KernelError("Policy stop_changed_files must be a positive integer")
+    if not isinstance(policy["snapshot_retention"], int) or isinstance(policy["snapshot_retention"], bool) or policy["snapshot_retention"] < 1:
+        raise KernelError("Policy snapshot_retention must be a positive integer")
+    if not isinstance(policy["codex_session_end_timeout_sec"], int) or isinstance(policy["codex_session_end_timeout_sec"], bool) or policy["codex_session_end_timeout_sec"] < 1:
+        raise KernelError("Policy codex_session_end_timeout_sec must be a positive integer")
+    if not isinstance(policy["bypass_prefix"], str) or not policy["bypass_prefix"]:
+        raise KernelError("Policy bypass_prefix must be a non-empty string")
+    if policy["block_mode"] not in {"block_once", "block_always", "warn_only"}:
+        raise KernelError("Policy block_mode must be block_once, block_always or warn_only")
+    if not isinstance(policy["enforce_observed_runs"], bool):
+        raise KernelError("Policy enforce_observed_runs must be a boolean")
+    policy["id"] = record.get("id", CONTINUITY_POLICY_ID)
+    policy["source"] = record.get("path")
+    return policy
 
 
 def sections(text: str) -> dict[str, str]:
@@ -272,7 +334,8 @@ def snapshot(root: Path) -> dict:
         ref = "refs/sef/snapshots/" + stamp
         git(root, "update-ref", ref, commit)
     refs = git(root, "for-each-ref", "--sort=refname", "--format=%(refname)", "refs/sef/snapshots/").stdout.decode().splitlines()
-    for old in refs[:-20]:  # D-019 retains twenty snapshot refs.
+    retention = continuity_policy(root)["snapshot_retention"]
+    for old in refs[:-retention]:
         git(root, "update-ref", "-d", old)
     result = {"ref": ref, "commit": commit, "head": head or None, "excluded": excluded,
               "large_file_policy": {"source": "git core.bigFileThreshold", "bytes": big}}
@@ -372,9 +435,10 @@ def check(root: Path) -> list[str]:
             if row.get("status", "").strip("`*") == "VERIFIED" and not evidence:
                 errors.append(f"{name}: VERIFIED row has no evidence: {cells[0]}")
             if row.get("status", "").strip("`*") == "VERIFIED" and "observed runs" in row:
-                from kernel.observed import check_runs
-                errors.extend(f"{name}: VERIFIED {cells[0]}: {error}"
-                              for error in check_runs(root, cell_paths(row["observed runs"])))
+                if continuity_policy(root)["enforce_observed_runs"]:
+                    from kernel.observed import check_runs
+                    errors.extend(f"{name}: VERIFIED {cells[0]}: {error}"
+                                  for error in check_runs(root, cell_paths(row["observed runs"])))
             for column in ("implemented by (paths)", "contracts", "evidence"):
                 for target in cell_paths(row.get(column, "")):
                     target = target.split("#")[0]
@@ -468,21 +532,32 @@ def hook(payload: dict, host: str) -> dict:
                 output = {"hookSpecificOutput": {"hookEventName": event, "additionalContext":
                           f"SEF: state is behind {len(changed)} changed files; update {doc['roles']['state']}."}}
             elif event == "Stop":
-                threshold = doc.get("hooks", {}).get("stop_changed_files", 3)  # D-019
+                policy = continuity_policy(root)
+                threshold = doc.get("hooks", {}).get("stop_changed_files", policy["stop_changed_files"])
                 if not isinstance(threshold, int) or isinstance(threshold, bool) or threshold < 1:
                     raise KernelError("hooks.stop_changed_files must be a positive integer")
                 current = file_identities(root)
                 signature = hashlib.sha256(json.dumps({p: current.get(p) for p in changed}, sort_keys=True).encode()).hexdigest()
-                if len(changed) >= threshold and signature not in observation["blocked"]:
-                    observation["blocked"].append(signature)
+                already_blocked = signature in observation["blocked"]
+                should_block = len(changed) >= threshold and (
+                    policy["block_mode"] == "block_always" or not already_blocked
+                )
+                if should_block:
+                    if policy["block_mode"] != "block_always":
+                        observation["blocked"].append(signature)
                     message = payload.get("last_assistant_message", "").strip()
-                    trivial = message.startswith("SEF trivial:") and "\n" not in message and bool(message[len("SEF trivial:"):].strip())
+                    prefix = policy["bypass_prefix"]
+                    trivial = message.startswith(prefix) and "\n" not in message and bool(message[len(prefix):].strip())
                     if trivial:
                         observation["trivial_explanation"] = message
+                    elif policy["block_mode"] == "warn_only":
+                        output = {"hookSpecificOutput": {"hookEventName": event, "additionalContext":
+                                  f"SEF: {len(changed)} files changed since state. Update {doc['roles']['state']}."}}
                     else:
+                        once = " This change set blocks once." if policy["block_mode"] == "block_once" else ""
                         output = {"decision": "block", "reason":
                                   f"SEF: {len(changed)} files changed since state. Update {doc['roles']['state']} "
-                                  "or reply with one line 'SEF trivial: <reason>'. This change set blocks once."}
+                                  f"or reply with one line '{prefix} <reason>'.{once}"}
                     write_json(path, observation)
     elif event in {"PreCompact", "SessionEnd"}:
         checkpoint(root, payload.get("transcript_path"))
@@ -500,15 +575,16 @@ def hook(payload: dict, host: str) -> dict:
     return output
 
 
-def hook_configuration(host: str) -> dict:
+def hook_configuration(host: str, root: Path | None = None) -> dict:
     adapter = Path(__file__).resolve().parent / "hooks/continuity.py"
     argv = [sys.executable, str(adapter), "--host", host]
     command = subprocess.list2cmdline(argv) if os.name == "nt" else shlex.join(argv)
+    policy = continuity_policy(Path(root or Path.cwd()).resolve())
     hooks = {}
     for event in ("SessionStart", "UserPromptSubmit", "Stop", "PreCompact", "SessionEnd"):
         handler = {"type": "command", "command": command}
         if host == "codex" and event == "SessionEnd":
-            handler["timeout"] = 3  # Documented maximum; Codex's default is one second.
+            handler["timeout"] = policy["codex_session_end_timeout_sec"]
         hooks[event] = [{"hooks": [handler]}]
     return {"hooks": hooks}
 
@@ -574,10 +650,16 @@ def main(argv=None) -> int:
             return 0
         if args.command in graph.COMMANDS:
             result, exit_code = graph.dispatch(args, root)
-            print(graph.encode(result))
+            encoded = graph.encode(result)
+            output_path = getattr(args, "output", None)
+            if output_path:
+                Path(output_path).write_text(encoded + "\n")
+                print(f"Wrote {output_path}")
+            else:
+                print(encoded)
             return exit_code
         if args.command == "hooks":
-            output = json.dumps(hook_configuration(args.host), indent=2)
+            output = json.dumps(hook_configuration(args.host, root), indent=2)
         elif args.command == "init":
             modules = None if args.modules is None else ([] if args.modules == "none" else args.modules.split(","))
             output = init(root, args.state, modules, args.role, args.override)
@@ -593,6 +675,11 @@ def main(argv=None) -> int:
             output = resume(root)
         print(output)
         return 0
+    except ModuleNotFoundError as exc:
+        missing = exc.name or str(exc)
+        print(f"sef: missing dependency {missing}. Run ./sef so uv supplies declared packages, "
+              "or install the optional package named in kernel/README.md.", file=sys.stderr)
+        return 1
     except (KernelError, OSError, ValueError) as exc:
         print(f"sef: {exc}", file=sys.stderr)
         return 1

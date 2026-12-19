@@ -4,7 +4,8 @@ x-documents: [C-kernel, K-foundation, K-session-state, CQ-kernel-no-precompact, 
 # Continuity kernel
 
 `sef` recovers the next action from repository state. Python 3.11 and Git run its deterministic mechanics.
-The root executable uses `uv`; `python3.11 sef` also works. Run from any directory with `--repo PATH`.
+The root executable uses `uv` and declares PyYAML; `python3.11 sef` also works when PyYAML is installed. Run from any directory with `--repo PATH`.
+A missing optional dependency exits with a `sef:` message rather than a raw traceback.
 
 ```sh
 ./sef init --repo /path/to/project
@@ -74,9 +75,12 @@ Claude accepts `--settings`; Codex reads `$CODEX_HOME/hooks.json` and requires h
 For vetted automation, Codex documents `--dangerously-bypass-hook-trust`; this does not disable its sandbox.
 
 SessionStart reports state, its age, changes and role pointers. Compaction explicitly requests re-anchoring.
-The Stop gate requests a state update after three changed files. `[hooks].stop_changed_files` can override that project policy.
-The same change identity blocks once. A later distinct change remains eligible; `stop_hook_active` prevents reentry.
-A one-line `SEF trivial: <reason>` response explains a trivial change without rewriting state.
+The Stop gate reads `stop_changed_files`, `bypass_prefix` and `block_mode` from the live canon card `POL-continuity-thresholds`.
+A project with no such card uses the D-019 fallback of three changed files.
+`[hooks].stop_changed_files` in `foundation.toml` can override the Stop threshold for that project.
+The same change identity blocks once when `block_mode` is `block_once`. A later distinct change remains eligible; `stop_hook_active` prevents reentry.
+A one-line `<bypass_prefix> <reason>` response explains a trivial change without rewriting state.
+`sef snapshot` keeps `snapshot_retention` refs from the same card. Codex SessionEnd uses `codex_session_end_timeout_sec`.
 UserPromptSubmit adds a one-line stale-state nudge. PreCompact and SessionEnd use checkpoint mechanics.
 Recovery also works when PreCompact never runs.
 
@@ -104,7 +108,11 @@ uv run --python 3.11 --with code-review-graph==2.4.0 --with pyyaml python sef in
 ./sef impact src/schema.py --repo /path/to/project
 ./sef context src/schema.py --task 'Describe this change' --budget-bytes "$TASK_CONTEXT_BYTES" --repo /path/to/project
 ./sef gaps --repo /path/to/project
+./sef gaps --full --repo /path/to/project
 ```
+
+`gaps` prints a summary by default: missing roles, gap-edge counts, a capped example list, open-node count and knowledge tiers.
+`--full` prints every gap edge. `--limit N` caps the example list. `--output PATH` writes the JSON report to a file.
 
 Supply `TASK_CONTEXT_BYTES` from the task's actual context allowance. No default budget applies.
 The budget includes the complete UTF-8 JSON output and its terminating newline.
