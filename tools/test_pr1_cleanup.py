@@ -97,6 +97,8 @@ raise SystemExit(main())
         )
         policy = root / "knowledge/_canon/continuity-thresholds.md"
         policy.write_text(policy.read_text(encoding="utf-8").replace("stop_changed_files: 3", "stop_changed_files: 5"), encoding="utf-8")
+        # Rewrite state last so setup files are not newer than the state write.
+        (root / "state.md").write_text("## Next action\nWatch the stop threshold.\n", encoding="utf-8")
         python_before = (root / "kernel/sef.py").read_bytes()
 
         def hook(event, **fields):
