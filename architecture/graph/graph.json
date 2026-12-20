@@ -2,20 +2,20 @@
  "meta": {
   "vocabulary": "0.1.0",
   "inputs": {
-   "PLAN.md": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070",
-   "architecture/graph/architecture.yaml": "d423fc8fc06804036c9a3b0ac47385675af8f4a3655973dd7530ddb0a59c1329",
+   "PLAN.md": "d97aade5bc410af0d09093a0fe0c281bf4aad2c169c11b5f88d5d412e4bd7568",
+   "architecture/graph/architecture.yaml": "5e2cf27699dc70b8973f01019ed25568d4bd356e4dfc737ff23ef1bdc5d7ee43",
    "architecture/graph/intent.yaml": "c3ca0cfba8d55d574a8c8cc2e95fe22db9d68a572fb963a3e751e3066da99f85",
    "architecture/graph/operations.yaml": "8d8945df5e95c9fa46c357e87f1beed8d272a69bb714124244a5a3dbc259d904",
    "architecture/graph/planning.yaml": "93b7d518109cc8596f2812917dbac17612262be22e505dec08cf6d0c3235b3c4",
    "architecture/graph/vocabulary.yaml": "b33310e2ceb35f046b4cbae66f4f710c97ac6cfed05ec6d8e88bd02bde183818",
    "architecture/register/register.yaml": "d0fd482dffc8239832e915491eb1cf980261151aee86de3fb44188f892268721",
-   "development/DECISIONS.md": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0",
-   "development/IDEAS.md": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d",
+   "development/DECISIONS.md": "2fbd664ef6f9c7d494511d7e0d1143c9545aef8a791095c9c5d97e34c4bbc7f4",
+   "development/IDEAS.md": "093c92545ff30601e808f21bb9e1435af65825ae16a42f5a0e9fddaefe04f781",
    "sources/MANIFEST.json": "7c6db4cf8776f435ace3a48988daa28a5e7b5d3dda93bf95c313dfdcb8cd719f"
   },
   "counts": {
-   "nodes": 2730,
-   "edges": 12524
+   "nodes": 2794,
+   "edges": 12710
   }
  },
  "nodes": [
@@ -145,7 +145,7 @@
    "kind": "Component",
    "title": "Baseline and distribution",
    "status": "proposed",
-   "impl": "none",
+   "impl": "baseline",
    "responsibility": "A versioned project template (Copier candidate), foundation.toml manifest, install of skills and hooks on macOS, Linux and Windows, reviewed upgrades and migrations, fleet audit.",
    "origin": "declared"
   },
@@ -154,7 +154,7 @@
    "kind": "Component",
    "title": "sef command-line front end",
    "status": "proposed",
-   "impl": "none",
+   "impl": "sef",
    "responsibility": "One thin public interface over the other components. Every command has an operation record before it exists.",
    "origin": "declared"
   },
@@ -235,7 +235,7 @@
    "kind": "Component",
    "title": "Skills library",
    "status": "proposed",
-   "impl": "none",
+   "impl": "skills",
    "responsibility": "Agent Skills (SKILL.md) that teach workflows: bootstrap, adopt, plan, implement, verify, resume, review, knowledge integration. Skills point at records; they do not hold project truth.",
    "origin": "declared"
   },
@@ -1171,6 +1171,15 @@
    "origin": "extracted",
    "authority": "assistant",
    "statement": "Typed concept schemas, relations and code export (I-085). Extend kernel/knowledge.py and kernel/graph.py with closed-world type: Schema validation (int, float, bool, str, enum, list, dict, node_ref, card_ref), schema-first promotion ordering, typed x-relations edges (including SKOS broader, narrower, related), ./sef knowledge export and Python load_concepts() / get_concept(). Author and mechanically promote SCHEMA-engineering-policy and POL-continuity-thresholds so runtime code can import verified typed parameters directly from OKF cards while failing closed on stale source hashes."
+  },
+  {
+   "id": "D-052",
+   "kind": "Decision",
+   "title": "Temporal semantic layer (I-086).",
+   "status": "proposed",
+   "origin": "extracted",
+   "authority": "assistant",
+   "statement": "Temporal semantic layer (I-086). Keep OWL meanings in ontology/sef.ttl and SHACL drift contracts in ontology/shapes.ttl. Compile OKF cards, architecture records, OpenSpec proposals, live code and PROV-O receipts at runtime in kernel/semantic.py. Run owlrl before pyshacl. Wire the gate into sef check and sef resume, and add sef semantic compile"
   },
   {
    "id": "EV-ep00-ci",
@@ -12355,7 +12364,10 @@
    "ran_at": "2026-12-11T01:31:21+00:00",
    "fresh": false,
    "stale_subjects": [
-    "architecture/graph/architecture.yaml"
+    "PLAN.md",
+    "architecture/graph/architecture.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md"
    ],
    "evidence_kind": "test"
   },
@@ -13511,7 +13523,10 @@
    "fresh": false,
    "stale_subjects": [
     ".github/workflows/check.yml",
+    "PLAN.md",
     "architecture/graph/architecture.yaml",
+    "development/DECISIONS.md",
+    "development/IDEAS.md",
     "development/harness-inventory.json",
     "global/AGENTS.md",
     "global/CLAUDE.md",
@@ -13586,8 +13601,14 @@
    "fresh": false,
    "stale_subjects": [
     "kernel/graph.py",
+    "knowledge/_canon/baseline-upgrades.md",
     "knowledge/_canon/continuity-thresholds.md",
-    "knowledge/_canon/edge-reliability.md"
+    "knowledge/_canon/durable-execplans.md",
+    "knowledge/_canon/edge-reliability.md",
+    "knowledge/_canon/engineering-policy-schema.md",
+    "knowledge/_canon/harness-separation.md",
+    "knowledge/_canon/traceability-and-truth.md",
+    "knowledge/_drafts/observed-launch-failures.md"
    ],
    "evidence_kind": "test"
   },
@@ -13714,7 +13735,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": ".github/workflows/check.yml",
-   "sha256": "930a73bd05616a89755163aa3bb056149b004f336f284fafccb959b60ef38477"
+   "sha256": "1529932fcd909a8ede0506f6b65867f1af5a148bb4d1a6d345e9e77b503f27de"
   },
   {
    "id": "F:AGENTS.md",
@@ -13741,7 +13762,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "PLAN.md",
-   "sha256": "40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070"
+   "sha256": "d97aade5bc410af0d09093a0fe0c281bf4aad2c169c11b5f88d5d412e4bd7568"
   },
   {
    "id": "F:README.md",
@@ -13750,7 +13771,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "README.md",
-   "sha256": "e377dd85b5283ba14b65f96c2973e04e8ef4d621ce2e8a9850c6ccdbc47a02b8"
+   "sha256": "2e51b9cdb653924f0192619b5139193447c81ecd32405281623f4cf082fffef1"
   },
   {
    "id": "F:agents/builder.md",
@@ -13930,7 +13951,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "architecture/graph/architecture.yaml",
-   "sha256": "d423fc8fc06804036c9a3b0ac47385675af8f4a3655973dd7530ddb0a59c1329"
+   "sha256": "5e2cf27699dc70b8973f01019ed25568d4bd356e4dfc737ff23ef1bdc5d7ee43"
   },
   {
    "id": "F:architecture/graph/evidence.yaml",
@@ -14191,7 +14212,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/DECISIONS.md",
-   "sha256": "b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0"
+   "sha256": "2fbd664ef6f9c7d494511d7e0d1143c9545aef8a791095c9c5d97e34c4bbc7f4"
   },
   {
    "id": "F:development/FAILURES.md",
@@ -14209,7 +14230,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/IDEAS.md",
-   "sha256": "f254e734d4c220a567626c547de06b15a18d9d5f6490124f7f90622885e8bf6d"
+   "sha256": "093c92545ff30601e808f21bb9e1435af65825ae16a42f5a0e9fddaefe04f781"
   },
   {
    "id": "F:development/OWNER_STEPS.md",
@@ -14254,7 +14275,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "development/SESSION_STATE.md",
-   "sha256": "85c09ba23e41cbf806ee48bd305c47690d7a79c4f0a19c23a16a5b6d9820f580"
+   "sha256": "f8635dd3b99c5251c3782180bff4f7e2e58e6a7052439540045b090f93cab52a"
   },
   {
    "id": "F:development/adoption/ep04/BEADS_BOUNDARY.md",
@@ -16369,7 +16390,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/README.md",
-   "sha256": "a5b139131d937e2a2def2a776767d6a7e729e02a18b4016a1c5cf8786130d036"
+   "sha256": "faf01fe88440d1516bdfdcf111376271f3fb022cec5ad8117f17db1a8f7ec0ef"
   },
   {
    "id": "F:kernel/change.py",
@@ -16450,7 +16471,16 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "sha256": "4e44bbaa8221058c9a2006e1d5ac0b7fb4d0c4b7149c04b2b602bfd2dd11b290"
+   "sha256": "4ca0e3f46cad23fe68588153a5580149676547ca4d95897e102311c75e14e7ee"
+  },
+  {
+   "id": "F:kernel/semantic.py",
+   "kind": "Code",
+   "title": "kernel/semantic.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "sha256": "4d2173ad141abce8c24cc93fd48ad9eb66fd68c604b25422fef4a14104f586fc"
   },
   {
    "id": "F:knowledge/_canon/baseline-upgrades.md",
@@ -16459,7 +16489,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/baseline-upgrades.md",
-   "sha256": "3228ff0db43bdd22619b86c309db50971a30f3ea76a048041bb860743c6216a0"
+   "sha256": "59b467b49d40ad86420963593458c5ea3b4ba9b5d72c44740364b67e8c0c688b"
   },
   {
    "id": "F:knowledge/_canon/continuity-thresholds.md",
@@ -16468,7 +16498,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/continuity-thresholds.md",
-   "sha256": "1c09d67806f5963a78007abca947378abab730215f34ece74e4c9cf063f373b9"
+   "sha256": "f72fb8722dd18f1ea1e22a1955f85561d9dfd6c3b1c6ac242f36113fafe23d13"
   },
   {
    "id": "F:knowledge/_canon/durable-execplans.md",
@@ -16477,7 +16507,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/durable-execplans.md",
-   "sha256": "bdfdb0cae4e4dac426b3fdf45f12bd015749db1276a8329139cba0aaca2c4e43"
+   "sha256": "565bb16f96fbdb0e2cfba46b5335106ca7078fbc237d3b9eb07b1e84b385fcd6"
   },
   {
    "id": "F:knowledge/_canon/edge-reliability.md",
@@ -16486,7 +16516,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/edge-reliability.md",
-   "sha256": "03b2574ea565076bedae47038a919e17c9d0b38083903c1d44bb54812be0b3ba"
+   "sha256": "3dcd505464f0869080010fb42e4ce5e732ab0222258848e5c0568855a10c35b8"
   },
   {
    "id": "F:knowledge/_canon/engineering-policy-schema.md",
@@ -16495,7 +16525,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/engineering-policy-schema.md",
-   "sha256": "18681ab4fb30a8458bbc8c7f8fb2a46c0a5ce106a3868638d39a649d862921bb"
+   "sha256": "2e9862a7fa893cdb2481d8d958b0503d6d5a143f1a85031c6a6be411770a80ec"
   },
   {
    "id": "F:knowledge/_canon/harness-separation.md",
@@ -16504,7 +16534,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/harness-separation.md",
-   "sha256": "13bc01209dbae23f9b1a0b3f7df5e6577a981d490e8160cbbba05f463f088a08"
+   "sha256": "f316d54d540ca7f96845784f9ddf1b7f920ebe14d50d923ab13d9bb751fb5225"
   },
   {
    "id": "F:knowledge/_canon/traceability-and-truth.md",
@@ -16513,7 +16543,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_canon/traceability-and-truth.md",
-   "sha256": "159cd6d08ea13126c0e6ca2daf767d6dc389baa65b47b633349ae3badb2668c3"
+   "sha256": "caa28ecb72dbdd2c70553e3468c450224fca43cc55963220a9173a579ddd439c"
   },
   {
    "id": "F:knowledge/_drafts/observed-launch-failures.md",
@@ -16522,7 +16552,7 @@
    "status": "implemented",
    "origin": "extracted",
    "path": "knowledge/_drafts/observed-launch-failures.md",
-   "sha256": "330c015cead0cf2c4b763535aab5c69c31b53bd67b3b2994acfd5de335e6c390"
+   "sha256": "33be15a93dccc09c7d40fdaafa1c641b17cb29d24a871295a90a76a6aa7d1271"
   },
   {
    "id": "F:knowledge/index.md",
@@ -16541,6 +16571,15 @@
    "origin": "extracted",
    "path": "knowledge/log.md",
    "sha256": "e4307384cd737bedddff8f8005062e0f905f3ef068385678159951a869e9bc17"
+  },
+  {
+   "id": "F:ontology/README.md",
+   "kind": "Doc",
+   "title": "ontology/README.md",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "ontology/README.md",
+   "sha256": "338b77ad5ecd6d24d9cfa5420d94520e57dcc53235915a0ec5d82db67dd96184"
   },
   {
    "id": "F:prompts/PROMPT-001_agent-first-engineering-directive.md",
@@ -19666,6 +19705,15 @@
    "sha256": "8f5de248b24da97cbfd75e291b4603301572dd326b8d08a8e759f3672f4a0f7f"
   },
   {
+   "id": "F:tools/test_semantic.py",
+   "kind": "Code",
+   "title": "tools/test_semantic.py",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "sha256": "568618df81cae409559eb1ff81edcf940e2c11f1fdf4a40252451f1584ba21c4"
+  },
+  {
    "id": "F:tools/test_upgrade_cli.py",
    "kind": "Code",
    "title": "tools/test_upgrade_cli.py",
@@ -20518,6 +20566,15 @@
    "origin": "extracted",
    "class": "compatible extension",
    "plan": "§5.2, D-051, `kernel/knowledge.py`, `kernel/graph.py`, `knowledge/_canon/engineering-policy-schema.md`, `knowledge/_canon/continuity-thresholds.md`"
+  },
+  {
+   "id": "I-086",
+   "kind": "Idea",
+   "title": "Implement a dynamic RDF/OWL/SHACL temporal semantic layer that bridges declared plans against actual code implementatio…",
+   "status": "proposed",
+   "origin": "extracted",
+   "class": "compatible extension",
+   "plan": "§5.1, §5.2, `ontology/`, `kernel/semantic.py`"
   },
   {
    "id": "K-adapter-output",
@@ -25916,11 +25973,11 @@
   {
    "id": "PY:kernel/sef.py::cell_paths",
    "kind": "Function",
-   "title": "cell_paths (kernel/sef.py:392)",
+   "title": "cell_paths (kernel/sef.py:408)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 392
+   "line": 408
   },
   {
    "id": "PY:kernel/sef.py::changed_paths",
@@ -25934,20 +25991,20 @@
   {
    "id": "PY:kernel/sef.py::check",
    "kind": "Function",
-   "title": "check (kernel/sef.py:400)",
+   "title": "check (kernel/sef.py:416)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 400
+   "line": 416
   },
   {
    "id": "PY:kernel/sef.py::checkpoint",
    "kind": "Function",
-   "title": "checkpoint (kernel/sef.py:371)",
+   "title": "checkpoint (kernel/sef.py:380)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 371
+   "line": 380
   },
   {
    "id": "PY:kernel/sef.py::continuity_policy",
@@ -25970,11 +26027,11 @@
   {
    "id": "PY:kernel/sef.py::file_identities",
    "kind": "Function",
-   "title": "file_identities (kernel/sef.py:469)",
+   "title": "file_identities (kernel/sef.py:490)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 469
+   "line": 490
   },
   {
    "id": "PY:kernel/sef.py::git",
@@ -25988,20 +26045,20 @@
   {
    "id": "PY:kernel/sef.py::hook",
    "kind": "Function",
-   "title": "hook (kernel/sef.py:508)",
+   "title": "hook (kernel/sef.py:529)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 508
+   "line": 529
   },
   {
    "id": "PY:kernel/sef.py::hook_configuration",
    "kind": "Function",
-   "title": "hook_configuration (kernel/sef.py:578)",
+   "title": "hook_configuration (kernel/sef.py:599)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 578
+   "line": 599
   },
   {
    "id": "PY:kernel/sef.py::init",
@@ -26024,29 +26081,29 @@
   {
    "id": "PY:kernel/sef.py::local_dir",
    "kind": "Function",
-   "title": "local_dir (kernel/sef.py:266)",
+   "title": "local_dir (kernel/sef.py:275)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 266
+   "line": 275
   },
   {
    "id": "PY:kernel/sef.py::main",
    "kind": "Function",
-   "title": "main (kernel/sef.py:592)",
+   "title": "main (kernel/sef.py:613)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 592
+   "line": 613
   },
   {
    "id": "PY:kernel/sef.py::observe_changes",
    "kind": "Function",
-   "title": "observe_changes (kernel/sef.py:489)",
+   "title": "observe_changes (kernel/sef.py:510)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 489
+   "line": 510
   },
   {
    "id": "PY:kernel/sef.py::project_path",
@@ -26087,11 +26144,11 @@
   {
    "id": "PY:kernel/sef.py::snapshot",
    "kind": "Function",
-   "title": "snapshot (kernel/sef.py:291)",
+   "title": "snapshot (kernel/sef.py:300)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 291
+   "line": 300
   },
   {
    "id": "PY:kernel/sef.py::state_text",
@@ -26105,20 +26162,434 @@
   {
    "id": "PY:kernel/sef.py::transcript_prompts",
    "kind": "Function",
-   "title": "transcript_prompts (kernel/sef.py:348)",
+   "title": "transcript_prompts (kernel/sef.py:357)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 348
+   "line": 357
   },
   {
    "id": "PY:kernel/sef.py::write_json",
    "kind": "Function",
-   "title": "write_json (kernel/sef.py:274)",
+   "title": "write_json (kernel/sef.py:283)",
    "status": "implemented",
    "origin": "extracted",
    "path": "kernel/sef.py",
-   "line": 274
+   "line": 283
+  },
+  {
+   "id": "PY:kernel/semantic.py::_add_symbol",
+   "kind": "Function",
+   "title": "_add_symbol (kernel/semantic.py:386)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 386
+  },
+  {
+   "id": "PY:kernel/semantic.py::_add_temporal",
+   "kind": "Function",
+   "title": "_add_temporal (kernel/semantic.py:137)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 137
+  },
+  {
+   "id": "PY:kernel/semantic.py::_as_list",
+   "kind": "Function",
+   "title": "_as_list (kernel/semantic.py:235)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 235
+  },
+  {
+   "id": "PY:kernel/semantic.py::_bind",
+   "kind": "Function",
+   "title": "_bind (kernel/semantic.py:109)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 109
+  },
+  {
+   "id": "PY:kernel/semantic.py::_ensure_code",
+   "kind": "Function",
+   "title": "_ensure_code (kernel/semantic.py:311)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 311
+  },
+  {
+   "id": "PY:kernel/semantic.py::_frontmatter",
+   "kind": "Function",
+   "title": "_frontmatter (kernel/semantic.py:83)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 83
+  },
+  {
+   "id": "PY:kernel/semantic.py::_implementation_target",
+   "kind": "Function",
+   "title": "_implementation_target (kernel/semantic.py:360)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 360
+  },
+  {
+   "id": "PY:kernel/semantic.py::_is_test",
+   "kind": "Function",
+   "title": "_is_test (kernel/semantic.py:172)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 172
+  },
+  {
+   "id": "PY:kernel/semantic.py::_literal",
+   "kind": "Function",
+   "title": "_literal (kernel/semantic.py:129)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 129
+  },
+  {
+   "id": "PY:kernel/semantic.py::_load_ontology",
+   "kind": "Function",
+   "title": "_load_ontology (kernel/semantic.py:177)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 177
+  },
+  {
+   "id": "PY:kernel/semantic.py::_now",
+   "kind": "Function",
+   "title": "_now (kernel/semantic.py:60)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 60
+  },
+  {
+   "id": "PY:kernel/semantic.py::_openspec_dirs",
+   "kind": "Function",
+   "title": "_openspec_dirs (kernel/semantic.py:463)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 463
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_architecture",
+   "kind": "Function",
+   "title": "_project_architecture (kernel/semantic.py:252)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 252
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_code",
+   "kind": "Function",
+   "title": "_project_code (kernel/semantic.py:322)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 322
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_files",
+   "kind": "Function",
+   "title": "_project_files (kernel/semantic.py:155)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 155
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_foundation",
+   "kind": "Function",
+   "title": "_project_foundation (kernel/semantic.py:188)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 188
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_goals",
+   "kind": "Function",
+   "title": "_project_goals (kernel/semantic.py:431)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 431
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_okf",
+   "kind": "Function",
+   "title": "_project_okf (kernel/semantic.py:199)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 199
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_openspec",
+   "kind": "Function",
+   "title": "_project_openspec (kernel/semantic.py:480)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 480
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_provenance",
+   "kind": "Function",
+   "title": "_project_provenance (kernel/semantic.py:536)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 536
+  },
+  {
+   "id": "PY:kernel/semantic.py::_project_python_symbols",
+   "kind": "Function",
+   "title": "_project_python_symbols (kernel/semantic.py:395)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 395
+  },
+  {
+   "id": "PY:kernel/semantic.py::_read_yaml",
+   "kind": "Function",
+   "title": "_read_yaml (kernel/semantic.py:97)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 97
+  },
+  {
+   "id": "PY:kernel/semantic.py::_resolve_any",
+   "kind": "Function",
+   "title": "_resolve_any (kernel/semantic.py:373)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 373
+  },
+  {
+   "id": "PY:kernel/semantic.py::_resolve_plan",
+   "kind": "Function",
+   "title": "_resolve_plan (kernel/semantic.py:243)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 243
+  },
+  {
+   "id": "PY:kernel/semantic.py::_sef",
+   "kind": "Function",
+   "title": "_sef (kernel/semantic.py:124)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 124
+  },
+  {
+   "id": "PY:kernel/semantic.py::_slug",
+   "kind": "Function",
+   "title": "_slug (kernel/semantic.py:64)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 64
+  },
+  {
+   "id": "PY:kernel/semantic.py::_sqlite_symbols",
+   "kind": "Function",
+   "title": "_sqlite_symbols (kernel/semantic.py:405)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 405
+  },
+  {
+   "id": "PY:kernel/semantic.py::_status",
+   "kind": "Function",
+   "title": "_status (kernel/semantic.py:68)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 68
+  },
+  {
+   "id": "PY:kernel/semantic.py::_uri",
+   "kind": "Function",
+   "title": "_uri (kernel/semantic.py:119)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 119
+  },
+  {
+   "id": "PY:kernel/semantic.py::_violations",
+   "kind": "Function",
+   "title": "_violations (kernel/semantic.py:596)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 596
+  },
+  {
+   "id": "PY:kernel/semantic.py::compile_graph",
+   "kind": "Function",
+   "title": "compile_graph (kernel/semantic.py:544)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 544
+  },
+  {
+   "id": "PY:kernel/semantic.py::compile_to_turtle",
+   "kind": "Function",
+   "title": "compile_to_turtle (kernel/semantic.py:796)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 796
+  },
+  {
+   "id": "PY:kernel/semantic.py::dispatch",
+   "kind": "Function",
+   "title": "dispatch (kernel/semantic.py:827)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 827
+  },
+  {
+   "id": "PY:kernel/semantic.py::drift_errors",
+   "kind": "Function",
+   "title": "drift_errors (kernel/semantic.py:624)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 624
+  },
+  {
+   "id": "PY:kernel/semantic.py::emit_lifecycle",
+   "kind": "Function",
+   "title": "emit_lifecycle (kernel/semantic.py:759)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 759
+  },
+  {
+   "id": "PY:kernel/semantic.py::impact_of",
+   "kind": "Function",
+   "title": "impact_of (kernel/semantic.py:725)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 725
+  },
+  {
+   "id": "PY:kernel/semantic.py::load_shapes",
+   "kind": "Function",
+   "title": "load_shapes (kernel/semantic.py:566)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 566
+  },
+  {
+   "id": "PY:kernel/semantic.py::ontology_dir",
+   "kind": "Function",
+   "title": "ontology_dir (kernel/semantic.py:102)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 102
+  },
+  {
+   "id": "PY:kernel/semantic.py::packages_available",
+   "kind": "Function",
+   "title": "packages_available (kernel/semantic.py:52)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 52
+  },
+  {
+   "id": "PY:kernel/semantic.py::pipeline",
+   "kind": "Function",
+   "title": "pipeline (kernel/semantic.py:615)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 615
+  },
+  {
+   "id": "PY:kernel/semantic.py::query_graph",
+   "kind": "Function",
+   "title": "query_graph (kernel/semantic.py:639)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 639
+  },
+  {
+   "id": "PY:kernel/semantic.py::reason",
+   "kind": "Function",
+   "title": "reason (kernel/semantic.py:560)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 560
+  },
+  {
+   "id": "PY:kernel/semantic.py::register",
+   "kind": "Function",
+   "title": "register (kernel/semantic.py:803)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 803
+  },
+  {
+   "id": "PY:kernel/semantic.py::require_packages",
+   "kind": "Function",
+   "title": "require_packages (kernel/semantic.py:38)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 38
+  },
+  {
+   "id": "PY:kernel/semantic.py::resume_report",
+   "kind": "Function",
+   "title": "resume_report (kernel/semantic.py:685)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 685
+  },
+  {
+   "id": "PY:kernel/semantic.py::validate",
+   "kind": "Function",
+   "title": "validate (kernel/semantic.py:576)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "kernel/semantic.py",
+   "line": 576
   },
   {
    "id": "PY:scripts/_okf.py::Issue",
@@ -32077,6 +32548,123 @@
    "origin": "extracted",
    "path": "tools/test_sef_graph.py",
    "line": 22
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests",
+   "kind": "Function",
+   "title": "SemanticLayerTests (tools/test_semantic.py:22)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 22
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "kind": "Function",
+   "title": "SemanticLayerTests.cli (tools/test_semantic.py:38)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 38
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.seed_plan",
+   "kind": "Function",
+   "title": "SemanticLayerTests.seed_plan (tools/test_semantic.py:50)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 50
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.setUp",
+   "kind": "Function",
+   "title": "SemanticLayerTests.setUp (tools/test_semantic.py:23)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 23
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl (tools/test_semantic.py:71)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 71
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_checkpoint_emits_prov_o_queryable_by_sparql",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_checkpoint_emits_prov_o_queryable_by_sparql (tools/test_semantic.py:199)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 199
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_declared_impl_none_and_missing_active_links_are_caught",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_declared_impl_none_and_missing_active_links_are_caught (tools/test_semantic.py:142)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 142
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_missing_semantic_packages_are_clean_sef_errors",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_missing_semantic_packages_are_clean_sef_errors (tools/test_semantic.py:212)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 212
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_policy_card_edit_without_python_changes_resume_and_shacl",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_policy_card_edit_without_python_changes_resume_and_shacl (tools/test_semantic.py:114)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 114
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_reasoning_runs_before_shacl_and_infers_inverses",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_reasoning_runs_before_shacl_and_infers_inverses (tools/test_semantic.py:173)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 173
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_scratch_project_check_and_resume_stay_green",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_scratch_project_check_and_resume_stay_green (tools/test_semantic.py:65)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 65
+  },
+  {
+   "id": "PY:tools/test_semantic.py::SemanticLayerTests.test_self_hosted_semantic_validate_and_check",
+   "kind": "Function",
+   "title": "SemanticLayerTests.test_self_hosted_semantic_validate_and_check (tools/test_semantic.py:238)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 238
+  },
+  {
+   "id": "PY:tools/test_semantic.py::write",
+   "kind": "Function",
+   "title": "write (tools/test_semantic.py:15)",
+   "status": "implemented",
+   "origin": "extracted",
+   "path": "tools/test_semantic.py",
+   "line": 15
   },
   {
    "id": "PY:tools/test_upgrade_cli.py::UpgradeCLI",
@@ -102693,7 +103281,56 @@
   },
   {
    "s": "F:kernel/sef.py",
+   "t": "F:kernel/semantic.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/sef.py",
+   "t": "F:kernel/semantic.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/sef.py",
+   "t": "F:kernel/semantic.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/sef.py",
    "t": "C-kernel",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/semantic.py",
+   "t": "F:kernel/sef.py",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/semantic.py",
+   "t": "C-compiler",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/semantic.py",
+   "t": "C-query",
+   "type": "implements",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "F:kernel/semantic.py",
+   "t": "C-vocab",
    "type": "implements",
    "status": "implemented",
    "origin": "extracted"
@@ -110219,6 +110856,1084 @@
   {
    "s": "PY:kernel/sef.py::write_json",
    "t": "F:kernel/sef.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_symbol",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_symbol",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_symbol",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_symbol",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_temporal",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_temporal",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_add_temporal",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_as_list",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_bind",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_ensure_code",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_ensure_code",
+   "t": "PY:kernel/semantic.py::_is_test",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_ensure_code",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_ensure_code",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_ensure_code",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_frontmatter",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_implementation_target",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_implementation_target",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_is_test",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_literal",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_load_ontology",
+   "t": "PY:kernel/semantic.py::ontology_dir",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_load_ontology",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_now",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_openspec_dirs",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_ensure_code",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_read_yaml",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_architecture",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_add_symbol",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_as_list",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_ensure_code",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_implementation_target",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_is_test",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_project_files",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_project_python_symbols",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_resolve_any",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "PY:kernel/semantic.py::_sqlite_symbols",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_code",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_files",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_foundation",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_foundation",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_foundation",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_foundation",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_foundation",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_as_list",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_resolve_plan",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_goals",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_as_list",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_resolve_plan",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_okf",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_as_list",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_ensure_code",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_frontmatter",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_now",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_openspec_dirs",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_read_yaml",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_resolve_any",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_resolve_plan",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_status",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_openspec",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_provenance",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_python_symbols",
+   "t": "PY:kernel/semantic.py::_add_symbol",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_project_python_symbols",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_read_yaml",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_resolve_any",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_resolve_any",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_resolve_plan",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_resolve_plan",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_sef",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_slug",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_sqlite_symbols",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_status",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_uri",
+   "t": "PY:kernel/semantic.py::_slug",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_uri",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::_violations",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_bind",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_load_ontology",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_architecture",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_code",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_foundation",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_goals",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_okf",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_openspec",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::_project_provenance",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_graph",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_to_turtle",
+   "t": "PY:kernel/semantic.py::compile_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_to_turtle",
+   "t": "PY:kernel/semantic.py::reason",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::compile_to_turtle",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "PY:kernel/semantic.py::compile_to_turtle",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "PY:kernel/semantic.py::impact_of",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "PY:kernel/semantic.py::pipeline",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "PY:kernel/semantic.py::query_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::dispatch",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::drift_errors",
+   "t": "PY:kernel/semantic.py::ontology_dir",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::drift_errors",
+   "t": "PY:kernel/semantic.py::packages_available",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::drift_errors",
+   "t": "PY:kernel/semantic.py::pipeline",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::drift_errors",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_add_temporal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_bind",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_literal",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_now",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_sef",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::_uri",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::packages_available",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::emit_lifecycle",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::impact_of",
+   "t": "PY:kernel/semantic.py::query_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::impact_of",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::load_shapes",
+   "t": "PY:kernel/semantic.py::ontology_dir",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::load_shapes",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::load_shapes",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::ontology_dir",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::packages_available",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::packages_available",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::pipeline",
+   "t": "PY:kernel/semantic.py::compile_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::pipeline",
+   "t": "PY:kernel/semantic.py::load_shapes",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::pipeline",
+   "t": "PY:kernel/semantic.py::reason",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::pipeline",
+   "t": "PY:kernel/semantic.py::validate",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::pipeline",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::query_graph",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::reason",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::reason",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::register",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::require_packages",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::resume_report",
+   "t": "PY:kernel/semantic.py::packages_available",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::resume_report",
+   "t": "PY:kernel/semantic.py::pipeline",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::resume_report",
+   "t": "PY:kernel/semantic.py::query_graph",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::resume_report",
+   "t": "F:kernel/semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::validate",
+   "t": "PY:kernel/semantic.py::_violations",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::validate",
+   "t": "PY:kernel/semantic.py::require_packages",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:kernel/semantic.py::validate",
+   "t": "F:kernel/semantic.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"
@@ -120404,6 +122119,181 @@
   {
    "s": "PY:tools/test_sef_graph.py::make_fixture",
    "t": "F:tools/test_sef_graph.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.seed_plan",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.seed_plan",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.setUp",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.setUp",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.seed_plan",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_change_once_supersede_updates_resume_impact_and_shacl",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_checkpoint_emits_prov_o_queryable_by_sparql",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_checkpoint_emits_prov_o_queryable_by_sparql",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_declared_impl_none_and_missing_active_links_are_caught",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_declared_impl_none_and_missing_active_links_are_caught",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_declared_impl_none_and_missing_active_links_are_caught",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_missing_semantic_packages_are_clean_sef_errors",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_policy_card_edit_without_python_changes_resume_and_shacl",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_policy_card_edit_without_python_changes_resume_and_shacl",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_policy_card_edit_without_python_changes_resume_and_shacl",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_reasoning_runs_before_shacl_and_infers_inverses",
+   "t": "PY:tools/test_semantic.py::write",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_reasoning_runs_before_shacl_and_infers_inverses",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_scratch_project_check_and_resume_stay_green",
+   "t": "PY:tools/test_semantic.py::SemanticLayerTests.cli",
+   "type": "calls",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_scratch_project_check_and_resume_stay_green",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::SemanticLayerTests.test_self_hosted_semantic_validate_and_check",
+   "t": "F:tools/test_semantic.py",
+   "type": "part_of",
+   "status": "implemented",
+   "origin": "extracted"
+  },
+  {
+   "s": "PY:tools/test_semantic.py::write",
+   "t": "F:tools/test_semantic.py",
    "type": "part_of",
    "status": "implemented",
    "origin": "extracted"

@@ -25,11 +25,11 @@ nodes:
      responsibility: "Keep curated operation records (SEF and integrated) separate from extracted upstream inventories; generate CLI help and the command reference; detect upstream drift."}
   - {id: C-docs, kind: Component, title: Documentation sync, status: proposed, impl: prototype,
      responsibility: "Track what each document documents, list documents made possibly stale by a change, regenerate generated references, and never rewrite authored intent to match code."}
-  - {id: C-cli, kind: Component, title: sef command-line front end, status: proposed, impl: none,
+  - {id: C-cli, kind: Component, title: sef command-line front end, status: proposed, impl: sef,
      responsibility: "One thin public interface over the other components. Every command has an operation record before it exists."}
-  - {id: C-skills, kind: Component, title: Skills library, status: proposed, impl: none,
+  - {id: C-skills, kind: Component, title: Skills library, status: proposed, impl: skills,
      responsibility: "Agent Skills (SKILL.md) that teach workflows: bootstrap, adopt, plan, implement, verify, resume, review, knowledge integration. Skills point at records; they do not hold project truth."}
-  - {id: C-baseline, kind: Component, title: Baseline and distribution, status: proposed, impl: none,
+  - {id: C-baseline, kind: Component, title: Baseline and distribution, status: proposed, impl: baseline,
      responsibility: "A versioned project template (Copier candidate), foundation.toml manifest, install of skills and hooks on macOS, Linux and Windows, reviewed upgrades and migrations, fleet audit."}
 
   # ---- contracts (interfaces between components; each has an owner)

@@ -29,7 +29,7 @@ sources:
 - id: CONTRACT
   title: Frozen mechanical launch contract
   url: ../../development/evidence/ep09/recovery-launch.json
-verified_at: '2026-12-10'
+verified_at: '2026-12-20'
 x-source-hashes:
   FIRST: 0fb6fefda64396319745abcf9a7ae0367a0df7e86c17caa3fb1d6a774a0a6978
   SECOND: f918622b6713a8c576688955423cb2b6af4b417358f68c3ad75c31c60da08979

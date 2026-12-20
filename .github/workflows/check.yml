@@ -34,10 +34,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pyyaml
+      - run: pip install pyyaml rdflib owlrl pyshacl
       - run: pip install copier==9.19.1
       - run: python -m unittest tools.test_baseline
-      - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay tools.test_pr1_cleanup
+      - run: python -m unittest tools.test_kernel tools.test_kernel_capture tools.test_kernel_hooks tools.test_evidence_replay tools.test_pr1_cleanup tools.test_semantic
       - run: python -m unittest tools.test_recovery_surface
       - run: python -m unittest tools.test_audit_cli tools.test_upgrade_cli
 
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pyyaml code-review-graph==2.4.0
+      - run: pip install pyyaml code-review-graph==2.4.0 rdflib owlrl pyshacl
       - run: python -m unittest tools.test_graph_cli tools.test_knowledge_gate tools.test_forced_graph_eval
       - uses: actions/setup-node@v4
         with:

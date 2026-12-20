@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyyaml>=6"]
+# dependencies = ["pyyaml>=6", "rdflib>=7", "owlrl>=6", "pyshacl>=0.25"]
 # ///
 from kernel.sef import main
 

@@ -178,3 +178,21 @@ Compatible extensions enter at the next checkpoint. Future possibilities remain 
 The host interprets the change and supplies these fields. The command never accepts decisions or edits the active plan.
 Reconcile authorized changes in the mapped plan, with explicit acceptance changes and a revision log.
 Complete domain spec deltas and tasks inside the OpenSpec change before implementation. Re-index after new proposal files appear.
+
+## Semantic layer
+
+Humans keep editing Markdown, YAML and TOML. `kernel/semantic.py` compiles those files into RDF at runtime.
+The OWL ontology lives in `ontology/sef.ttl`. Closed-world drift contracts live in `ontology/shapes.ttl`.
+Reasoning (`owlrl`) runs first. SHACL validation (`pyshacl`) runs second.
+
+```sh
+./sef semantic compile --repo /path/to/project
+./sef semantic validate --json --repo /path/to/project
+./sef semantic query --preset active --repo /path/to/project
+./sef semantic impact old-plan --repo /path/to/project
+```
+
+`sef check` runs the same two-stage drift gate after the structural checks.
+`sef resume` queries the reasoned graph for active goals, proposals and policies, superseded-plan warnings, and provenance receipts.
+`sef checkpoint`, `sef change propose` and `sef observe` write W3C PROV-O receipts under `.sef/local/provenance/`.
+A missing `rdflib`, `owlrl` or `pyshacl` package exits with a `sef:` message.

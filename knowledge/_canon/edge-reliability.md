@@ -26,7 +26,7 @@ sources:
 - id: GRAPH
   title: Graph query implementation
   url: ../../kernel/graph.py
-verified_at: '2026-12-19'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-09'
 x-promoted-by: mechanical-gate
 x-source-hashes:

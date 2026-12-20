@@ -32,13 +32,13 @@ sources:
 - id: R3
   title: Final recovery review
   url: ../../development/evidence/ep06/recovery-round3-review.md
-verified_at: '2026-12-10'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-09'
 x-promoted-by: mechanical-gate
 x-source-hashes:
   S1: 2e2c7dc87f48c33ff9a27e8e022b7b2be5ea15cc50b3f011ceb3e01e6ad8058c
   PLANS: 035dcd098fcc47ae1b7a07aa7a60df37c0f5be6d38db796f06b2b41b8561a667
-  D042: b9e6c9c7a2f25b10a67cb908378840744eaf23227562371ff2cfc469599668f0
+  D042: 2fbd664ef6f9c7d494511d7e0d1143c9545aef8a791095c9c5d97e34c4bbc7f4
   R3: 0476ce97d074004108c885aff38996e0b4948d938613e7e43e47619e6a0429fe
 ---
 

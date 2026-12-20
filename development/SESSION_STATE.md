@@ -1,11 +1,15 @@
 # Session state
 
-Updated 2026-12-19 after PR 1 cleanup: `./sef` loads PyYAML, the OKF fallback parser reads wrapped canon cards,
+Updated 2026-12-20 after PR 2: the semantic layer compiles Git-native plans into RDF, reasons with OWL, then checks SHACL drift.
+PR 1 cleanup remains the base: `./sef` loads PyYAML, the OKF fallback parser reads wrapped canon cards,
 the kernel reads `POL-continuity-thresholds` at runtime, `sef gaps` prints a summary, and this repo has `foundation.toml`.
 Earlier session records are in [SESSION_LOG.md](SESSION_LOG.md), moved there verbatim (D-048).
 
 ## Current phase
 
+- PR 2 adds `ontology/sef.ttl`, `ontology/shapes.ttl` and `kernel/semantic.py`.
+  `sef check` runs OWL reasoning and then SHACL. `sef resume` reads the live reasoned graph.
+  `sef semantic compile|validate|query|impact` is available. Checkpoints emit PROV-O receipts.
 - PR 1 cleanup is in review. `./sef` declares PyYAML. Missing optional packages exit with a `sef:` message.
   The `_okf.py` fallback parser keeps wrapped quoted descriptions, `status` and `sources`.
   `kernel/sef.py` loads continuity thresholds from `POL-continuity-thresholds`. A new project with no card uses the D-019 fallback.
@@ -66,8 +70,8 @@ Every open owner step, with its commands, checks and undo steps, is in [OWNER_ST
 
 ## Next action
 
-The owner works down `OWNER_STEPS.md`. OS-21 repeats the Codex start check once its usage limit resets
-on 2026-12-10.
+Review PR 2 on top of PR 1. Then the owner works down `OWNER_STEPS.md`.
+OS-21 repeats the Codex start check once its usage limit resets on 2026-12-10.
 
 ## Stop conditions
 

@@ -29,13 +29,13 @@ sources:
 - id: PLAN
   title: Accepted baseline direction
   url: ../../PLAN.md
-verified_at: '2026-12-10'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-09'
 x-promoted-by: mechanical-gate
 x-source-hashes:
   S4: 4a0bd96173143e5e33182287e630b2fe5c2493c445ef85e35639c463b2767074
   SKILL: 42dfcaa158839369125764f7a53d118bc7f69e647f5ffca0ab88409cc589702c
-  PLAN: 40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070
+  PLAN: d97aade5bc410af0d09093a0fe0c281bf4aad2c169c11b5f88d5d412e4bd7568
 ---
 
 # Purpose and source contract

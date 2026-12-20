@@ -50,12 +50,12 @@ sources:
 - id: PLAN
   title: Accepted D-019 continuity thresholds
   url: ../../PLAN.md
-verified_at: '2026-12-19'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-10'
 x-promoted-by: mechanical-gate
 x-source-hashes:
-  KERNEL: 4e44bbaa8221058c9a2006e1d5ac0b7fb4d0c4b7149c04b2b602bfd2dd11b290
-  PLAN: 40178814e3184bd92a3b045f6e9af988e75f4e8e6e48acdabc2c55086882f070
+  KERNEL: 4ca0e3f46cad23fe68588153a5580149676547ca4d95897e102311c75e14e7ee
+  PLAN: d97aade5bc410af0d09093a0fe0c281bf4aad2c169c11b5f88d5d412e4bd7568
 ---
 
 # Operational thresholds

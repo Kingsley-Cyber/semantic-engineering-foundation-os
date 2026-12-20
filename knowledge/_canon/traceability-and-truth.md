@@ -29,7 +29,7 @@ sources:
 - id: RULES
   title: Repository integrity rules
   url: ../../AGENTS.md
-verified_at: '2026-12-10'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-09'
 x-promoted-by: mechanical-gate
 x-source-hashes:
