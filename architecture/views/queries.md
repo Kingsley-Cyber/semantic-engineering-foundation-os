@@ -106,8 +106,9 @@ OP-observe: set=public tool=— version=— upstream=—  [no inventory check (n
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 135 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 136 nodes are affected (depth 3):
   caller affected:
+    [3] F:kernel/sef.py — kernel/sef.py [Code, implemented]   via F:kernel/sef.py --calls--> F:kernel/knowledge.py
     [3] F:tools/test_forced_graph_eval.py — tools/test_forced_graph_eval.py [Code, implemented]   via F:tools/test_forced_graph_eval.py --calls--> F:tools/eval_forced_graph.py
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -150,8 +151,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 135 nodes are 
 base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-implementation-ci --validates--> C-adapters
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
     [2] EV-ep05-a11-review — Frozen A11 receipts audited; builder review retains optional graph status [Evidence, recorded]   via EV-ep05-a11-review --validates--> C-query
-    [2] EV-ep05-bakeoff — python3 development/evidence/ep05/verify_bakeoff.py [Evidence, recorded]   via EV-ep05-bakeoff --validates--> C-adapters
-… 106 more lines (run the command for all)
+… 107 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?
@@ -312,7 +312,7 @@ print(f"PASS: implementation jobs on push and PR; {len(subjects)} implementation
   EV-ep02-regression: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability
   EV-ep04-prototype-final: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
   EV-ep05-prototype: exit=0 STALE  cmd: python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows development.test_codex_build tools.test_install tools.test_install_recovery tools.test_harness_portability tools.test_evidence_replay
-  EV-graph-check: exit=0 fresh  cmd: python3 tools/sef_graph.py check
+  EV-graph-check: exit=0 STALE  cmd: python3 tools/sef_graph.py check
 ```
 
 The ladder is non-compensatory: fresh passing tests do not lift a component past a missing lower rung, and evidence turns stale when a hashed subject file changes.
@@ -353,5 +353,5 @@ failing evidence: 17  e.g. EV-ep01-owner-acceptance
 necessary consequence with no owner yet: 22  e.g. CQ-ci-check-and-tests
 open decision affecting design: 15  e.g. OD-10 → C-baseline
 open risk: 19  e.g. RK-agent-self-acceptance (high)
-stale evidence (subject changed since it ran): 96  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
+stale evidence (subject changed since it ran): 100  e.g. EV-ep00-ci: .github/workflows/check.yml, tools/sef_graph.py, tools/test_sef_graph.py
 ```

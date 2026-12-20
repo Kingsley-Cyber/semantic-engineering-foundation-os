@@ -26,12 +26,12 @@ sources:
 - id: GRAPH
   title: Graph query implementation
   url: ../../kernel/graph.py
-verified_at: '2026-12-10'
+verified_at: '2026-12-19'
 promoted_at: '2026-12-09'
 x-promoted-by: mechanical-gate
 x-source-hashes:
   S5: 13396445a0e6ef7f34a8b0a9d2eea8d242c18c3070020ce400d441d1b9a70da6
-  GRAPH: 4ea830ceee0517f94e079bae638ea7332d896c58e8b82eeaf0f5c019ff96ff57
+  GRAPH: 8945de242383af1a6b307cd445681a34f671c7a9e8f7e634ce4f9fc04f509f7a
 ---
 
 # Meaning and evidence

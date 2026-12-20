@@ -5489,7 +5489,7 @@
       "source": "/Users/king/.claude/scripts/_okf.py",
       "canonical_source": "/Users/king/.claude/scripts/_okf.py",
       "destination": "scripts/_okf.py",
-      "sha256": "5065bbb82eb8a963a3ec6af5a4ecd52908657e39e4cec394a2943f431c8b5b53",
+      "sha256": "07e27fd6fa5025c67bc5523bb55230cc78a47815921850098fa7044cf26c88ed",
       "mode": 420,
       "executable": false,
       "host_consumers": [

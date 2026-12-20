@@ -1,0 +1,31 @@
+version = 1
+
+[foundation]
+adopted_modules = ["governance", "development_harness", "knowledge_engineering", "verification"]
+project_overrides = ["Self-hosted SEF-OS repository; role paths follow this repo's existing layout."]
+
+[foundation.upgrade_policy]
+strategy = "reviewed_migration"
+preserve_local_customizations = true
+
+[roles]
+state = "development/SESSION_STATE.md"
+authority = ["PLAN.md", "AGENTS.md", "development/DECISIONS.md"]
+plan = ["development/PLANS.md", "development/execplans"]
+decisions = ["development/DECISIONS.md"]
+evidence = ["development/evidence"]
+failures = ["development/FAILURES.md"]
+knowledge = ["knowledge"]
+architecture = ["architecture"]
+
+[check]
+required_sections = [
+  "Current phase",
+  "Authority",
+  "Remaining gaps",
+  "Next action",
+  "Stop conditions",
+]
+
+[graph]
+gaps_example_limit = 10

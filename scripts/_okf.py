@@ -62,12 +62,33 @@ def _strip_comment(line: str) -> str:
     return "".join(out).rstrip()
 
 
+def _quoted_closed(value: str) -> bool:
+    """Return True when value is not a quoted scalar, or the quotes close."""
+    value = value.strip()
+    if not value or value[0] not in "'\"":
+        return True
+    quote = value[0]
+    i = 1
+    while i < len(value):
+        ch = value[i]
+        if quote == '"' and ch == "\\":
+            i += 2
+            continue
+        if ch == quote:
+            if quote == "'" and i + 1 < len(value) and value[i + 1] == "'":
+                i += 2
+                continue
+            return value[i + 1 :].strip() == ""
+        i += 1
+    return False
+
+
 def _unquote(value: str) -> Any:
     value = value.strip()
     if value == "" or value in (">", "|", ">-", "|-"):
         return value
-    if (value.startswith('"') and value.endswith('"')) or (
-        value.startswith("'") and value.endswith("'")
+    if (value.startswith('"') and value.endswith('"') and _quoted_closed(value)) or (
+        value.startswith("'") and value.endswith("'") and _quoted_closed(value)
     ):
         inner = value[1:-1]
         if value.startswith('"'):
@@ -77,7 +98,11 @@ def _unquote(value: str) -> Any:
                 .replace(r"\t", "\t")
                 .replace(r"\\", "\\")
             )
+        else:
+            inner = inner.replace("''", "'")
         return inner
+    if value[:1] in "'\"" and not _quoted_closed(value):
+        raise YamlSubsetError(f"Unclosed quoted scalar: {value}")
     lower = value.lower()
     if lower == "true":
         return True
@@ -188,8 +213,13 @@ def parse_yaml_subset(text: str) -> Any:
             if ind != list_indent:
                 break
             payload = line.lstrip()[2:]  # after '- '
-            # Case: `- key: value` or `- key:` (nested map item)
-            if payload and not payload.startswith(("[", "{", "'", '"')) and ":" in payload:
+            # Case: `- key: value` or `- key:` (nested map item).
+            # A colon is a mapping separator only when a space or the end follows it.
+            map_sep = False
+            if payload and not payload.startswith(("[", "{", "'", '"')):
+                sep_at = payload.find(":")
+                map_sep = sep_at > 0 and (sep_at == len(payload) - 1 or payload[sep_at + 1] == " ")
+            if map_sep:
                 key, _, rest = payload.partition(":")
                 key = key.strip()
                 rest = rest.strip()
@@ -241,8 +271,8 @@ def parse_yaml_subset(text: str) -> Any:
             key = key.strip()
             rest = rest.strip()
             if rest:
-                result[key] = _unquote(rest)
-                index += 1
+                raw, index = consume_scalar(index, map_indent, rest)
+                result[key] = raw if rest in (">", "|", ">-", "|-") else _unquote(raw)
             else:
                 # Look ahead: list, map, or empty
                 nxt = index + 1
@@ -253,13 +283,76 @@ def parse_yaml_subset(text: str) -> Any:
                     index = nxt
                 else:
                     nxt_ind = indent_of(lines[nxt])
-                    if nxt_ind > map_indent:
-                        child, index = parse_block(index + 1, map_indent + 1)
+                    next_is_list = lines[nxt].lstrip().startswith("- ")
+                    # YAML allows block lists at the same indent as the parent key.
+                    if nxt_ind > map_indent or (next_is_list and nxt_ind == map_indent):
+                        child, index = parse_block(index + 1, nxt_ind)
                         result[key] = child
                     else:
                         result[key] = None
                         index += 1
         return result, index
+
+    def consume_scalar(index: int, parent_indent: int, first: str) -> tuple[str, int]:
+        """Read a plain, quoted, or block scalar, including wrapped continuation lines."""
+        if first in (">", "|", ">-", "|-"):
+            folded = first.startswith(">")
+            chomp = first.endswith("-")
+            index += 1
+            block: list[str] = []
+            block_indent: int | None = None
+            while index < len(lines):
+                line = lines[index]
+                if line.strip() == "":
+                    block.append("")
+                    index += 1
+                    continue
+                ind = indent_of(line)
+                if ind <= parent_indent:
+                    break
+                if block_indent is None:
+                    block_indent = ind
+                if ind < (block_indent or 0):
+                    break
+                block.append(line[block_indent:] if block_indent is not None else line.lstrip())
+                index += 1
+            while block and block[-1] == "":
+                block.pop()
+            if folded:
+                text = " ".join(part.strip() for part in block if part.strip() != "")
+            else:
+                text = "\n".join(block)
+            if not chomp and text:
+                text += "\n" if not folded else ""
+            return text, index
+
+        parts = [first]
+        index += 1
+        while index < len(lines):
+            line = lines[index]
+            if line.strip() == "":
+                nxt = index + 1
+                while nxt < len(lines) and lines[nxt].strip() == "":
+                    nxt += 1
+                if nxt >= len(lines) or indent_of(lines[nxt]) <= parent_indent:
+                    break
+                if first[:1] not in "'\"" or _quoted_closed(" ".join(parts)):
+                    break
+                parts.append("")
+                index += 1
+                continue
+            ind = indent_of(line)
+            if ind <= parent_indent:
+                break
+            parts.append(line.strip())
+            index += 1
+            joined = " ".join(p for p in parts if p != "")
+            if first[:1] in "'\"" and _quoted_closed(joined):
+                break
+        raw = " ".join(p for p in parts if p != "")
+        if first[:1] in "'\"" and not _quoted_closed(raw):
+            raise YamlSubsetError(f"Unclosed quoted scalar: {raw}")
+        return raw, index
 
     # Skip leading blanks
     i = 0
@@ -267,7 +360,13 @@ def parse_yaml_subset(text: str) -> Any:
         i += 1
     if i >= len(lines):
         return {}
-    data, _ = parse_block(i, indent_of(lines[i]))
+    data, end = parse_block(i, indent_of(lines[i]))
+    while end < len(lines) and lines[end].strip() == "":
+        end += 1
+    if end < len(lines):
+        raise YamlSubsetError(
+            f"Unparsed YAML content at line {end + 1}: {lines[end]}"
+        )
     return data if data is not None else {}
 
 
