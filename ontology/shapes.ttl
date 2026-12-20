@@ -1,0 +1,136 @@
+@prefix sef: <https://semantic-engineering-foundation.dev/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Closed-world drift contracts. Reasoning stays in the OWL ontology.
+# SHACL runs only after owlrl materializes inferred triples.
+
+sef:TemporalEntityShape a sh:NodeShape ;
+    sh:targetClass sef:TemporalEntity ;
+    sh:property [
+        sh:path sef:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "active" "superseded" "deprecated" "proposed" "draft" ) ;
+        sh:message "Temporal entity must have one status in active, superseded, deprecated, proposed or draft." ;
+    ] ;
+    sh:property [
+        sh:path sef:identifier ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Temporal entity must carry an identifier." ;
+    ] .
+
+sef:ComponentImplNoneShape a sh:NodeShape ;
+    sh:targetClass sef:ArchitectureComponent ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Component declares impl none, but implementation code exists on disk." ;
+        sh:prefixes sef: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            SELECT $this ?code
+            WHERE {
+                $this sef:declaredImpl "none" .
+                $this sef:implementedBy ?code .
+            }
+        """ ;
+    ] .
+
+sef:ActiveRequirementShape a sh:NodeShape ;
+    sh:targetClass sef:Requirement ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Active requirement lacks an implementation or verification link." ;
+        sh:prefixes sef: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            SELECT $this
+            WHERE {
+                $this sef:status "active" .
+                FILTER (
+                    NOT EXISTS { $this sef:implementedBy ?impl }
+                    || NOT EXISTS { $this sef:verifiedBy ?test }
+                )
+            }
+        """ ;
+    ] .
+
+sef:ActiveProposalShape a sh:NodeShape ;
+    sh:targetClass sef:ChangeProposal ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Active change proposal lacks an implementation or verification link." ;
+        sh:prefixes sef: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            SELECT $this
+            WHERE {
+                $this sef:status "active" .
+                FILTER (
+                    NOT EXISTS { $this sef:implementedBy ?impl }
+                    || NOT EXISTS { $this sef:verifiedBy ?test }
+                )
+            }
+        """ ;
+    ] .
+
+sef:SupersededPlanLinkShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes sef: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            SELECT ?this
+            WHERE {
+                ?this sef:dependsOn ?plan .
+                ?plan sef:status "superseded" .
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Artifact still depends on a superseded goal, requirement or proposal." ;
+        sh:prefixes sef: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            SELECT $this ?plan
+            WHERE {
+                $this sef:dependsOn ?plan .
+                ?plan sef:status "superseded" .
+            }
+        """ ;
+    ] .
+
+sef:SessionEventProvenanceShape a sh:NodeShape ;
+    sh:targetClass sef:SessionEvent ;
+    sh:property [
+        sh:path prov:endedAtTime ;
+        sh:minCount 1 ;
+        sh:message "Session event is missing PROV-O endedAtTime provenance." ;
+    ] ;
+    sh:property [
+        sh:path sef:valid_at ;
+        sh:minCount 1 ;
+        sh:message "Session event is missing valid_at." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Session event is missing a generated provenance receipt." ;
+        sh:prefixes sef: , prov: ;
+        sh:select """
+            PREFIX sef: <https://semantic-engineering-foundation.dev/ns#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this
+            WHERE {
+                $this a sef:SessionEvent .
+                FILTER NOT EXISTS {
+                    ?receipt a sef:ProvenanceReceipt ;
+                             prov:wasGeneratedBy $this .
+                }
+            }
+        """ ;
+    ] .

@@ -50,7 +50,7 @@ Every design stays `proposed` until the owner accepts it.
 |---|---|
 | git | everything |
 | Python 3.9+ with PyYAML | `tools/`, `scripts/`, `install.py` and the prototype test suites |
-| [uv](https://docs.astral.sh/uv/) | `./sef`: uv supplies Python 3.11+, PyYAML and Copier 9.19.1 |
+| [uv](https://docs.astral.sh/uv/) | `./sef`: uv supplies Python 3.11+, PyYAML, rdflib, owlrl, pyshacl and Copier 9.19.1 |
 | code-review-graph 2.4.0 | the optional graph commands (`sef index`, `impact`, `context` and the others) |
 | Node 22 with `npx` | `sef change propose`, which runs OpenSpec 2.3.0 |
 | gitleaks | the secret scan before each push |
@@ -79,6 +79,7 @@ Run these commands from the repository root.
    ./sef check --repo /path/to/project
    ./sef checkpoint --repo /path/to/project
    ./sef snapshot --repo /path/to/project
+   ./sef semantic validate --repo /path/to/project
    ```
 
 4. Print the hook settings for each host:

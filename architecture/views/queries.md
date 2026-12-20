@@ -79,8 +79,8 @@ The schema's meaning is the vocabulary: every relationship type states its direc
 `python3 tools/sef_graph.py show K-vocabulary`
 
 ```text
-C-compiler (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:tools/sef_graph.py, tools/sef_graph.py::cmd_check, tools/sef_graph.py::cmd_compile
-C-query (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/knowledge.py, F:tools/eval_forced_graph.py, tools/sef_graph.py::cmd_context, tools/sef_graph.py::cmd_gaps, tools/sef_graph.py::cmd_impact, tools/sef_graph.py::cmd_ladder, tools/sef_graph.py::cmd_show, tools/sef_graph.py::cmd_why
+C-compiler (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/semantic.py, F:tools/sef_graph.py, tools/sef_graph.py::cmd_check, tools/sef_graph.py::cmd_compile
+C-query (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/knowledge.py, F:kernel/semantic.py, F:tools/eval_forced_graph.py, tools/sef_graph.py::cmd_context, tools/sef_graph.py::cmd_gaps, tools/sef_graph.py::cmd_impact, tools/sef_graph.py::cmd_ladder, tools/sef_graph.py::cmd_show, tools/sef_graph.py::cmd_why
 C-adapters (Component) consumes K-vocabulary; code implementing it: F:kernel/graph.py, F:kernel/knowledge.py, tools/sef_graph.py::Graph._load_files, tools/sef_graph.py::Graph._load_inventories, tools/sef_graph.py::Graph._load_python, tools/sef_graph.py::Graph.parse_help
 OP-graph-compile (Operation) consumes K-vocabulary; code implementing it: tools/sef_graph.py::cmd_compile
 ```
@@ -106,9 +106,9 @@ OP-observe: set=public tool=— version=— upstream=—  [no inventory check (n
 `python3 tools/sef_graph.py impact K-vocabulary`
 
 ```text
-If K-vocabulary — Vocabulary file [Contract, proposed] changes, 136 nodes are affected (depth 3):
+If K-vocabulary — Vocabulary file [Contract, proposed] changes, 137 nodes are affected (depth 3):
   caller affected:
-    [3] F:kernel/sef.py — kernel/sef.py [Code, implemented]   via F:kernel/sef.py --calls--> F:kernel/knowledge.py
+    [3] F:kernel/sef.py — kernel/sef.py [Code, implemented]   via F:kernel/sef.py --calls--> F:kernel/semantic.py
     [3] F:tools/test_forced_graph_eval.py — tools/test_forced_graph_eval.py [Code, implemented]   via F:tools/test_forced_graph_eval.py --calls--> F:tools/eval_forced_graph.py
     [3] F:tools/test_sef_graph.py — tools/test_sef_graph.py [Code, implemented]   via F:tools/test_sef_graph.py --calls--> F:tools/sef_graph.py
     [3] PY:tools/sef_graph.py::Graph.load — Graph.load (tools/sef_graph.py:155) [Function, implemented]   via PY:tools/sef_graph.py::Graph.load --calls--> PY:tools/sef_graph.py::Graph._load_files
@@ -151,7 +151,7 @@ If K-vocabulary — Vocabulary file [Contract, proposed] changes, 136 nodes are 
 base=pathlib.Path("development/adopti [Evidence, recorded]   via EV-ep04-implementation-ci --validates--> C-adapters
     [2] EV-ep04-prototype-final — python3 -m unittest tools.test_sef_graph tools.test_check_accepted_rows developm [Evidence, recorded]   via EV-ep04-prototype-final --validates--> C-compiler
     [2] EV-ep05-a11-review — Frozen A11 receipts audited; builder review retains optional graph status [Evidence, recorded]   via EV-ep05-a11-review --validates--> C-query
-… 107 more lines (run the command for all)
+… 108 more lines (run the command for all)
 ```
 
 ## Q7. Which documentation becomes stale?

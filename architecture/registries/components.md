@@ -28,7 +28,7 @@ verified: false
 | C-query | Query and context engine | Answer why / impact / context / gaps / ladder over the compiled graph and assemble bounded, role-specific context packages with pointers to deeper sources. | REQ-graph-navigation-operations, REQ-bounded-graph-context, REQ-planning-before-implementation, REQ-consequence-discovery | K-context-package | C-compiler | verified |
 | C-records | Record store | Hold the authored truth in the repo: sources (verbatim, hashed), ideas, decisions, plan tables, requirements, contracts, prompts, knowledge units. Nothing else is authoritative. | REQ-repository-local-authority, REQ-knowledge-authoring-contracts, REQ-prompt-index, REQ-project-specific-knowledge | K-record | — | implemented |
 | C-skills | Skills library | Agent Skills (SKILL.md) that teach workflows: bootstrap, adopt, plan, implement, verify, resume, review, knowledge integration. Skills point at records; they do not hold project truth. | REQ-skill-os-on-demand, REQ-failure-driven-improvement | K-skill | — | authored |
-| C-vocab | Semantic vocabulary | Define node kinds, relationship types (direction, endpoints, transitivity, impact, why, context), statuses, origins and authority ranks in one file. The single schema authority. | REQ-traceability-contracts | K-vocabulary | — | authored |
+| C-vocab | Semantic vocabulary | Define node kinds, relationship types (direction, endpoints, transitivity, impact, why, context), statuses, origins and authority ranks in one file. The single schema authority. | REQ-traceability-contracts | K-vocabulary | — | implemented |
 
 ## Contracts
 

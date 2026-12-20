@@ -2,8 +2,8 @@
 id: PLAN
 title: Semantic Engineering Foundation OS — Plan
 status: draft
-plan_version: 0.17.0
-updated: 2026-12-10
+plan_version: 0.18.0
+updated: 2026-12-20
 sources: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10]
 ---
 
@@ -219,7 +219,8 @@ authorizes them; snapshot refs need no branch commit.
 | `sef preflight` | Fresh-session recovery summary (what the `SessionStart` hook prints). Same command as [S5]'s `sef resume` (§5.5); final name open (OD-1). |
 | `sef init` | Install the baseline into a new or existing repo. Detects existing state systems and maps roles instead of creating competing files. |
 | `sef checkpoint` | Mechanical capture + snapshot on demand. |
-| `sef check` | Closed-world checks: required sections present and non-empty; traceability rows point at real files; `VERIFIED` rows have existing evidence; README tree current. Checks structure and references only, never prose quality. |
+| `sef check` | Closed-world checks: required sections present and non-empty; traceability rows point at real files; `VERIFIED` rows have existing evidence; README tree current. Checks structure and references only, never prose quality. When the semantic packages are present, it then runs OWL reasoning and SHACL drift checks (I-086). |
+| `sef semantic` | Compile the live RDF graph, validate SHACL contracts, run SPARQL, and trace downstream impact (I-086). |
 | `sef audit --all` | Run `check` and staleness over every repo in the registry; report rot. |
 | `sef upgrade` | Baseline migration (§5.4). |
 
@@ -287,6 +288,11 @@ waits (`x-awaiting`) or disputes (`x-contested`) in `_drafts/` unless overridden
 `type: Schema` cards and inline `schema` field definitions validate closed-world typed `data` blocks and
 `x-relations` edges (including SKOS `broader`/`narrower`/`related`), which Python and JSON consumers load
 directly via `kernel.knowledge.load_concepts()` and `sef knowledge export` (I-085, D-051).
+
+**Temporal semantic layer (I-086, proposed).** Declared plans stay in Git-native Markdown, YAML and TOML.
+`kernel/semantic.py` projects OKF cards, `architecture.yaml`, OpenSpec proposals, live code and session receipts into RDF.
+Meanings live in `ontology/sef.ttl`. Drift rules live in `ontology/shapes.ttl`.
+The reasoner materializes inferred triples first. SHACL then checks the reasoned graph.
 
 Knowledge-driven projects add their own types, for example [S4]'s `concepts/`, `capabilities/`,
 `relationships/`, `procedures/`, `evidence/`, `cases/`. The `language` project would add Laban, VDL,
@@ -1140,3 +1146,4 @@ Pyright, Griffe, Lychee, Gitleaks, OpenTelemetry) from conversation turns that a
 | 0.15.0 | 2026-12-06 | Owner: "i need a elite ideation skill created for this repo" (I-082, S10). Added the `ideation-session` skill to the hub, one shared copy for `~/.claude/skills` and `~/.agents/skills`, and a sentence on it to §5.2. No goal, criterion or decision changed. | I-082 |
 | 0.16.0 | 2026-12-09 | Owner: "i dont want things to be centered only on my approving but fix what you recoomned" (I-084, D-050). Added `kernel/knowledge.py` (`sef knowledge census`, `verify`, `promote`, `retrieve`), bridged OKF tiers and source-hash staleness into `kernel/graph.py` (`sef index` and `sef gaps`), updated `baseline-upgrades.md` to EP-08 as-built, mechanically promoted the five verified topic cards to `knowledge/_canon/` while holding `observed-launch-failures.md` (`x-awaiting: OS-20`) in `_drafts/`, added `architecture/14-mechanical-promotion-and-counters.md`, and measured Per-Protocol forced-consumption A11 packets (`tools/eval_forced_graph.py`, `development/evidence/forced-a11/receipt.json`). | I-084, D-050 |
 | 0.17.0 | 2026-12-10 | Owner: "do we have typed fields for it to free text concepts to be used in code ??" and "ok a it is." (I-085, D-051). Added closed-world `type: Schema` slot validation (`int`, `float`, `bool`, `str`, `enum`, `list`, `dict`, `node_ref`, `card_ref`), typed `x-relations` edges (including SKOS `broader`/`narrower`/`related`), `sef knowledge export`, and Python `load_concepts()` / `get_concept()`; promoted `SCHEMA-engineering-policy` and `POL-continuity-thresholds` into `knowledge/_canon/`. | I-085, D-051 |
+| 0.18.0 | 2026-12-20 | Owner asked for a dynamic RDF/OWL/SHACL temporal semantic layer that bridges declared plans against live code and session checkpoints (I-086). Added `ontology/sef.ttl`, `ontology/shapes.ttl` and `kernel/semantic.py`. `sef check` and `sef resume` read the reasoned graph. `sef semantic` compiles, validates, queries and traces impact. | I-086 |

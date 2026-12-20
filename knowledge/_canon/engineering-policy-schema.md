@@ -69,7 +69,7 @@ sources:
 - id: KR
   title: Knowledge-representation modeling rules
   url: ../../skills/kr-modeling/SKILL.md
-verified_at: '2026-12-10'
+verified_at: '2026-12-20'
 promoted_at: '2026-12-10'
 x-promoted-by: mechanical-gate
 x-source-hashes:

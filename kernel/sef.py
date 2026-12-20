@@ -258,9 +258,18 @@ def resume(root: Path) -> str:
             name = prior.relative_to(root).as_posix()
             prior = project_path(root, name)
             records.extend([f"Preserved prior plan ({name}; historical, not current authority):", prior.read_text()])
+    semantic_lines = []
+    try:
+        from kernel.semantic import resume_report
+        report = resume_report(root)
+        if report:
+            semantic_lines = [report]
+    except ImportError:
+        pass
     return "\n".join([f"Next action ({doc['roles']['state']}):", action,
                       f"State age: {age:.0f} seconds", "Changed since state write: " + (", ".join(changed) or "none"),
-                      "Role pointers:", *pointers, *existing_systems(root), anchor, *records, "Recorded state:", text])
+                      "Role pointers:", *pointers, *existing_systems(root), anchor, *records, *semantic_lines,
+                      "Recorded state:", text])
 
 
 def local_dir(root: Path) -> Path:
@@ -381,6 +390,13 @@ def checkpoint(root: Path, transcript: str | None = None) -> dict:
                       changed_since_state=changed_paths(root, state), user_prompts=transcript_prompts(transcript))
         result["snapshot"] = snapshot(root)
         result["status"] = "complete"
+        try:
+            from kernel.semantic import emit_lifecycle
+            receipt = emit_lifecycle(root, "checkpoint", result)
+            if receipt is not None:
+                result["provenance"] = str(receipt)
+        except ImportError:
+            pass
     except (KernelError, OSError, ValueError) as exc:
         result["error"] = str(exc)
         write_json(path, result)
@@ -463,6 +479,11 @@ def check(root: Path) -> list[str]:
         proc = subprocess.run([sys.executable, str(tool), "--root", str(root), "check"], capture_output=True, text=True)
         if proc.returncode:
             errors.append("Graph/evidence check failed:\n" + proc.stdout + proc.stderr)
+    try:
+        from kernel.semantic import drift_errors
+        errors.extend(drift_errors(root))
+    except ImportError:
+        pass
     return errors
 
 
@@ -590,17 +611,18 @@ def hook_configuration(host: str, root: Path | None = None) -> dict:
 
 
 def main(argv=None) -> int:
-    from kernel import change, graph, knowledge, observed
+    from kernel import change, graph, knowledge, observed, semantic
     from baseline import audit, upgrade
 
     parser = argparse.ArgumentParser(
         prog="sef", description="SEF continuity kernel: keep a project's development state on disk. "
-        "Graph, knowledge, change, observation, audit and upgrade commands are optional modules.")
+        "Graph, knowledge, change, observation, semantic, audit and upgrade commands are optional modules.")
     subs = parser.add_subparsers(dest="command", required=True)
     graph.register(subs)
     knowledge.register(subs)
     observed.register(subs)
     change.register(subs)
+    semantic.register(subs)
     audit.register(subs)
     upgrade.register(subs)
     core = {
@@ -631,6 +653,11 @@ def main(argv=None) -> int:
             raise KernelError(f"Repository directory does not exist: {root}")
         if args.command in observed.COMMANDS:
             result, exit_code = observed.dispatch(args, root)
+            if args.command == "observe":
+                try:
+                    semantic.emit_lifecycle(root, "observe", result if isinstance(result, dict) else {"result": result})
+                except (ImportError, KernelError):
+                    pass
             print(graph.encode(result))
             return exit_code
         if args.command in knowledge.COMMANDS:
@@ -645,8 +672,20 @@ def main(argv=None) -> int:
             result, exit_code = audit.run(args, root)
             print(json.dumps(result, indent=2))
             return exit_code
+        if args.command in semantic.COMMANDS:
+            result, exit_code = semantic.dispatch(args, root)
+            if isinstance(result, str):
+                print(result)
+            else:
+                print(json.dumps(result, indent=2))
+            return exit_code
         if args.command == "change":
-            print(graph.encode(change.propose(args, root)))
+            receipt = change.propose(args, root)
+            try:
+                semantic.emit_lifecycle(root, "change-propose", receipt)
+            except (ImportError, KernelError):
+                pass
+            print(graph.encode(receipt))
             return 0
         if args.command in graph.COMMANDS:
             result, exit_code = graph.dispatch(args, root)

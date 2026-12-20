@@ -1,0 +1,171 @@
+@prefix sef: <https://semantic-engineering-foundation.dev/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+sef: a owl:Ontology ;
+    rdfs:label "SEF temporal semantic layer" ;
+    rdfs:comment "Git-native OWL/RDFS vocabulary for declared plans, live code, policies and session provenance. Drift rules live in ontology/shapes.ttl." ;
+    owl:imports <http://www.w3.org/ns/prov-o#> .
+
+# --- classes ---
+
+sef:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity" ;
+    rdfs:comment "Any record with bi-temporal state: valid_at, invalid_at and status." .
+
+sef:PlanEntity a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Plan entity" .
+
+sef:Goal a owl:Class ;
+    rdfs:subClassOf sef:PlanEntity ;
+    rdfs:label "Goal" .
+
+sef:PRD a owl:Class ;
+    rdfs:subClassOf sef:PlanEntity ;
+    rdfs:label "Product requirements document" .
+
+sef:ChangeProposal a owl:Class ;
+    rdfs:subClassOf sef:PlanEntity ;
+    rdfs:label "Change proposal" .
+
+sef:Requirement a owl:Class ;
+    rdfs:subClassOf sef:PlanEntity ;
+    rdfs:label "Requirement" .
+
+sef:ArchitectureComponent a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Architecture component" .
+
+sef:Policy a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Policy" .
+
+sef:CodeFile a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Code file" .
+
+sef:CodeSymbol a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Code symbol" .
+
+sef:VerificationTest a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity ;
+    rdfs:label "Verification test" .
+
+sef:SessionEvent a owl:Class ;
+    rdfs:subClassOf sef:TemporalEntity , prov:Activity ;
+    rdfs:label "Session event" .
+
+sef:ProvenanceReceipt a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Provenance receipt" .
+
+# --- object properties ---
+
+sef:supersedes a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain sef:PlanEntity ;
+    rdfs:range sef:PlanEntity ;
+    owl:inverseOf sef:supersededBy ;
+    rdfs:label "supersedes" .
+
+sef:supersededBy a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "superseded by" .
+
+sef:refines a owl:ObjectProperty ;
+    rdfs:domain sef:PlanEntity ;
+    owl:inverseOf sef:refinedBy ;
+    rdfs:label "refines" .
+
+sef:refinedBy a owl:ObjectProperty ;
+    rdfs:label "refined by" .
+
+sef:implements a owl:ObjectProperty ;
+    rdfs:domain sef:CodeFile ;
+    owl:inverseOf sef:implementedBy ;
+    rdfs:subPropertyOf sef:dependsOn ;
+    rdfs:label "implements" .
+
+sef:implementedBy a owl:ObjectProperty ;
+    rdfs:label "implemented by" .
+
+sef:verifiedBy a owl:ObjectProperty ;
+    owl:inverseOf sef:verifies ;
+    rdfs:subPropertyOf sef:dependsOn ;
+    rdfs:label "verified by" .
+
+sef:verifies a owl:ObjectProperty ;
+    rdfs:domain sef:VerificationTest ;
+    rdfs:label "verifies" .
+
+sef:governedBy a owl:ObjectProperty ;
+    owl:inverseOf sef:governs ;
+    rdfs:subPropertyOf sef:dependsOn ;
+    rdfs:label "governed by" .
+
+sef:governs a owl:ObjectProperty ;
+    rdfs:domain sef:Policy ;
+    rdfs:label "governs" .
+
+sef:derivedFrom a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf sef:sourceOf ;
+    rdfs:subPropertyOf sef:dependsOn ;
+    rdfs:label "derived from" .
+
+sef:sourceOf a owl:ObjectProperty ;
+    rdfs:label "source of" .
+
+sef:dependsOn a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf sef:impacts ;
+    rdfs:label "depends on" .
+
+sef:impacts a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "impacts" .
+
+sef:hasSymbol a owl:ObjectProperty ;
+    rdfs:domain sef:CodeFile ;
+    rdfs:range sef:CodeSymbol ;
+    owl:inverseOf sef:symbolOf ;
+    rdfs:label "has symbol" .
+
+sef:symbolOf a owl:ObjectProperty ;
+    rdfs:label "symbol of" .
+
+# --- datatype properties ---
+
+sef:identifier a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "identifier" .
+
+sef:title a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "title" .
+
+sef:path a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "path" .
+
+sef:status a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "status" .
+
+sef:valid_at a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "valid at" .
+
+sef:invalid_at a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "invalid at" .
+
+sef:declaredImpl a owl:DatatypeProperty ;
+    rdfs:domain sef:ArchitectureComponent ;
+    rdfs:range xsd:string ;
+    rdfs:label "declared implementation" .
+
+sef:sourceKind a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source kind" .
